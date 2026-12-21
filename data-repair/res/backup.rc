@@ -1,0 +1,27 @@
+1 24 "res/backup.manifest"
+2 ICON "res/whitehats.ico"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "041604b0"
+    BEGIN
+      VALUE "CompanyName", "WhiteHats"
+      VALUE "FileDescription", "WhiteHats Backup"
+      VALUE "ProductName", "WhiteHats Backup"
+      VALUE "FileVersion", "1.0.0"
+      VALUE "ProductVersion", "1.0.0"
+      VALUE "OriginalFilename", "WhiteHatsBackup.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x416, 1200
+  END
+END
+10 RCDATA "lang/en.lang"
+11 RCDATA "lang/es.lang"
+12 RCDATA "lang/ja.lang"
+13 RCDATA "lang/zh.lang"

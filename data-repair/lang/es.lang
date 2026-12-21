@@ -1,0 +1,1386 @@
+# WhiteHats Data Repair - es
+RECUPERAÇÃO	RECUPERACIÓN
+DISCOS E PARTIÇÕES	DISCOS Y PARTICIONES
+GERENCIAR ARQUIVOS	GESTIÓN DE ARCHIVOS
+Recuperação de arquivos	Recuperación de archivos
+Discos e partições	Discos y particiones
+Partições perdidas	Particiones perdidas
+Setor zero / tabelas	Sector cero / tablas
+Imagem de disco	Imagen de disco
+Particionador	Particionador
+Limpeza de temporários	Limpieza de temporales
+Arquivos duplicados	Archivos duplicados
+Duplicados e semelhantes	Duplicados y similares
+Ferramentas	Herramientas
+Idioma:	Idioma:
+Data Repair	Data Repair
+● Administrador	● Administrador
+● Sem privilégios de admin	● Sin privilegios de administrador
+A leitura nunca grava na origem.	La lectura nunca escribe en el origen.
+Escolha onde procurar e o que procurar. A varredura só lê o disco — nada é gravado na origem.	Elige dónde y qué buscar. El análisis solo lee el disco: no se escribe nada en el origen.
+Onde procurar e filtros	Dónde buscar y filtros
+Onde procurar	Dónde buscar
+O que procurar	Qué buscar
+Varrer	Analizar
+Resultados	Resultados
+Unidade:	Unidad:
+Abrir imagem…	Abrir imagen…
+Pasta:	Carpeta:
+Escolher…	Elegir…
+subpastas	subcarpetas
+Tudo	Todo
+Outras:	Otras:
+Varredura rápida	Análisis rápido
+Varredura profunda	Análisis profundo
+Parar	Detener
+profunda no volume inteiro	profundo en todo el volumen
+Rápida: lê os registros do sistema de arquivos (nomes e pastas originais) e a Lixeira. Profunda: procura pelo conteúdo — acha mais, mas sem nome nem pasta.	Rápido: lee los registros del sistema de archivos (nombres y carpetas originales) y la Papelera. Profundo: busca por contenido; encuentra más, pero sin nombre ni carpeta.
+Buscar:	Buscar:
+Chance mín.:	Prob. mín.:
+ocultar sistema/temporários	ocultar sistema/temporales
+Todos	Todos
+Imagens	Imágenes
+Vídeos	Vídeos
+Documentos	Documentos
+Áudio	Audio
+Compactados	Comprimidos
+Programas	Programas
+Bancos de dados	Bases de datos
+Outros	Otros
+Nome	Nombre
+Pasta original	Carpeta original
+Tamanho	Tamaño
+Modificado	Modificado
+Tipo	Tipo
+Chance	Prob.
+Origem	Origen
+Salvar em:	Guardar en:
+manter pastas	mantener carpetas
+Recuperar tudo da lista	Recuperar todo de la lista
+Recuperar selecionados	Recuperar seleccionados
+Escolha uma unidade e clique em “Varredura rápida”.	Elige una unidad y pulsa «Análisis rápido».
+⚠ SSD/NVMe detectado	⚠ SSD/NVMe detectado
+ com TRIM ativo	 con TRIM activo
+: arquivos apagados costumam aparecer zerados. Faça a rápida logo, não grave nada neste disco e salve o resultado em outro.	: los archivos borrados suelen aparecer a cero. Haz el análisis rápido ya, no escribas nada en este disco y guarda el resultado en otro.
+Cópia de sombra: mostra o disco como estava quando o Windows criou o instantâneo. Arquivos apagados depois dele costumam estar aqui, inteiros, mesmo em SSD.	Copia de sombra: muestra el disco como estaba cuando Windows creó la instantánea. Los archivos borrados después suelen estar aquí, completos, incluso en SSD.
+[cópia de sombra #	[copia de sombra #
+· instantâneo antigo · 	· instantánea antigua · 
+(sem rótulo)	(sin etiqueta)
+Selecione uma unidade.	Selecciona una unidad.
+Unidade	Unidad
+A varredura profunda acha arquivos pelo conteúdo e não sabe em que pasta eles estavam — o filtro de pasta será ignorado (o de tipo continua valendo).	El análisis profundo encuentra archivos por contenido y no sabe en qué carpeta estaban: se ignorará el filtro de carpeta (el de tipo sigue valiendo).
+Iniciando…	Iniciando…
+Cancelando…	Cancelando…
+Erro.	Error.
+Erro	Error
+ itens encontrados · 	 elementos encontrados · 
+ — cancelado	 — cancelado
+Nenhum item selecionado.	Ningún elemento seleccionado.
+Recuperar	Recuperar
+Escolha a pasta de destino.	Elige la carpeta de destino.
+O destino está na própria unidade/disco (	El destino está en la propia unidad/disco (
+:) — gravar nela pode destruir os dados que você quer recuperar.\nEscolha outra unidade (outro disco ou pendrive).	:) — escribir en ella puede destruir los datos que quieres recuperar.\nElige otra unidad (otro disco o pendrive).
+Destino inválido	Destino no válido
+Destino	Destino
+Recuperar 	Recuperar 
+ arquivo(s) para\n	 archivo(s) en\n
+Recuperando 	Recuperando 
+ íntegros, 	 íntegros, 
+ com avisos, 	 con avisos, 
+ falhas.\nDestino: 	 fallos.\nDestino: 
+\n\nAvisos:	\n\nAvisos:
+Recuperação concluída.	Recuperación completada.
+Recuperação concluída	Recuperación completada
+Essa pasta está em 	Esa carpeta está en 
+:, mas a unidade escolhida é 	:, pero la unidad elegida es 
+Pasta de destino (em OUTRA unidade)	Carpeta de destino (en OTRA unidad)
+Pasta onde estavam os arquivos	Carpeta donde estaban los archivos
+Nome: 	Nombre: 
+\r\nPasta: 	\r\nCarpeta: 
+\r\nTamanho: 	\r\nTamaño: 
+   Modificado: 	   Modificado: 
+   Chance: 	   Prob.: 
+\r\nNotas: 	\r\nNotas: 
+(desconhecida)	(desconocida)
+Sistema de arquivos '	Sistema de archivos '
+': não há suporte para listar arquivos apagados. A varredura profunda ainda pode achar arquivos por assinatura.	': no se pueden listar archivos borrados. El análisis profundo aún puede encontrar archivos por firma.
+[partição] Disco 	[partición] Disco 
+[imagem] 	[imagen] 
+ · início 	 · inicio 
+Discos conectados	Discos conectados
+Mapa e partições do disco selecionado	Mapa y particiones del disco seleccionado
+HD, SSD, M.2/NVMe e pendrives, com o mapa das partições — inclusive as ocultas, sem letra, EFI e de recuperação.	HDD, SSD, M.2/NVMe y pendrives, con el mapa de particiones, incluidas las ocultas, sin letra, EFI y de recuperación.
+↻ Atualizar lista	↻ Actualizar lista
+↻ Atualizar	↻ Actualizar
+Modelo	Modelo
+Tabela	Tabla
+Letras	Letras
+Observações	Observaciones
+Observação	Observación
+disco do Windows	disco de Windows
+somente leitura	solo lectura
+sem mídia	sin medio
+TRIM do Windows: ATIVO — em SSD, arquivos apagados costumam ser zerados.	TRIM de Windows: ACTIVO — en SSD, los archivos borrados suelen ponerse a cero.
+TRIM do Windows: desativado.	TRIM de Windows: desactivado.
+Tipo: SSD/NVMe — a recuperação funciona, mas com TRIM os blocos apagados ficam zerados. Partições perdidas (tabela apagada) costumam estar intactas — use 'Partições perdidas'.\r\n	Tipo: SSD/NVMe — la recuperación funciona, pero con TRIM los bloques borrados quedan a cero. Las particiones perdidas (tabla borrada) suelen estar intactas: usa 'Particiones perdidas'.\r\n
+⚠ Disco do Windows: as alterações estão bloqueadas aqui.	⚠ Disco de Windows: los cambios están bloqueados aquí.
+Lendo tabela de partições…	Leyendo tabla de particiones…
+Selecione uma partição na lista.	Selecciona una partición de la lista.
+Partição	Partición
+Partição 	Partición 
+(espaço não alocado)	(espacio sin asignar)
+(espaço livre)	(espacio libre)
+Oculta	Oculta
+Ativa	Activa
+Visível	Visible
+conteúdo não reconhecido — pode estar danificada	contenido no reconocido: puede estar dañada
+criptografada (BitLocker)	cifrada (BitLocker)
+Início (setor)	Inicio (sector)
+Sistema	Sistema
+Letra	Letra
+Visibilidade	Visibilidad
+Aviso	Aviso
+Recuperar arquivos desta partição	Recuperar archivos de esta partición
+Ver primeiro setor (hex)	Ver primer sector (hex)
+Primeiro setor da partição 	Primer sector de la partición 
+Procura partições apagadas, formatadas por engano ou com a tabela danificada, pelos setores de boot (NTFS, exFAT, FAT32, FAT16). A busca só lê.	Busca particiones borradas, formateadas por error o con la tabla dañada mediante sus sectores de arranque (NTFS, exFAT, FAT32, FAT16). La búsqueda solo lee.
+Procurar	Buscar
+Disco:	Disco:
+Rápida (a cada 1 MiB — segundos em SSD; ideal para partições alinhadas)	Rápida (cada 1 MiB: segundos en SSD; ideal para particiones alineadas)
+Completa (todos os setores — lê o disco inteiro)	Completa (todos los sectores: lee todo el disco)
+Procurar partições	Buscar particiones
+Partições encontradas	Particiones encontradas
+Confiança	Confianza
+Na tabela?	¿En la tabla?
+já está	ya está
+AUSENTE	AUSENTE
+Rótulo	Etiqueta
+Rótulo:	Etiqueta:
+ partição(ões) encontrada(s)	 partición(es) encontrada(s)
+ (cancelado)	 (cancelado)
+Nenhuma partição encontrada. Tente a busca Completa.	No se encontraron particiones. Prueba la búsqueda Completa.
+Selecione uma partição da lista.	Selecciona una partición de la lista.
+Recuperar arquivos da partição selecionada	Recuperar archivos de la partición seleccionada
+Gravar na tabela:	Escribir en la tabla:
+Gravar selecionadas…	Escribir seleccionadas…
+Gravar na tabela altera o disco (com backup automático e confirmação). Para só copiar seus arquivos, prefira 'Recuperar arquivos' — não escreve nada no disco.	Escribir en la tabla modifica el disco (con copia de seguridad automática y confirmación). Para solo copiar tus archivos, usa 'Recuperar archivos': no escribe nada en el disco.
+Selecione as partições que deseja gravar na tabela.	Selecciona las particiones que quieres escribir en la tabla.
+ATENÇÃO: o disco usa 	ATENCIÓN: el disco usa 
+; será convertido para 	; se convertirá a 
+Execute como administrador para ler discos.	Ejecuta como administrador para leer discos.
+Setor zero e tabelas de partição	Sector cero y tablas de particiones
+Veja o setor 0 (MBR) e a GPT, faça backup e restaure. Se a tabela foi corrompida, repare a GPT pela cópia do fim do disco ou reconstrua pela busca de partições.	Mira el sector 0 (MBR) y la GPT, haz copia y restaura. Si la tabla se dañó, repara la GPT con la copia del final del disco o reconstrúyela con la búsqueda de particiones.
+Disco	Disco
+Disco 	Disco 
+Reparar (escreve no disco — backup automático + confirmação)	Reparar (escribe en el disco: copia automática + confirmación)
+Diagnóstico e setor 0	Diagnóstico y sector 0
+Ler setor 0 e diagnosticar	Leer sector 0 y diagnosticar
+Fazer backup (MBR + GPT)…	Hacer copia (MBR + GPT)…
+Reparar GPT (usar a cópia boa)	Reparar GPT (usar la copia buena)
+Restaurar de um backup…	Restaurar desde una copia…
+Tabela apagada de vez? Use ‘Partições perdidas’ para reconstruí-la.	¿Tabla borrada del todo? Usa «Particiones perdidas» para reconstruirla.
+Lendo…	Leyendo…
+Backup salvo em:\n	Copia guardada en:\n
+Este é o disco onde o Windows está rodando. Por segurança o programa não altera a tabela dele. Use a mídia de recuperação do Windows para isso.	Este es el disco donde se ejecuta Windows. Por seguridad el programa no modifica su tabla. Usa el medio de recuperación de Windows para eso.
+Não foi possível abrir o disco para escrita:\n	No se pudo abrir el disco para escritura:\n
+\n\nSe houver volumes em uso nele, feche os programas que os usam.	\n\nSi hay volúmenes en uso en él, cierra los programas que los usan.
+Não foi possível	No es posible
+Antes de gravar, um backup dos primeiros e últimos setores será salvo em:\r\n	Antes de escribir, se guardará una copia de los primeros y últimos sectores en:\r\n
+\r\nEle permite desfazer (Setor zero › Restaurar).	\r\nPermite deshacer (Sector cero › Restaurar).
+Executar	Ejecutar
+Falhou: 	Falló: 
+\n\nBackup (se já criado): 	\n\nCopia (si ya se creó): 
+Gravado e conferido.\n\nBackup: 	Escrito y verificado.\n\nCopia: 
+Para continuar, digite 	Para continuar, escribe 
+Cancelar	Cancelar
+Imagem de disco (backup setor a setor)	Imagen de disco (copia sector a sector)
+Se o disco está falhando, faça uma imagem dele primeiro e recupere a partir da imagem. A origem só é lida; setores ilegíveis viram zeros e ficam registrados.	Si el disco está fallando, haz primero una imagen y recupera desde ella. El origen solo se lee; los sectores ilegibles se convierten en ceros y se registran.
+Copiar:	Copiar:
+Disco inteiro	Disco completo
+Arquivo de imagem:	Archivo de imagen:
+O arquivo precisa ficar em OUTRO disco, com espaço livre igual ao tamanho copiado.	El archivo debe estar en OTRO disco, con espacio libre igual al tamaño copiado.
+Criar imagem	Crear imagen
+Escolha o arquivo de imagem.	Elige el archivo de imagen.
+Concluído	Completado
+Cancelado	Cancelado
+ copiados · 	 copiados · 
+ blocos com erro	 bloques con error
+\n\nRelatório: 	\n\nInforme: 
+Crie, formate, exclua partições e mude letras. Toda ação pede confirmação. O disco do Windows fica protegido. Formatou sem querer? Use ‘Partições perdidas’.	Crea, formatea y elimina particiones y cambia letras. Cada acción pide confirmación. El disco de Windows queda protegido. ¿Formateaste sin querer? Usa «Particiones perdidas».
+Partições (como o programa lê a tabela)	Particiones (como el programa lee la tabla)
+Nova partição / inicializar	Nueva partición / inicializar
+Formatar…	Formatear…
+Mudar letra…	Cambiar letra…
+Excluir partição…	Eliminar partición…
+Tamanho (GB, vazio = todo o livre):	Tamaño (GB, vacío = todo lo libre):
+Letra:	Letra:
+Sistema:	Sistema:
+Criar partição…	Crear partición…
+Inicializar como GPT…	Inicializar como GPT…
+Inicializar como MBR…	Inicializar como MBR…
+(só para discos sem tabela — RAW)	(solo para discos sin tabla — RAW)
+Disco sem tabela de partições. Inicialize-o (passo 3) — ou, se ele tinha dados, procure as partições perdidas antes de qualquer coisa.	Disco sin tabla de particiones. Inicialízalo (paso 3) o, si tenía datos, busca primero las particiones perdidas.
+Só dá para formatar partições com letra (use ‘Mudar letra’ antes).	Solo se pueden formatear particiones con letra (usa «Cambiar letra» antes).
+C: não pode ser formatado por aqui.	C: no se puede formatear desde aquí.
+C: não pode ser alterada.	C: no se puede cambiar.
+Não permitido	No permitido
+Formatar 	Formatear 
+APAGA todos os dados de 	BORRA todos los datos de 
+) e cria um sistema 	) y crea un sistema 
+.\r\nSe ainda precisa deles, recupere antes.	.\r\nSi aún los necesitas, recupéralos antes.
+sem rótulo	sin etiqueta
+Formatando…	Formateando…
+Concluído.	Completado.
+Informe a nova letra (D–Z) no campo Letra.	Indica la nueva letra (D–Z) en el campo Letra.
+Mudar 	Cambiar 
+:?\nProgramas que usam a letra antiga deixarão de achar os arquivos.	:?\nLos programas que usan la letra antigua dejarán de encontrar los archivos.
+: para 	: a 
+A partição não tem letra.	La partición no tiene letra.
+Letra alterada.	Letra cambiada.
+Mudar letra	Cambiar letra
+Selecione um disco.	Selecciona un disco.
+Selecione uma partição.	Selecciona una partición.
+A partição some da tabela, mas dá para recuperá-la com ‘Partições perdidas’ se nada for gravado por cima.\r\n\r\n	La partición desaparece de la tabla, pero se puede recuperar con «Particiones perdidas» si no se escribe nada encima.\r\n\r\n
+Tamanho inválido.	Tamaño no válido.
+Letra inválida ou já em uso.	Letra no válida o ya en uso.
+Depois de gravar a tabela a partição será formatada (	Tras escribir la tabla, la partición se formateará (
+Criando volume e formatando…	Creando volumen y formateando…
+o Windows não criou o volume (tente atualizar a lista e formatar pela lista).	Windows no creó el volumen (prueba a actualizar la lista y formatear desde la lista).
+sem letras livres	sin letras libres
+Partição criada e formatada em 	Partición creada y formateada en 
+O disco já tem tabela de partições. Inicializar de novo APAGARIA tudo — recupere os dados antes. Se a tabela foi perdida, use ‘Partições perdidas’.	El disco ya tiene tabla de particiones. Inicializar de nuevo BORRARÍA todo: recupera antes los datos. Si la tabla se perdió, usa «Particiones perdidas».
+Libere espaço apagando arquivos descartáveis: temporários, caches, relatórios de erro e Lixeira. Veja quanto cada item ocupa antes de limpar.	Libera espacio borrando archivos desechables: temporales, cachés, informes de error y la Papelera. Mira cuánto ocupa cada elemento antes de limpiar.
+Arquivos descartáveis	Archivos desechables
+Categoria	Categoría
+Arquivos	Archivos
+Analisar	Analizar
+Limpar selecionados	Limpiar seleccionados
+Analisando…	Analizando…
+Clique em “Analisar” para calcular o espaço.	Pulsa «Analizar» para calcular el espacio.
+Clique em “Analisar” primeiro.	Pulsa «Analizar» primero.
+Total encontrado: 	Total encontrado: 
+(não encontrado)	(no encontrado)
+precisa de administrador	requiere administrador
+Marque pelo menos uma categoria.	Marca al menos una categoría.
+Apagar 	Borrar 
+ categoria(s)?	 categoría(s)?
+\n\nA Lixeira será esvaziada de vez.	\n\nLa Papelera se vaciará definitivamente.
+\n\nArquivos em uso serão ignorados.	\n\nLos archivos en uso se omitirán.
+Limpar	Limpiar
+Limpando…	Limpiando…
+Liberado: 	Liberado: 
+Liberado 	Liberado 
+ em uso/ignorados)	 en uso/omitidos)
+ arquivo(s) estavam em uso e foram ignorados.	 archivo(s) estaban en uso y se omitieron.
+Limpeza concluída	Limpieza completada
+Temporários do usuário	Temporales del usuario
+Arquivos que programas deixaram em %TEMP%. Os que estão em uso são ignorados.	Archivos que los programas dejaron en %TEMP%. Los que están en uso se omiten.
+Temporários do Windows	Temporales de Windows
+C:\\Windows\\Temp (precisa de administrador).	C:\\Windows\\Temp (requiere administrador).
+Cache do Windows Update	Caché de Windows Update
+Instaladores já aplicados em SoftwareDistribution\\Download. O Windows baixa de novo se precisar.	Instaladores ya aplicados en SoftwareDistribution\\Download. Windows los vuelve a descargar si hace falta.
+Otimização de entrega	Optimización de distribución
+Cache de downloads compartilhados entre PCs.	Caché de descargas compartidas entre PCs.
+Miniaturas do Explorer	Miniaturas del Explorador
+thumbcache_*.db — o Windows recria conforme você abre as pastas.	thumbcache_*.db — Windows lo recrea al abrir carpetas.
+Relatórios de erro e despejos de memória	Informes de error y volcados de memoria
+Crash dumps, Minidump, MEMORY.DMP e relatórios do WER.	Volcados de fallos, Minidump, MEMORY.DMP e informes de WER.
+Cache dos navegadores (Chrome, Edge, Brave)	Caché de navegadores (Chrome, Edge, Brave)
+Páginas e imagens guardadas. Senhas, favoritos e histórico NÃO são tocados. Feche o navegador antes.	Páginas e imágenes guardadas. Contraseñas, favoritos e historial NO se tocan. Cierra antes el navegador.
+Cache do Firefox	Caché de Firefox
+Somente a pasta cache2 de cada perfil.	Solo la carpeta cache2 de cada perfil.
+Acelera a abertura de programas; o Windows recria com o uso (a 1ª abertura fica um pouco mais lenta).	Acelera la apertura de programas; Windows lo recrea con el uso (la primera apertura es algo más lenta).
+Lixeira	Papelera
+Esvazia a Lixeira de TODAS as unidades. Depois disso não dá para restaurar pela Lixeira.	Vacía la Papelera de TODAS las unidades. Después ya no se puede restaurar desde la Papelera.
+Filtre onde e o que procurar, veja as coincidências agrupadas e revise exatamente o que será apagado. Nada é apagado de vez: vai para a Lixeira.	Filtra dónde y qué buscar, mira las coincidencias agrupadas y revisa exactamente qué se borrará. Nada se borra definitivamente: va a la Papelera.
+Pastas:	Carpetas:
+Adicionar…	Añadir…
+Tipo:	Tipo:
+Todos os tipos	Todos los tipos
+Extensões:	Extensiones:
+somente estas	solo estas
+todas, menos estas	todas menos estas
+Nome contém:	Nombre:
+Tamanho de:	Tamaño:
+até:	hasta:
+Data:	Fecha:
+Ignorar pastas:	Omitir carpetas:
+qualquer	cualquiera
+sem limite	sin límite
+qualquer data	cualquier fecha
+parados há +30 dias	sin tocar hace +30 días
+parados há +6 meses	sin tocar hace +6 meses
+parados há +1 ano	sin tocar hace +1 año
+parados há +2 anos	sin tocar hace +2 años
+parados há +5 anos	sin tocar hace +5 años
+modificados nos últimos 7 dias	modificados en los últimos 7 días
+modificados nos últimos 30 dias	modificados en los últimos 30 días
+modificados no último ano	modificados en el último año
+trecho do caminho (ex.: \\Fotos\\Originais)	fragmento de la ruta (p. ej.: \\Fotos\\Originales)
+trechos separados por ; (ex.: backup;node_modules)	fragmentos separados por ; (p. ej.: backup;node_modules)
+Comparar por:	Comparar por:
+conteúdo idêntico (SHA-256, mais seguro)	contenido idéntico (SHA-256, más seguro)
+mesmo nome e tamanho (rápido)	mismo nombre y tamaño (rápido)
+mesmo nome (tamanhos diferentes)	mismo nombre (tamaños distintos)
+imagens semelhantes (visual, qualquer resolução)	imágenes similares (visual, cualquier resolución)
+vídeos semelhantes (duração + aparência, qualquer resolução)	vídeos similares (duración + aspecto, cualquier resolución)
+conteúdo idêntico	contenido idéntico
+mesmo nome e tamanho	mismo nombre y tamaño
+mesmo nome	mismo nombre
+imagens	imágenes
+vídeos	vídeos
+ semelhantes (diferença 	 similares (diferencia 
+Similaridade:	Similitud:
+muito alta (quase idênticas)	muy alta (casi idénticas)
+baixa (mais resultados)	baja (más resultados)
+alta	alta
+média	media
+Manter:	Mantener:
+a mais antiga	la más antigua
+a mais nova	la más reciente
+caminho mais curto	ruta más corta
+caminho mais longo	ruta más larga
+a da pasta preferida	la de la carpeta preferida
+a de maior qualidade (resolução/tamanho)	la de mayor calidad (resolución/tamaño)
+Pasta preferida:	Carpeta preferida:
+Buscar duplicados	Buscar duplicados
+Coincidências — marcado = vai para a Lixeira	Coincidencias — marcado = va a la Papelera
+Selecione um item para ver a prévia	Selecciona un elemento para ver la vista previa
+Grupo	Grupo
+Arquivo	Archivo
+Pasta	Carpeta
+Resolução / qualidade	Resolución / calidad
+Ação	Acción
+manter	mantener
+APAGAR	BORRAR
+Aplicar regra “Manter”	Aplicar regla «Conservar»
+Desmarcar tudo	Desmarcar todo
+Revisar e mover para a Lixeira…	Revisar y mover a la Papelera…
+Abrir local	Abrir ubicación
+Exportar CSV…	Exportar CSV…
+Critério	Criterio
+Tamanho (bytes)	Tamaño (bytes)
+Nada para exportar.	Nada que exportar.
+Exportado.	Exportado.
+Não foi possível gravar o arquivo.	No se pudo escribir el archivo.
+Não foi possível gravar.	No se pudo escribir.
+Escolha ao menos uma pasta.	Elige al menos una carpeta.
+Pasta inválida: 	Carpeta no válida: 
+Pasta para procurar duplicados	Carpeta donde buscar duplicados
+Listando arquivos… 	Listando archivos… 
+Analisando 	Analizando 
+Comparando: 	Comparando: 
+Busca cancelada — resultado parcial.	Búsqueda cancelada: resultado parcial.
+Nenhuma duplicata encontrada com esses filtros.	No se encontraron duplicados con estos filtros.
+ arquivo(s) sem miniatura/codec do Windows foram ignorados.	 archivo(s) sin miniatura/códec de Windows se omitieron.
+ grupos · marcados para a Lixeira: 	 grupos · marcados para la Papelera: 
+ arquivo(s) = 	 archivo(s) = 
+ liberados	 liberados
+No grupo 	En el grupo 
+ todas as cópias estão marcadas. Desmarque ao menos uma para não perder o arquivo.	 todas las copias están marcadas. Desmarca al menos una para no perder el archivo.
+Nada marcado.	Nada marcado.
+Duplicados	Duplicados
+… e mais 	… y 
+ grupo(s)\r\n	 grupo(s) más\r\n
+ cópias · 	 copias · 
+ no total, 	 en total, 
+ recuperáveis	 recuperables
+   APAGAR  	   BORRAR  
+   manter  	   mantener
+Mover 	Mover 
+ arquivo(s) para a Lixeira	 archivo(s) a la Papelera
+Libera 	Libera 
+. Os arquivos vão para a Lixeira e podem ser restaurados.\r\n\r\n	. Los archivos van a la Papelera y se pueden restaurar.\r\n\r\n
+ arquivo(s) movidos para a Lixeira.	 archivo(s) movidos a la Papelera.
+a Lixeira recusou alguns arquivos (código 	la Papelera rechazó algunos archivos (código 
+Ferramentas de arquivos	Herramientas de archivos
+Ache o que ocupa espaço, arquivos esquecidos, pastas vazias; organize por tipo ou data e renomeie em lote. Tudo com prévia antes de aplicar.	Encuentra lo que ocupa espacio, archivos olvidados y carpetas vacías; organiza por tipo o fecha y renombra en lote. Todo con vista previa antes de aplicar.
+Ferramenta, pasta e filtros	Herramienta, carpeta y filtros
+Ferramenta:	Herramienta:
+Resultado	Resultado
+Padrão:	Patrón:
+incluir subpastas	incluir subcarpetas
+Ferias_{n}  ou  texto antigo=>novo	Vacaciones_{n}  o  texto antiguo=>nuevo
+Item	Elemento
+Detalhe / destino	Detalle / destino
+Marcar todos	Marcar todos
+Desmarcar	Desmarcar
+Arquivos grandes	Archivos grandes
+Arquivos antigos / parados	Archivos antiguos / inactivos
+Pastas que mais ocupam espaço	Carpetas que más espacio ocupan
+Arquivos vazios (0 bytes)	Archivos vacíos (0 bytes)
+Pastas vazias	Carpetas vacías
+Estatísticas por extensão	Estadísticas por extensión
+Organizar por tipo	Organizar por tipo
+Organizar por data (ano/mês)	Organizar por fecha (año/mes)
+Renomear em lote	Renombrar en lote
+Mover marcados para a Lixeira	Mover marcados a la Papelera
+Excluir pastas marcadas	Eliminar carpetas marcadas
+Mover marcados para as pastas	Mover marcados a las carpetas
+Renomear marcados	Renombrar marcados
+Os maiores arquivos da pasta (use os filtros de tipo e tamanho).	Los archivos más grandes de la carpeta (usa los filtros de tipo y tamaño).
+Arquivos que você não modifica há muito tempo — escolha a data em “Data” (ex.: parados há +1 ano).	Archivos que no modificas desde hace mucho — elige la fecha en «Fecha» (p. ej.: sin tocar hace +1 año).
+Ranking de pastas por tamanho total, para achar onde o espaço foi parar.	Ranking de carpetas por tamaño total, para encontrar adónde fue el espacio.
+Arquivos sem conteúdo, geralmente sobras.	Archivos sin contenido, normalmente restos.
+Pastas sem nenhum arquivo dentro (nem em subpastas).	Carpetas sin ningún archivo dentro (ni en subcarpetas).
+Quantidade e espaço por extensão, do maior para o menor.	Cantidad y espacio por extensión, de mayor a menor.
+Separa os arquivos soltos da pasta em Imagens, Vídeos, Áudio, Documentos, Compactados e Programas. Nada é apagado.	Separa los archivos sueltos de la carpeta en Imágenes, Vídeos, Audio, Documentos, Comprimidos y Programas. No se borra nada.
+Separa os arquivos soltos da pasta em subpastas Ano\\Ano-Mês pela data de modificação.	Separa los archivos sueltos de la carpeta en subcarpetas Año\\Año-Mes según la fecha de modificación.
+Padrão: {n} contador, {nome} nome atual, {data} AAAA-MM-DD. Ex.: Ferias_{n}  ·  ou troque texto: IMG_=>Foto_	Patrón: {n} contador, {nome} nombre actual, {data} AAAA-MM-DD. P. ej.: Vacaciones_{n}  ·  o cambia texto: IMG_=>Foto_
+ arquivos serão 	 archivos serán 
+renomeados	renombrados
+movidos	movidos
+ (confira antes de aplicar)	 (revisa antes de aplicar)
+ pastas (somando subpastas)	 carpetas (sumando subcarpetas)
+ pastas vazias	 carpetas vacías
+ extensões	 extensiones
+ arquivos · 	 archivos · 
+ (mostrando os 2000 primeiros)	 (mostrando los primeros 2000)
+. Todos marcados.	. Todos marcados.
+(sem extensão)	(sin extensión)
+Escolha uma pasta válida.	Elige una carpeta válida.
+Digite o padrão de renomeação.	Escribe el patrón de renombrado.
+Renomear 	Renombrar 
+Excluir 	Eliminar 
+ pasta(s) vazia(s)	 carpeta(s) vacía(s)
+ serão liberados. Dá para restaurar pela Lixeira.\r\n\r\n	 se liberarán. Se puede restaurar desde la Papelera.\r\n\r\n
+ pasta(s) não puderam ser removidas (não estão mais vazias ou estão em uso).	 carpeta(s) no se pudieron eliminar (ya no están vacías o están en uso).
+ arquivo(s) falharam: 	 archivo(s) fallaron: 
+Concluído. Clique em “Analisar” para atualizar.	Completado. Pulsa «Analizar» para actualizar.
+Atenção	Atención
+Confirmar	Confirmar
+ — setor 	 — sector 
+Setor 0 (512 bytes):\r\n	Sector 0 (512 bytes):\r\n
+\r\nSetor 0 (512 bytes):\r\n	\r\nSector 0 (512 bytes):\r\n
+Assinatura	Firma
+Limpeza	Limpieza
++ Nova tarefa	+ Nueva tarea
+Editar…	Editar…
+Excluir	Eliminar
+Fazer backup agora	Hacer copia ahora
+Ativar / desativar	Activar / desactivar
+Abrir pasta de destino	Abrir carpeta de destino
+Configurações	Configuración
+Frequência	Frecuencia
+Último backup	Última copia
+Próximo	Siguiente
+Manter	Conservar
+Estado	Estado
+Todo dia às 	Cada día a las 
+A cada 	Cada 
+minuto(s)	minuto(s)
+hora(s)	hora(s)
+dia(s)	día(s)
+Executando…	Ejecutando…
+Na fila	En cola
+OK	OK
+Sem alterações (pulado)	Sin cambios (omitida)
+Erro: 	Error: 
+desativado	desactivada
+pausado	en pausa
+todos	todos
+tarefa(s)	tarea(s)
+ativa(s)	activa(s)
+AGENDAMENTO PAUSADO	PROGRAMACIÓN EN PAUSA
+arquivos	archivos
+Iniciando backup: 	Iniciando copia: 
+Backup cancelado: 	Copia cancelada: 
+origem não encontrada	origen no encontrado
+destino não definido	destino no definido
+o destino está dentro da origem	el destino está dentro del origen
+não foi possível criar a pasta de destino	no se pudo crear la carpeta de destino
+falha ao finalizar a cópia	error al finalizar la copia
+Falha no backup de 	Falló la copia de 
+Sem alterações em 	Sin cambios en 
+ — backup pulado	 — copia omitida
+Backup concluído: 	Copia completada: 
+falha(s)	fallo(s)
+antigo(s) removido(s)	antigua(s) eliminada(s)
+arquivo(s) não copiado(s)	archivo(s) sin copiar
+Pasta de origem (o que será copiado)	Carpeta de origen (lo que se copiará)
+Pasta de destino (onde os backups serão guardados)	Carpeta de destino (donde se guardan las copias)
+Horário inválido. Use HH:MM (ex.: 03:30).	Hora no válida. Usa HH:MM (p. ej.: 03:30).
+Informe a frequência (número maior que zero).	Indica la frecuencia (un número mayor que cero).
+A pasta de origem não existe.	La carpeta de origen no existe.
+O destino não pode ficar dentro da pasta de origem (o backup copiaria a si mesmo).	El destino no puede estar dentro de la carpeta de origen (la copia se copiaría a sí misma).
+Nova tarefa de backup	Nueva tarea de copia
+Editar tarefa de backup	Editar tarea de copia
+Nome:	Nombre:
+Origem (de onde):	Origen (desde dónde):
+Destino (para onde):	Destino (hacia dónde):
+Cada backup é salvo em uma pasta nova: “nome da origem - AAAA-MM-DD-HH-MM-SS”.	Cada copia se guarda en una carpeta nueva: «nombre del origen - AAAA-MM-DD-HH-MM-SS».
+Frequência:	Frecuencia:
+A cada	Cada
+Todo dia às	Cada día a las
+Manter os últimos:	Conservar las últimas:
+backups (0 = manter todos; os mais antigos além disso são APAGADOS após um backup bem-sucedido)	copias (0 = conservar todas; las más antiguas se ELIMINAN tras una copia correcta)
+Pular o backup agendado se nada mudou desde o último	Omitir la copia programada si nada cambió desde la última
+Tarefa ativa	Tarea activa
+Salvar	Guardar
+Iniciar com o Windows (em segundo plano, na bandeja)	Iniciar con Windows (en segundo plano, en la bandeja)
+Mostrar notificações quando um backup terminar	Mostrar notificaciones cuando termine una copia
+Pausar todos os agendamentos	Pausar todas las programaciones
+Fechar a janela não encerra o programa: ele continua na bandeja. Para sair, use o menu do ícone da bandeja › Sair.	Cerrar la ventana no cierra el programa: sigue en la bandeja. Para salir, usa el menú del icono de la bandeja › Salir.
+Selecione uma tarefa na lista.	Selecciona una tarea de la lista.
+Tarefa criada: 	Tarea creada: 
+Tarefa excluída: 	Tarea eliminada: 
+Excluir a tarefa “	¿Eliminar la tarea «
+”?\n\nOs backups já feitos na pasta de destino NÃO serão apagados.	»?\n\nLas copias ya hechas en la carpeta de destino NO se eliminarán.
+Há um backup em andamento. Sair agora cancela e descarta a cópia parcial. Sair mesmo assim?	Hay una copia en curso. Salir ahora la cancela y descarta la copia parcial. ¿Salir de todos modos?
+Abrir WhiteHats Backup	Abrir WhiteHats Backup
+Fazer todos os backups agora	Hacer todas las copias ahora
+Pausar agendamentos	Pausar programaciones
+Sair	Salir
+WhiteHats Backup iniciado.	WhiteHats Backup iniciado.
+Bem-vindo! Crie uma tarefa em “+ Nova tarefa”: escolha a origem, o destino e a frequência. O programa fica na bandeja do sistema e inicia com o Windows (dá para desligar em Configurações).	¡Bienvenido! Crea una tarea con «+ Nueva tarea»: elige el origen, el destino y la frecuencia. El programa queda en la bandeja del sistema e inicia con Windows (puedes desactivarlo en Configuración).
+SAÚDE E REPARO	SALUD Y REPARACIÓN
+Saúde e diagnóstico	Salud y diagnóstico
+Resgate de disco	Rescate de disco
+Pendrives e cartões	Pendrives y tarjetas
+Celulares e tablets	Móviles y tabletas
+SMART / saúde NVMe, teste de velocidade e varredura de superfície para achar setores ruins. Tudo só LÊ o disco — funciona em HD, SSD, M.2, pendrive e cartão.	Salud SMART / NVMe, prueba de velocidad y escaneo de superficie para hallar sectores defectuosos. Todo solo LEE el disco: funciona en HDD, SSD, M.2, pendrives y tarjetas.
+Ler saúde (SMART)	Leer salud (SMART)
+Teste de velocidade	Prueba de velocidad
+Varredura de superfície	Escaneo de superficie
+Salvar relatório…	Guardar informe…
+Isolar setores ruins no sistema de arquivos (chkdsk /r)…	Aislar sectores defectuosos en el sistema de archivos (chkdsk /r)…
+=== Saúde — 	=== Salud — 
+Veredito: 	Veredicto: 
+BOM	BUENO
+ATENÇÃO	ATENCIÓN
+RUIM — faça backup agora	MALO — haga una copia ahora
+RUIM — o disco prevê falha	MALO — el disco predice un fallo
+BOM (o disco não prevê falha)	BUENO (el disco no predice fallos)
+=== Velocidade — 	=== Velocidad — 
+Leitura sequencial (início): 	Lectura secuencial (inicio): 
+\r\nLeitura sequencial (meio): 	\r\nLectura secuencial (medio): 
+\r\nLeitura sequencial (fim): 	\r\nLectura secuencial (final): 
+Leitura aleatória 4K:	Lectura aleatoria 4K:
+IOPS · média	IOPS · media
+ms · pior	ms · peor
+Dispositivo pequeno demais para o teste ou cancelado.	Dispositivo demasiado pequeño para la prueba, o cancelado.
+=== Varredura de superfície — 	=== Escaneo de superficie — 
+Nenhum setor ilegível encontrado.	No se encontraron sectores ilegibles.
+ATENÇÃO: há setores ilegíveis. Faça backup/imagem agora (Resgate de disco) e depois use “Isolar setores ruins”.	ATENCIÓN: hay sectores ilegibles. Haga copia/imagen ahora (Rescate de disco) y luego use “Aislar sectores defectuosos”.
+Selecione um volume (o disco precisa ter uma letra).	Seleccione un volumen (el disco necesita una letra).
+Isolar setores ruins	Aislar sectores defectuosos
+O chkdsk vai varrer TODO o volume 	chkdsk analizará TODO el volumen 
+: procurando setores defeituosos e marcá-los para o sistema de arquivos não usá-los mais (pode levar horas). Dados em setores ruins podem ser movidos/perdidos; antes disso faça uma imagem do disco (página Resgate).	: buscando sectores defectuosos y marcándolos para que el sistema de archivos deje de usarlos (puede tardar horas). Los datos en sectores malos pueden moverse o perderse; antes haga una imagen del disco (página Rescate).
+\r\n=== chkdsk /r 	\r\n=== chkdsk /r 
+Resgate de disco com defeito	Rescate de disco con fallos
+Cópia em várias passadas para discos que estão falhando: pega primeiro o que lê fácil, depois volta nas áreas ruins. Dá para parar e continuar depois (arquivo de mapa).	Copia en varias pasadas para discos que fallan: primero lo que se lee fácil, luego vuelve a las zonas malas. Se puede parar y continuar después (archivo de mapa).
+Novas tentativas por setor:	Reintentos por sector:
+O arquivo precisa ficar em OUTRO disco. Ao lado dele é criado “.map”: com ele você pode parar e continuar. Depois, abra a imagem em Recuperação de arquivos › Abrir imagem…	El archivo debe estar en OTRO disco. Junto a él se crea un “.map”: con él puede parar y continuar. Después abra la imagen en Recuperación de archivos › Abrir imagen…
+Iniciar / continuar resgate	Iniciar / continuar rescate
+Destino e execução	Destino y ejecución
+Parado (dá para continuar depois)	Detenido (se puede continuar después)
+ recuperados · 	 recuperados · 
+ ilegíveis (	 ilegibles (
+ faixas)	 rangos)
+\n\nImagem: 	\n\nImagen: 
+\nMapa: 	\nMapa: 
+\n\nAgora abra a imagem em Recuperação de arquivos › Abrir imagem…	\n\nAhora abra la imagen en Recuperación de archivos › Abrir imagen…
+Este é o disco do Windows: as alterações estão bloqueadas aqui.	Este es el disco de Windows: los cambios están bloqueados aquí.
+Reparo de pendrive, cartão SD e discos externos: arquivos escondidos por vírus de atalho, capacidade falsa, erros do sistema de arquivos e proteção contra gravação.	Reparación de pendrives, tarjetas SD y discos externos: archivos ocultos por el virus de acceso directo, capacidad falsa, errores del sistema de archivos y protección contra escritura.
+Recuperar arquivos apagados…	Recuperar archivos borrados…
+Formatar / particionar…	Formatear / particionar…
+Os arquivos sumiram e só aparecem atalhos? É o vírus de atalho: os dados costumam estar escondidos.	¿Los archivos desaparecieron y solo hay accesos directos? Es el virus de acceso directo: los datos suelen estar ocultos.
+Mostrar arquivos escondidos	Mostrar archivos ocultos
+Detecta pendrive/cartão com capacidade falsa: grava dados no espaço livre, lê de volta e confere. Seus arquivos não são tocados.	Detecta pendrives/tarjetas con capacidad falsa: escribe datos en el espacio libre, los lee y los verifica. Sus archivos no se tocan.
+Limite (MB, 0 = todo o espaço livre):	Límite (MB, 0 = todo el espacio libre):
+Testar capacidade	Probar capacidad
+Sistema de arquivos (chkdsk): verifique, corrija erros ou isole setores defeituosos.	Sistema de archivos (chkdsk): verifique, corrija errores o aísle sectores defectuosos.
+Somente verificar	Solo verificar
+Corrigir erros	Corregir errores
+Localizar e isolar setores ruins	Localizar y aislar sectores defectuosos
+Proteção contra gravação: se o disco aparece como somente leitura no Windows, dá para remover aqui (chave física do pendrive/cartão não).	Protección contra escritura: si el disco aparece como solo lectura en Windows, puede quitarlo aquí (no el interruptor físico del pendrive/tarjeta).
+Verificar	Verificar
+Remover somente leitura	Quitar solo lectura
+Arquivos escondidos / vírus de atalho	Archivos ocultos / virus de acceso directo
+Teste de capacidade (capacidade falsa)	Prueba de capacidad (capacidad falsa)
+Reparar sistema de arquivos	Reparar sistema de archivos
+Proteção contra gravação	Protección contra escritura
+Vai remover os atributos Oculto e Sistema de todos os arquivos e pastas de 	Se quitarán los atributos Oculto y Sistema de todos los archivos y carpetas de 
+:. Nenhum arquivo é apagado ou movido.	:. No se borra ni se mueve ningún archivo.
+Corrigido em 	Corregido en 
+Analisado em 	Analizado en 
+ arquivos, 	 archivos, 
+ pastas; escondidos: 	 carpetas; ocultos: 
+ (agora visíveis)	 (ahora visibles)
+  Atalho suspeito (chama cmd/script): 	  Acceso directo sospechoso (llama a cmd/script): 
+  Dica: apague esses atalhos .lnk do pendrive; eles são o vírus. Os seus arquivos reais são as pastas escondidas.	  Consejo: borre esos accesos .lnk del pendrive; son el virus. Sus archivos reales son las carpetas ocultas.
+Teste de capacidade	Prueba de capacidad
+Vai gravar arquivos de teste no espaço livre de 	Se escribirán archivos de prueba en el espacio libre de 
+: e depois apagá-los. Em pendrives lentos pode levar bastante tempo. Seus arquivos não são alterados.	: y luego se borrarán. En pendrives lentos puede tardar mucho. Sus archivos no se modifican.
+Testando 	Probando 
+ — gravados 	 — escritos 
+ · conferidos 	 · verificados 
+RESULTADO: CAPACIDADE FALSA OU MÍDIA DEFEITUOSA — dados voltaram diferentes a partir de 	RESULTADO: CAPACIDAD FALSA O MEDIO DEFECTUOSO — los datos volvieron distintos a partir de 
+RESULTADO: OK — toda a área testada guardou e devolveu os dados corretamente	RESULTADO: OK — toda el área probada guardó y devolvió los datos correctamente
+O chkdsk vai 	chkdsk va a 
+corrigir erros do sistema de arquivos	corregir errores del sistema de archivos
+varrer todo o volume atrás de setores ruins e isolá-los (pode levar horas)	analizar todo el volumen en busca de sectores malos y aislarlos (puede tardar horas)
+:. Se houver arquivos importantes, faça backup/imagem antes.	:. Si hay archivos importantes, haga copia/imagen antes.
+Não foi possível ler os atributos do disco (execute como administrador).	No se pudieron leer los atributos del disco (ejecute como administrador).
+: SOMENTE LEITURA (atributo do Windows).	: SOLO LECTURA (atributo de Windows).
+: gravável (atributo do Windows). Se ainda não grava, a chave física/o cartão pode estar travado ou a mídia falhou.	: escribible (atributo de Windows). Si aún no escribe, el interruptor físico/la tarjeta puede estar bloqueado o el medio falló.
+O atributo somente leitura já está desligado.	El atributo de solo lectura ya está desactivado.
+Somente leitura removido.	Solo lectura eliminado.
+Nenhum celular/dispositivo encontrado.\r\n\r\nNo Android: conecte o cabo, desbloqueie a tela e escolha “Transferência de arquivos” (MTP) na notificação USB. No iPhone: toque em “Confiar”.	No se encontró ningún móvil/dispositivo.\r\n\r\nEn Android: conecte el cable, desbloquee la pantalla y elija “Transferencia de archivos” (MTP) en la notificación USB. En iPhone: toque “Confiar”.
+Modelo: 	Modelo: 
+  ·  Fabricante: 	  ·  Fabricante: 
+Versão: 	Versión: 
+Série: 	Serie: 
+Bateria: 	Batería: 
+Armazenamento “	Almacenamiento “
+ no total · 	 en total · 
+ livres\r\n	 libres\r\n
+Conecte o aparelho por USB (modo “Transferência de arquivos”). Veja armazenamento e bateria, navegue pelas pastas e faça backup de fotos, vídeos e arquivos.	Conecte el aparato por USB (modo “Transferencia de archivos”). Vea almacenamiento y batería, navegue por las carpetas y haga copia de fotos, vídeos y archivos.
+↻ Procurar	↻ Buscar
+↑ Subir	↑ Subir
+Copiar selecionados para o PC…	Copiar seleccionados al PC…
+Backup completo do aparelho…	Copia completa del aparato…
+Arquivos apagados do aparelho não podem ser lidos por USB. Se estavam no cartão SD, tire o cartão e use Recuperação de arquivos. Backups repetidos só copiam o que falta.	Los archivos borrados del aparato no se pueden leer por USB. Si estaban en la tarjeta SD, extraiga la tarjeta y use Recuperación de archivos. Las copias repetidas solo copian lo que falta.
+Arquivos do aparelho	Archivos del aparato
+Conecte e abra um dispositivo primeiro.	Conecte y abra primero un dispositivo.
+Pasta de destino no computador	Carpeta de destino en el equipo
+Copiando: 	Copiando: 
+ arquivos copiados (	 archivos copiados (
+ já existiam · 	 ya existían · 
+ falhas	 fallos
+\n\nDestino: 	\n\nDestino: 
+Dispositivo	Dispositivo
+Dispositivo:	Dispositivo:
+Volume:	Volumen:
+Armazenamento	Almacenamiento
+Copiando…	Copiando…
+Parado	Detenido
+Concluído: 	Terminado: 
+Lido: 	Leído: 
+ de 	 de 
+Velocidade média: 	Velocidad media: 
+ (mín 	 (mín 
+ · máx 	 · máx 
+Blocos ok: 	Bloques ok: 
+ · lentos: 	 · lentos: 
+ · com erro: 	 · con error: 
+ · maior latência: 	 · mayor latencia: 
+Setores ilegíveis: 	Sectores ilegibles: 
+ faixa(s)	 rango(s)
+Nenhum indicador de problema nos atributos SMART lidos.	Ningún indicador de problema en los atributos SMART leídos.
+Nenhum indicador de problema no log de saúde NVMe.	Ningún indicador de problema en el registro de salud NVMe.
+Setores realocados: 	Sectores reasignados: 
+ (setores instáveis — faça backup agora)	 (sectores inestables — haga copia ahora)
+Erros CRC de interface: 	Errores CRC de interfaz: 
+ (troque o cabo/porta)	 (cambie el cable/puerto)
+Temperatura alta: 	Temperatura alta: 
+Temperatura elevada: 	Temperatura elevada: 
+Vida restante do SSD: 	Vida restante del SSD: 
+Desgaste usado: 	Desgaste usado: 
+Reserva disponível baixa: 	Reserva disponible baja: 
+Erros de integridade de mídia: 	Errores de integridad de medios: 
+Aviso crítico: capacidade reserva abaixo do limite	Aviso crítico: capacidad de reserva por debajo del límite
+Aviso crítico: temperatura fora do limite	Aviso crítico: temperatura fuera de rango
+Aviso crítico: confiabilidade degradada	Aviso crítico: fiabilidad degradada
+Aviso crítico: mídia em somente leitura	Aviso crítico: medio en solo lectura
+O próprio disco sinalizou falha iminente (SMART).	El propio disco señaló un fallo inminente (SMART).
+Este dispositivo não expõe SMART/saúde ao Windows (comum em pendrives, cartões SD e muitos adaptadores USB). Use a varredura de superfície e o teste de velocidade para avaliar.	Este dispositivo no expone SMART/salud a Windows (común en pendrives, tarjetas SD y muchos adaptadores USB). Use el escaneo de superficie y la prueba de velocidad para evaluarlo.
+Não foi possível abrir o disco (execute como Administrador).	No se pudo abrir el disco (ejecute como administrador).
+Temperatura: 	Temperatura: 
+Horas ligado: 	Horas encendido: 
+Setores pendentes (instáveis)	Sectores pendientes (inestables)
+Setores realocados	Sectores reasignados
+Temperatura	Temperatura
+Horas ligado	Horas encendido
+Ciclos de energia	Ciclos de encendido
+Erros incorrigíveis	Errores incorregibles
+Vida restante do SSD	Vida restante del SSD
+Total gravado (LBAs)	Total escrito (LBAs)
+Total lido (LBAs)	Total leído (LBAs)
+Desligamentos inesperados	Apagados inesperados
+Erros CRC de cabo/interface	Errores CRC de cable/interfaz
+Taxa de erros de leitura	Tasa de errores de lectura
+a da pasta indicada (apaga as de fora dela)	la de la carpeta indicada (borra las de fuera)
+a de fora da pasta indicada (apaga as de dentro dela)	la de fuera de la carpeta indicada (borra las de dentro)
+Pasta indicada:	Carpeta indicada:
+pasta ou trecho do caminho; vários separados por ; (ex.: D:\\Backup)	carpeta o fragmento de ruta; varias separadas por ; (p. ej. D:\\Backup)
+Informe a pasta no campo “Pasta indicada”.	Indique la carpeta en el campo «Carpeta indicada».
+Link simbólico	Enlace simbólico
+Sistema de arquivos: 	Sistema de archivos: 
+Rótulo: 	Etiqueta: 
+Identificador (UUID/serial): 	Identificador (UUID/serie): 
+Partição: início no setor 	Partición: empieza en el sector 
+ · tamanho 	 · tamaño 
+O sistema de arquivos ocupa 	El sistema de archivos ocupa 
+, menos que a partição (	, menos que la partición (
+ sobram — não estendido).\r\n	 sobran — no extendido).\r\n
+⚠ O sistema de arquivos declara 	⚠ El sistema de archivos declara 
+, MAIOR que a partição: tabela ou cópia incorreta.\r\n	, MAYOR que la partición: tabla o copia incorrecta.\r\n
+Usado: 	Usado: 
+Entropia do conteúdo: 	Entropía del contenido: 
+\r\nSomente leitura: navegue pelas pastas abaixo (duplo clique) e extraia para o Windows.\r\n	\r\nSolo lectura: navegue por las carpetas de abajo (doble clic) y extraiga a Windows.\r\n
+\r\nNão foi possível abrir como ext: 	\r\nNo se pudo abrir como ext: 
+\r\nUse a página “Recuperação de arquivos” para ler/recuperar (NTFS, FAT e exFAT têm leitor completo, inclusive arquivos apagados).\r\n	\r\nUse la página «Recuperación de archivos» para leer/recuperar (NTFS, FAT y exFAT tienen lector completo, incluidos archivos borrados).\r\n
+\r\nPara tentar resgatar arquivos mesmo sem leitor do sistema de arquivos, use a “Recuperação de arquivos” (varredura profunda por assinaturas).\r\n	\r\nPara intentar rescatar archivos aun sin lector del sistema de archivos, use «Recuperación de archivos» (escaneo profundo por firmas).\r\n
+(sem tabela — imagem de uma única partição)	(sin tabla — imagen de una sola partición)
+sim (somente leitura)	sí (solo lectura)
+ partição(ões)	 partición(es)
+Nenhuma partição encontrada. Tente “Partições perdidas”.	No se encontró ninguna partición. Pruebe «Particiones perdidas».
+Lendo partições…	Leyendo particiones…
+Explorar partições	Explorar particiones
+Lê o que dá de cada partição — Windows (NTFS, FAT, exFAT), Linux (ext2/3/4 com navegação e extração; Btrfs, XFS, F2FS, swap, LVM, RAID, LUKS reconhecidos) e RAW. Só lê.	Lee lo que puede de cada partición: Windows (NTFS, FAT, exFAT), Linux (ext2/3/4 con navegación y extracción; Btrfs, XFS, F2FS, swap, LVM, RAID, LUKS reconocidos) y RAW. Solo lectura.
+Ler disco	Leer disco
+Abrir imagem (.img/.vhd/.iso)…	Abrir imagen (.img/.vhd/.iso)…
+Tipo na tabela	Tipo en la tabla
+Sistema de arquivos	Sistema de archivos
+Usado / total	Usado / total
+Navegável	Navegable
+Extrair selecionados…	Extraer seleccionados…
+Extrair a partição toda…	Extraer toda la partición…
+Recuperação de arquivos…	Recuperación de archivos…
+Primeiro setor (hex)	Primer sector (hex)
+Partições	Particiones
+Conteúdo da partição selecionada	Contenido de la partición seleccionada
+Lendo imagem…	Leyendo imagen…
+Selecione uma partição ext2/3/4 para extrair arquivos.	Seleccione una partición ext2/3/4 para extraer archivos.
+Pasta de destino no Windows	Carpeta de destino en Windows
+ pastas	 carpetas
+Extração concluída	Extracción terminada
+Cria um arquivo de imagem (backup) de UMA partição. A origem só é lida.	Crea un archivo de imagen (copia) de UNA partición. El origen solo se lee.
+Cria um arquivo de imagem (backup) do disco INTEIRO, com tabela e todas as partições. A origem só é lida.	Crea un archivo de imagen (copia) del disco ENTERO, con tabla y todas las particiones. El origen solo se lee.
+Grava uma imagem por cima de uma partição (restaurar). O conteúdo atual do destino é APAGADO.	Escribe una imagen sobre una partición (restaurar). El contenido actual del destino se BORRA.
+Grava uma imagem no disco inteiro (restaurar). Tudo que está no destino é APAGADO.	Escribe una imagen en el disco entero (restaurar). Todo lo del destino se BORRA.
+Copia uma partição direto para outra (espelho) sem arquivo intermediário. O destino é APAGADO e precisa ser do mesmo tamanho ou maior.	Copia una partición directamente a otra (espejo) sin archivo intermedio. El destino se BORRA y debe ser del mismo tamaño o mayor.
+Espelha o disco INTEIRO em outro disco (clone). O disco de destino é APAGADO e precisa ser do mesmo tamanho ou maior.	Espeja el disco ENTERO en otro disco (clon). El disco de destino se BORRA y debe ser del mismo tamaño o mayor.
+o destino (	el destino (
+Cancelado (arquivo parcial removido).	Cancelado (archivo parcial eliminado).
+Imagem criada: 	Imagen creada: 
+\nTamanho: 	\nTamaño: 
+\n⚠ Blocos com setores ilegíveis (gravados como zero): 	\n⚠ Bloques con sectores ilegibles (escritos como cero): 
+\nArquivo .vhd fixo: monte em Gerenciamento de Disco › Ação › Anexar VHD.	\nArchivo .vhd fijo: móntelo en Administración de discos › Acción › Asociar VHD.
+Cancelado — o destino ficou incompleto/inconsistente. Refaça a cópia antes de usá-lo.	Cancelado — el destino quedó incompleto/inconsistente. Rehaga la copia antes de usarlo.
+Cópia concluída: 	Copia terminada: 
+\n⚠ Blocos de origem ilegíveis (zerados): 	\n⚠ Bloques de origen ilegibles (puestos a cero): 
+\n✔ Conferência: o destino é idêntico ao que foi lido.	\n✔ Verificación: el destino es idéntico a lo leído.
+\n✖ A conferência FALHOU: o destino difere da origem.	\n✖ La verificación FALLÓ: el destino difiere del origen.
+Backup e espelho de partições/discos	Copia y espejo de particiones/discos
+Salva uma partição ou disco em arquivo de imagem (.img / .vhd), restaura, ou espelha direto de uma partição/disco para outro. Origem só é lida; o destino é conferido por SHA-256.	Guarda una partición o disco en un archivo de imagen (.img / .vhd), lo restaura o espeja directamente de una partición/disco a otro. El origen solo se lee; el destino se verifica con SHA-256.
+Operação:	Operación:
+Partição → arquivo de imagem (backup)	Partición → archivo de imagen (copia)
+Disco inteiro → arquivo de imagem (backup)	Disco entero → archivo de imagen (copia)
+Arquivo de imagem → partição (restaurar)	Archivo de imagen → partición (restaurar)
+Arquivo de imagem → disco inteiro (restaurar)	Archivo de imagen → disco entero (restaurar)
+Partição → outra partição (espelho direto)	Partición → otra partición (espejo directo)
+Disco → outro disco (espelho/clone direto)	Disco → otro disco (espejo/clon directo)
+↻ Atualizar discos	↻ Actualizar discos
+Partição:	Partición:
+Imagem crua (.img) — qualquer ferramenta lê	Imagen cruda (.img): cualquier herramienta la lee
+VHD fixo (.vhd) — o Windows monta direto	VHD fijo (.vhd): Windows lo monta directamente
+Conferir o destino depois de copiar (recomendado; dobra o tempo)	Verificar el destino tras copiar (recomendado; duplica el tiempo)
+Gerar novos identificadores do disco (evita conflito de “disco duplicado” no Windows)	Generar nuevos identificadores del disco (evita el conflicto de «disco duplicado» en Windows)
+Operação	Operación
+Execução	Ejecución
+Selecione o disco de origem.	Seleccione el disco de origen.
+Selecione a partição de origem (aguarde a lista carregar).	Seleccione la partición de origen (espere a que cargue la lista).
+Escolha o arquivo de imagem de origem.	Elija el archivo de imagen de origen.
+Selecione o disco de destino.	Seleccione el disco de destino.
+Selecione a partição de destino (aguarde a lista carregar).	Seleccione la partición de destino (espere a que cargue la lista).
+Escolha onde salvar o arquivo de imagem.	Elija dónde guardar el archivo de imagen.
+A origem está vazia ou ilegível.	El origen está vacío o es ilegible.
+Origem e destino são o mesmo disco.	Origen y destino son el mismo disco.
+Origem e destino são a mesma partição (ou se sobrepõem).	Origen y destino son la misma partición (o se solapan).
+O arquivo já existe e será substituído:\n	El archivo ya existe y se reemplazará:\n
+a partição 	la partición 
+ do disco 	 del disco 
+TODO o disco 	TODO el disco 
+Vai gravar 	Se escribirán 
+ e APAGAR o conteúdo atual de 	 y se BORRARÁ el contenido actual de 
+.\n\nOrigem: 	.\n\nOrigen: 
+Letras do destino (serão desmontadas): 	Letras del destino (se desmontarán): 
+Isto NÃO pode ser desfeito. Confira bem o destino.	Esto NO se puede deshacer. Compruebe bien el destino.
+Backup e espelho	Copia y espejo
+Estilo atual: 	Estilo actual: 
+  ·  disco do Windows: não pode ser convertido aqui	  ·  disco de Windows: no se puede convertir aquí
+Conversor de partições	Conversor de particiones
+Converte o tipo de tabela (MBR ⇄ GPT), FAT/FAT32 → NTFS e arquivos de imagem (.img ⇄ .vhd), sempre preservando os dados.	Convierte el tipo de tabla (MBR ⇄ GPT), FAT/FAT32 → NTFS y archivos de imagen (.img ⇄ .vhd), siempre conservando los datos.
+Converter para GPT…	Convertir a GPT…
+Converter para MBR…	Convertir a MBR…
+Só a tabela é regravada — os dados das partições não mudam. Um backup do início/fim do disco é salvo antes (dá para desfazer em Setor zero › Restaurar). Não altera o disco do Windows.	Solo se reescribe la tabla: los datos de las particiones no cambian. Antes se guarda una copia del inicio/fin del disco (se puede deshacer en Sector cero › Restaurar). No modifica el disco de Windows.
+Converter FAT/FAT32 → NTFS…	Convertir FAT/FAT32 → NTFS…
+Usa o conversor do próprio Windows (convert.exe), sem perder arquivos. NTFS → FAT32/exFAT e outros formatos não têm conversão segura: faça Backup, formate no Particionador e copie de volta.	Usa el conversor de Windows (convert.exe), sin perder archivos. NTFS → FAT32/exFAT y otros formatos no tienen conversión segura: haga copia, formatee en el Particionador y copie de vuelta.
+Converter .img → .vhd	Convertir .img → .vhd
+Converter .vhd → .img	Convertir .vhd → .img
+VHD fixo é a imagem crua com um rodapé de 512 bytes; o Windows monta em Gerenciamento de Disco › Anexar VHD. A conversão cria um arquivo novo ao lado do original.	El VHD fijo es la imagen cruda con un pie de 512 bytes; Windows lo monta en Administración de discos › Asociar VHD. La conversión crea un archivo nuevo junto al original.
+Tabela de partições: MBR ⇄ GPT	Tabla de particiones: MBR ⇄ GPT
+Sistema de arquivos: FAT/FAT32 → NTFS	Sistema de archivos: FAT/FAT32 → NTFS
+Arquivos de imagem: .img ⇄ .vhd	Archivos de imagen: .img ⇄ .vhd
+Selecione um volume.	Seleccione un volumen.
+O volume 	El volumen 
+: é 	: es 
+. Só FAT/FAT32 se converte para NTFS (exFAT não é suportado pelo Windows).	. Solo FAT/FAT32 se convierte a NTFS (Windows no admite exFAT).
+Não convertemos o volume do Windows por aqui.	No convertimos el volumen de Windows desde aquí.
+Converter para NTFS	Convertir a NTFS
+: será convertido de 	: se convertirá de 
+ para NTFS sem apagar arquivos. A conversão NÃO é reversível (NTFS não volta para FAT sem formatar). Faça backup do que for importante antes. Dispositivos antigos (câmeras, TVs, consoles, aparelhos de som) podem não ler NTFS.	 a NTFS sin borrar archivos. La conversión NO es reversible (NTFS no vuelve a FAT sin formatear). Haga copia de lo importante antes. Los dispositivos antiguos (cámaras, TV, consolas, equipos de sonido) pueden no leer NTFS.
+Terminou, mas o volume ainda é 	Terminó, pero el volumen sigue siendo 
+Esse arquivo já é um VHD fixo.	Ese archivo ya es un VHD fijo.
+Esse arquivo não é um VHD fixo.	Ese archivo no es un VHD fijo.
+Já existe:\n	Ya existe:\n
+Convertendo 	Convirtiendo 
+Criado: 	Creado: 
+Arquivo criado:\n	Archivo creado:\n
+\n\nO original foi mantido.	\n\nSe conservó el original.
+(nome ilegível)	(nombre ilegible)
+Início da partição todo zerado: sem sistema de arquivos (ou apagada/TRIM).	El inicio de la partición está a cero: sin sistema de archivos (o borrada/TRIM).
+Cluster de 	Clúster de 
+Volume criptografado pelo BitLocker: é preciso a senha/chave de recuperação (use o Windows para desbloquear).	Volumen cifrado con BitLocker: hace falta la contraseña/clave de recuperación (desbloquee con Windows).
+Pode ser a partição do sistema EFI (boot) ou um pendrive/cartão.	Puede ser la partición del sistema EFI (arranque) o un pendrive/tarjeta.
+Bloco de 	Bloque de 
+Sistema de arquivos com subvolumes/snapshots	Sistema de archivos con subvolúmenes/instantáneas
+; faz parte de um conjunto de 	; forma parte de un conjunto de 
+ discos.	 discos.
+ Listagem de arquivos ainda não suportada: use a Recuperação de arquivos (varredura profunda) ou monte no Linux.	 Listado de archivos aún no admitido: use Recuperación de archivos (escaneo profundo) o móntelo en Linux.
+Listagem de arquivos ainda não suportada: use a Recuperação de arquivos (varredura profunda) ou monte no Linux.	Listado de archivos aún no admitido: use Recuperación de archivos (escaneo profundo) o móntelo en Linux.
+Usado em Android/celulares e alguns SSDs. Listagem não suportada.	Usado en Android/móviles y algunos SSD. Listado no admitido.
+Sistema de arquivos somente leitura (Android/imagens do sistema).	Sistema de archivos de solo lectura (Android/imágenes del sistema).
+Imagem comprimida somente leitura (live CD, snap, firmware).	Imagen comprimida de solo lectura (live CD, snap, firmware).
+Volume Linux criptografado (LUKS	Volumen Linux cifrado (LUKS
+): é preciso a senha para ler o conteúdo (cryptsetup no Linux).	): hace falta la contraseña para leer el contenido (cryptsetup en Linux).
+Área de troca (memória virtual) do Linux, página de 	Área de intercambio (memoria virtual) de Linux, página de 
+. O conteúdo é só pedaços temporários da memória RAM; não tem arquivos.	. El contenido son solo trozos temporales de la RAM; no tiene archivos.
+LVM2 (volume físico)	LVM2 (volumen físico)
+Volume físico do LVM: contém volumes lógicos (ext4/btrfs/swap…). Para ler, monte o grupo de volumes no Linux.	Volumen físico de LVM: contiene volúmenes lógicos (ext4/btrfs/swap…). Para leerlo, active el grupo de volúmenes en Linux.
+Linux RAID (mdadm)	Linux RAID (mdadm)
+Membro de um RAID por software do Linux (md). Precisa dos outros discos para montar.	Miembro de un RAID por software de Linux (md). Necesita los otros discos para montarse.
+Sistema de arquivos do macOS (antigo).	Sistema de archivos de macOS (antiguo).
+Contêiner APFS do macOS/iOS.	Contenedor APFS de macOS/iOS.
+Imagem de disco óptico/instalador.	Imagen de disco óptico/instalador.
+Membro de um pool ZFS; importe o pool no Linux/FreeBSD (zpool import).	Miembro de un pool ZFS; importe el pool en Linux/FreeBSD (zpool import).
+tabela de partição aninhada?	¿tabla de particiones anidada?
+Setor com assinatura 55AA e sem sistema de arquivos conhecido: pode ser um disco inteiro dentro da partição (imagem de VM, por exemplo).	Sector con firma 55AA y sin sistema de archivos conocido: puede ser un disco entero dentro de la partición (una imagen de VM, por ejemplo).
+RAW (desconhecido)	RAW (desconocido)
+Conteúdo com aparência totalmente aleatória (entropia 	Contenido de apariencia totalmente aleatoria (entropía 
+/8): provavelmente criptografado (VeraCrypt/dm-crypt sem cabeçalho) ou comprimido. Sem a senha não dá para ler.	/8): probablemente cifrado (VeraCrypt/dm-crypt sin cabecera) o comprimido. Sin la contraseña no se puede leer.
+Nenhum sistema de arquivos conhecido (entropia 	Ningún sistema de archivos conocido (entropía 
+/8). Pode estar danificada ou ser de um formato não suportado — use a Recuperação de arquivos (varredura profunda por assinaturas) para tentar resgatar arquivos.	/8). Puede estar dañada o tener un formato no admitido: use Recuperación de archivos (escaneo profundo por firmas) para intentar rescatar archivos.
+Extraindo… 	Extrayendo… 
+Copiando 	Copiando 
+Um volume do destino está em uso (feche programas/janelas que o usam, ou desconecte-o) e tente de novo.	Un volumen del destino está en uso (cierre los programas/ventanas que lo usan, o desconéctelo) e inténtelo de nuevo.
+origem e destino têm tamanhos de setor diferentes (512 x 4096): a cópia direta não é segura	origen y destino tienen distinto tamaño de sector (512 y 4096): la copia directa no es segura
+Conferindo 	Verificando 
+GPT refeita no fim do disco	GPT rehecha al final del disco
+Nova assinatura de disco MBR gravada.	Nueva firma de disco MBR escrita.
+Converter MBR → GPT	Convertir MBR → GPT
+Converter GPT → MBR	Convertir GPT → MBR
+As partições e seus dados NÃO são alterados; só a tabela. 	Las particiones y sus datos NO se modifican; solo la tabla. 
+ partição(ões) serão listadas na GPT (as lógicas viram partições comuns). O MBR passa a ser o protetor.\r\nAtenção: sistemas que iniciam por BIOS/Legacy (Windows ou Linux antigos) deixam de dar boot em disco GPT.	 partición(es) se listarán en la GPT (las lógicas pasan a ser comunes). El MBR pasa a ser el protector.\r\nAtención: los sistemas que arrancan por BIOS/Legacy (Windows o Linux antiguos) dejan de arrancar en un disco GPT.
+ passa do limite de 2 TiB do MBR.	 pasa del límite de 2 TiB del MBR.
+o MBR só comporta 4 partições primárias; o disco tem 	el MBR solo admite 4 particiones primarias; el disco tiene 
+. Apague/una partições antes.	. Elimine/una particiones antes.
+\r\nOs cabeçalhos GPT (início e fim do disco) serão zerados para o disco não ser confundido com GPT.	\r\nLos encabezados GPT (inicio y fin del disco) se pondrán a cero para que el disco no se confunda con GPT.
+\r\nPartição(ões) descartada(s) por não terem uso no MBR: 	\r\nPartición(es) descartada(s) por no tener uso en MBR: 
+O que significam estes termos?	¿Qué significan estos términos?
+O que são as encontradas?	¿Qué son las encontradas?
+No Windows	En Windows
+Ativa (inicializável)	Activa (de arranque)
+Ativa (inicializável) · oculta	Activa (de arranque) · oculta
+Normal	Normal
+Reservada/oculta	Reservada/oculta
+Sem letra	Sin letra
+Não usada pelo Windows	No usada por Windows
+Em uso (	En uso (
+conteúdo não reconhecido — pode estar danificada ou ser de outro sistema	contenido no reconocido: puede estar dañada o ser de otro sistema
+área de troca do Linux (sem arquivos)	área de intercambio de Linux (sin archivos)
+já listada na tabela	ya listada en la tabla
+AUSENTE da tabela	AUSENTE de la tabla
+Partições encontradas a mais	Particiones encontradas de más
+Partições: o que é cada coisa	Particiones: qué es cada cosa
+PARTIÇÃO ATIVA (inicializável)\nÉ só uma marca do MBR que diz à BIOS antiga “inicie o sistema por esta partição”. Não quer dizer “em uso” nem “a principal”. Discos GPT/UEFI não usam essa marca (usam a partição EFI).\n\nNO WINDOWS\n“Em uso (D:)” = tem letra e aparece no Explorador. “Sem letra” = existe, mas o Windows não a mostra. “Reservada/oculta” = EFI, recuperação ou reservada da Microsoft (não mexa). “Não usada pelo Windows” = partição Linux/swap: o Windows não lê, mas o programa lê ext2/3/4 em ‘Explorar partições’.\n\nOCULTA\nA partição não recebe letra automaticamente (EFI, recuperação, reservada).\n\nSISTEMA DE ARQUIVOS\nO formato interno: NTFS/exFAT/FAT32 (Windows), ext4/Btrfs/XFS (Linux), swap (memória virtual do Linux), RAW = nada reconhecido.\n\nPARTIÇÕES ENCONTRADAS A MAIS (página ‘Partições perdidas’)\nSão partições que o programa achou no disco lendo os setores, mesmo sem constarem na tabela. “ausente da tabela” = foi apagada ou a tabela está danificada (dá para recuperar os arquivos ou gravá-la de volta na tabela). “já listada” = já existe normalmente. Também podem ser restos de partições antigas — por isso há a coluna Confiança.	PARTICIÓN ACTIVA (de arranque)\nEs solo una marca del MBR que indica a la BIOS antigua «arranca el sistema desde esta partición». No significa «en uso» ni «la principal». Los discos GPT/UEFI no usan esta marca (usan la partición EFI).\n\nEN WINDOWS\n«En uso (D:)» = tiene letra y aparece en el Explorador. «Sin letra» = existe, pero Windows no la muestra. «Reservada/oculta» = EFI, recuperación o reservada de Microsoft (no la toque). «No usada por Windows» = partición Linux/swap: Windows no la lee, pero el programa lee ext2/3/4 en ‘Explorar particiones’.\n\nOCULTA\nLa partición no recibe letra automáticamente (EFI, recuperación, reservada).\n\nSISTEMA DE ARCHIVOS\nEl formato interno: NTFS/exFAT/FAT32 (Windows), ext4/Btrfs/XFS (Linux), swap (memoria virtual de Linux), RAW = nada reconocido.\n\nPARTICIONES ENCONTRADAS DE MÁS (página ‘Particiones perdidas’)\nSon particiones que el programa halló en el disco leyendo sectores, aunque no consten en la tabla. «AUSENTE de la tabla» = se borró o la tabla está dañada (puede recuperar sus archivos o volver a escribirla en la tabla). «ya listada en la tabla» = existe con normalidad. También pueden ser restos de particiones antiguas, por eso existe la columna Confianza.
+ · tipo na tabela: 	 · tipo en la tabla: 
+ · nome: 	 · nombre: 
+ · livre: 	 · libre: 
+ arquivos (	 archivos (
+ · ignorados (links/dispositivos/criptografados): 	 · omitidos (enlaces/dispositivos/cifrados): 
+ · falhas: 	 · fallos: 
+) é menor que a origem (	) es menor que el origen (
+ Precisa de recuperação do journal (desligamento sujo).	 Necesita recuperar el journal (apagado sucio).
+ Tem criptografia de arquivos (nomes/conteúdo ilegíveis).	 Tiene cifrado de archivos (nombres/contenido ilegibles).
+ · blocos com erro: 	 · bloques con error: 
+ com novo GUID de disco.	 con nuevo GUID de disco.
+Conversor	Conversor
+Iniciar	Iniciar
+Formato:	Formato:
+Arquivo:	Archivo:
+Atualizar	Actualizar
+(vazia)	(vacía)
+Todas as pastas	Todas las carpetas
+outros	otros
+ arquivo(s) em pastas marcadas — use “Recuperar selecionados”.	 archivo(s) en carpetas marcadas: use «Recuperar seleccionados».
+Registros MFT antigos: 	Registros MFT antiguos: 
+ arquivos com nome	 archivos con nombre
+registro MFT antigo (volume reformatado ou MFT movida)	registro MFT antiguo (volumen reformateado o MFT movida)
+nome e pasta recuperados da MFT	nombre y carpeta recuperados de la MFT
+; arquivo fragmentado: montado saltando 	; archivo fragmentado: montado saltando 
+ trecho(s) em uso	 tramo(s) en uso
+Reparar vídeos	Reparar vídeos
+Reparar vídeos (MP4/MOV)	Reparar vídeos (MP4/MOV)
+Conserta vídeos que não abrem por falta do índice (moov) — comum em vídeos recuperados ou gravações interrompidas. Usa um vídeo bom da MESMA câmera/celular como modelo.	Arregla vídeos que no abren por falta del índice (moov): es común en vídeos recuperados o grabaciones interrumpidas. Usa como modelo un vídeo bueno de la MISMA cámara/móvil.
+Vídeo danificado:	Vídeo dañado:
+Vídeo de referência (que abre normalmente):	Vídeo de referencia (que se abre con normalidad):
+Salvar como:	Guardar como:
+Reparar	Reparar
+Reparar todos de uma pasta…	Reparar todos de una carpeta…
+A referência fornece codec, resolução e velocidade (fps); o programa procura os quadros dentro dos dados do arquivo e refaz o índice. Só vídeo H.264/H.265; o áudio não é recuperado. Vídeos com quadros B podem ficar com a reprodução irregular. O original nunca é alterado.	La referencia aporta códec, resolución y velocidad (fps); el programa busca los fotogramas dentro de los datos del archivo y rehace el índice. Solo vídeo H.264/H.265; el audio no se recupera. Los vídeos con fotogramas B pueden reproducirse de forma irregular. El original nunca se modifica.
+Vídeos (*.mp4;*.mov;*.m4v;*.3gp)\0*.mp4;*.mov;*.m4v;*.3gp\0Todos\0*.*\0	Vídeos (*.mp4;*.mov;*.m4v;*.3gp)\0*.mp4;*.mov;*.m4v;*.3gp\0Todos\0*.*\0
+Referência válida: 	Referencia válida: 
+ · ignorado (áudio/outros): 	 · omitido (audio/otros): 
+Escolha o vídeo de referência (um vídeo bom da mesma câmera/celular).	Elija el vídeo de referencia (un vídeo bueno de la misma cámara/móvil).
+Escolha o vídeo danificado.	Elija el vídeo dañado.
+O arquivo de saída não pode ser o próprio original.	El archivo de salida no puede ser el propio original.
+Vídeo reparado:\n	Vídeo reparado:\n
+Abra no seu player. Se a imagem ficar estranha ou travada, tente outra referência da mesma câmera.	Ábralo en su reproductor. Si la imagen se ve rara o se congela, pruebe otra referencia de la misma cámara.
+Não foi possível reparar	No se pudo reparar
+Pasta com os vídeos danificados	Carpeta con los vídeos dañados
+Procurando vídeos sem índice em: 	Buscando vídeos sin índice en: 
+Os arquivos reparados ficam na subpasta “reparados” ao lado de cada original.	Los archivos reparados quedan en la subcarpeta «reparados» junto a cada original.
+Procurando quadros de vídeo: 	Buscando fotogramas de vídeo: 
+sem índice (moov) — use “Reparar vídeos” (precisa de um vídeo bom da mesma câmera)	sin índice (moov): use «Reparar vídeos» (necesita un vídeo bueno de la misma cámara)
+a referência não tem moov (precisa ser um vídeo que abre normalmente)	la referencia no tiene moov (debe ser un vídeo que se abra con normalidad)
+codec não suportado (só H.264 e H.265)	códec no admitido (solo H.264 y H.265)
+o arquivo já tem moov — não precisa deste reparo (tente outro player ou a referência trocada)	el archivo ya tiene moov: no necesita esta reparación (pruebe otro reproductor)
+não encontrei quadros de vídeo compatíveis com a referência (codec/formato diferente?)	no encontré fotogramas de vídeo compatibles con la referencia (¿códec/formato distinto?)
+não achei a caixa mdat (dados de vídeo)	no encontré la caja mdat (datos de vídeo)
+não achei ftyp/mdat: não parece MP4/MOV	no encontré ftyp/mdat: no parece MP4/MOV
+Buscar	Buscar
+Chance mínima	Probabilidad mínima
+Limpar filtros	Limpiar filtros
+Qualquer tamanho	Cualquier tamaño
+maior que 100 KB	mayor que 100 KB
+maior que 1 MB	mayor que 1 MB
+maior que 10 MB	mayor que 10 MB
+maior que 100 MB	mayor que 100 MB
+maior que 1 GB	mayor que 1 GB
+Todas as origens	Todos los orígenes
+Sistema de arquivos (nome e pasta)	Sistema de archivos (nombre y carpeta)
+Assinatura (varredura profunda)	Firma (escaneo profundo)
+Recuperar também o áudio (a referência precisa ter áudio)	Recuperar también el audio (la referencia debe tener audio)
+A referência fornece codec, resolução, fps e o formato do áudio; o programa procura os quadros de vídeo e de áudio dentro dos dados do arquivo e refaz o índice. Vídeo H.264/H.265. O áudio é separado pelo padrão de início de quadro da referência (AAC é experimental: pode haver pequenos estalos); PCM e G.711 são exatos. Vídeos com quadros B podem ficar com a reprodução irregular. O original nunca é alterado.	La referencia aporta códec, resolución, fps y el formato del audio; el programa busca los fotogramas de vídeo y de audio dentro de los datos del archivo y rehace el índice. Vídeo H.264/H.265. El audio se separa con el patrón de inicio de trama de la referencia (AAC es experimental: puede haber pequeños chasquidos); PCM y G.711 son exactos. Los vídeos con fotogramas B pueden reproducirse de forma irregular. El original nunca se modifica.
+áudio: 	audio: 
+quadros	tramas
+a referência não tem áudio: o vídeo ficou sem som	la referencia no tiene audio: el vídeo quedó sin sonido
+não foi possível separar o áudio	no fue posible separar el audio
+áudio da referência sem tabelas legíveis	el audio de la referencia no tiene tablas legibles
+não consegui ler quadros de áudio da referência	no pude leer tramas de audio de la referencia
+o áudio da referência não tem um padrão de início de quadro que permita separar os quadros	el audio de la referencia no tiene un patrón de inicio de trama que permita separar las tramas
+não achei quadros de áudio compatíveis com o da referência	no encontré tramas de audio compatibles con la referencia
+Tamanho mínimo	Tamaño mínimo
+Tamanho máximo	Tamaño máximo
+Extensões	Extensiones
+Nome contém	El nombre contiene
+Data	Fecha
+Ignorar pastas	Ignorar carpetas
+Modo das extensões	Modo de las extensiones
+Como comparar e o que manter	Cómo comparar y qué conservar
+depois de aplicar	después de aplicar
+Disco protegido.	Disco protegido.
+Selecione um disco para ver o mapa das partições.	Seleccione un disco para ver el mapa de particiones.
+Agora (como está no disco)	Ahora (como está en el disco)
+Depois de aplicar	Después de aplicar
+sem alterações	sin cambios
+Espaço livre	Espacio libre
+FAT / exFAT	FAT / exFAT
+Linux (ext, Btrfs…)	Linux (ext, Btrfs…)
+EFI / reservada / oculta	EFI / reservada / oculta
+Desconhecida / RAW	Desconocida / RAW
+Nova	Nueva
+nova	nueva
+Livre	Libre
+A faixa escura embaixo de cada partição é a parte usada; a clara é o espaço livre dentro dela. A linha vermelha pontilhada marca onde a borda estava.	La franja oscura bajo cada partición es la parte usada; la clara es el espacio libre dentro de ella. La línea roja punteada marca dónde estaba el borde.
+(nenhuma alteração — monte o que quiser no mapa acima; nada é gravado até clicar em Aplicar)	(sin cambios — prepare lo que quiera en el mapa de arriba; no se escribe nada hasta pulsar Aplicar)
+Partição nova (ainda não existe no disco)	Partición nueva (aún no existe en el disco)
+sem formatar	sin formatear
+será formatada	se formateará
+pode ir de	puede ir de
+até	hasta
+NTFS é ajustado junto	NTFS se ajusta a la vez
+só a tabela é alterada	solo se cambia la tabla
+início em	empieza en
+Inicialize o disco (GPT ou MBR) para poder criar partições.	Inicialice el disco (GPT o MBR) para poder crear particiones.
+Escolha o tamanho, o sistema de arquivos e clique em Criar.	Elija el tamaño y el sistema de archivos y pulse Crear.
+Criar partição aqui	Crear partición aquí
+Criar partição	Crear partición
+Clique numa partição ou num espaço livre do mapa. Arraste a borda direita da partição selecionada para redimensionar.	Haga clic en una partición o en un espacio libre del mapa. Arrastre el borde derecho de la partición seleccionada para redimensionar.
+mín.	mín.
+máx.	máx.
+⚠ Disco do Windows: edição bloqueada.	⚠ Disco de Windows: edición bloqueada.
+⚠ Disco somente leitura.	⚠ Disco de solo lectura.
+Disco sem tabela de partições.	Disco sin tabla de particiones.
+Sem admin: só aplica como administrador.	Sin admin: solo se aplica como administrador.
+nº de série	nº de serie
+tabela	tabla
+setor	sector
+Lendo a tabela de partições…	Leyendo la tabla de particiones…
+Nenhuma alteração para aplicar.	No hay cambios que aplicar.
+Serão feitas, nesta ordem:	Se harán, en este orden:
+Antes de gravar, um backup da tabela de partições é salvo; depois a gravação é conferida. Excluir e formatar APAGAM dados e não podem ser desfeitos. Feche os programas que usam as unidades afetadas.	Antes de escribir se guarda una copia de la tabla de particiones; después se verifica la escritura. Eliminar y formatear BORRAN datos y no se pueden deshacer. Cierre los programas que usen las unidades afectadas.
+Aplicar alterações	Aplicar cambios
+Aplicar	Aplicar
+Alterações aplicadas.	Cambios aplicados.
+Alterações aplicadas e conferidas.	Cambios aplicados y verificados.
+Backup da tabela:	Copia de la tabla:
+O disco pode ter sido alterado parcialmente: a lista foi relida para mostrar o estado real.	El disco puede haberse modificado parcialmente: se releyó la lista para mostrar el estado real.
+Monte as mudanças no mapa (criar, excluir, redimensionar arrastando ou digitando, formatar, mudar letra), veja o resultado e só então clique em Aplicar.	Prepare los cambios en el mapa (crear, eliminar, redimensionar arrastrando o escribiendo, formatear, cambiar letra), revise el resultado y solo entonces pulse Aplicar.
+(não formatar)	(no formatear)
+(automática)	(automática)
+Excluir partição	Eliminar partición
+Inicializar como GPT	Inicializar como GPT
+Inicializar como MBR	Inicializar como MBR
+(só para disco sem tabela — RAW)	(solo para disco sin tabla — RAW)
+Desfazer última	Deshacer la última
+Descartar tudo	Descartar todo
+Mapa do disco — clique numa partição e arraste a borda direita para redimensionar	Mapa del disco — haga clic en una partición y arrastre su borde derecho para redimensionar
+Item selecionado	Elemento seleccionado
+Alterações pendentes — nada é gravado até clicar em Aplicar	Cambios pendientes — no se escribe nada hasta pulsar Aplicar
+Há alterações montadas e ainda não aplicadas. Descartá-las e reler o disco?	Hay cambios preparados sin aplicar. ¿Descartarlos y volver a leer el disco?
+Há alterações montadas e ainda não aplicadas neste disco. Descartá-las e trocar de disco?	Hay cambios preparados sin aplicar en este disco. ¿Descartarlos y cambiar de disco?
+Escolha o sistema de arquivos (NTFS, exFAT ou FAT32) ao lado.	Elija el sistema de archivos (NTFS, exFAT o FAT32) al lado.
+Escolha a letra no campo Letra.	Elija la letra en el campo Letra.
+Redimensionar	Redimensionar
+Tamanho:	Tamaño:
+Formatar	Formatear
+na teoria	en teoría
+Partições lógicas (estendida) não são redimensionadas aqui.	Las particiones lógicas (extendida) no se redimensionan aquí.
+Volume criptografado com BitLocker: o Windows não permite redimensionar por aqui. Descriptografe antes.	Volumen cifrado con BitLocker: Windows no permite redimensionar desde aquí. Descífrelo antes.
+O Windows não redimensiona FAT/exFAT sem apagar. Alternativa: crie outra partição, copie os arquivos (Backup e espelho › arquivos) e formate.	Windows no redimensiona FAT/exFAT sin borrar. Alternativa: cree otra partición, copie los archivos (Copia y espejo › archivos) y formatee.
+ReFS não pode ser encolhido; para crescer, use o Gerenciamento de Disco.	ReFS no se puede reducir; para ampliarlo use el Administrador de discos.
+Sistema de arquivos não reconhecido: por segurança não redimensiono para não perder dados.	Sistema de archivos no reconocido: por seguridad no redimensiono para no perder datos.
+Inicializar como 	Inicializar como 
+O disco já tem tabela de partições.	El disco ya tiene tabla de particiones.
+Disco com mais de 2 TiB: use GPT.	Disco de más de 2 TiB: use GPT.
+Partição marcada para exclusão.	Partición marcada para eliminar.
+Menor que o mínimo (	Menor que el mínimo (
+: dados já ocupados + folga	: datos ya ocupados + margen
+Maior que o espaço livre depois da partição (máximo 	Mayor que el espacio libre tras la partición (máximo 
+Menor que o sistema de arquivos (	Menor que el sistema de archivos (
+Inicialize o disco (GPT ou MBR) primeiro.	Inicialice primero el disco (GPT o MBR).
+Espaço livre não encontrado.	Espacio libre no encontrado.
+O mínimo é 8 MB.	El mínimo es 8 MB.
+O MBR comporta só 4 partições primárias (use GPT).	MBR admite solo 4 particiones primarias (use GPT).
+O disco tem partições lógicas (estendida): não dá para criar aqui.	El disco tiene particiones lógicas (extendida): no se puede crear aquí.
+Letra inválida (use D–Z).	Letra no válida (use D–Z).
+A letra 	La letra 
+: já está em uso.	: ya está en uso.
+Partições lógicas não são excluídas aqui.	Las particiones lógicas no se eliminan aquí.
+Escolha o sistema de arquivos.	Elija el sistema de archivos.
+Este é o disco do Windows. Por segurança o programa não altera as partições dele (use o Gerenciamento de Disco ou a mídia de instalação).	Este es el disco de Windows. Por seguridad el programa no modifica sus particiones (use el Administrador de discos o el medio de instalación).
+Disco somente leitura.	Disco de solo lectura.
+Disco sem tabela: inicialize-o primeiro.	Disco sin tabla: inicialícelo primero.
+Disco sem tabela: inicialize-o antes de criar partições.	Disco sin tabla: inicialícelo antes de crear particiones.
+O disco tem partições lógicas (estendida): este programa não regrava esse tipo de MBR — use o Gerenciamento de Disco.	El disco tiene particiones lógicas (extendida): este programa no reescribe ese tipo de MBR — use el Administrador de discos.
+O MBR comporta no máximo 4 partições primárias.	MBR admite como máximo 4 particiones primarias.
+Inicializar o disco como	Inicializar el disco como
+Redimensionar partição	Redimensionar partición
+NTFS ajustado junto	NTFS ajustado a la vez
+só a tabela	solo la tabla
+Formatar partição	Formatear partición
+como	como
+APAGA os dados	BORRA los datos
+Mudar letra de	Cambiar letra de
+para	a
+Não achei o volume NTFS da partição 	No encontré el volumen NTFS de la partición 
+ para encolher (ele precisa estar montado).	 para reducirlo (debe estar montado).
+Não foi possível abrir o volume para encolher o NTFS	No se pudo abrir el volumen para reducir NTFS
+O Windows não conseguiu encolher o NTFS até 	Windows no pudo reducir NTFS hasta 
+ (arquivos imóveis, como pagefile ou MFT, impedem)	 (lo impiden archivos inamovibles, como pagefile o MFT)
+. Escolha um tamanho maior. Nada foi alterado.	. Elija un tamaño mayor. No se cambió nada.
+Falha ao confirmar o encolhimento do NTFS	Error al confirmar la reducción de NTFS
+O Windows não remontou o volume da partição 	Windows no volvió a montar el volumen de la partición 
+ depois de aumentá-la (atualize a lista e use ‘Estender’ no Gerenciamento de Disco).	 después de ampliarla (actualice la lista y use ‘Extender’ en el Administrador de discos).
+Não foi possível abrir o volume para estender o NTFS	No se pudo abrir el volumen para ampliar NTFS
+A partição foi aumentada, mas o NTFS não estendeu	La partición se amplió, pero NTFS no se extendió
+. Use ‘Estender volume’ no Gerenciamento de Disco.	. Use ‘Extender volumen’ en el Administrador de discos.
+Nada a aplicar.	Nada que aplicar.
+O disco mudou desde que foi lido. Atualize a lista e refaça as alterações.	El disco cambió desde que se leyó. Actualice la lista y rehaga los cambios.
+Cancelado antes de gravar — nada foi alterado.	Cancelado antes de escribir — no se cambió nada.
+Encolhendo o NTFS da partição 	Reduciendo el NTFS de la partición 
+Gravando a tabela de partições (com backup)	Escribiendo la tabla de particiones (con copia)
+Não foi possível abrir o disco para escrita: 	No se pudo abrir el disco para escritura: 
+Estendendo o NTFS da partição 	Ampliando el NTFS de la partición 
+: só a tabela foi alterada	: solo se cambió la tabla
+ — estenda o sistema de arquivos no próprio sistema (ex.: resize2fs no Linux).	 — amplíe el sistema de archivos desde su propio sistema (p. ej., resize2fs en Linux).
+Cancelado: as etapas restantes (formatar/letras) não foram feitas.	Cancelado: no se hicieron los pasos restantes (formatear/letras).
+Mudando a letra 	Cambiando la letra 
+O Windows não criou o volume da partição 	Windows no creó el volumen de la partición 
+: formate/dê letra pela lista.	: formatee/asigne letra desde la lista.
+Sem letras livres.	Sin letras libres.
+Atribuindo a letra 	Asignando la letra 
+Reparar arquivos	Reparar archivos
+CD, DVD e Blu-ray	CD, DVD y Blu-ray
+ZIP (e DOCX, XLSX, PPTX, APK, JAR, EPUB…)	ZIP (y DOCX, XLSX, PPTX, APK, JAR, EPUB…)
+foto JPEG	foto JPEG
+imagem PNG	imagen PNG
+imagem GIF	imagen GIF
+imagem BMP	imagen BMP
+imagem de disco (ISO, IMG, BIN, DD)	imagen de disco (ISO, IMG, BIN, DD)
+⚠ Tipo não reconhecido. Suportados: ZIP, RAR, JPEG, PNG, GIF, BMP, ISO/IMG/BIN.	⚠ Tipo no reconocido. Compatibles: ZIP, RAR, JPEG, PNG, GIF, BMP, ISO/IMG/BIN.
+Tipo detectado: 	Tipo detectado: 
+formato não identificado	formato no identificado
+setores brutos de 2352 bytes	sectores en bruto de 2352 bytes
+Tipo de arquivo não reconhecido.	Tipo de archivo no reconocido.
+íntegros	íntegros
+parciais	parciales
+perdidos	perdidos
+Conserta ZIP (e Office/APK), RAR, fotos JPEG/PNG/GIF/BMP e imagens de disco (.iso, .img, .bin). Sempre grava uma cópia — o original nunca é alterado.	Repara ZIP (y Office/APK), RAR, fotos JPEG/PNG/GIF/BMP e imágenes de disco (.iso, .img, .bin). Siempre guarda una copia: el original nunca se modifica.
+Arquivo danificado:	Archivo dañado:
+Salvar a cópia reparada como:	Guardar la copia reparada como:
+Foto de referência (só para JPEG sem cabeçalho — uma foto boa da MESMA câmera/celular):	Foto de referencia (solo para JPEG sin cabecera — una foto buena de la MISMA cámara/móvil):
+Só analisar (não salva)	Solo analizar (no guarda)
+Extrair o conteúdo da imagem…	Extraer el contenido de la imagen…
+Salvar miniatura da foto…	Guardar la miniatura de la foto…
+ZIP: refaz o índice e salva o que dá de cada arquivo. RAR: refaz os cabeçalhos e descarta o trecho cortado (não refaz dados corrompidos). JPEG: remove lixo, fecha o arquivo cortado e reconstrói cabeçalho perdido com uma foto de referência. PNG: refaz os blocos e completa as linhas que faltam. ISO/IMG: completa o tamanho, converte CD bruto (2352) e extrai arquivos mesmo de imagem cortada (ISO 9660, Joliet, UDF).	ZIP: rehace el índice y guarda lo posible de cada archivo. RAR: rehace las cabeceras y descarta el trozo cortado (no repara datos corruptos). JPEG: quita basura, cierra el archivo cortado y reconstruye la cabecera perdida con una foto de referencia. PNG: rehace los bloques y completa las filas que faltan. ISO/IMG: completa el tamaño, convierte CD en bruto (2352) y extrae archivos incluso de una imagen cortada (ISO 9660, Joliet, UDF).
+Ações	Acciones
+Escolha o arquivo danificado.	Elija el archivo dañado.
+Cópia reparada salva em:\n	Copia reparada guardada en:\n
+Análise: dá para reparar.\n\n	Análisis: se puede reparar.\n\n
+Análise	Análisis
+Reparado	Reparado
+Escolha o arquivo de imagem (.iso, .img, .bin).	Elija el archivo de imagen (.iso, .img, .bin).
+Esta função extrai arquivos de imagens de disco (.iso, .img, .bin). Para ZIP/RAR use Reparar.	Esta función extrae archivos de imágenes de disco (.iso, .img, .bin). Para ZIP/RAR use Reparar.
+Pasta onde extrair o conteúdo da imagem	Carpeta donde extraer el contenido de la imagen
+partes ilegíveis viraram zeros:	las partes ilegibles se convirtieron en ceros:
+Extraído	Extraído
+Não foi possível extrair	No se pudo extraer
+Escolha uma foto JPEG. A miniatura embutida (EXIF) é uma versão pequena que as câmeras guardam dentro da foto — serve quando a foto principal não tem salvação.	Elija una foto JPEG. La miniatura incrustada (EXIF) es una versión pequeña que las cámaras guardan dentro de la foto; sirve cuando la foto principal no tiene salvación.
+Miniatura salva em:\n	Miniatura guardada en:\n
+Miniatura	Miniatura
+Pasta com os arquivos danificados (ZIP, RAR, fotos)	Carpeta con los archivos dañados (ZIP, RAR, fotos)
+Procurando em: 	Buscando en: 
+reparados	reparados
+sem conserto	sin arreglo
+já estavam íntegros (ignorados)	ya estaban íntegros (omitidos)
+As cópias reparadas ficam na subpasta “reparados” ao lado de cada original.	Las copias reparadas quedan en la subcarpeta “reparados” junto a cada original.
+Nenhuma unidade de CD/DVD/Blu-ray, disquete ou removível encontrada. Conecte o leitor e clique em Atualizar.	No se encontró ninguna unidad de CD/DVD/Blu-ray, disquete o extraíble. Conecte el lector y pulse Actualizar.
+Disco de áudio: use o passo 3 para salvar as faixas em WAV.	Disco de audio: use el paso 3 para guardar las pistas en WAV.
+Capacidade lida do disco: 	Capacidad leída del disco: 
+ · setor de 	 · sector de 
+Coloque um disco no leitor e clique em Atualizar.	Ponga un disco en el lector y pulse Actualizar.
+Recupera dados de discos riscados ou com defeito: CD, DVD, Blu-ray, CD de áudio, disquete e outras mídias. Só lê; insiste nos setores ruins e guarda o progresso.	Recupera datos de discos rayados o defectuosos: CD, DVD, Blu-ray, CD de audio, disquete y otros medios. Solo lee; reintenta los sectores malos y guarda el progreso.
+Salvar imagem em:	Guardar imagen en:
+Tentativas por setor ruim:	Intentos por sector malo:
+Ler primeiro o que está bom e deixar as áreas ruins para o fim (recomendado)	Leer primero lo que está bien y dejar las zonas malas para el final (recomendado)
+Copiar disco para imagem	Copiar disco a imagen
+Pasta de destino:	Carpeta de destino:
+Copiar os arquivos do disco	Copiar los archivos del disco
+Salvar faixas em WAV	Guardar pistas en WAV
+Reparar uma imagem (.iso/.bin/.img) que já tenho…	Reparar una imagen (.iso/.bin/.img) que ya tengo…
+Unidade e disco	Unidad y disco
+Copiar o disco inteiro para uma imagem (resgate setor a setor)	Copiar el disco entero a una imagen (rescate sector a sector)
+Copiar só os arquivos (leitura tolerante)	Copiar solo los archivos (lectura tolerante)
+CD de áudio → arquivos WAV	CD de audio → archivos WAV
+Pasta de destino dos arquivos	Carpeta de destino de los archivos
+Pasta de destino das faixas	Carpeta de destino de las pistas
+Selecione a unidade.	Seleccione la unidad.
+Não há disco no leitor (ou ele não foi reconhecido).	No hay disco en el lector (o no fue reconocido).
+Este é um CD de áudio (ou o tamanho não pôde ser lido). Use o passo 3 para salvar as faixas em WAV.	Este es un CD de audio (o no se pudo leer el tamaño). Use el paso 3 para guardar las pistas en WAV.
+Continuando o resgate de 	Continuando el rescate de 
+Concluído. 	Terminado. 
+Parado. 	Detenido. 
+Incompleto. 	Incompleto. 
+Lido:	Leído:
+ilegível:	ilegible:
+falta ler:	falta leer:
+Para continuar de onde parou, clique em Copiar disco para imagem de novo com o mesmo arquivo (o mapa .mapa guarda o progresso).	Para continuar donde se detuvo, pulse de nuevo Copiar disco a imagen con el mismo archivo (el mapa .mapa guarda el progreso).
+Áreas que não foram lidas (posição em bytes na imagem):	Zonas que no se pudieron leer (posición en bytes en la imagen):
+Os arquivos que ficam nessas áreas estarão incompletos; os demais saem normalmente. Use ‘Reparar arquivos › Extrair o conteúdo da imagem’ para tirar o que der.	Los archivos en esas zonas estarán incompletos; los demás salen con normalidad. Use ‘Reparar archivos › Extraer el contenido de la imagen’ para sacar lo posible.
+Selecione uma unidade com um disco de dados.	Seleccione una unidad con un disco de datos.
+Copiando arquivos de 	Copiando archivos de 
+Copiados:	Copiados:
+FALHAS:	FALLOS:
+setores ilegíveis (zeros):	sectores ilegibles (ceros):
+Arquivos com trechos ilegíveis foram gravados com zeros nesses trechos. Se faltar coisa, use a cópia por imagem (passo 1), que tenta mais vezes.	Los archivos con partes ilegibles se escribieron con ceros en esas partes. Si falta algo, use la copia por imagen (paso 1), que lo intenta más veces.
+Coloque um CD de áudio no leitor e selecione a unidade.	Ponga un CD de audio en el lector y seleccione la unidad.
+Extraindo faixas de áudio de 	Extrayendo pistas de audio de 
+faixa(s) salva(s) em	pista(s) guardada(s) en
+setores ilegíveis (silêncio no lugar):	sectores ilegibles (silencio en su lugar):
+ · sem mídia	 · sin medio
+ · CD de áudio	 · CD de audio
+Acesso negado — execute como administrador.	Acceso denegado — ejecute como administrador.
+Não foi possível abrir o leitor.	No se pudo abrir el lector.
+Não foi possível ler o índice (TOC) do disco: não há CD no leitor?	No se pudo leer el índice (TOC) del disco: ¿hay un CD en el lector?
+Removível	Extraíble
+Disquete	Disquete
+Tamanho da mídia desconhecido (há um disco no leitor?).	Tamaño del medio desconocido (¿hay un disco en el lector?).
+Não foi possível abrir 	No se pudo abrir 
+Não foi possível criar 	No se pudo crear 
+ · lidos 	 · leídos 
+ · ilegíveis: 	 · ilegibles: 
+A mídia foi removida ou o leitor não está pronto. Reinsira o disco e continue (o progresso foi salvo).	El medio se retiró o el lector no está listo. Vuelva a insertar el disco y continúe (el progreso se guardó).
+A mídia foi removida ou o leitor não está pronto. Reinsira o disco e continue.	El medio se retiró o el lector no está listo. Vuelva a insertar el disco y continúe.
+Passada 1: lendo	Pasada 1: leyendo
+Passada 2: áreas puladas	Pasada 2: zonas omitidas
+Passada 3: setores problemáticos	Pasada 3: sectores problemáticos
+Calculando SHA-256…	Calculando SHA-256…
+O disco não tem faixas.	El disco no tiene pistas.
+ é de dados (use “Copiar do disco para imagem”).	 es de datos (use “Copiar disco a imagen”).
+ setor(es) ilegível(is) (silêncio no lugar).	 sector(es) ilegible(s) (silencio en su lugar).
+Nenhuma faixa de áudio encontrada.	No se encontró ninguna pista de audio.
+A origem não é uma pasta/unidade acessível: 	El origen no es una carpeta/unidad accesible: 
+O destino está dentro da origem — isso copiaria a pasta para dentro dela mesma. Escolha outro destino.	El destino está dentro del origen: copiaría la carpeta dentro de sí misma. Elija otro destino.
+A origem está dentro do destino. No modo espelho isso poderia mover a própria origem. Escolha outro destino.	El origen está dentro del destino. En modo espejo eso podría mover el propio origen. Elija otro destino.
+Origem e destino são a mesma pasta.	Origen y destino son la misma carpeta.
+Não foi possível criar/usar o destino: 	No se pudo crear/usar el destino: 
+Lendo a lista de arquivos…	Leyendo la lista de archivos…
+ setor(es) ilegível(is) gravados como zeros	 sector(es) ilegible(s) escritos como ceros
+: falhou (erro 	: falló (error 
+: a conferência por SHA-256 falhou	: la comprobación SHA-256 falló
+: não foi possível mover para _removidos	: no se pudo mover a _removidos
+Pasta ou unidade → outra pasta ou unidade (espelho de arquivos)	Carpeta o unidad → otra carpeta o unidad (espejo de archivos)
+Copia uma pasta, ou uma partição inteira pela letra (ex.: D:\\), para outra pasta/unidade, só o que mudou. Nada é apagado: o que sobra no destino vai para _removidos_.	Copia una carpeta, o una partición entera por su letra (p. ej., D:\\), a otra carpeta/unidad, solo lo que cambió. No se borra nada: lo que sobra en el destino va a _removidos_.
+Pasta ou unidade:	Carpeta o unidad:
+Pasta…	Carpeta…
+Escolher unidade…	Elegir unidad…
+Espelhar: o que não existe mais na origem sai do destino (é movido para a pasta _removidos_, nunca apagado)	Espejar: lo que ya no existe en el origen sale del destino (se mueve a la carpeta _removidos_, nunca se borra)
+Pular arquivos iguais (mesmo tamanho e data)	Omitir archivos iguales (mismo tamaño y fecha)
+Continuar se houver setores ilegíveis (grava zeros)	Continuar si hay sectores ilegibles (escribe ceros)
+Escolha a pasta ou unidade de origem (ela precisa existir).	Elija la carpeta o unidad de origen (debe existir).
+Escolha a pasta ou unidade de destino.	Elija la carpeta o unidad de destino.
+Espelho de arquivos	Espejo de archivos
+Pasta de origem	Carpeta de origen
+Pasta de destino	Carpeta de destino
+Os arquivos do destino que não existem na origem serão MOVIDOS para a subpasta _removidos_ (nada é apagado).\n\n	Los archivos del destino que no existen en el origen se MOVERÁN a la subcarpeta _removidos_ (no se borra nada).\n\n
+Nada será removido do destino.\n\n	No se quitará nada del destino.\n\n
+A origem só é lida. Continuar?	El origen solo se lee. ¿Continuar?
+Espelhar\n\n	Espejar\n\n
+Cancelado. 	Cancelado. 
+Copiados: 	Copiados: 
+ · iguais (ignorados): 	 · iguales (omitidos): 
+ · removidos do destino: 	 · quitados del destino: 
+ · FALHAS: 	 · FALLOS: 
+ · setores ilegíveis zerados: 	 · sectores ilegibles puestos a cero: 
+O que não existe mais na origem foi MOVIDO (não apagado) para:\n	Lo que ya no existe en el origen se MOVIÓ (no se borró) a:\n
+HD / SSD	HDD / SSD
+Formato	Formato
+Usado / livre	Usado / libre
+ livres	 libres
+  ·  removível	  ·  extraíble
+  ·  rede	  ·  red
+ — nº de série 	 — nº de serie 
+ — tabela 	 — tabla 
+Não foi possível abrir o arquivo.	No se pudo abrir el archivo.
+Não foi possível criar o arquivo de saída.	No se pudo crear el archivo de salida.
+Nenhum registro de arquivo ZIP (PK) foi encontrado: o conteúdo não parece um ZIP.	No se encontró ningún registro de archivo ZIP (PK): el contenido no parece un ZIP.
+ de dados antes do primeiro arquivo (ignorados).	 de datos antes del primer archivo (ignorados).
+Procurando e conferindo arquivos dentro do ZIP… 	Buscando y comprobando archivos dentro del ZIP… 
+: criptografado — copiado sem poder conferir	: cifrado — copiado sin poder comprobar
+: criptografado e sem tamanho conhecido — descartado	: cifrado y de tamaño desconocido — descartado
+: truncado (	: truncado (
+) — salvo como .parcial	) — guardado como .parcial
+: o CRC não confere (dados alterados) — copiado assim mesmo	: el CRC no coincide (datos alterados) — copiado de todos modos
+: o CRC/tamanho do cabeçalho não confere — usei o do conteúdo descompactado	: el CRC/tamaño de la cabecera no coincide — usé el del contenido descomprimido
+: truncado	: truncado
+: dados corrompidos	: datos corruptos
+ — salvou 	 — guardó 
+: não foi possível recuperar nada	: no se pudo recuperar nada
+: método de compressão 	: método de compresión 
+ não suportado para reparo — descartado	 no compatible con la reparación — descartado
+Não foi possível recuperar nenhum arquivo deste ZIP.	No se pudo recuperar ningún archivo de este ZIP.
+O resultado passa de 65 535 arquivos ou 4 GB (ZIP64 não suportado nesta versão).	El resultado supera 65 535 archivos o 4 GB (ZIP64 no es compatible en esta versión).
+Falha ao gravar o arquivo de saída (disco cheio?).	Error al escribir el archivo de salida (¿disco lleno?).
+ arquivo(s) íntegro(s)	 archivo(s) íntegro(s)
+ parcial(is)	 parcial(es)
+ perdido(s)	 perdido(s)
+Assinatura do RAR (Rar!) não encontrada: o arquivo não parece um RAR.	Firma RAR (Rar!) no encontrada: el archivo no parece un RAR.
+ de dados antes do RAR (ignorados).	 de datos antes del RAR (ignorados).
+Percorrendo os blocos do RAR… 	Recorriendo los bloques del RAR… 
+ arquivo(s)	 archivo(s)
+Trecho danificado de 	Tramo dañado de 
+ no deslocamento 	 en el desplazamiento 
+ — retomei no próximo bloco válido.	 — retomé en el siguiente bloque válido.
+Os cabeçalhos deste RAR são criptografados: não é possível reparar sem a senha.	Las cabeceras de este RAR están cifradas: no se puede reparar sin la contraseña.
+último arquivo	último archivo
+: os dados terminam antes do fim (truncado) — removido do resultado	: los datos terminan antes del final (truncado) — quitado del resultado
+Nenhum arquivo inteiro pôde ser recuperado deste RAR.	No se pudo recuperar ningún archivo completo de este RAR.
+: depende de blocos perdidos (arquivo sólido) — não recuperável	: depende de bloques perdidos (archivo sólido) — no recuperable
+Falha ao gravar o arquivo de saída.	Error al escribir el archivo de salida.
+Nenhum arquivo ficou utilizável.	Ningún archivo quedó utilizable.
+ arquivo(s) íntegro(s) reaproveitado(s)	 archivo(s) íntegro(s) aprovechado(s)
+. Comentários e registro de recuperação foram descartados.	. Se descartaron los comentarios y el registro de recuperación.
+ de lixo antes do início da imagem.	 de basura antes del inicio de la imagen.
+O cabeçalho da imagem está danificado. Informe uma foto boa da MESMA câmera (mesma resolução/configuração) como referência para refazer o cabeçalho.	La cabecera de la imagen está dañada. Indique una foto buena de la MISMA cámara (misma resolución/configuración) como referencia para rehacer la cabecera.
+Não foi possível abrir a referência.	No se pudo abrir la referencia.
+A referência também não é um JPEG válido.	La referencia tampoco es un JPEG válido.
+Não achei o começo dos dados da imagem (marcador SOS) no arquivo danificado.	No encontré el inicio de los datos de la imagen (marcador SOS) en el archivo dañado.
+Cabeçalho refeito a partir da referência (	Cabecera rehecha a partir de la referencia (
+) — se as cores/tamanho saírem errados, a referência não é da mesma câmera.	) — si los colores/tamaño salen mal, la referencia no es de la misma cámara.
+ byte(s) 0xFF soltos nos dados da imagem.	 byte(s) 0xFF sueltos en los datos de la imagen.
+Faltava o marcador de fim (EOI) — arquivo truncado; acrescentei. A parte final da imagem pode aparecer cinza/repetida.	Faltaba el marcador de fin (EOI) — archivo truncado; lo añadí. La parte final de la imagen puede verse gris/repetida.
+ depois do fim da imagem.	 después del final de la imagen.
+Falha ao gravar.	Error al escribir.
+ de dados de imagem	 de datos de imagen
+ (truncado)	 (truncado)
+Este arquivo não tem EXIF.	Este archivo no tiene EXIF.
+EXIF ilegível.	EXIF ilegible.
+Não há miniatura embutida.	No hay miniatura incrustada.
+Não há miniatura embutida utilizável.	No hay miniatura incrustada utilizable.
+Não foi possível criar a saída.	No se pudo crear la salida.
+Miniatura de 	Miniatura de 
+ extraída (resolução baixa, mas é a foto).	 extraída (resolución baja, pero es la foto).
+Não é um PNG (assinatura e IHDR ausentes).	No es un PNG (faltan la firma y el IHDR).
+A assinatura do PNG estava danificada — restaurei.	La firma del PNG estaba dañada — la restauré.
+Bloco ilegível em 	Bloque ilegible en 
+ — retomei em 	 — retomé en 
+O cabeçalho (IHDR) do PNG está ausente ou ilegível; não dá para saber o tamanho da imagem.	La cabecera (IHDR) del PNG falta o es ilegible; no se puede saber el tamaño de la imagen.
+Dimensões inválidas no IHDR.	Dimensiones no válidas en el IHDR.
+ bloco(s) com CRC errado — CRCs refeitos.	 bloque(s) con CRC erróneo — CRC rehechos.
+O arquivo termina no meio dos dados da imagem.	El archivo termina en medio de los datos de la imagen.
+O PNG não tem dados de imagem (IDAT).	El PNG no tiene datos de imagen (IDAT).
+PNG entrelaçado danificado: não dá para refazer os dados; só os blocos foram consertados.	PNG entrelazado dañado: no se pueden rehacer los datos; solo se repararon los bloques.
+ linhas (	 filas (
+%); o resto ficou preto/transparente.	%); el resto quedó negro/transparente.
+ · imagem completa	 · imagen completa
+ · imagem parcial	 · imagen parcial
+Não é um GIF (cabeçalho GIF8 ausente).	No es un GIF (falta la cabecera GIF8).
+Faltava o terminador (;) do GIF — acrescentei; os quadros finais podem estar incompletos.	Faltaba el terminador (;) del GIF — lo añadí; los últimos fotogramas pueden estar incompletos.
+Não é um BMP (cabeçalho BM ausente).	No es un BMP (falta la cabecera BM).
+Dimensões ou profundidade inválidas no cabeçalho.	Dimensiones o profundidad no válidas en la cabecera.
+O deslocamento dos pixels estava errado — recalculado.	El desplazamiento de los píxeles era incorrecto — recalculado.
+Dados cortados: 	Datos cortados: 
+ linhas existiam; o resto ficou preto.	 filas existían; el resto quedó negro.
+UDF: ponteiro AVDP não encontrado.	UDF: puntero AVDP no encontrado.
+UDF com mapa de partição virtual/esparsa (CD-RW por pacotes): não suportado.	UDF con mapa de partición virtual/dispersa (CD-RW por paquetes): no compatible.
+UDF: descritores de volume incompletos.	UDF: descriptores de volumen incompletos.
+UDF: conjunto de arquivos (FSD) ilegível.	UDF: conjunto de archivos (FSD) ilegible.
+ de dados antes do início da imagem.	 de datos antes del inicio de la imagen.
+ISO 9660 + UDF (DVD/Blu-ray em modo ponte)	ISO 9660 + UDF (DVD/Blu-ray en modo puente)
+UDF (DVD / Blu-ray)	UDF (DVD / Blu-ray)
+ISO 9660 + Joliet (CD/DVD)	ISO 9660 + Joliet (CD/DVD)
+ISO 9660 (CD/DVD)	ISO 9660 (CD/DVD)
+É uma imagem BRUTA de CD (setores de 2352 bytes): converta para .iso (2048) para montar.	Es una imagen BRUTA de CD (sectores de 2352 bytes): conviértala a .iso (2048) para montarla.
+Imagem de volume NTFS	Imagen de volumen NTFS
+Imagem FAT	Imagen FAT
+ (disquete)	 (disquete)
+Imagem de disco com GPT	Imagen de disco con GPT
+Imagem de disco com MBR	Imagen de disco con MBR
+Formato não reconhecido (pode estar sem a área inicial ou ser outro tipo de arquivo)	Formato no reconocido (puede faltar la zona inicial o ser otro tipo de archivo)
+A imagem está CORTADA: declara 	La imagen está CORTADA: declara 
+ mas tem 	 pero tiene 
+ (faltam 	 (faltan 
+Falta o descritor de término do volume.	Falta el descriptor de fin de volumen.
+Não reconheço este arquivo como imagem de CD/DVD/disquete: 	No reconozco este archivo como imagen de CD/DVD/disquete: 
+Copiando setores… 	Copiando sectores… 
+Convertida de 2352 para 2048 bytes por setor (	Convertida de 2352 a 2048 bytes por sector (
+ setores).	 sectores).
+ de lixo no início.	 de basura al inicio.
+Completei com zeros até o tamanho declarado (	Completé con ceros hasta el tamaño declarado (
+): arquivos que estavam nessa parte vêm zerados, mas as pastas e o resto ficam acessíveis.	): los archivos que estaban en esa parte salen a cero, pero las carpetas y el resto quedan accesibles.
+Falta o descritor de término do volume (não foi possível posicioná-lo com segurança).	Falta el descriptor de fin de volumen (no se pudo colocar con seguridad).
+Completei com zeros até o tamanho declarado no volume (	Completé con ceros hasta el tamaño declarado en el volumen (
+Falha ao gravar a saída (disco cheio?).	Error al escribir la salida (¿disco lleno?).
+ · rótulo “	 · etiqueta “
+A estrutura básica está íntegra: nada precisou ser consertado.	La estructura básica está íntegra: no hizo falta reparar nada.
+Não foi possível abrir a imagem.	No se pudo abrir la imagen.
+Não consegui criar 	No pude crear 
+Não encontrei um sistema de arquivos ISO 9660 ou UDF legível nesta imagem.	No encontré un sistema de archivos ISO 9660 o UDF legible en esta imagen.
+A imagem não contém arquivos legíveis.	La imagen no contiene archivos legibles.
+Partes ilegíveis ou ausentes: 	Partes ilegibles o ausentes: 
+ foram gravadas como zeros.	 se escribieron como ceros.

@@ -1,0 +1,1386 @@
+# WhiteHats Data Repair - zh
+RECUPERAÇÃO	恢复
+DISCOS E PARTIÇÕES	磁盘与分区
+GERENCIAR ARQUIVOS	文件管理
+Recuperação de arquivos	文件恢复
+Discos e partições	磁盘与分区
+Partições perdidas	丢失的分区
+Setor zero / tabelas	零扇区 / 分区表
+Imagem de disco	磁盘映像
+Particionador	分区工具
+Limpeza de temporários	临时文件清理
+Arquivos duplicados	重复文件
+Duplicados e semelhantes	重复与相似
+Ferramentas	工具
+Idioma:	语言：
+Data Repair	Data Repair
+● Administrador	● 管理员
+● Sem privilégios de admin	● 无管理员权限
+A leitura nunca grava na origem.	读取从不会写入源盘。
+Escolha onde procurar e o que procurar. A varredura só lê o disco — nada é gravado na origem.	选择搜索位置和内容。扫描只读取磁盘，不会向源盘写入任何内容。
+Onde procurar e filtros	搜索位置和筛选
+Onde procurar	搜索位置
+O que procurar	搜索内容
+Varrer	扫描
+Resultados	结果
+Unidade:	驱动器：
+Abrir imagem…	打开映像…
+Pasta:	文件夹：
+Escolher…	浏览…
+subpastas	子文件夹
+Tudo	全部
+Outras:	其他：
+Varredura rápida	快速扫描
+Varredura profunda	深度扫描
+Parar	停止
+profunda no volume inteiro	对整个卷深度扫描
+Rápida: lê os registros do sistema de arquivos (nomes e pastas originais) e a Lixeira. Profunda: procura pelo conteúdo — acha mais, mas sem nome nem pasta.	快速：读取文件系统记录（原文件名和文件夹）及回收站。深度：按内容搜索——找到更多，但没有文件名和文件夹。
+Buscar:	搜索：
+Chance mín.:	最低几率：
+ocultar sistema/temporários	隐藏系统/临时文件
+Todos	全部
+Imagens	图片
+Vídeos	视频
+Documentos	文档
+Áudio	音频
+Compactados	压缩文件
+Programas	程序
+Bancos de dados	数据库
+Outros	其他
+Nome	名称
+Pasta original	原文件夹
+Tamanho	大小
+Modificado	修改时间
+Tipo	类型
+Chance	几率
+Origem	来源
+Salvar em:	保存到：
+manter pastas	保留文件夹
+Recuperar tudo da lista	恢复列表中的全部
+Recuperar selecionados	恢复所选项
+Escolha uma unidade e clique em “Varredura rápida”.	请选择驱动器并点击“快速扫描”。
+⚠ SSD/NVMe detectado	⚠ 检测到 SSD/NVMe
+ com TRIM ativo	 （已启用 TRIM）
+: arquivos apagados costumam aparecer zerados. Faça a rápida logo, não grave nada neste disco e salve o resultado em outro.	：已删除的文件通常显示为全零。请立即执行快速扫描，不要向此磁盘写入任何内容，并把结果保存到其他磁盘。
+Cópia de sombra: mostra o disco como estava quando o Windows criou o instantâneo. Arquivos apagados depois dele costumam estar aqui, inteiros, mesmo em SSD.	卷影副本：显示 Windows 创建快照时磁盘的样子。快照之后被删除的文件通常完整保留在这里，即使是 SSD 也一样。
+[cópia de sombra #	[卷影副本 #
+· instantâneo antigo · 	· 旧快照 ·
+(sem rótulo)	(无标签)
+Selecione uma unidade.	请选择驱动器。
+Unidade	驱动器
+A varredura profunda acha arquivos pelo conteúdo e não sabe em que pasta eles estavam — o filtro de pasta será ignorado (o de tipo continua valendo).	深度扫描按内容查找文件，无法得知它们原来所在的文件夹——文件夹筛选将被忽略（类型筛选仍然有效）。
+Iniciando…	正在启动…
+Cancelando…	正在取消…
+Erro.	错误。
+Erro	错误
+ itens encontrados · 	 个项目 ·
+ — cancelado	 — 已取消
+Nenhum item selecionado.	未选择任何项目。
+Recuperar	恢复
+Escolha a pasta de destino.	请选择目标文件夹。
+O destino está na própria unidade/disco (	目标位于源驱动器/磁盘上 (
+:) — gravar nela pode destruir os dados que você quer recuperar.\nEscolha outra unidade (outro disco ou pendrive).	:) — 向其写入可能会破坏你想恢复的数据。\n请选择另一个驱动器（其他磁盘或U盘）。
+Destino inválido	无效的目标
+Destino	目标
+Recuperar 	恢复
+ arquivo(s) para\n	 个文件到\n
+Recuperando 	正在恢复
+ íntegros, 	 个完好，
+ com avisos, 	 个有警告，
+ falhas.\nDestino: 	 个失败。\n目标：
+\n\nAvisos:	\n\n警告：
+Recuperação concluída.	恢复完成。
+Recuperação concluída	恢复完成
+Essa pasta está em 	该文件夹位于
+:, mas a unidade escolhida é 	:，但所选驱动器是
+Pasta de destino (em OUTRA unidade)	目标文件夹（在另一个驱动器上）
+Pasta onde estavam os arquivos	文件原来所在的文件夹
+Nome: 	名称：
+\r\nPasta: 	\r\n文件夹：
+\r\nTamanho: 	\r\n大小：
+   Modificado: 	   修改：
+   Chance: 	   几率：
+\r\nNotas: 	\r\n备注：
+(desconhecida)	(未知)
+Sistema de arquivos '	文件系统 '
+': não há suporte para listar arquivos apagados. A varredura profunda ainda pode achar arquivos por assinatura.	'：不支持列出已删除文件。深度扫描仍可按特征码找到文件。
+[partição] Disco 	[分区] 磁盘
+[imagem] 	[映像]
+ · início 	 · 起始
+Discos conectados	已连接的磁盘
+Mapa e partições do disco selecionado	所选磁盘的分区图与分区
+HD, SSD, M.2/NVMe e pendrives, com o mapa das partições — inclusive as ocultas, sem letra, EFI e de recuperação.	HDD、SSD、M.2/NVMe 和U盘及其分区图——包括隐藏、无盘符、EFI 和恢复分区。
+↻ Atualizar lista	↻ 刷新列表
+↻ Atualizar	↻ 刷新
+Modelo	型号
+Tabela	分区表
+Letras	盘符
+Observações	备注
+Observação	备注
+disco do Windows	Windows 所在磁盘
+somente leitura	只读
+sem mídia	无介质
+TRIM do Windows: ATIVO — em SSD, arquivos apagados costumam ser zerados.	Windows TRIM：已启用——在 SSD 上，已删除的文件通常会被清零。
+TRIM do Windows: desativado.	Windows TRIM：已禁用。
+Tipo: SSD/NVMe — a recuperação funciona, mas com TRIM os blocos apagados ficam zerados. Partições perdidas (tabela apagada) costumam estar intactas — use 'Partições perdidas'.\r\n	类型：SSD/NVMe——可以恢复，但启用 TRIM 后已删除的块会被清零。丢失的分区（分区表被删）通常完好，请使用“丢失的分区”。\r\n
+⚠ Disco do Windows: as alterações estão bloqueadas aqui.	⚠ Windows 所在磁盘：此处禁止修改。
+Lendo tabela de partições…	正在读取分区表…
+Selecione uma partição na lista.	请在列表中选择一个分区。
+Partição	分区
+Partição 	分区
+(espaço não alocado)	(未分配空间)
+(espaço livre)	(可用空间)
+Oculta	隐藏
+Ativa	活动
+Visível	可见
+conteúdo não reconhecido — pode estar danificada	无法识别内容——可能已损坏
+criptografada (BitLocker)	已加密 (BitLocker)
+Início (setor)	起始 (扇区)
+Sistema	文件系统
+Letra	盘符
+Visibilidade	可见性
+Aviso	警告
+Recuperar arquivos desta partição	恢复此分区的文件
+Ver primeiro setor (hex)	查看第一个扇区 (十六进制)
+Primeiro setor da partição 	分区的第一个扇区：
+Procura partições apagadas, formatadas por engano ou com a tabela danificada, pelos setores de boot (NTFS, exFAT, FAT32, FAT16). A busca só lê.	通过引导扇区（NTFS、exFAT、FAT32、FAT16）查找已删除、误格式化或分区表损坏的分区。搜索为只读。
+Procurar	搜索
+Disco:	磁盘：
+Rápida (a cada 1 MiB — segundos em SSD; ideal para partições alinhadas)	快速（每 1 MiB——SSD 上只需几秒；适合对齐的分区）
+Completa (todos os setores — lê o disco inteiro)	完整（所有扇区——读取整个磁盘）
+Procurar partições	查找分区
+Partições encontradas	找到的分区
+Confiança	可信度
+Na tabela?	在分区表中？
+já está	已存在
+AUSENTE	缺失
+Rótulo	标签
+Rótulo:	标签：
+ partição(ões) encontrada(s)	 个分区
+ (cancelado)	 （已取消）
+Nenhuma partição encontrada. Tente a busca Completa.	未找到分区。请尝试完整搜索。
+Selecione uma partição da lista.	请从列表中选择分区。
+Recuperar arquivos da partição selecionada	恢复所选分区的文件
+Gravar na tabela:	写入分区表：
+Gravar selecionadas…	写入所选项…
+Gravar na tabela altera o disco (com backup automático e confirmação). Para só copiar seus arquivos, prefira 'Recuperar arquivos' — não escreve nada no disco.	写入分区表会修改磁盘（带自动备份和确认）。如果只想拷贝文件，请使用“恢复文件”——它不会向磁盘写入任何内容。
+Selecione as partições que deseja gravar na tabela.	请选择要写入分区表的分区。
+ATENÇÃO: o disco usa 	注意：此磁盘使用
+; será convertido para 	；将被转换为
+Execute como administrador para ler discos.	请以管理员身份运行以读取磁盘。
+Setor zero e tabelas de partição	零扇区与分区表
+Veja o setor 0 (MBR) e a GPT, faça backup e restaure. Se a tabela foi corrompida, repare a GPT pela cópia do fim do disco ou reconstrua pela busca de partições.	查看扇区 0 (MBR) 和 GPT，进行备份与还原。若分区表损坏，可用磁盘末尾的副本修复 GPT，或通过分区搜索重建。
+Disco	磁盘
+Disco 	磁盘
+Reparar (escreve no disco — backup automático + confirmação)	修复（会写入磁盘——自动备份 + 确认）
+Diagnóstico e setor 0	诊断与扇区 0
+Ler setor 0 e diagnosticar	读取扇区 0 并诊断
+Fazer backup (MBR + GPT)…	备份 (MBR + GPT)…
+Reparar GPT (usar a cópia boa)	修复 GPT（使用完好副本）
+Restaurar de um backup…	从备份还原…
+Tabela apagada de vez? Use ‘Partições perdidas’ para reconstruí-la.	分区表被彻底删除？请使用“丢失的分区”重建。
+Lendo…	正在读取…
+Backup salvo em:\n	备份已保存到：\n
+Este é o disco onde o Windows está rodando. Por segurança o programa não altera a tabela dele. Use a mídia de recuperação do Windows para isso.	这是 Windows 正在运行的磁盘。为安全起见，本程序不会修改其分区表。请使用 Windows 恢复介质来完成。
+Não foi possível abrir o disco para escrita:\n	无法以写入方式打开磁盘：\n
+\n\nSe houver volumes em uso nele, feche os programas que os usam.	\n\n如果其上有正在使用的卷，请关闭使用它们的程序。
+Não foi possível	无法执行
+Antes de gravar, um backup dos primeiros e últimos setores será salvo em:\r\n	写入前，会将首尾扇区的备份保存到：\r\n
+\r\nEle permite desfazer (Setor zero › Restaurar).	\r\n可用它撤销（零扇区 › 还原）。
+Executar	执行
+Falhou: 	失败：
+\n\nBackup (se já criado): 	\n\n备份（如已创建）：
+Gravado e conferido.\n\nBackup: 	已写入并校验。\n\n备份：
+Para continuar, digite 	要继续，请输入
+Cancelar	取消
+Imagem de disco (backup setor a setor)	磁盘映像（逐扇区备份）
+Se o disco está falhando, faça uma imagem dele primeiro e recupere a partir da imagem. A origem só é lida; setores ilegíveis viram zeros e ficam registrados.	如果磁盘正在损坏，请先创建映像，再从映像恢复。源盘仅被读取；不可读的扇区会变为零并被记录。
+Copiar:	复制：
+Disco inteiro	整个磁盘
+Arquivo de imagem:	映像文件：
+O arquivo precisa ficar em OUTRO disco, com espaço livre igual ao tamanho copiado.	文件必须位于另一个磁盘上，且可用空间不小于所复制的大小。
+Criar imagem	创建映像
+Escolha o arquivo de imagem.	请选择映像文件。
+Concluído	完成
+Cancelado	已取消
+ copiados · 	 已复制 ·
+ blocos com erro	 个出错块
+\n\nRelatório: 	\n\n报告：
+Crie, formate, exclua partições e mude letras. Toda ação pede confirmação. O disco do Windows fica protegido. Formatou sem querer? Use ‘Partições perdidas’.	创建、格式化、删除分区并更改盘符。每个操作都需要确认。Windows 所在磁盘受保护。误格式化了？请使用“丢失的分区”。
+Partições (como o programa lê a tabela)	分区（程序读取到的分区表）
+Nova partição / inicializar	新建分区 / 初始化
+Formatar…	格式化…
+Mudar letra…	更改盘符…
+Excluir partição…	删除分区…
+Tamanho (GB, vazio = todo o livre):	大小（GB，留空 = 全部可用空间）：
+Letra:	盘符：
+Sistema:	文件系统：
+Criar partição…	创建分区…
+Inicializar como GPT…	初始化为 GPT…
+Inicializar como MBR…	初始化为 MBR…
+(só para discos sem tabela — RAW)	（仅适用于无分区表的磁盘 — RAW）
+Disco sem tabela de partições. Inicialize-o (passo 3) — ou, se ele tinha dados, procure as partições perdidas antes de qualquer coisa.	磁盘没有分区表。请初始化它（第3步）——如果它原来有数据，请先查找丢失的分区。
+Só dá para formatar partições com letra (use ‘Mudar letra’ antes).	只能格式化有盘符的分区（请先使用“更改盘符”）。
+C: não pode ser formatado por aqui.	无法在此格式化 C:。
+C: não pode ser alterada.	无法更改 C:。
+Não permitido	不允许
+Formatar 	格式化
+APAGA todos os dados de 	将清除以下位置的全部数据：
+) e cria um sistema 	) 并创建
+.\r\nSe ainda precisa deles, recupere antes.	.\r\n如果仍需要这些数据，请先恢复。
+sem rótulo	无标签
+Formatando…	正在格式化…
+Concluído.	完成。
+Informe a nova letra (D–Z) no campo Letra.	请在“盘符”栏输入新盘符 (D–Z)。
+Mudar 	更改
+:?\nProgramas que usam a letra antiga deixarão de achar os arquivos.	:？\n使用旧盘符的程序将找不到这些文件。
+: para 	: 改为
+A partição não tem letra.	该分区没有盘符。
+Letra alterada.	盘符已更改。
+Mudar letra	更改盘符
+Selecione um disco.	请选择磁盘。
+Selecione uma partição.	请选择分区。
+A partição some da tabela, mas dá para recuperá-la com ‘Partições perdidas’ se nada for gravado por cima.\r\n\r\n	该分区将从分区表中消失，但只要没有被覆盖，仍可通过“丢失的分区”恢复。\r\n\r\n
+Tamanho inválido.	大小无效。
+Letra inválida ou já em uso.	盘符无效或已被占用。
+Depois de gravar a tabela a partição será formatada (	写入分区表后，该分区将被格式化 (
+Criando volume e formatando…	正在创建卷并格式化…
+o Windows não criou o volume (tente atualizar a lista e formatar pela lista).	Windows 未创建卷（请刷新列表后从列表中格式化）。
+sem letras livres	没有可用盘符
+Partição criada e formatada em 	分区已创建并格式化于
+O disco já tem tabela de partições. Inicializar de novo APAGARIA tudo — recupere os dados antes. Se a tabela foi perdida, use ‘Partições perdidas’.	该磁盘已有分区表。再次初始化将清除全部数据——请先恢复数据。如果分区表丢失，请使用“丢失的分区”。
+Libere espaço apagando arquivos descartáveis: temporários, caches, relatórios de erro e Lixeira. Veja quanto cada item ocupa antes de limpar.	删除可丢弃的文件来释放空间：临时文件、缓存、错误报告和回收站。清理前可查看各项占用的大小。
+Arquivos descartáveis	可丢弃的文件
+Categoria	类别
+Arquivos	文件
+Analisar	分析
+Limpar selecionados	清理所选项
+Analisando…	正在分析…
+Clique em “Analisar” para calcular o espaço.	点击“分析”以计算空间。
+Clique em “Analisar” primeiro.	请先点击“分析”。
+Total encontrado: 	共找到：
+(não encontrado)	(未找到)
+precisa de administrador	需要管理员权限
+Marque pelo menos uma categoria.	请至少勾选一个类别。
+Apagar 	删除
+ categoria(s)?	 个类别？
+\n\nA Lixeira será esvaziada de vez.	\n\n回收站将被永久清空。
+\n\nArquivos em uso serão ignorados.	\n\n使用中的文件将被跳过。
+Limpar	清理
+Limpando…	正在清理…
+Liberado: 	已释放：
+Liberado 	已释放
+ em uso/ignorados)	 使用中/已跳过)
+ arquivo(s) estavam em uso e foram ignorados.	 个文件正在使用，已跳过。
+Limpeza concluída	清理完成
+Temporários do usuário	用户临时文件
+Arquivos que programas deixaram em %TEMP%. Os que estão em uso são ignorados.	程序留在 %TEMP% 中的文件。使用中的会被跳过。
+Temporários do Windows	Windows 临时文件
+C:\\Windows\\Temp (precisa de administrador).	C:\\Windows\\Temp（需要管理员权限）。
+Cache do Windows Update	Windows 更新缓存
+Instaladores já aplicados em SoftwareDistribution\\Download. O Windows baixa de novo se precisar.	SoftwareDistribution\\Download 中已安装的更新包。需要时 Windows 会重新下载。
+Otimização de entrega	传递优化
+Cache de downloads compartilhados entre PCs.	PC 之间共享下载的缓存。
+Miniaturas do Explorer	资源管理器缩略图
+thumbcache_*.db — o Windows recria conforme você abre as pastas.	thumbcache_*.db——打开文件夹时 Windows 会重新生成。
+Relatórios de erro e despejos de memória	错误报告和内存转储
+Crash dumps, Minidump, MEMORY.DMP e relatórios do WER.	崩溃转储、Minidump、MEMORY.DMP 和 WER 报告。
+Cache dos navegadores (Chrome, Edge, Brave)	浏览器缓存 (Chrome, Edge, Brave)
+Páginas e imagens guardadas. Senhas, favoritos e histórico NÃO são tocados. Feche o navegador antes.	已缓存的网页和图片。密码、书签和历史记录不会被触及。请先关闭浏览器。
+Cache do Firefox	Firefox 缓存
+Somente a pasta cache2 de cada perfil.	仅每个配置文件的 cache2 文件夹。
+Acelera a abertura de programas; o Windows recria com o uso (a 1ª abertura fica um pouco mais lenta).	加快程序启动；使用时 Windows 会重新生成（首次启动会稍慢）。
+Lixeira	回收站
+Esvazia a Lixeira de TODAS as unidades. Depois disso não dá para restaurar pela Lixeira.	清空所有驱动器的回收站。之后无法再从回收站还原。
+Filtre onde e o que procurar, veja as coincidências agrupadas e revise exatamente o que será apagado. Nada é apagado de vez: vai para a Lixeira.	筛选搜索位置和内容，查看分组的重复项，并准确核对将被删除的内容。不会永久删除：文件会进入回收站。
+Pastas:	文件夹：
+Adicionar…	添加…
+Tipo:	类型：
+Todos os tipos	所有类型
+Extensões:	扩展名：
+somente estas	仅这些
+todas, menos estas	除这些以外的全部
+Nome contém:	名称包含：
+Tamanho de:	大小自：
+até:	至：
+Data:	日期：
+Ignorar pastas:	忽略文件夹：
+qualquer	不限
+sem limite	无上限
+qualquer data	任意日期
+parados há +30 dias	30 天以上未修改
+parados há +6 meses	6 个月以上未修改
+parados há +1 ano	1 年以上未修改
+parados há +2 anos	2 年以上未修改
+parados há +5 anos	5 年以上未修改
+modificados nos últimos 7 dias	最近 7 天内修改
+modificados nos últimos 30 dias	最近 30 天内修改
+modificados no último ano	最近 1 年内修改
+trecho do caminho (ex.: \\Fotos\\Originais)	路径片段（例如：\\Photos\\Originals）
+trechos separados por ; (ex.: backup;node_modules)	用 ; 分隔的片段（例如：backup;node_modules）
+Comparar por:	比较方式：
+conteúdo idêntico (SHA-256, mais seguro)	内容相同 (SHA-256，最安全)
+mesmo nome e tamanho (rápido)	名称和大小相同（快速）
+mesmo nome (tamanhos diferentes)	名称相同（大小不同）
+imagens semelhantes (visual, qualquer resolução)	相似图片（视觉，任意分辨率）
+vídeos semelhantes (duração + aparência, qualquer resolução)	相似视频（时长 + 外观，任意分辨率）
+conteúdo idêntico	内容相同
+mesmo nome e tamanho	名称和大小相同
+mesmo nome	名称相同
+imagens	图片
+vídeos	视频
+ semelhantes (diferença 	 相似（差异
+Similaridade:	相似度：
+muito alta (quase idênticas)	很高（几乎相同）
+baixa (mais resultados)	低（结果更多）
+alta	高
+média	中
+Manter:	保留：
+a mais antiga	最旧的
+a mais nova	最新的
+caminho mais curto	路径最短的
+caminho mais longo	路径最长的
+a da pasta preferida	首选文件夹中的
+a de maior qualidade (resolução/tamanho)	质量最高的（分辨率/大小）
+Pasta preferida:	首选文件夹：
+Buscar duplicados	查找重复项
+Coincidências — marcado = vai para a Lixeira	匹配项——勾选 = 移入回收站
+Selecione um item para ver a prévia	选择一项以查看预览
+Grupo	组
+Arquivo	文件
+Pasta	文件夹
+Resolução / qualidade	分辨率 / 质量
+Ação	操作
+manter	保留
+APAGAR	删除
+Aplicar regra “Manter”	应用“保留”规则
+Desmarcar tudo	全部取消勾选
+Revisar e mover para a Lixeira…	检查并移入回收站…
+Abrir local	打开所在位置
+Exportar CSV…	导出 CSV…
+Critério	依据
+Tamanho (bytes)	大小（字节）
+Nada para exportar.	没有可导出的内容。
+Exportado.	已导出。
+Não foi possível gravar o arquivo.	无法写入文件。
+Não foi possível gravar.	无法写入。
+Escolha ao menos uma pasta.	请至少选择一个文件夹。
+Pasta inválida: 	无效的文件夹：
+Pasta para procurar duplicados	要查找重复项的文件夹
+Listando arquivos… 	正在列出文件…
+Analisando 	正在分析
+Comparando: 	正在比较：
+Busca cancelada — resultado parcial.	搜索已取消——部分结果。
+Nenhuma duplicata encontrada com esses filtros.	按这些筛选条件未找到重复项。
+ arquivo(s) sem miniatura/codec do Windows foram ignorados.	 个文件因缺少 Windows 缩略图/编解码器而被跳过。
+ grupos · marcados para a Lixeira: 	 组 · 将移入回收站：
+ arquivo(s) = 	 个文件 =
+ liberados	 可释放
+No grupo 	在第
+ todas as cópias estão marcadas. Desmarque ao menos uma para não perder o arquivo.	 组中所有副本都被勾选。请至少取消勾选一个，以免丢失该文件。
+Nada marcado.	未勾选任何项目。
+Duplicados	重复项
+… e mais 	… 另有
+ grupo(s)\r\n	 组\r\n
+ cópias · 	 个副本 ·
+ no total, 	 合计，
+ recuperáveis	 可回收
+   APAGAR  	   删除
+   manter  	   保留
+Mover 	移动
+ arquivo(s) para a Lixeira	 个文件到回收站
+Libera 	将释放
+. Os arquivos vão para a Lixeira e podem ser restaurados.\r\n\r\n	。文件将进入回收站，可以还原。\r\n\r\n
+ arquivo(s) movidos para a Lixeira.	 个文件已移入回收站。
+a Lixeira recusou alguns arquivos (código 	回收站拒绝了部分文件（代码
+Ferramentas de arquivos	文件工具
+Ache o que ocupa espaço, arquivos esquecidos, pastas vazias; organize por tipo ou data e renomeie em lote. Tudo com prévia antes de aplicar.	查找占用空间的内容、被遗忘的文件和空文件夹；按类型或日期整理，并批量重命名。应用前均有预览。
+Ferramenta, pasta e filtros	工具、文件夹和筛选
+Ferramenta:	工具：
+Resultado	结果
+Padrão:	模式：
+incluir subpastas	包含子文件夹
+Ferias_{n}  ou  texto antigo=>novo	Holiday_{n}  或  旧文本=>新文本
+Item	项目
+Detalhe / destino	详情 / 目标
+Marcar todos	全部勾选
+Desmarcar	取消勾选
+Arquivos grandes	大文件
+Arquivos antigos / parados	旧文件 / 长期未动的文件
+Pastas que mais ocupam espaço	占用空间最多的文件夹
+Arquivos vazios (0 bytes)	空文件（0 字节）
+Pastas vazias	空文件夹
+Estatísticas por extensão	按扩展名统计
+Organizar por tipo	按类型整理
+Organizar por data (ano/mês)	按日期整理（年/月）
+Renomear em lote	批量重命名
+Mover marcados para a Lixeira	将勾选项移入回收站
+Excluir pastas marcadas	删除勾选的文件夹
+Mover marcados para as pastas	将勾选项移入文件夹
+Renomear marcados	重命名勾选项
+Os maiores arquivos da pasta (use os filtros de tipo e tamanho).	文件夹中最大的文件（可使用类型和大小筛选）。
+Arquivos que você não modifica há muito tempo — escolha a data em “Data” (ex.: parados há +1 ano).	长时间未修改的文件——在“日期”中选择时间（例如：1 年以上未修改）。
+Ranking de pastas por tamanho total, para achar onde o espaço foi parar.	按总大小对文件夹排名，找出空间去了哪里。
+Arquivos sem conteúdo, geralmente sobras.	没有内容的文件，通常是残留物。
+Pastas sem nenhum arquivo dentro (nem em subpastas).	内部没有任何文件的文件夹（子文件夹中也没有）。
+Quantidade e espaço por extensão, do maior para o menor.	按扩展名统计数量和占用空间，从大到小。
+Separa os arquivos soltos da pasta em Imagens, Vídeos, Áudio, Documentos, Compactados e Programas. Nada é apagado.	将文件夹中零散文件分类到 图片、视频、音频、文档、压缩文件 和 程序。不会删除任何内容。
+Separa os arquivos soltos da pasta em subpastas Ano\\Ano-Mês pela data de modificação.	按修改日期将文件夹中零散文件分到 年\\年-月 子文件夹。
+Padrão: {n} contador, {nome} nome atual, {data} AAAA-MM-DD. Ex.: Ferias_{n}  ·  ou troque texto: IMG_=>Foto_	模式：{n} 序号，{nome} 当前名称，{data} YYYY-MM-DD。例如：Holiday_{n}  ·  或替换文本：IMG_=>Photo_
+ arquivos serão 	 个文件将被
+renomeados	重命名
+movidos	移动
+ (confira antes de aplicar)	 （应用前请检查）
+ pastas (somando subpastas)	 个文件夹（含子文件夹）
+ pastas vazias	 个空文件夹
+ extensões	 种扩展名
+ arquivos · 	 个文件 ·
+ (mostrando os 2000 primeiros)	 （显示前 2000 项）
+. Todos marcados.	。已全部勾选。
+(sem extensão)	(无扩展名)
+Escolha uma pasta válida.	请选择有效的文件夹。
+Digite o padrão de renomeação.	请输入重命名模式。
+Renomear 	重命名
+Excluir 	删除
+ pasta(s) vazia(s)	 个空文件夹
+ serão liberados. Dá para restaurar pela Lixeira.\r\n\r\n	 将被释放。可从回收站还原。\r\n\r\n
+ pasta(s) não puderam ser removidas (não estão mais vazias ou estão em uso).	 个文件夹无法删除（已不为空或正在使用）。
+ arquivo(s) falharam: 	 个文件失败：
+Concluído. Clique em “Analisar” para atualizar.	完成。点击“分析”以刷新。
+Atenção	注意
+Confirmar	确认
+ — setor 	 — 扇区
+Setor 0 (512 bytes):\r\n	扇区 0（512 字节）：\r\n
+\r\nSetor 0 (512 bytes):\r\n	\r\n扇区 0（512 字节）：\r\n
+Assinatura	特征码
+Limpeza	清理
++ Nova tarefa	+ 新建任务
+Editar…	编辑…
+Excluir	删除
+Fazer backup agora	立即备份
+Ativar / desativar	启用 / 禁用
+Abrir pasta de destino	打开目标文件夹
+Configurações	设置
+Frequência	频率
+Último backup	上次备份
+Próximo	下次
+Manter	保留
+Estado	状态
+Todo dia às 	每天
+A cada 	每
+minuto(s)	分钟
+hora(s)	小时
+dia(s)	天
+Executando…	正在运行…
+Na fila	排队中
+OK	OK
+Sem alterações (pulado)	无变化（已跳过）
+Erro: 	错误：
+desativado	已禁用
+pausado	已暂停
+todos	全部
+tarefa(s)	个任务
+ativa(s)	个启用
+AGENDAMENTO PAUSADO	计划已暂停
+arquivos	文件
+Iniciando backup: 	开始备份：
+Backup cancelado: 	备份已取消：
+origem não encontrada	未找到来源
+destino não definido	未设置目标
+o destino está dentro da origem	目标位于来源内部
+não foi possível criar a pasta de destino	无法创建目标文件夹
+falha ao finalizar a cópia	完成复制失败
+Falha no backup de 	备份失败：
+Sem alterações em 	无变化：
+ — backup pulado	 — 已跳过备份
+Backup concluído: 	备份完成：
+falha(s)	个失败
+antigo(s) removido(s)	个旧备份已删除
+arquivo(s) não copiado(s)	个文件未复制
+Pasta de origem (o que será copiado)	来源文件夹（将被复制的内容）
+Pasta de destino (onde os backups serão guardados)	目标文件夹（备份保存位置）
+Horário inválido. Use HH:MM (ex.: 03:30).	时间无效。请使用 HH:MM（例如 03:30）。
+Informe a frequência (número maior que zero).	请输入频率（大于零的数字）。
+A pasta de origem não existe.	来源文件夹不存在。
+O destino não pode ficar dentro da pasta de origem (o backup copiaria a si mesmo).	目标不能位于来源文件夹内（备份会复制自身）。
+Nova tarefa de backup	新建备份任务
+Editar tarefa de backup	编辑备份任务
+Nome:	名称：
+Origem (de onde):	来源（从哪里）：
+Destino (para onde):	目标（到哪里）：
+Cada backup é salvo em uma pasta nova: “nome da origem - AAAA-MM-DD-HH-MM-SS”.	每次备份保存到新文件夹：“来源名称 - YYYY-MM-DD-HH-MM-SS”。
+Frequência:	频率：
+A cada	每
+Todo dia às	每天
+Manter os últimos:	保留最近：
+backups (0 = manter todos; os mais antigos além disso são APAGADOS após um backup bem-sucedido)	份（0 = 全部保留；超出的旧备份会在成功备份后被删除）
+Pular o backup agendado se nada mudou desde o último	如果自上次以来没有变化，则跳过计划备份
+Tarefa ativa	启用任务
+Salvar	保存
+Iniciar com o Windows (em segundo plano, na bandeja)	随 Windows 启动（后台，托盘）
+Mostrar notificações quando um backup terminar	备份完成时显示通知
+Pausar todos os agendamentos	暂停所有计划
+Fechar a janela não encerra o programa: ele continua na bandeja. Para sair, use o menu do ícone da bandeja › Sair.	关闭窗口不会退出程序：它会继续在托盘中运行。要退出，请使用托盘图标菜单 › 退出。
+Selecione uma tarefa na lista.	请在列表中选择一个任务。
+Tarefa criada: 	已创建任务：
+Tarefa excluída: 	已删除任务：
+Excluir a tarefa “	删除任务“
+”?\n\nOs backups já feitos na pasta de destino NÃO serão apagados.	”？\n\n目标文件夹中已有的备份不会被删除。
+Há um backup em andamento. Sair agora cancela e descarta a cópia parcial. Sair mesmo assim?	有备份正在进行。现在退出将取消并丢弃未完成的副本。仍要退出吗？
+Abrir WhiteHats Backup	打开 WhiteHats Backup
+Fazer todos os backups agora	立即执行所有备份
+Pausar agendamentos	暂停计划
+Sair	退出
+WhiteHats Backup iniciado.	WhiteHats Backup 已启动。
+Bem-vindo! Crie uma tarefa em “+ Nova tarefa”: escolha a origem, o destino e a frequência. O programa fica na bandeja do sistema e inicia com o Windows (dá para desligar em Configurações).	欢迎！请通过“+ 新建任务”创建任务：选择来源、目标和频率。程序会驻留在系统托盘并随 Windows 启动（可在设置中关闭）。
+SAÚDE E REPARO	存储健康与修复
+Saúde e diagnóstico	健康与诊断
+Resgate de disco	磁盘抢救
+Pendrives e cartões	U盘与存储卡
+Celulares e tablets	手机与平板
+SMART / saúde NVMe, teste de velocidade e varredura de superfície para achar setores ruins. Tudo só LÊ o disco — funciona em HD, SSD, M.2, pendrive e cartão.	SMART / NVMe 健康状态、速度测试和表面扫描以查找坏扇区。全程只读 — 适用于 HDD、SSD、M.2、U盘和存储卡。
+Ler saúde (SMART)	读取健康状态 (SMART)
+Teste de velocidade	速度测试
+Varredura de superfície	表面扫描
+Salvar relatório…	保存报告…
+Isolar setores ruins no sistema de arquivos (chkdsk /r)…	在文件系统中隔离坏扇区 (chkdsk /r)…
+=== Saúde — 	=== 健康状态 — 
+Veredito: 	结论: 
+BOM	良好
+ATENÇÃO	注意
+RUIM — faça backup agora	不良 — 请立即备份
+RUIM — o disco prevê falha	不良 — 磁盘预测将发生故障
+BOM (o disco não prevê falha)	良好 (磁盘未预测故障)
+=== Velocidade — 	=== 速度 — 
+Leitura sequencial (início): 	顺序读取 (开头): 
+\r\nLeitura sequencial (meio): 	\r\n顺序读取 (中间): 
+\r\nLeitura sequencial (fim): 	\r\n顺序读取 (末尾): 
+Leitura aleatória 4K:	随机读取 4K:
+IOPS · média	IOPS · 平均
+ms · pior	ms · 最差
+Dispositivo pequeno demais para o teste ou cancelado.	设备太小无法测试,或已取消。
+=== Varredura de superfície — 	=== 表面扫描 — 
+Nenhum setor ilegível encontrado.	未发现不可读扇区。
+ATENÇÃO: há setores ilegíveis. Faça backup/imagem agora (Resgate de disco) e depois use “Isolar setores ruins”.	注意: 存在不可读扇区。请立即备份/制作镜像 (磁盘抢救),然后使用“隔离坏扇区”。
+Selecione um volume (o disco precisa ter uma letra).	请选择卷 (磁盘需要有盘符)。
+Isolar setores ruins	隔离坏扇区
+O chkdsk vai varrer TODO o volume 	chkdsk 将扫描整个卷 
+: procurando setores defeituosos e marcá-los para o sistema de arquivos não usá-los mais (pode levar horas). Dados em setores ruins podem ser movidos/perdidos; antes disso faça uma imagem do disco (página Resgate).	: 查找有缺陷的扇区并标记,使文件系统不再使用它们 (可能需要数小时)。坏扇区中的数据可能被移动或丢失;请先制作磁盘镜像 (抢救页面)。
+\r\n=== chkdsk /r 	\r\n=== chkdsk /r 
+Resgate de disco com defeito	抢救故障磁盘
+Cópia em várias passadas para discos que estão falhando: pega primeiro o que lê fácil, depois volta nas áreas ruins. Dá para parar e continuar depois (arquivo de mapa).	针对故障磁盘的多遍复制:先读取容易读的部分,再回头处理坏区域。可以停止并稍后继续 (映射文件)。
+Novas tentativas por setor:	每扇区重试次数:
+O arquivo precisa ficar em OUTRO disco. Ao lado dele é criado “.map”: com ele você pode parar e continuar. Depois, abra a imagem em Recuperação de arquivos › Abrir imagem…	文件必须放在另一块磁盘上。旁边会创建“.map”文件,可用于停止和继续。之后在 文件恢复 › 打开镜像… 中打开镜像。
+Iniciar / continuar resgate	开始 / 继续抢救
+Destino e execução	目标与执行
+Parado (dá para continuar depois)	已停止 (可稍后继续)
+ recuperados · 	 已恢复 · 
+ ilegíveis (	 不可读 (
+ faixas)	 段)
+\n\nImagem: 	\n\n镜像: 
+\nMapa: 	\n映射: 
+\n\nAgora abra a imagem em Recuperação de arquivos › Abrir imagem…	\n\n现在在 文件恢复 › 打开镜像… 中打开镜像。
+Este é o disco do Windows: as alterações estão bloqueadas aqui.	这是 Windows 所在磁盘:此处已禁止修改。
+Reparo de pendrive, cartão SD e discos externos: arquivos escondidos por vírus de atalho, capacidade falsa, erros do sistema de arquivos e proteção contra gravação.	U盘、SD卡和外置磁盘修复:快捷方式病毒隐藏的文件、虚假容量、文件系统错误和写保护。
+Recuperar arquivos apagados…	恢复已删除文件…
+Formatar / particionar…	格式化 / 分区…
+Os arquivos sumiram e só aparecem atalhos? É o vírus de atalho: os dados costumam estar escondidos.	文件不见了只剩快捷方式?这是快捷方式病毒:数据通常只是被隐藏了。
+Mostrar arquivos escondidos	显示隐藏文件
+Detecta pendrive/cartão com capacidade falsa: grava dados no espaço livre, lê de volta e confere. Seus arquivos não são tocados.	检测虚假容量的U盘/存储卡:向可用空间写入数据,读回并校验。不会触碰您的文件。
+Limite (MB, 0 = todo o espaço livre):	上限 (MB,0 = 全部可用空间):
+Testar capacidade	测试容量
+Sistema de arquivos (chkdsk): verifique, corrija erros ou isole setores defeituosos.	文件系统 (chkdsk):检查、修复错误或隔离有缺陷的扇区。
+Somente verificar	仅检查
+Corrigir erros	修复错误
+Localizar e isolar setores ruins	查找并隔离坏扇区
+Proteção contra gravação: se o disco aparece como somente leitura no Windows, dá para remover aqui (chave física do pendrive/cartão não).	写保护:如果磁盘在 Windows 中显示为只读,可在此解除 (U盘/存储卡的物理开关除外)。
+Verificar	检查
+Remover somente leitura	解除只读
+Arquivos escondidos / vírus de atalho	隐藏文件 / 快捷方式病毒
+Teste de capacidade (capacidade falsa)	容量测试 (虚假容量)
+Reparar sistema de arquivos	修复文件系统
+Proteção contra gravação	写保护
+Vai remover os atributos Oculto e Sistema de todos os arquivos e pastas de 	将移除以下驱动器上所有文件和文件夹的“隐藏”和“系统”属性: 
+:. Nenhum arquivo é apagado ou movido.	:。不会删除或移动任何文件。
+Corrigido em 	已修复: 
+Analisado em 	已分析: 
+ arquivos, 	 个文件,
+ pastas; escondidos: 	 个文件夹;隐藏: 
+ (agora visíveis)	 (现已可见)
+  Atalho suspeito (chama cmd/script): 	  可疑快捷方式 (调用 cmd/脚本): 
+  Dica: apague esses atalhos .lnk do pendrive; eles são o vírus. Os seus arquivos reais são as pastas escondidas.	  提示:请删除U盘上的这些 .lnk 快捷方式,它们就是病毒。您真正的文件在隐藏的文件夹中。
+Teste de capacidade	容量测试
+Vai gravar arquivos de teste no espaço livre de 	将在以下驱动器的可用空间写入测试文件: 
+: e depois apagá-los. Em pendrives lentos pode levar bastante tempo. Seus arquivos não são alterados.	:,然后删除。慢速U盘可能耗时较长。您的文件不会被更改。
+Testando 	正在测试 
+ — gravados 	 — 已写入 
+ · conferidos 	 · 已校验 
+RESULTADO: CAPACIDADE FALSA OU MÍDIA DEFEITUOSA — dados voltaram diferentes a partir de 	结果:虚假容量或介质损坏 — 从以下位置起数据读回不一致: 
+RESULTADO: OK — toda a área testada guardou e devolveu os dados corretamente	结果:正常 — 整个测试区域都正确保存并读回了数据
+O chkdsk vai 	chkdsk 将会
+corrigir erros do sistema de arquivos	修复文件系统错误
+varrer todo o volume atrás de setores ruins e isolá-los (pode levar horas)	扫描整个卷查找坏扇区并将其隔离 (可能需要数小时)
+:. Se houver arquivos importantes, faça backup/imagem antes.	:。如有重要文件,请先备份/制作镜像。
+Não foi possível ler os atributos do disco (execute como administrador).	无法读取磁盘属性 (请以管理员身份运行)。
+: SOMENTE LEITURA (atributo do Windows).	:只读 (Windows 属性)。
+: gravável (atributo do Windows). Se ainda não grava, a chave física/o cartão pode estar travado ou a mídia falhou.	:可写 (Windows 属性)。如果仍无法写入,可能是物理开关/存储卡被锁定或介质已损坏。
+O atributo somente leitura já está desligado.	只读属性已关闭。
+Somente leitura removido.	已解除只读。
+Nenhum celular/dispositivo encontrado.\r\n\r\nNo Android: conecte o cabo, desbloqueie a tela e escolha “Transferência de arquivos” (MTP) na notificação USB. No iPhone: toque em “Confiar”.	未找到手机/设备。\r\n\r\nAndroid:连接数据线,解锁屏幕,在USB通知中选择“文件传输”(MTP)。iPhone:点击“信任”。
+Modelo: 	型号: 
+  ·  Fabricante: 	  ·  制造商: 
+Versão: 	版本: 
+Série: 	序列号: 
+Bateria: 	电量: 
+Armazenamento “	存储“
+ no total · 	 总计 · 
+ livres\r\n	 可用\r\n
+Conecte o aparelho por USB (modo “Transferência de arquivos”). Veja armazenamento e bateria, navegue pelas pastas e faça backup de fotos, vídeos e arquivos.	通过 USB 连接设备 (“文件传输”模式)。可查看存储与电量、浏览文件夹并备份照片、视频和文件。
+↻ Procurar	↻ 搜索
+↑ Subir	↑ 上一级
+Copiar selecionados para o PC…	将所选项复制到电脑…
+Backup completo do aparelho…	设备完整备份…
+Arquivos apagados do aparelho não podem ser lidos por USB. Se estavam no cartão SD, tire o cartão e use Recuperação de arquivos. Backups repetidos só copiam o que falta.	设备上已删除的文件无法通过 USB 读取。如果在SD卡上,请取出存储卡并使用文件恢复。重复备份只会复制缺少的内容。
+Arquivos do aparelho	设备中的文件
+Conecte e abra um dispositivo primeiro.	请先连接并打开设备。
+Pasta de destino no computador	电脑上的目标文件夹
+Copiando: 	正在复制: 
+ arquivos copiados (	 个文件已复制 (
+ já existiam · 	 已存在 · 
+ falhas	 失败
+\n\nDestino: 	\n\n目标: 
+Dispositivo	设备
+Dispositivo:	设备:
+Volume:	卷:
+Armazenamento	存储
+Copiando…	复制中…
+Parado	已停止
+Concluído: 	已完成: 
+Lido: 	已读取: 
+ de 	 / 
+Velocidade média: 	平均速度: 
+ (mín 	 (最小 
+ · máx 	 · 最大 
+Blocos ok: 	正常块: 
+ · lentos: 	 · 缓慢: 
+ · com erro: 	 · 出错: 
+ · maior latência: 	 · 最大延迟: 
+Setores ilegíveis: 	不可读扇区: 
+ faixa(s)	 段
+Nenhum indicador de problema nos atributos SMART lidos.	所读取的 SMART 属性中没有问题迹象。
+Nenhum indicador de problema no log de saúde NVMe.	NVMe 健康日志中没有问题迹象。
+Setores realocados: 	已重映射扇区: 
+ (setores instáveis — faça backup agora)	 (不稳定扇区 — 请立即备份)
+Erros CRC de interface: 	接口 CRC 错误: 
+ (troque o cabo/porta)	 (请更换数据线/端口)
+Temperatura alta: 	温度过高: 
+Temperatura elevada: 	温度偏高: 
+Vida restante do SSD: 	SSD 剩余寿命: 
+Desgaste usado: 	已用磨损: 
+Reserva disponível baixa: 	可用备用空间不足: 
+Erros de integridade de mídia: 	介质完整性错误: 
+Aviso crítico: capacidade reserva abaixo do limite	严重警告:备用容量低于阈值
+Aviso crítico: temperatura fora do limite	严重警告:温度超出范围
+Aviso crítico: confiabilidade degradada	严重警告:可靠性下降
+Aviso crítico: mídia em somente leitura	严重警告:介质已变为只读
+O próprio disco sinalizou falha iminente (SMART).	磁盘自身报告即将发生故障 (SMART)。
+Este dispositivo não expõe SMART/saúde ao Windows (comum em pendrives, cartões SD e muitos adaptadores USB). Use a varredura de superfície e o teste de velocidade para avaliar.	此设备不向 Windows 提供 SMART/健康信息 (U盘、SD卡和许多USB转接器常见)。请使用表面扫描和速度测试进行评估。
+Não foi possível abrir o disco (execute como Administrador).	无法打开磁盘 (请以管理员身份运行)。
+Temperatura: 	温度: 
+Horas ligado: 	通电时间: 
+Setores pendentes (instáveis)	待处理 (不稳定) 扇区
+Setores realocados	已重映射扇区
+Temperatura	温度
+Horas ligado	通电时间
+Ciclos de energia	通电次数
+Erros incorrigíveis	不可纠正错误
+Vida restante do SSD	SSD 剩余寿命
+Total gravado (LBAs)	总写入量 (LBA)
+Total lido (LBAs)	总读取量 (LBA)
+Desligamentos inesperados	意外断电
+Erros CRC de cabo/interface	线缆/接口 CRC 错误
+Taxa de erros de leitura	读取错误率
+a da pasta indicada (apaga as de fora dela)	指定文件夹中的 (删除其外的)
+a de fora da pasta indicada (apaga as de dentro dela)	指定文件夹之外的 (删除其内的)
+Pasta indicada:	指定文件夹:
+pasta ou trecho do caminho; vários separados por ; (ex.: D:\\Backup)	文件夹或路径片段;多个用 ; 分隔 (例如 D:\\Backup)
+Informe a pasta no campo “Pasta indicada”.	请在“指定文件夹”栏中填写文件夹。
+Link simbólico	符号链接
+Sistema de arquivos: 	文件系统:
+Rótulo: 	卷标:
+Identificador (UUID/serial): 	标识符 (UUID/序列号):
+Partição: início no setor 	分区:起始扇区
+ · tamanho 	 · 大小
+O sistema de arquivos ocupa 	文件系统占用
+, menos que a partição (	,小于分区 (
+ sobram — não estendido).\r\n	 剩余 — 未扩展)。\r\n
+⚠ O sistema de arquivos declara 	⚠ 文件系统声明为
+, MAIOR que a partição: tabela ou cópia incorreta.\r\n	,大于分区:分区表或复制有误。\r\n
+Usado: 	已用:
+Entropia do conteúdo: 	内容熵:
+\r\nSomente leitura: navegue pelas pastas abaixo (duplo clique) e extraia para o Windows.\r\n	\r\n只读:可在下方浏览文件夹 (双击) 并提取到 Windows。\r\n
+\r\nNão foi possível abrir como ext: 	\r\n无法按 ext 打开:
+\r\nUse a página “Recuperação de arquivos” para ler/recuperar (NTFS, FAT e exFAT têm leitor completo, inclusive arquivos apagados).\r\n	\r\n请使用“文件恢复”页面读取/恢复 (NTFS、FAT、exFAT 有完整读取器,包括已删除文件)。\r\n
+\r\nPara tentar resgatar arquivos mesmo sem leitor do sistema de arquivos, use a “Recuperação de arquivos” (varredura profunda por assinaturas).\r\n	\r\n即使没有文件系统读取器,也可使用“文件恢复”(按特征深度扫描) 尝试抢救文件。\r\n
+(sem tabela — imagem de uma única partição)	(无分区表 — 单个分区的镜像)
+sim (somente leitura)	可 (只读)
+ partição(ões)	 个分区
+Nenhuma partição encontrada. Tente “Partições perdidas”.	未找到分区。请尝试“丢失的分区”。
+Lendo partições…	正在读取分区…
+Explorar partições	浏览分区
+Lê o que dá de cada partição — Windows (NTFS, FAT, exFAT), Linux (ext2/3/4 com navegação e extração; Btrfs, XFS, F2FS, swap, LVM, RAID, LUKS reconhecidos) e RAW. Só lê.	尽可能读取每个分区的内容 — Windows (NTFS、FAT、exFAT)、Linux (ext2/3/4 可浏览和提取;可识别 Btrfs、XFS、F2FS、swap、LVM、RAID、LUKS) 及 RAW。只读。
+Ler disco	读取磁盘
+Abrir imagem (.img/.vhd/.iso)…	打开镜像 (.img/.vhd/.iso)…
+Tipo na tabela	表中类型
+Sistema de arquivos	文件系统
+Usado / total	已用 / 总计
+Navegável	可浏览
+Extrair selecionados…	提取所选项…
+Extrair a partição toda…	提取整个分区…
+Recuperação de arquivos…	文件恢复…
+Primeiro setor (hex)	第一个扇区 (十六进制)
+Partições	分区
+Conteúdo da partição selecionada	所选分区的内容
+Lendo imagem…	正在读取镜像…
+Selecione uma partição ext2/3/4 para extrair arquivos.	请选择 ext2/3/4 分区以提取文件。
+Pasta de destino no Windows	Windows 中的目标文件夹
+ pastas	 个文件夹
+Extração concluída	提取完成
+Cria um arquivo de imagem (backup) de UMA partição. A origem só é lida.	为一个分区创建镜像文件 (备份)。源只读。
+Cria um arquivo de imagem (backup) do disco INTEIRO, com tabela e todas as partições. A origem só é lida.	为整个磁盘 (含分区表和所有分区) 创建镜像文件 (备份)。源只读。
+Grava uma imagem por cima de uma partição (restaurar). O conteúdo atual do destino é APAGADO.	将镜像写入分区 (还原)。目标当前内容将被清除。
+Grava uma imagem no disco inteiro (restaurar). Tudo que está no destino é APAGADO.	将镜像写入整个磁盘 (还原)。目标上的一切都将被清除。
+Copia uma partição direto para outra (espelho) sem arquivo intermediário. O destino é APAGADO e precisa ser do mesmo tamanho ou maior.	将一个分区直接复制到另一个分区 (镜像),无需中间文件。目标将被清除,且必须大小相同或更大。
+Espelha o disco INTEIRO em outro disco (clone). O disco de destino é APAGADO e precisa ser do mesmo tamanho ou maior.	将整个磁盘镜像到另一磁盘 (克隆)。目标磁盘将被清除,且必须大小相同或更大。
+o destino (	目标 (
+Cancelado (arquivo parcial removido).	已取消 (已删除不完整文件)。
+Imagem criada: 	镜像已创建:
+\nTamanho: 	\n大小:
+\n⚠ Blocos com setores ilegíveis (gravados como zero): 	\n⚠ 含不可读扇区的块 (以零写入):
+\nArquivo .vhd fixo: monte em Gerenciamento de Disco › Ação › Anexar VHD.	\n固定 .vhd 文件:可在 磁盘管理 › 操作 › 附加 VHD 中挂载。
+Cancelado — o destino ficou incompleto/inconsistente. Refaça a cópia antes de usá-lo.	已取消 — 目标不完整/不一致。使用前请重新复制。
+Cópia concluída: 	复制完成:
+\n⚠ Blocos de origem ilegíveis (zerados): 	\n⚠ 源中不可读的块 (已置零):
+\n✔ Conferência: o destino é idêntico ao que foi lido.	\n✔ 校验:目标与读取内容完全一致。
+\n✖ A conferência FALHOU: o destino difere da origem.	\n✖ 校验失败:目标与源不一致。
+Backup e espelho de partições/discos	分区/磁盘备份与镜像
+Salva uma partição ou disco em arquivo de imagem (.img / .vhd), restaura, ou espelha direto de uma partição/disco para outro. Origem só é lida; o destino é conferido por SHA-256.	将分区或磁盘保存为镜像文件 (.img / .vhd)、还原,或直接镜像到另一分区/磁盘。源只读;目标用 SHA-256 校验。
+Operação:	操作:
+Partição → arquivo de imagem (backup)	分区 → 镜像文件 (备份)
+Disco inteiro → arquivo de imagem (backup)	整个磁盘 → 镜像文件 (备份)
+Arquivo de imagem → partição (restaurar)	镜像文件 → 分区 (还原)
+Arquivo de imagem → disco inteiro (restaurar)	镜像文件 → 整个磁盘 (还原)
+Partição → outra partição (espelho direto)	分区 → 另一分区 (直接镜像)
+Disco → outro disco (espelho/clone direto)	磁盘 → 另一磁盘 (直接镜像/克隆)
+↻ Atualizar discos	↻ 刷新磁盘
+Partição:	分区:
+Imagem crua (.img) — qualquer ferramenta lê	原始镜像 (.img) — 任何工具均可读取
+VHD fixo (.vhd) — o Windows monta direto	固定 VHD (.vhd) — Windows 可直接挂载
+Conferir o destino depois de copiar (recomendado; dobra o tempo)	复制后校验目标 (推荐;耗时加倍)
+Gerar novos identificadores do disco (evita conflito de “disco duplicado” no Windows)	生成新的磁盘标识符 (避免 Windows 的“重复磁盘”冲突)
+Operação	操作
+Execução	执行
+Selecione o disco de origem.	请选择源磁盘。
+Selecione a partição de origem (aguarde a lista carregar).	请选择源分区 (等待列表加载)。
+Escolha o arquivo de imagem de origem.	请选择源镜像文件。
+Selecione o disco de destino.	请选择目标磁盘。
+Selecione a partição de destino (aguarde a lista carregar).	请选择目标分区 (等待列表加载)。
+Escolha onde salvar o arquivo de imagem.	请选择镜像文件的保存位置。
+A origem está vazia ou ilegível.	源为空或不可读。
+Origem e destino são o mesmo disco.	源和目标是同一磁盘。
+Origem e destino são a mesma partição (ou se sobrepõem).	源和目标是同一分区 (或重叠)。
+O arquivo já existe e será substituído:\n	文件已存在,将被替换:\n
+a partição 	分区
+ do disco 	 所在磁盘
+TODO o disco 	整个磁盘
+Vai gravar 	将写入
+ e APAGAR o conteúdo atual de 	 并清除以下内容的当前数据:
+.\n\nOrigem: 	。\n\n源:
+Letras do destino (serão desmontadas): 	目标盘符 (将被卸载):
+Isto NÃO pode ser desfeito. Confira bem o destino.	此操作无法撤销。请仔细核对目标。
+Backup e espelho	备份与镜像
+Estilo atual: 	当前样式:
+  ·  disco do Windows: não pode ser convertido aqui	  ·  Windows 所在磁盘:无法在此转换
+Conversor de partições	分区转换器
+Converte o tipo de tabela (MBR ⇄ GPT), FAT/FAT32 → NTFS e arquivos de imagem (.img ⇄ .vhd), sempre preservando os dados.	转换分区表类型 (MBR ⇄ GPT)、FAT/FAT32 → NTFS 以及镜像文件 (.img ⇄ .vhd),始终保留数据。
+Converter para GPT…	转换为 GPT…
+Converter para MBR…	转换为 MBR…
+Só a tabela é regravada — os dados das partições não mudam. Um backup do início/fim do disco é salvo antes (dá para desfazer em Setor zero › Restaurar). Não altera o disco do Windows.	仅重写分区表 — 分区数据不变。事先会备份磁盘开头/结尾 (可在 扇区零 › 还原 中撤销)。不会修改 Windows 所在磁盘。
+Converter FAT/FAT32 → NTFS…	转换 FAT/FAT32 → NTFS…
+Usa o conversor do próprio Windows (convert.exe), sem perder arquivos. NTFS → FAT32/exFAT e outros formatos não têm conversão segura: faça Backup, formate no Particionador e copie de volta.	使用 Windows 自带转换器 (convert.exe),不丢失文件。NTFS → FAT32/exFAT 及其他格式没有安全的转换方式:请先备份,在分区工具中格式化后再复制回来。
+Converter .img → .vhd	转换 .img → .vhd
+Converter .vhd → .img	转换 .vhd → .img
+VHD fixo é a imagem crua com um rodapé de 512 bytes; o Windows monta em Gerenciamento de Disco › Anexar VHD. A conversão cria um arquivo novo ao lado do original.	固定 VHD 是原始镜像加 512 字节页脚;Windows 可在 磁盘管理 › 附加 VHD 中挂载。转换会在原文件旁创建新文件。
+Tabela de partições: MBR ⇄ GPT	分区表:MBR ⇄ GPT
+Sistema de arquivos: FAT/FAT32 → NTFS	文件系统:FAT/FAT32 → NTFS
+Arquivos de imagem: .img ⇄ .vhd	镜像文件:.img ⇄ .vhd
+Selecione um volume.	请选择卷。
+O volume 	卷
+: é 	: 是
+. Só FAT/FAT32 se converte para NTFS (exFAT não é suportado pelo Windows).	。只有 FAT/FAT32 可转换为 NTFS (Windows 不支持 exFAT)。
+Não convertemos o volume do Windows por aqui.	不在此处转换 Windows 所在卷。
+Converter para NTFS	转换为 NTFS
+: será convertido de 	: 将从以下格式转换:
+ para NTFS sem apagar arquivos. A conversão NÃO é reversível (NTFS não volta para FAT sem formatar). Faça backup do que for importante antes. Dispositivos antigos (câmeras, TVs, consoles, aparelhos de som) podem não ler NTFS.	 到 NTFS,不会删除文件。此转换不可逆 (不格式化无法回到 FAT)。请先备份重要数据。旧设备 (相机、电视、游戏机、音响) 可能无法读取 NTFS。
+Terminou, mas o volume ainda é 	已结束,但该卷仍是
+Esse arquivo já é um VHD fixo.	该文件已经是固定 VHD。
+Esse arquivo não é um VHD fixo.	该文件不是固定 VHD。
+Já existe:\n	已存在:\n
+Convertendo 	正在转换
+Criado: 	已创建:
+Arquivo criado:\n	文件已创建:\n
+\n\nO original foi mantido.	\n\n已保留原文件。
+(nome ilegível)	(名称不可读)
+Início da partição todo zerado: sem sistema de arquivos (ou apagada/TRIM).	分区开头全为零:没有文件系统 (或已擦除/TRIM)。
+Cluster de 	簇大小
+Volume criptografado pelo BitLocker: é preciso a senha/chave de recuperação (use o Windows para desbloquear).	BitLocker 加密卷:需要密码/恢复密钥 (请在 Windows 中解锁)。
+Pode ser a partição do sistema EFI (boot) ou um pendrive/cartão.	可能是 EFI 系统 (引导) 分区,或 U盘/存储卡。
+Bloco de 	块大小
+Sistema de arquivos com subvolumes/snapshots	带子卷/快照的文件系统
+; faz parte de um conjunto de 	;属于由以下数量磁盘组成的集合:
+ discos.	 个磁盘。
+ Listagem de arquivos ainda não suportada: use a Recuperação de arquivos (varredura profunda) ou monte no Linux.	 尚不支持文件列表:请使用文件恢复 (深度扫描) 或在 Linux 中挂载。
+Listagem de arquivos ainda não suportada: use a Recuperação de arquivos (varredura profunda) ou monte no Linux.	尚不支持文件列表:请使用文件恢复 (深度扫描) 或在 Linux 中挂载。
+Usado em Android/celulares e alguns SSDs. Listagem não suportada.	用于 Android/手机和部分 SSD。不支持列表。
+Sistema de arquivos somente leitura (Android/imagens do sistema).	只读文件系统 (Android/系统镜像)。
+Imagem comprimida somente leitura (live CD, snap, firmware).	压缩的只读镜像 (Live CD、snap、固件)。
+Volume Linux criptografado (LUKS	已加密的 Linux 卷 (LUKS
+): é preciso a senha para ler o conteúdo (cryptsetup no Linux).	):读取内容需要密码 (Linux 的 cryptsetup)。
+Área de troca (memória virtual) do Linux, página de 	Linux 交换区 (虚拟内存),页大小
+. O conteúdo é só pedaços temporários da memória RAM; não tem arquivos.	。内容只是内存 (RAM) 的临时片段,没有文件。
+LVM2 (volume físico)	LVM2 (物理卷)
+Volume físico do LVM: contém volumes lógicos (ext4/btrfs/swap…). Para ler, monte o grupo de volumes no Linux.	LVM 物理卷:包含逻辑卷 (ext4/btrfs/swap…)。要读取请在 Linux 中激活卷组。
+Linux RAID (mdadm)	Linux RAID (mdadm)
+Membro de um RAID por software do Linux (md). Precisa dos outros discos para montar.	Linux 软件 RAID (md) 成员。需要其他磁盘才能组装。
+Sistema de arquivos do macOS (antigo).	macOS 文件系统 (旧版)。
+Contêiner APFS do macOS/iOS.	macOS/iOS 的 APFS 容器。
+Imagem de disco óptico/instalador.	光盘/安装程序镜像。
+Membro de um pool ZFS; importe o pool no Linux/FreeBSD (zpool import).	ZFS 池成员;请在 Linux/FreeBSD 中导入池 (zpool import)。
+tabela de partição aninhada?	嵌套的分区表?
+Setor com assinatura 55AA e sem sistema de arquivos conhecido: pode ser um disco inteiro dentro da partição (imagem de VM, por exemplo).	扇区带有 55AA 签名但无已知文件系统:可能是分区内的整个磁盘 (例如虚拟机镜像)。
+RAW (desconhecido)	RAW (未知)
+Conteúdo com aparência totalmente aleatória (entropia 	看起来完全随机的内容 (熵
+/8): provavelmente criptografado (VeraCrypt/dm-crypt sem cabeçalho) ou comprimido. Sem a senha não dá para ler.	/8):很可能已加密 (无头的 VeraCrypt/dm-crypt) 或已压缩。没有密码无法读取。
+Nenhum sistema de arquivos conhecido (entropia 	无已知文件系统 (熵
+/8). Pode estar danificada ou ser de um formato não suportado — use a Recuperação de arquivos (varredura profunda por assinaturas) para tentar resgatar arquivos.	/8)。可能已损坏或为不支持的格式 — 请使用文件恢复 (按特征深度扫描) 尝试抢救文件。
+Extraindo… 	正在提取…
+Copiando 	正在复制
+Um volume do destino está em uso (feche programas/janelas que o usam, ou desconecte-o) e tente de novo.	目标卷正在使用 (请关闭使用它的程序/窗口,或断开连接) 后重试。
+origem e destino têm tamanhos de setor diferentes (512 x 4096): a cópia direta não é segura	源和目标扇区大小不同 (512 与 4096):直接复制不安全
+Conferindo 	正在校验
+GPT refeita no fim do disco	已在磁盘末尾重建 GPT
+Nova assinatura de disco MBR gravada.	已写入新的 MBR 磁盘签名。
+Converter MBR → GPT	转换 MBR → GPT
+Converter GPT → MBR	转换 GPT → MBR
+As partições e seus dados NÃO são alterados; só a tabela. 	分区及其数据不会改变;仅更改分区表。
+ partição(ões) serão listadas na GPT (as lógicas viram partições comuns). O MBR passa a ser o protetor.\r\nAtenção: sistemas que iniciam por BIOS/Legacy (Windows ou Linux antigos) deixam de dar boot em disco GPT.	 个分区将列入 GPT (逻辑分区变为普通分区)。MBR 变为保护 MBR。\r\n注意:通过 BIOS/Legacy 启动的系统 (旧版 Windows 或 Linux) 将无法从 GPT 磁盘启动。
+ passa do limite de 2 TiB do MBR.	 超出 MBR 的 2 TiB 上限。
+o MBR só comporta 4 partições primárias; o disco tem 	MBR 仅支持 4 个主分区;该磁盘有
+. Apague/una partições antes.	。请先删除/合并分区。
+\r\nOs cabeçalhos GPT (início e fim do disco) serão zerados para o disco não ser confundido com GPT.	\r\nGPT 头 (磁盘开头和结尾) 将被清零,以免磁盘被误认为 GPT。
+\r\nPartição(ões) descartada(s) por não terem uso no MBR: 	\r\n因在 MBR 中无用而被丢弃的分区:
+O que significam estes termos?	这些术语是什么意思?
+O que são as encontradas?	“找到的”是什么?
+No Windows	在 Windows 中
+Ativa (inicializável)	活动 (可引导)
+Ativa (inicializável) · oculta	活动 (可引导) · 隐藏
+Normal	正常
+Reservada/oculta	保留/隐藏
+Sem letra	无盘符
+Não usada pelo Windows	Windows 未使用
+Em uso (	使用中 (
+conteúdo não reconhecido — pode estar danificada ou ser de outro sistema	内容无法识别 — 可能已损坏或来自其他系统
+área de troca do Linux (sem arquivos)	Linux 交换区 (无文件)
+já listada na tabela	已在表中列出
+AUSENTE da tabela	表中缺失
+Partições encontradas a mais	多找到的分区
+Partições: o que é cada coisa	分区:各项含义
+PARTIÇÃO ATIVA (inicializável)\nÉ só uma marca do MBR que diz à BIOS antiga “inicie o sistema por esta partição”. Não quer dizer “em uso” nem “a principal”. Discos GPT/UEFI não usam essa marca (usam a partição EFI).\n\nNO WINDOWS\n“Em uso (D:)” = tem letra e aparece no Explorador. “Sem letra” = existe, mas o Windows não a mostra. “Reservada/oculta” = EFI, recuperação ou reservada da Microsoft (não mexa). “Não usada pelo Windows” = partição Linux/swap: o Windows não lê, mas o programa lê ext2/3/4 em ‘Explorar partições’.\n\nOCULTA\nA partição não recebe letra automaticamente (EFI, recuperação, reservada).\n\nSISTEMA DE ARQUIVOS\nO formato interno: NTFS/exFAT/FAT32 (Windows), ext4/Btrfs/XFS (Linux), swap (memória virtual do Linux), RAW = nada reconhecido.\n\nPARTIÇÕES ENCONTRADAS A MAIS (página ‘Partições perdidas’)\nSão partições que o programa achou no disco lendo os setores, mesmo sem constarem na tabela. “ausente da tabela” = foi apagada ou a tabela está danificada (dá para recuperar os arquivos ou gravá-la de volta na tabela). “já listada” = já existe normalmente. Também podem ser restos de partições antigas — por isso há a coluna Confiança.	活动分区 (可引导)\n只是 MBR 中的一个标记,告诉旧版 BIOS“从此分区启动系统”。它不表示“正在使用”或“主分区”。GPT/UEFI 磁盘不使用此标记 (而是使用 EFI 分区)。\n\n在 WINDOWS 中\n“使用中 (D:)”= 有盘符并显示在资源管理器中。“无盘符”= 存在,但 Windows 不显示。“保留/隐藏”= EFI、恢复或 Microsoft 保留分区 (请勿改动)。“Windows 未使用”= Linux/交换分区:Windows 无法读取,但本程序可在“浏览分区”中读取 ext2/3/4。\n\n隐藏\n分区不会自动分配盘符 (EFI、恢复、保留)。\n\n文件系统\n内部格式:NTFS/exFAT/FAT32 (Windows)、ext4/Btrfs/XFS (Linux)、swap (Linux 虚拟内存)、RAW = 无法识别。\n\n多找到的分区 (“丢失的分区”页面)\n这些是程序通过读取扇区在磁盘上找到的分区,即使它们不在分区表中。“表中缺失”= 已被删除或分区表损坏 (可恢复其中文件或将其写回分区表)。“已在表中列出”= 正常存在。它们也可能是旧分区的残留,所以有“可信度”一列。
+ · tipo na tabela: 	 · 表中类型: 
+ · nome: 	 · 名称: 
+ · livre: 	 · 可用: 
+ arquivos (	 个文件 (
+ · ignorados (links/dispositivos/criptografados): 	 · 已跳过 (链接/设备/加密): 
+ · falhas: 	 · 失败: 
+) é menor que a origem (	)小于源 (
+ Precisa de recuperação do journal (desligamento sujo).	 需要恢复日志 (非正常关机)。
+ Tem criptografia de arquivos (nomes/conteúdo ilegíveis).	 有文件加密 (名称/内容不可读)。
+ · blocos com erro: 	 · 出错的块: 
+ com novo GUID de disco.	 并使用新的磁盘 GUID。
+Conversor	转换器
+Iniciar	开始
+Formato:	格式:
+Arquivo:	文件:
+Atualizar	刷新
+(vazia)	(空)
+Todas as pastas	所有文件夹
+outros	其他
+ arquivo(s) em pastas marcadas — use “Recuperar selecionados”.	 个文件位于已勾选的文件夹中 — 请使用“恢复所选”。
+Registros MFT antigos: 	旧 MFT 记录: 
+ arquivos com nome	 个有名称的文件
+registro MFT antigo (volume reformatado ou MFT movida)	旧 MFT 记录 (卷被重新格式化或 MFT 已移动)
+nome e pasta recuperados da MFT	名称和文件夹已从 MFT 恢复
+; arquivo fragmentado: montado saltando 	; 文件碎片化:已跳过 
+ trecho(s) em uso	 段正在使用的区域
+Reparar vídeos	修复视频
+Reparar vídeos (MP4/MOV)	修复视频 (MP4/MOV)
+Conserta vídeos que não abrem por falta do índice (moov) — comum em vídeos recuperados ou gravações interrompidas. Usa um vídeo bom da MESMA câmera/celular como modelo.	修复因缺少索引 (moov) 而无法打开的视频 — 常见于恢复的视频或中断的录制。使用同一相机/手机拍摄的正常视频作为模板。
+Vídeo danificado:	损坏的视频:
+Vídeo de referência (que abre normalmente):	参考视频 (可正常播放的):
+Salvar como:	另存为:
+Reparar	修复
+Reparar todos de uma pasta…	修复文件夹中的全部…
+A referência fornece codec, resolução e velocidade (fps); o programa procura os quadros dentro dos dados do arquivo e refaz o índice. Só vídeo H.264/H.265; o áudio não é recuperado. Vídeos com quadros B podem ficar com a reprodução irregular. O original nunca é alterado.	参考视频提供编码、分辨率和速度 (fps);程序在文件数据中查找帧并重建索引。仅支持 H.264/H.265 视频;不恢复音频。含 B 帧的视频播放可能不流畅。原文件不会被修改。
+Vídeos (*.mp4;*.mov;*.m4v;*.3gp)\0*.mp4;*.mov;*.m4v;*.3gp\0Todos\0*.*\0	视频 (*.mp4;*.mov;*.m4v;*.3gp)\0*.mp4;*.mov;*.m4v;*.3gp\0全部\0*.*\0
+Referência válida: 	参考视频有效:
+ · ignorado (áudio/outros): 	 · 已跳过 (音频/其他): 
+Escolha o vídeo de referência (um vídeo bom da mesma câmera/celular).	请选择参考视频 (同一相机/手机拍摄的正常视频)。
+Escolha o vídeo danificado.	请选择损坏的视频。
+O arquivo de saída não pode ser o próprio original.	输出文件不能是原文件本身。
+Vídeo reparado:\n	已修复的视频:\n
+Abra no seu player. Se a imagem ficar estranha ou travada, tente outra referência da mesma câmera.	请用播放器打开。如果画面异常或卡住,请换同一相机的另一个参考视频。
+Não foi possível reparar	无法修复
+Pasta com os vídeos danificados	损坏视频所在文件夹
+Procurando vídeos sem índice em: 	正在查找缺少索引的视频: 
+Os arquivos reparados ficam na subpasta “reparados” ao lado de cada original.	修复后的文件保存在每个原文件旁的“reparados”子文件夹中。
+Procurando quadros de vídeo: 	正在查找视频帧: 
+sem índice (moov) — use “Reparar vídeos” (precisa de um vídeo bom da mesma câmera)	无索引 (moov) — 请使用“修复视频”(需要同一相机的正常视频)
+a referência não tem moov (precisa ser um vídeo que abre normalmente)	参考视频没有 moov (必须是可正常播放的视频)
+codec não suportado (só H.264 e H.265)	不支持的编码 (仅 H.264 和 H.265)
+o arquivo já tem moov — não precisa deste reparo (tente outro player ou a referência trocada)	该文件已有 moov — 无需此修复 (请换一个播放器试试)
+não encontrei quadros de vídeo compatíveis com a referência (codec/formato diferente?)	未找到与参考视频兼容的视频帧 (编码/格式不同?)
+não achei a caixa mdat (dados de vídeo)	未找到 mdat 数据块 (视频数据)
+não achei ftyp/mdat: não parece MP4/MOV	未找到 ftyp/mdat:不像 MP4/MOV
+Buscar	搜索
+Chance mínima	最低成功率
+Limpar filtros	清除筛选
+Qualquer tamanho	任意大小
+maior que 100 KB	大于 100 KB
+maior que 1 MB	大于 1 MB
+maior que 10 MB	大于 10 MB
+maior que 100 MB	大于 100 MB
+maior que 1 GB	大于 1 GB
+Todas as origens	所有来源
+Sistema de arquivos (nome e pasta)	文件系统 (名称和文件夹)
+Assinatura (varredura profunda)	特征 (深度扫描)
+Recuperar também o áudio (a referência precisa ter áudio)	同时恢复音频 (参考视频必须有音频)
+A referência fornece codec, resolução, fps e o formato do áudio; o programa procura os quadros de vídeo e de áudio dentro dos dados do arquivo e refaz o índice. Vídeo H.264/H.265. O áudio é separado pelo padrão de início de quadro da referência (AAC é experimental: pode haver pequenos estalos); PCM e G.711 são exatos. Vídeos com quadros B podem ficar com a reprodução irregular. O original nunca é alterado.	参考视频提供编码、分辨率、fps 和音频格式;程序在文件数据中查找视频帧和音频帧并重建索引。支持 H.264/H.265 视频。音频按参考视频的帧起始特征分割 (AAC 为实验性,可能有轻微杂音;PCM 和 G.711 为精确)。含 B 帧的视频播放可能不流畅。原文件不会被修改。
+áudio: 	音频: 
+quadros	帧
+a referência não tem áudio: o vídeo ficou sem som	参考视频没有音频:视频没有声音
+não foi possível separar o áudio	无法分割音频
+áudio da referência sem tabelas legíveis	参考视频的音频表无法读取
+não consegui ler quadros de áudio da referência	无法读取参考视频的音频帧
+o áudio da referência não tem um padrão de início de quadro que permita separar os quadros	参考视频的音频没有可用于分割帧的起始特征
+não achei quadros de áudio compatíveis com o da referência	未找到与参考视频兼容的音频帧
+Tamanho mínimo	最小大小
+Tamanho máximo	最大大小
+Extensões	扩展名
+Nome contém	名称包含
+Data	日期
+Ignorar pastas	忽略文件夹
+Modo das extensões	扩展名模式
+Como comparar e o que manter	比较方式与保留规则
+depois de aplicar	应用后
+Disco protegido.	受保护的磁盘。
+Selecione um disco para ver o mapa das partições.	选择磁盘以查看分区图。
+Agora (como está no disco)	当前(磁盘上的状态)
+Depois de aplicar	应用后
+sem alterações	无更改
+Espaço livre	可用空间
+FAT / exFAT	FAT / exFAT
+Linux (ext, Btrfs…)	Linux (ext、Btrfs…)
+EFI / reservada / oculta	EFI / 保留 / 隐藏
+Desconhecida / RAW	未知 / RAW
+Nova	新建
+nova	新建
+Livre	空闲
+A faixa escura embaixo de cada partição é a parte usada; a clara é o espaço livre dentro dela. A linha vermelha pontilhada marca onde a borda estava.	每个分区下方的深色条为已用部分,浅色为其内部可用空间。红色虚线标出原来的边界位置。
+(nenhuma alteração — monte o que quiser no mapa acima; nada é gravado até clicar em Aplicar)	(无更改 — 请在上方分区图中编辑;点击“应用”前不会写入任何内容)
+Partição nova (ainda não existe no disco)	新分区(磁盘上尚不存在)
+sem formatar	未格式化
+será formatada	将被格式化
+pode ir de	可调整范围:
+até	至
+NTFS é ajustado junto	NTFS 会同时调整
+só a tabela é alterada	仅修改分区表
+início em	起始于
+Inicialize o disco (GPT ou MBR) para poder criar partições.	请先初始化磁盘(GPT 或 MBR)才能创建分区。
+Escolha o tamanho, o sistema de arquivos e clique em Criar.	选择大小和文件系统,然后点击“创建”。
+Criar partição aqui	在此创建分区
+Criar partição	创建分区
+Clique numa partição ou num espaço livre do mapa. Arraste a borda direita da partição selecionada para redimensionar.	点击分区图中的分区或空闲区域。拖动所选分区的右边缘即可调整大小。
+mín.	最小
+máx.	最大
+⚠ Disco do Windows: edição bloqueada.	⚠ Windows 系统盘:已锁定编辑。
+⚠ Disco somente leitura.	⚠ 只读磁盘。
+Disco sem tabela de partições.	磁盘没有分区表。
+Sem admin: só aplica como administrador.	无管理员权限:仅管理员可应用。
+nº de série	序列号
+tabela	分区表
+setor	扇区
+Lendo a tabela de partições…	正在读取分区表…
+Nenhuma alteração para aplicar.	没有可应用的更改。
+Serão feitas, nesta ordem:	将按以下顺序执行:
+Antes de gravar, um backup da tabela de partições é salvo; depois a gravação é conferida. Excluir e formatar APAGAM dados e não podem ser desfeitos. Feche os programas que usam as unidades afetadas.	写入前会备份分区表,写入后会校验。删除和格式化会清除数据且无法撤销。请关闭正在使用相关驱动器的程序。
+Aplicar alterações	应用更改
+Aplicar	应用
+Alterações aplicadas.	更改已应用。
+Alterações aplicadas e conferidas.	更改已应用并校验。
+Backup da tabela:	分区表备份:
+O disco pode ter sido alterado parcialmente: a lista foi relida para mostrar o estado real.	磁盘可能已被部分修改:已重新读取列表以显示实际状态。
+Monte as mudanças no mapa (criar, excluir, redimensionar arrastando ou digitando, formatar, mudar letra), veja o resultado e só então clique em Aplicar.	在分区图上规划更改(创建、删除、拖动或输入调整大小、格式化、更改盘符),确认结果后再点击“应用”。
+(não formatar)	(不格式化)
+(automática)	(自动)
+Excluir partição	删除分区
+Inicializar como GPT	初始化为 GPT
+Inicializar como MBR	初始化为 MBR
+(só para disco sem tabela — RAW)	(仅适用于无分区表的 RAW 磁盘)
+Desfazer última	撤销上一步
+Descartar tudo	全部放弃
+Mapa do disco — clique numa partição e arraste a borda direita para redimensionar	磁盘图 — 点击分区并拖动右边缘调整大小
+Item selecionado	所选项目
+Alterações pendentes — nada é gravado até clicar em Aplicar	待处理的更改 — 点击“应用”前不会写入
+Há alterações montadas e ainda não aplicadas. Descartá-las e reler o disco?	有尚未应用的已规划更改。是否放弃并重新读取磁盘?
+Há alterações montadas e ainda não aplicadas neste disco. Descartá-las e trocar de disco?	此磁盘上有尚未应用的已规划更改。是否放弃并切换磁盘?
+Escolha o sistema de arquivos (NTFS, exFAT ou FAT32) ao lado.	请在旁边选择文件系统(NTFS、exFAT 或 FAT32)。
+Escolha a letra no campo Letra.	请在“盘符”栏选择盘符。
+Redimensionar	调整大小
+Tamanho:	大小:
+Formatar	格式化
+na teoria	模拟
+Partições lógicas (estendida) não são redimensionadas aqui.	此处无法调整逻辑分区(扩展分区)的大小。
+Volume criptografado com BitLocker: o Windows não permite redimensionar por aqui. Descriptografe antes.	BitLocker 加密卷:无法在此调整大小,请先解密。
+O Windows não redimensiona FAT/exFAT sem apagar. Alternativa: crie outra partição, copie os arquivos (Backup e espelho › arquivos) e formate.	Windows 无法在不清除数据的情况下调整 FAT/exFAT 的大小。替代方法:新建分区,复制文件(备份与镜像 › 文件),再格式化。
+ReFS não pode ser encolhido; para crescer, use o Gerenciamento de Disco.	ReFS 无法缩小;如需扩大,请使用“磁盘管理”。
+Sistema de arquivos não reconhecido: por segurança não redimensiono para não perder dados.	无法识别文件系统:为避免丢失数据,不会调整大小。
+Inicializar como 	初始化为 
+O disco já tem tabela de partições.	该磁盘已有分区表。
+Disco com mais de 2 TiB: use GPT.	超过 2 TiB 的磁盘:请使用 GPT。
+Partição marcada para exclusão.	分区已标记为删除。
+Menor que o mínimo (	小于最小值(
+: dados já ocupados + folga	(已用数据 + 余量)
+Maior que o espaço livre depois da partição (máximo 	超出分区后面的可用空间(最大 
+Menor que o sistema de arquivos (	小于文件系统(
+Inicialize o disco (GPT ou MBR) primeiro.	请先初始化磁盘(GPT 或 MBR)。
+Espaço livre não encontrado.	未找到可用空间。
+O mínimo é 8 MB.	最小为 8 MB。
+O MBR comporta só 4 partições primárias (use GPT).	MBR 仅支持 4 个主分区(请使用 GPT)。
+O disco tem partições lógicas (estendida): não dá para criar aqui.	该磁盘有逻辑(扩展)分区:无法在此创建。
+Letra inválida (use D–Z).	盘符无效(请使用 D–Z)。
+A letra 	盘符 
+: já está em uso.	: 已被占用。
+Partições lógicas não são excluídas aqui.	此处无法删除逻辑分区。
+Escolha o sistema de arquivos.	请选择文件系统。
+Este é o disco do Windows. Por segurança o programa não altera as partições dele (use o Gerenciamento de Disco ou a mídia de instalação).	这是 Windows 系统盘。为安全起见,本程序不会修改其分区(请使用“磁盘管理”或安装介质)。
+Disco somente leitura.	只读磁盘。
+Disco sem tabela: inicialize-o primeiro.	磁盘没有分区表:请先初始化。
+Disco sem tabela: inicialize-o antes de criar partições.	磁盘没有分区表:创建分区前请先初始化。
+O disco tem partições lógicas (estendida): este programa não regrava esse tipo de MBR — use o Gerenciamento de Disco.	该磁盘有逻辑(扩展)分区:本程序不会重写此类 MBR — 请使用“磁盘管理”。
+O MBR comporta no máximo 4 partições primárias.	MBR 最多支持 4 个主分区。
+Inicializar o disco como	将磁盘初始化为
+Redimensionar partição	调整分区大小
+NTFS ajustado junto	同时调整 NTFS
+só a tabela	仅分区表
+Formatar partição	格式化分区
+como	为
+APAGA os dados	将清除数据
+Mudar letra de	更改盘符:
+para	为
+Não achei o volume NTFS da partição 	找不到分区的 NTFS 卷: 
+ para encolher (ele precisa estar montado).	 以便缩小(它必须已挂载)。
+Não foi possível abrir o volume para encolher o NTFS	无法打开卷以缩小 NTFS
+O Windows não conseguiu encolher o NTFS até 	Windows 无法将 NTFS 缩小到 
+ (arquivos imóveis, como pagefile ou MFT, impedem)	 (pagefile 或 MFT 等不可移动文件阻碍)
+. Escolha um tamanho maior. Nada foi alterado.	。请选择更大的大小。未做任何更改。
+Falha ao confirmar o encolhimento do NTFS	确认缩小 NTFS 失败
+O Windows não remontou o volume da partição 	Windows 未重新挂载分区的卷: 
+ depois de aumentá-la (atualize a lista e use ‘Estender’ no Gerenciamento de Disco).	 在扩大之后(请刷新列表,并在“磁盘管理”中使用“扩展”)。
+Não foi possível abrir o volume para estender o NTFS	无法打开卷以扩展 NTFS
+A partição foi aumentada, mas o NTFS não estendeu	分区已扩大,但 NTFS 未扩展
+. Use ‘Estender volume’ no Gerenciamento de Disco.	。请在“磁盘管理”中使用“扩展卷”。
+Nada a aplicar.	没有可应用的内容。
+O disco mudou desde que foi lido. Atualize a lista e refaça as alterações.	磁盘在读取后发生了变化。请刷新列表并重新进行更改。
+Cancelado antes de gravar — nada foi alterado.	写入前已取消 — 未做任何更改。
+Encolhendo o NTFS da partição 	正在缩小分区的 NTFS: 
+Gravando a tabela de partições (com backup)	正在写入分区表(含备份)
+Não foi possível abrir o disco para escrita: 	无法以写入方式打开磁盘: 
+Estendendo o NTFS da partição 	正在扩展分区的 NTFS: 
+: só a tabela foi alterada	: 仅修改了分区表
+ — estenda o sistema de arquivos no próprio sistema (ex.: resize2fs no Linux).	 — 请在其自身系统中扩展文件系统(例如 Linux 的 resize2fs)。
+Cancelado: as etapas restantes (formatar/letras) não foram feitas.	已取消:其余步骤(格式化/盘符)未执行。
+Mudando a letra 	正在更改盘符 
+O Windows não criou o volume da partição 	Windows 未创建分区的卷: 
+: formate/dê letra pela lista.	: 请在列表中格式化/分配盘符。
+Sem letras livres.	没有可用盘符。
+Atribuindo a letra 	正在分配盘符 
+Reparar arquivos	修复文件
+CD, DVD e Blu-ray	CD、DVD 和蓝光
+ZIP (e DOCX, XLSX, PPTX, APK, JAR, EPUB…)	ZIP(及 DOCX、XLSX、PPTX、APK、JAR、EPUB…)
+foto JPEG	JPEG 照片
+imagem PNG	PNG 图像
+imagem GIF	GIF 图像
+imagem BMP	BMP 图像
+imagem de disco (ISO, IMG, BIN, DD)	磁盘映像(ISO、IMG、BIN、DD)
+⚠ Tipo não reconhecido. Suportados: ZIP, RAR, JPEG, PNG, GIF, BMP, ISO/IMG/BIN.	⚠ 无法识别类型。支持:ZIP、RAR、JPEG、PNG、GIF、BMP、ISO/IMG/BIN。
+Tipo detectado: 	检测到的类型: 
+formato não identificado	无法识别格式
+setores brutos de 2352 bytes	2352 字节原始扇区
+Tipo de arquivo não reconhecido.	无法识别文件类型。
+íntegros	完好
+parciais	部分
+perdidos	丢失
+Conserta ZIP (e Office/APK), RAR, fotos JPEG/PNG/GIF/BMP e imagens de disco (.iso, .img, .bin). Sempre grava uma cópia — o original nunca é alterado.	修复 ZIP(及 Office/APK)、RAR、JPEG/PNG/GIF/BMP 照片和磁盘映像(.iso、.img、.bin)。始终写入副本,不会修改原文件。
+Arquivo danificado:	损坏的文件:
+Salvar a cópia reparada como:	将修复后的副本保存为:
+Foto de referência (só para JPEG sem cabeçalho — uma foto boa da MESMA câmera/celular):	参考照片(仅用于缺少头部的 JPEG — 同一相机/手机拍摄的完好照片):
+Só analisar (não salva)	仅分析(不保存)
+Extrair o conteúdo da imagem…	提取映像内容…
+Salvar miniatura da foto…	保存照片缩略图…
+ZIP: refaz o índice e salva o que dá de cada arquivo. RAR: refaz os cabeçalhos e descarta o trecho cortado (não refaz dados corrompidos). JPEG: remove lixo, fecha o arquivo cortado e reconstrói cabeçalho perdido com uma foto de referência. PNG: refaz os blocos e completa as linhas que faltam. ISO/IMG: completa o tamanho, converte CD bruto (2352) e extrai arquivos mesmo de imagem cortada (ISO 9660, Joliet, UDF).	ZIP:重建索引,尽可能保存每个文件的内容。RAR:重建头部并丢弃被截断的部分(不修复损坏的数据)。JPEG:清除垃圾数据,补全被截断的文件,并用参考照片重建丢失的头部。PNG:重建数据块并补全缺失的行。ISO/IMG:补全大小,转换原始 CD(2352),即使映像被截断也能提取文件(ISO 9660、Joliet、UDF)。
+Ações	操作
+Escolha o arquivo danificado.	请选择损坏的文件。
+Cópia reparada salva em:\n	修复后的副本已保存到:\n
+Análise: dá para reparar.\n\n	分析:可以修复。\n\n
+Análise	分析
+Reparado	已修复
+Escolha o arquivo de imagem (.iso, .img, .bin).	请选择映像文件(.iso、.img、.bin)。
+Esta função extrai arquivos de imagens de disco (.iso, .img, .bin). Para ZIP/RAR use Reparar.	此功能用于从磁盘映像(.iso、.img、.bin)提取文件。ZIP/RAR 请使用“修复”。
+Pasta onde extrair o conteúdo da imagem	提取映像内容的文件夹
+partes ilegíveis viraram zeros:	无法读取的部分已变为零:
+Extraído	已提取
+Não foi possível extrair	无法提取
+Escolha uma foto JPEG. A miniatura embutida (EXIF) é uma versão pequena que as câmeras guardam dentro da foto — serve quando a foto principal não tem salvação.	请选择 JPEG 照片。内嵌缩略图(EXIF)是相机存放在照片内的小图,主图无法挽救时可用。
+Miniatura salva em:\n	缩略图已保存到:\n
+Miniatura	缩略图
+Pasta com os arquivos danificados (ZIP, RAR, fotos)	包含损坏文件(ZIP、RAR、照片)的文件夹
+Procurando em: 	正在搜索: 
+reparados	已修复
+sem conserto	无法修复
+já estavam íntegros (ignorados)	本就完好(已跳过)
+As cópias reparadas ficam na subpasta “reparados” ao lado de cada original.	修复后的副本保存在每个原文件旁的“reparados”子文件夹中。
+Nenhuma unidade de CD/DVD/Blu-ray, disquete ou removível encontrada. Conecte o leitor e clique em Atualizar.	未找到 CD/DVD/蓝光、软盘或可移动驱动器。请连接读取设备并点击“刷新”。
+Disco de áudio: use o passo 3 para salvar as faixas em WAV.	音频光盘:请使用第 3 步将音轨保存为 WAV。
+Capacidade lida do disco: 	从光盘读取的容量: 
+ · setor de 	 · 扇区 
+Coloque um disco no leitor e clique em Atualizar.	请将光盘放入驱动器并点击“刷新”。
+Recupera dados de discos riscados ou com defeito: CD, DVD, Blu-ray, CD de áudio, disquete e outras mídias. Só lê; insiste nos setores ruins e guarda o progresso.	从划伤或有缺陷的光盘(CD、DVD、蓝光、音频 CD、软盘等介质)中恢复数据。仅读取;会重试坏扇区并保存进度。
+Salvar imagem em:	映像保存到:
+Tentativas por setor ruim:	每个坏扇区的重试次数:
+Ler primeiro o que está bom e deixar as áreas ruins para o fim (recomendado)	先读取完好部分,把坏区放到最后(推荐)
+Copiar disco para imagem	将光盘复制为映像
+Pasta de destino:	目标文件夹:
+Copiar os arquivos do disco	复制光盘中的文件
+Salvar faixas em WAV	将音轨保存为 WAV
+Reparar uma imagem (.iso/.bin/.img) que já tenho…	修复我已有的映像(.iso/.bin/.img)…
+Unidade e disco	驱动器与光盘
+Copiar o disco inteiro para uma imagem (resgate setor a setor)	将整张光盘复制为映像(逐扇区抢救)
+Copiar só os arquivos (leitura tolerante)	仅复制文件(容错读取)
+CD de áudio → arquivos WAV	音频 CD → WAV 文件
+Pasta de destino dos arquivos	文件目标文件夹
+Pasta de destino das faixas	音轨目标文件夹
+Selecione a unidade.	请选择驱动器。
+Não há disco no leitor (ou ele não foi reconhecido).	驱动器中没有光盘(或未被识别)。
+Este é um CD de áudio (ou o tamanho não pôde ser lido). Use o passo 3 para salvar as faixas em WAV.	这是音频 CD(或无法读取大小)。请使用第 3 步将音轨保存为 WAV。
+Continuando o resgate de 	继续抢救 
+Concluído. 	完成。
+Parado. 	已停止。
+Incompleto. 	未完成。
+Lido:	已读取:
+ilegível:	无法读取:
+falta ler:	尚未读取:
+Para continuar de onde parou, clique em Copiar disco para imagem de novo com o mesmo arquivo (o mapa .mapa guarda o progresso).	要从中断处继续,请用同一文件再次点击“将光盘复制为映像”(.mapa 映射文件保存了进度)。
+Áreas que não foram lidas (posição em bytes na imagem):	未能读取的区域(映像中的字节位置):
+Os arquivos que ficam nessas áreas estarão incompletos; os demais saem normalmente. Use ‘Reparar arquivos › Extrair o conteúdo da imagem’ para tirar o que der.	位于这些区域的文件将不完整,其他文件可正常取出。请使用“修复文件 › 提取映像内容”尽可能取出。
+Selecione uma unidade com um disco de dados.	请选择放有数据光盘的驱动器。
+Copiando arquivos de 	正在复制文件,来源 
+Copiados:	已复制:
+FALHAS:	失败:
+setores ilegíveis (zeros):	无法读取的扇区(零):
+Arquivos com trechos ilegíveis foram gravados com zeros nesses trechos. Se faltar coisa, use a cópia por imagem (passo 1), que tenta mais vezes.	含有无法读取部分的文件,这些部分已用零写入。如有缺失,请使用映像复制(第 1 步),它会重试更多次。
+Coloque um CD de áudio no leitor e selecione a unidade.	请将音频 CD 放入驱动器并选择该驱动器。
+Extraindo faixas de áudio de 	正在提取音轨,来源 
+faixa(s) salva(s) em	条音轨已保存到
+setores ilegíveis (silêncio no lugar):	无法读取的扇区(以静音代替):
+ · sem mídia	 · 无介质
+ · CD de áudio	 · 音频 CD
+Acesso negado — execute como administrador.	访问被拒绝 — 请以管理员身份运行。
+Não foi possível abrir o leitor.	无法打开驱动器。
+Não foi possível ler o índice (TOC) do disco: não há CD no leitor?	无法读取光盘目录(TOC):驱动器中有 CD 吗?
+Removível	可移动
+Disquete	软盘
+Tamanho da mídia desconhecido (há um disco no leitor?).	介质大小未知(驱动器中有光盘吗?)
+Não foi possível abrir 	无法打开 
+Não foi possível criar 	无法创建 
+ · lidos 	 · 已读 
+ · ilegíveis: 	 · 无法读取: 
+A mídia foi removida ou o leitor não está pronto. Reinsira o disco e continue (o progresso foi salvo).	介质已被取出或驱动器未就绪。请重新插入光盘后继续(进度已保存)。
+A mídia foi removida ou o leitor não está pronto. Reinsira o disco e continue.	介质已被取出或驱动器未就绪。请重新插入光盘后继续。
+Passada 1: lendo	第 1 遍:读取中
+Passada 2: áreas puladas	第 2 遍:跳过的区域
+Passada 3: setores problemáticos	第 3 遍:问题扇区
+Calculando SHA-256…	正在计算 SHA-256…
+O disco não tem faixas.	光盘没有音轨。
+ é de dados (use “Copiar do disco para imagem”).	 是数据轨(请使用“将光盘复制为映像”)。
+ setor(es) ilegível(is) (silêncio no lugar).	 个无法读取的扇区(以静音代替)。
+Nenhuma faixa de áudio encontrada.	未找到音轨。
+A origem não é uma pasta/unidade acessível: 	源不是可访问的文件夹/驱动器: 
+O destino está dentro da origem — isso copiaria a pasta para dentro dela mesma. Escolha outro destino.	目标位于源内部 — 这会把文件夹复制到它自己里面。请选择其他目标。
+A origem está dentro do destino. No modo espelho isso poderia mover a própria origem. Escolha outro destino.	源位于目标内部。在镜像模式下这可能移动源本身。请选择其他目标。
+Origem e destino são a mesma pasta.	源和目标是同一个文件夹。
+Não foi possível criar/usar o destino: 	无法创建/使用目标: 
+Lendo a lista de arquivos…	正在读取文件列表…
+ setor(es) ilegível(is) gravados como zeros	 个无法读取的扇区已写为零
+: falhou (erro 	: 失败(错误 
+: a conferência por SHA-256 falhou	: SHA-256 校验失败
+: não foi possível mover para _removidos	: 无法移动到 _removidos
+Pasta ou unidade → outra pasta ou unidade (espelho de arquivos)	文件夹或驱动器 → 另一个文件夹或驱动器(文件镜像)
+Copia uma pasta, ou uma partição inteira pela letra (ex.: D:\\), para outra pasta/unidade, só o que mudou. Nada é apagado: o que sobra no destino vai para _removidos_.	将文件夹或按盘符指定的整个分区(如 D:\\)复制到另一个文件夹/驱动器,只复制有变化的内容。不会删除任何内容:目标中多余的文件会移到 _removidos_。
+Pasta ou unidade:	文件夹或驱动器:
+Pasta…	文件夹…
+Escolher unidade…	选择驱动器…
+Espelhar: o que não existe mais na origem sai do destino (é movido para a pasta _removidos_, nunca apagado)	镜像:源中已不存在的内容会从目标移出(移到 _removidos_ 文件夹,绝不删除)
+Pular arquivos iguais (mesmo tamanho e data)	跳过相同文件(大小和日期相同)
+Continuar se houver setores ilegíveis (grava zeros)	遇到无法读取的扇区时继续(写入零)
+Escolha a pasta ou unidade de origem (ela precisa existir).	请选择源文件夹或驱动器(必须存在)。
+Escolha a pasta ou unidade de destino.	请选择目标文件夹或驱动器。
+Espelho de arquivos	文件镜像
+Pasta de origem	源文件夹
+Pasta de destino	目标文件夹
+Os arquivos do destino que não existem na origem serão MOVIDOS para a subpasta _removidos_ (nada é apagado).\n\n	目标中源里不存在的文件将被移动到 _removidos_ 子文件夹(不会删除任何内容)。\n\n
+Nada será removido do destino.\n\n	不会从目标中移除任何内容。\n\n
+A origem só é lida. Continuar?	源仅被读取。是否继续?
+Espelhar\n\n	镜像\n\n
+Cancelado. 	已取消。
+Copiados: 	已复制: 
+ · iguais (ignorados): 	 · 相同(已跳过): 
+ · removidos do destino: 	 · 从目标移出: 
+ · FALHAS: 	 · 失败: 
+ · setores ilegíveis zerados: 	 · 已清零的无法读取扇区: 
+O que não existe mais na origem foi MOVIDO (não apagado) para:\n	源中已不存在的内容已被移动(未删除)到:\n
+HD / SSD	HDD / SSD
+Formato	格式
+Usado / livre	已用 / 可用
+ livres	 可用
+  ·  removível	  ·  可移动
+  ·  rede	  ·  网络
+ — nº de série 	 — 序列号 
+ — tabela 	 — 分区表 
+Não foi possível abrir o arquivo.	无法打开文件。
+Não foi possível criar o arquivo de saída.	无法创建输出文件。
+Nenhum registro de arquivo ZIP (PK) foi encontrado: o conteúdo não parece um ZIP.	未找到 ZIP(PK)文件记录:内容看起来不是 ZIP。
+ de dados antes do primeiro arquivo (ignorados).	 第一个文件之前的数据(已忽略)。
+Procurando e conferindo arquivos dentro do ZIP… 	正在查找并校验 ZIP 内的文件… 
+: criptografado — copiado sem poder conferir	: 已加密 — 已复制但无法校验
+: criptografado e sem tamanho conhecido — descartado	: 已加密且大小未知 — 已丢弃
+: truncado (	: 被截断(
+) — salvo como .parcial	)— 已另存为 .parcial
+: o CRC não confere (dados alterados) — copiado assim mesmo	: CRC 不匹配(数据已改变)— 仍已复制
+: o CRC/tamanho do cabeçalho não confere — usei o do conteúdo descompactado	: 头部 CRC/大小不匹配 — 已使用解压内容的值
+: truncado	: 被截断
+: dados corrompidos	: 数据已损坏
+ — salvou 	 — 已保存 
+: não foi possível recuperar nada	: 无法恢复任何内容
+: método de compressão 	: 压缩方法 
+ não suportado para reparo — descartado	 不支持修复 — 已丢弃
+Não foi possível recuperar nenhum arquivo deste ZIP.	无法从此 ZIP 恢复任何文件。
+O resultado passa de 65 535 arquivos ou 4 GB (ZIP64 não suportado nesta versão).	结果超过 65,535 个文件或 4 GB(此版本不支持 ZIP64)。
+Falha ao gravar o arquivo de saída (disco cheio?).	写入输出文件失败(磁盘已满?)。
+ arquivo(s) íntegro(s)	 个完好文件
+ parcial(is)	 个部分
+ perdido(s)	 个丢失
+Assinatura do RAR (Rar!) não encontrada: o arquivo não parece um RAR.	未找到 RAR 签名(Rar!):文件看起来不是 RAR。
+ de dados antes do RAR (ignorados).	 RAR 之前的数据(已忽略)。
+Percorrendo os blocos do RAR… 	正在遍历 RAR 数据块… 
+ arquivo(s)	 个文件
+Trecho danificado de 	损坏的区段: 
+ no deslocamento 	 位于偏移 
+ — retomei no próximo bloco válido.	 — 已从下一个有效块继续。
+Os cabeçalhos deste RAR são criptografados: não é possível reparar sem a senha.	此 RAR 的头部已加密:没有密码无法修复。
+último arquivo	最后一个文件
+: os dados terminam antes do fim (truncado) — removido do resultado	: 数据提前结束(被截断)— 已从结果中移除
+Nenhum arquivo inteiro pôde ser recuperado deste RAR.	无法从此 RAR 恢复任何完整文件。
+: depende de blocos perdidos (arquivo sólido) — não recuperável	: 依赖已丢失的数据块(固实压缩)— 无法恢复
+Falha ao gravar o arquivo de saída.	写入输出文件失败。
+Nenhum arquivo ficou utilizável.	没有可用的文件。
+ arquivo(s) íntegro(s) reaproveitado(s)	 个完好文件已复用
+. Comentários e registro de recuperação foram descartados.	。注释和恢复记录已被丢弃。
+ de lixo antes do início da imagem.	 图像开头之前的垃圾数据。
+O cabeçalho da imagem está danificado. Informe uma foto boa da MESMA câmera (mesma resolução/configuração) como referência para refazer o cabeçalho.	图像头部已损坏。请提供同一相机(相同分辨率/设置)拍摄的完好照片作为参考,以重建头部。
+Não foi possível abrir a referência.	无法打开参考文件。
+A referência também não é um JPEG válido.	参考文件也不是有效的 JPEG。
+Não achei o começo dos dados da imagem (marcador SOS) no arquivo danificado.	在损坏的文件中找不到图像数据的起点(SOS 标记)。
+Cabeçalho refeito a partir da referência (	已根据参考文件重建头部(
+) — se as cores/tamanho saírem errados, a referência não é da mesma câmera.	)— 如果颜色/尺寸不对,说明参考文件并非同一相机拍摄。
+ byte(s) 0xFF soltos nos dados da imagem.	 图像数据中多余的 0xFF 字节。
+Faltava o marcador de fim (EOI) — arquivo truncado; acrescentei. A parte final da imagem pode aparecer cinza/repetida.	缺少结束标记(EOI)— 文件被截断;已补上。图像末尾部分可能显示为灰色/重复。
+ depois do fim da imagem.	 位于图像结尾之后。
+Falha ao gravar.	写入失败。
+ de dados de imagem	 的图像数据
+ (truncado)	(被截断)
+Este arquivo não tem EXIF.	此文件没有 EXIF。
+EXIF ilegível.	EXIF 无法读取。
+Não há miniatura embutida.	没有内嵌缩略图。
+Não há miniatura embutida utilizável.	没有可用的内嵌缩略图。
+Não foi possível criar a saída.	无法创建输出。
+Miniatura de 	缩略图: 
+ extraída (resolução baixa, mas é a foto).	 已提取(分辨率较低,但确是该照片)。
+Não é um PNG (assinatura e IHDR ausentes).	不是 PNG(缺少签名和 IHDR)。
+A assinatura do PNG estava danificada — restaurei.	PNG 签名已损坏 — 已恢复。
+Bloco ilegível em 	无法读取的数据块,位于 
+ — retomei em 	 — 已从此处继续 
+O cabeçalho (IHDR) do PNG está ausente ou ilegível; não dá para saber o tamanho da imagem.	PNG 头部(IHDR)缺失或无法读取;无法得知图像大小。
+Dimensões inválidas no IHDR.	IHDR 中的尺寸无效。
+ bloco(s) com CRC errado — CRCs refeitos.	 个数据块 CRC 错误 — 已重新计算 CRC。
+O arquivo termina no meio dos dados da imagem.	文件在图像数据中途结束。
+O PNG não tem dados de imagem (IDAT).	PNG 没有图像数据(IDAT)。
+PNG entrelaçado danificado: não dá para refazer os dados; só os blocos foram consertados.	隔行扫描 PNG 已损坏:无法重建数据,仅修复了数据块。
+ linhas (	 行(
+%); o resto ficou preto/transparente.	%);其余部分为黑色/透明。
+ · imagem completa	 · 完整图像
+ · imagem parcial	 · 部分图像
+Não é um GIF (cabeçalho GIF8 ausente).	不是 GIF(缺少 GIF8 头部)。
+Faltava o terminador (;) do GIF — acrescentei; os quadros finais podem estar incompletos.	缺少 GIF 结束符(;)— 已补上;最后几帧可能不完整。
+Não é um BMP (cabeçalho BM ausente).	不是 BMP(缺少 BM 头部)。
+Dimensões ou profundidade inválidas no cabeçalho.	头部中的尺寸或位深无效。
+O deslocamento dos pixels estava errado — recalculado.	像素偏移有误 — 已重新计算。
+Dados cortados: 	数据被截断: 
+ linhas existiam; o resto ficou preto.	 行存在;其余部分为黑色。
+UDF: ponteiro AVDP não encontrado.	UDF:未找到 AVDP 指针。
+UDF com mapa de partição virtual/esparsa (CD-RW por pacotes): não suportado.	带虚拟/稀疏分区映射的 UDF(包写入 CD-RW):不支持。
+UDF: descritores de volume incompletos.	UDF:卷描述符不完整。
+UDF: conjunto de arquivos (FSD) ilegível.	UDF:文件集(FSD)无法读取。
+ de dados antes do início da imagem.	 映像开头之前的数据。
+ISO 9660 + UDF (DVD/Blu-ray em modo ponte)	ISO 9660 + UDF(桥接模式的 DVD/蓝光)
+UDF (DVD / Blu-ray)	UDF(DVD / 蓝光)
+ISO 9660 + Joliet (CD/DVD)	ISO 9660 + Joliet(CD/DVD)
+ISO 9660 (CD/DVD)	ISO 9660(CD/DVD)
+É uma imagem BRUTA de CD (setores de 2352 bytes): converta para .iso (2048) para montar.	这是原始 CD 映像(2352 字节扇区):请转换为 .iso(2048)后再挂载。
+Imagem de volume NTFS	NTFS 卷映像
+Imagem FAT	FAT 映像
+ (disquete)	(软盘)
+Imagem de disco com GPT	带 GPT 的磁盘映像
+Imagem de disco com MBR	带 MBR 的磁盘映像
+Formato não reconhecido (pode estar sem a área inicial ou ser outro tipo de arquivo)	无法识别格式(可能缺少起始区域,或是其他类型的文件)
+A imagem está CORTADA: declara 	映像被截断:声明大小为 
+ mas tem 	 但实际只有 
+ (faltam 	 (缺少 
+Falta o descritor de término do volume.	缺少卷结束描述符。
+Não reconheço este arquivo como imagem de CD/DVD/disquete: 	无法将此文件识别为 CD/DVD/软盘映像: 
+Copiando setores… 	正在复制扇区… 
+Convertida de 2352 para 2048 bytes por setor (	已从每扇区 2352 字节转换为 2048 字节(
+ setores).	 个扇区)。
+ de lixo no início.	 开头的垃圾数据。
+Completei com zeros até o tamanho declarado (	已用零补足到声明的大小(
+): arquivos que estavam nessa parte vêm zerados, mas as pastas e o resto ficam acessíveis.	):位于该部分的文件将为全零,但文件夹及其余部分仍可访问。
+Falta o descritor de término do volume (não foi possível posicioná-lo com segurança).	缺少卷结束描述符(无法安全放置)。
+Completei com zeros até o tamanho declarado no volume (	已用零补足到卷中声明的大小(
+Falha ao gravar a saída (disco cheio?).	写入输出失败(磁盘已满?)。
+ · rótulo “	 · 卷标“
+A estrutura básica está íntegra: nada precisou ser consertado.	基本结构完好:无需修复。
+Não foi possível abrir a imagem.	无法打开映像。
+Não consegui criar 	无法创建 
+Não encontrei um sistema de arquivos ISO 9660 ou UDF legível nesta imagem.	在此映像中未找到可读的 ISO 9660 或 UDF 文件系统。
+A imagem não contém arquivos legíveis.	映像中没有可读文件。
+Partes ilegíveis ou ausentes: 	无法读取或缺失的部分: 
+ foram gravadas como zeros.	 已写为零。

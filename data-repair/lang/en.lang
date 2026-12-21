@@ -1,0 +1,1386 @@
+# WhiteHats Data Repair - en
+RECUPERAÇÃO	RECOVERY
+DISCOS E PARTIÇÕES	DISKS AND PARTITIONS
+GERENCIAR ARQUIVOS	FILE MANAGEMENT
+Recuperação de arquivos	File recovery
+Discos e partições	Disks and partitions
+Partições perdidas	Lost partitions
+Setor zero / tabelas	Sector zero / tables
+Imagem de disco	Disk image
+Particionador	Partitioner
+Limpeza de temporários	Temp file cleanup
+Arquivos duplicados	Duplicate files
+Duplicados e semelhantes	Duplicates and similar
+Ferramentas	Tools
+Idioma:	Language:
+Data Repair	Data Repair
+● Administrador	● Administrator
+● Sem privilégios de admin	● No admin privileges
+A leitura nunca grava na origem.	Reading never writes to the source.
+Escolha onde procurar e o que procurar. A varredura só lê o disco — nada é gravado na origem.	Choose where and what to search for. Scanning only reads the disk — nothing is written to the source.
+Onde procurar e filtros	Where to search and filters
+Onde procurar	Where to search
+O que procurar	What to search for
+Varrer	Scan
+Resultados	Results
+Unidade:	Drive:
+Abrir imagem…	Open image…
+Pasta:	Folder:
+Escolher…	Browse…
+subpastas	subfolders
+Tudo	All
+Outras:	Others:
+Varredura rápida	Quick scan
+Varredura profunda	Deep scan
+Parar	Stop
+profunda no volume inteiro	deep scan on the whole volume
+Rápida: lê os registros do sistema de arquivos (nomes e pastas originais) e a Lixeira. Profunda: procura pelo conteúdo — acha mais, mas sem nome nem pasta.	Quick: reads the file system records (original names and folders) and the Recycle Bin. Deep: searches by content — finds more, but without names or folders.
+Buscar:	Search:
+Chance mín.:	Min. chance:
+ocultar sistema/temporários	hide system/temporary
+Todos	All
+Imagens	Images
+Vídeos	Videos
+Documentos	Documents
+Áudio	Audio
+Compactados	Archives
+Programas	Programs
+Bancos de dados	Databases
+Outros	Other
+Nome	Name
+Pasta original	Original folder
+Tamanho	Size
+Modificado	Modified
+Tipo	Type
+Chance	Chance
+Origem	Source
+Salvar em:	Save to:
+manter pastas	keep folders
+Recuperar tudo da lista	Recover everything in list
+Recuperar selecionados	Recover selected
+Escolha uma unidade e clique em “Varredura rápida”.	Pick a drive and click “Quick scan”.
+⚠ SSD/NVMe detectado	⚠ SSD/NVMe detected
+ com TRIM ativo	 with TRIM enabled
+: arquivos apagados costumam aparecer zerados. Faça a rápida logo, não grave nada neste disco e salve o resultado em outro.	: deleted files usually show up zeroed out. Run the quick scan right away, write nothing to this disk and save the results to another one.
+Cópia de sombra: mostra o disco como estava quando o Windows criou o instantâneo. Arquivos apagados depois dele costumam estar aqui, inteiros, mesmo em SSD.	Shadow copy: shows the disk as it was when Windows created the snapshot. Files deleted after it are usually here, intact, even on SSDs.
+[cópia de sombra #	[shadow copy #
+· instantâneo antigo · 	· old snapshot · 
+(sem rótulo)	(no label)
+Selecione uma unidade.	Select a drive.
+Unidade	Drive
+A varredura profunda acha arquivos pelo conteúdo e não sabe em que pasta eles estavam — o filtro de pasta será ignorado (o de tipo continua valendo).	Deep scan finds files by content and cannot know which folder they were in — the folder filter will be ignored (the type filter still applies).
+Iniciando…	Starting…
+Cancelando…	Cancelling…
+Erro.	Error.
+Erro	Error
+ itens encontrados · 	 items found · 
+ — cancelado	 — cancelled
+Nenhum item selecionado.	No item selected.
+Recuperar	Recover
+Escolha a pasta de destino.	Choose the destination folder.
+O destino está na própria unidade/disco (	The destination is on the source drive/disk (
+:) — gravar nela pode destruir os dados que você quer recuperar.\nEscolha outra unidade (outro disco ou pendrive).	:) — writing to it may destroy the data you want to recover.\nChoose another drive (another disk or USB stick).
+Destino inválido	Invalid destination
+Destino	Destination
+Recuperar 	Recover 
+ arquivo(s) para\n	 file(s) to\n
+Recuperando 	Recovering 
+ íntegros, 	 intact, 
+ com avisos, 	 with warnings, 
+ falhas.\nDestino: 	 failed.\nDestination: 
+\n\nAvisos:	\n\nWarnings:
+Recuperação concluída.	Recovery complete.
+Recuperação concluída	Recovery complete
+Essa pasta está em 	That folder is on 
+:, mas a unidade escolhida é 	:, but the selected drive is 
+Pasta de destino (em OUTRA unidade)	Destination folder (on ANOTHER drive)
+Pasta onde estavam os arquivos	Folder where the files were
+Nome: 	Name: 
+\r\nPasta: 	\r\nFolder: 
+\r\nTamanho: 	\r\nSize: 
+   Modificado: 	   Modified: 
+   Chance: 	   Chance: 
+\r\nNotas: 	\r\nNotes: 
+(desconhecida)	(unknown)
+Sistema de arquivos '	File system '
+': não há suporte para listar arquivos apagados. A varredura profunda ainda pode achar arquivos por assinatura.	': listing deleted files is not supported. Deep scan can still find files by signature.
+[partição] Disco 	[partition] Disk 
+[imagem] 	[image] 
+ · início 	 · start 
+Discos conectados	Connected disks
+Mapa e partições do disco selecionado	Map and partitions of the selected disk
+HD, SSD, M.2/NVMe e pendrives, com o mapa das partições — inclusive as ocultas, sem letra, EFI e de recuperação.	HDDs, SSDs, M.2/NVMe and USB sticks, with the partition map — including hidden, letterless, EFI and recovery partitions.
+↻ Atualizar lista	↻ Refresh list
+↻ Atualizar	↻ Refresh
+Modelo	Model
+Tabela	Table
+Letras	Letters
+Observações	Notes
+Observação	Note
+disco do Windows	Windows disk
+somente leitura	read-only
+sem mídia	no media
+TRIM do Windows: ATIVO — em SSD, arquivos apagados costumam ser zerados.	Windows TRIM: ENABLED — on SSDs, deleted files are usually zeroed.
+TRIM do Windows: desativado.	Windows TRIM: disabled.
+Tipo: SSD/NVMe — a recuperação funciona, mas com TRIM os blocos apagados ficam zerados. Partições perdidas (tabela apagada) costumam estar intactas — use 'Partições perdidas'.\r\n	Type: SSD/NVMe — recovery works, but with TRIM deleted blocks are zeroed. Lost partitions (erased table) are usually intact — use 'Lost partitions'.\r\n
+⚠ Disco do Windows: as alterações estão bloqueadas aqui.	⚠ Windows disk: changes are blocked here.
+Lendo tabela de partições…	Reading partition table…
+Selecione uma partição na lista.	Select a partition in the list.
+Partição	Partition
+Partição 	Partition 
+(espaço não alocado)	(unallocated space)
+(espaço livre)	(free space)
+Oculta	Hidden
+Ativa	Active
+Visível	Visible
+conteúdo não reconhecido — pode estar danificada	unrecognized content — may be damaged
+criptografada (BitLocker)	encrypted (BitLocker)
+Início (setor)	Start (sector)
+Sistema	File system
+Letra	Letter
+Visibilidade	Visibility
+Aviso	Warning
+Recuperar arquivos desta partição	Recover files from this partition
+Ver primeiro setor (hex)	View first sector (hex)
+Primeiro setor da partição 	First sector of partition 
+Procura partições apagadas, formatadas por engano ou com a tabela danificada, pelos setores de boot (NTFS, exFAT, FAT32, FAT16). A busca só lê.	Finds deleted, accidentally formatted or damaged-table partitions through their boot sectors (NTFS, exFAT, FAT32, FAT16). The search is read-only.
+Procurar	Search
+Disco:	Disk:
+Rápida (a cada 1 MiB — segundos em SSD; ideal para partições alinhadas)	Fast (every 1 MiB — seconds on SSD; ideal for aligned partitions)
+Completa (todos os setores — lê o disco inteiro)	Full (every sector — reads the whole disk)
+Procurar partições	Find partitions
+Partições encontradas	Partitions found
+Confiança	Confidence
+Na tabela?	In table?
+já está	already there
+AUSENTE	MISSING
+Rótulo	Label
+Rótulo:	Label:
+ partição(ões) encontrada(s)	 partition(s) found
+ (cancelado)	 (cancelled)
+Nenhuma partição encontrada. Tente a busca Completa.	No partitions found. Try the Full search.
+Selecione uma partição da lista.	Select a partition from the list.
+Recuperar arquivos da partição selecionada	Recover files from the selected partition
+Gravar na tabela:	Write to table:
+Gravar selecionadas…	Write selected…
+Gravar na tabela altera o disco (com backup automático e confirmação). Para só copiar seus arquivos, prefira 'Recuperar arquivos' — não escreve nada no disco.	Writing to the table modifies the disk (with automatic backup and confirmation). To just copy your files, prefer 'Recover files' — it writes nothing to the disk.
+Selecione as partições que deseja gravar na tabela.	Select the partitions you want to write to the table.
+ATENÇÃO: o disco usa 	WARNING: the disk uses 
+; será convertido para 	; it will be converted to 
+Execute como administrador para ler discos.	Run as administrator to read disks.
+Setor zero e tabelas de partição	Sector zero and partition tables
+Veja o setor 0 (MBR) e a GPT, faça backup e restaure. Se a tabela foi corrompida, repare a GPT pela cópia do fim do disco ou reconstrua pela busca de partições.	View sector 0 (MBR) and the GPT, back up and restore. If the table is corrupted, repair the GPT from the copy at the end of the disk or rebuild it with the partition search.
+Disco	Disk
+Disco 	Disk 
+Reparar (escreve no disco — backup automático + confirmação)	Repair (writes to the disk — automatic backup + confirmation)
+Diagnóstico e setor 0	Diagnostics and sector 0
+Ler setor 0 e diagnosticar	Read sector 0 and diagnose
+Fazer backup (MBR + GPT)…	Back up (MBR + GPT)…
+Reparar GPT (usar a cópia boa)	Repair GPT (use the good copy)
+Restaurar de um backup…	Restore from a backup…
+Tabela apagada de vez? Use ‘Partições perdidas’ para reconstruí-la.	Table erased completely? Use ‘Lost partitions’ to rebuild it.
+Lendo…	Reading…
+Backup salvo em:\n	Backup saved to:\n
+Este é o disco onde o Windows está rodando. Por segurança o programa não altera a tabela dele. Use a mídia de recuperação do Windows para isso.	This is the disk Windows is running from. For safety the program does not alter its table. Use Windows recovery media for that.
+Não foi possível abrir o disco para escrita:\n	Could not open the disk for writing:\n
+\n\nSe houver volumes em uso nele, feche os programas que os usam.	\n\nIf there are volumes in use on it, close the programs using them.
+Não foi possível	Not possible
+Antes de gravar, um backup dos primeiros e últimos setores será salvo em:\r\n	Before writing, a backup of the first and last sectors will be saved to:\r\n
+\r\nEle permite desfazer (Setor zero › Restaurar).	\r\nIt lets you undo (Sector zero › Restore).
+Executar	Run
+Falhou: 	Failed: 
+\n\nBackup (se já criado): 	\n\nBackup (if already created): 
+Gravado e conferido.\n\nBackup: 	Written and verified.\n\nBackup: 
+Para continuar, digite 	To continue, type 
+Cancelar	Cancel
+Imagem de disco (backup setor a setor)	Disk image (sector-by-sector backup)
+Se o disco está falhando, faça uma imagem dele primeiro e recupere a partir da imagem. A origem só é lida; setores ilegíveis viram zeros e ficam registrados.	If the disk is failing, make an image of it first and recover from the image. The source is only read; unreadable sectors become zeros and are logged.
+Copiar:	Copy:
+Disco inteiro	Whole disk
+Arquivo de imagem:	Image file:
+O arquivo precisa ficar em OUTRO disco, com espaço livre igual ao tamanho copiado.	The file must be on ANOTHER disk, with free space equal to the amount copied.
+Criar imagem	Create image
+Escolha o arquivo de imagem.	Choose the image file.
+Concluído	Done
+Cancelado	Cancelled
+ copiados · 	 copied · 
+ blocos com erro	 blocks with errors
+\n\nRelatório: 	\n\nReport: 
+Crie, formate, exclua partições e mude letras. Toda ação pede confirmação. O disco do Windows fica protegido. Formatou sem querer? Use ‘Partições perdidas’.	Create, format and delete partitions and change letters. Every action asks for confirmation. The Windows disk stays protected. Formatted by mistake? Use ‘Lost partitions’.
+Partições (como o programa lê a tabela)	Partitions (as the program reads the table)
+Nova partição / inicializar	New partition / initialize
+Formatar…	Format…
+Mudar letra…	Change letter…
+Excluir partição…	Delete partition…
+Tamanho (GB, vazio = todo o livre):	Size (GB, empty = all free):
+Letra:	Letter:
+Sistema:	File system:
+Criar partição…	Create partition…
+Inicializar como GPT…	Initialize as GPT…
+Inicializar como MBR…	Initialize as MBR…
+(só para discos sem tabela — RAW)	(only for disks without a table — RAW)
+Disco sem tabela de partições. Inicialize-o (passo 3) — ou, se ele tinha dados, procure as partições perdidas antes de qualquer coisa.	Disk without a partition table. Initialize it (step 3) — or, if it had data, look for lost partitions before anything else.
+Só dá para formatar partições com letra (use ‘Mudar letra’ antes).	Only partitions with a letter can be formatted (use ‘Change letter’ first).
+C: não pode ser formatado por aqui.	C: cannot be formatted from here.
+C: não pode ser alterada.	C: cannot be changed.
+Não permitido	Not allowed
+Formatar 	Format 
+APAGA todos os dados de 	ERASES all data on 
+) e cria um sistema 	) and creates a 
+.\r\nSe ainda precisa deles, recupere antes.	.\r\nIf you still need them, recover them first.
+sem rótulo	no label
+Formatando…	Formatting…
+Concluído.	Done.
+Informe a nova letra (D–Z) no campo Letra.	Enter the new letter (D–Z) in the Letter field.
+Mudar 	Change 
+:?\nProgramas que usam a letra antiga deixarão de achar os arquivos.	:?\nPrograms using the old letter will no longer find the files.
+: para 	: to 
+A partição não tem letra.	The partition has no letter.
+Letra alterada.	Letter changed.
+Mudar letra	Change letter
+Selecione um disco.	Select a disk.
+Selecione uma partição.	Select a partition.
+A partição some da tabela, mas dá para recuperá-la com ‘Partições perdidas’ se nada for gravado por cima.\r\n\r\n	The partition disappears from the table, but it can be recovered with ‘Lost partitions’ if nothing is written over it.\r\n\r\n
+Tamanho inválido.	Invalid size.
+Letra inválida ou já em uso.	Invalid letter or already in use.
+Depois de gravar a tabela a partição será formatada (	After writing the table the partition will be formatted (
+Criando volume e formatando…	Creating volume and formatting…
+o Windows não criou o volume (tente atualizar a lista e formatar pela lista).	Windows did not create the volume (try refreshing the list and formatting from the list).
+sem letras livres	no free letters
+Partição criada e formatada em 	Partition created and formatted at 
+O disco já tem tabela de partições. Inicializar de novo APAGARIA tudo — recupere os dados antes. Se a tabela foi perdida, use ‘Partições perdidas’.	The disk already has a partition table. Initializing again would ERASE everything — recover the data first. If the table was lost, use ‘Lost partitions’.
+Libere espaço apagando arquivos descartáveis: temporários, caches, relatórios de erro e Lixeira. Veja quanto cada item ocupa antes de limpar.	Free up space by deleting disposable files: temporary files, caches, error reports and the Recycle Bin. See how much each item uses before cleaning.
+Arquivos descartáveis	Disposable files
+Categoria	Category
+Arquivos	Files
+Analisar	Analyze
+Limpar selecionados	Clean selected
+Analisando…	Analyzing…
+Clique em “Analisar” para calcular o espaço.	Click “Analyze” to calculate the space.
+Clique em “Analisar” primeiro.	Click “Analyze” first.
+Total encontrado: 	Total found: 
+(não encontrado)	(not found)
+precisa de administrador	needs administrator
+Marque pelo menos uma categoria.	Check at least one category.
+Apagar 	Delete 
+ categoria(s)?	 category(ies)?
+\n\nA Lixeira será esvaziada de vez.	\n\nThe Recycle Bin will be emptied permanently.
+\n\nArquivos em uso serão ignorados.	\n\nFiles in use will be skipped.
+Limpar	Clean
+Limpando…	Cleaning…
+Liberado: 	Freed: 
+Liberado 	Freed 
+ em uso/ignorados)	 in use/skipped)
+ arquivo(s) estavam em uso e foram ignorados.	 file(s) were in use and were skipped.
+Limpeza concluída	Cleanup complete
+Temporários do usuário	User temporary files
+Arquivos que programas deixaram em %TEMP%. Os que estão em uso são ignorados.	Files programs left in %TEMP%. Those in use are skipped.
+Temporários do Windows	Windows temporary files
+C:\\Windows\\Temp (precisa de administrador).	C:\\Windows\\Temp (needs administrator).
+Cache do Windows Update	Windows Update cache
+Instaladores já aplicados em SoftwareDistribution\\Download. O Windows baixa de novo se precisar.	Already-applied installers in SoftwareDistribution\\Download. Windows downloads them again if needed.
+Otimização de entrega	Delivery Optimization
+Cache de downloads compartilhados entre PCs.	Cache of downloads shared between PCs.
+Miniaturas do Explorer	Explorer thumbnails
+thumbcache_*.db — o Windows recria conforme você abre as pastas.	thumbcache_*.db — Windows recreates it as you open folders.
+Relatórios de erro e despejos de memória	Error reports and memory dumps
+Crash dumps, Minidump, MEMORY.DMP e relatórios do WER.	Crash dumps, Minidump, MEMORY.DMP and WER reports.
+Cache dos navegadores (Chrome, Edge, Brave)	Browser caches (Chrome, Edge, Brave)
+Páginas e imagens guardadas. Senhas, favoritos e histórico NÃO são tocados. Feche o navegador antes.	Stored pages and images. Passwords, bookmarks and history are NOT touched. Close the browser first.
+Cache do Firefox	Firefox cache
+Somente a pasta cache2 de cada perfil.	Only the cache2 folder of each profile.
+Acelera a abertura de programas; o Windows recria com o uso (a 1ª abertura fica um pouco mais lenta).	Speeds up program launches; Windows recreates it with use (the first launch is slightly slower).
+Lixeira	Recycle Bin
+Esvazia a Lixeira de TODAS as unidades. Depois disso não dá para restaurar pela Lixeira.	Empties the Recycle Bin of ALL drives. Afterwards nothing can be restored from the Recycle Bin.
+Filtre onde e o que procurar, veja as coincidências agrupadas e revise exatamente o que será apagado. Nada é apagado de vez: vai para a Lixeira.	Filter where and what to search, see matches grouped, and review exactly what will be deleted. Nothing is deleted permanently: it goes to the Recycle Bin.
+Pastas:	Folders:
+Adicionar…	Add…
+Tipo:	Type:
+Todos os tipos	All types
+Extensões:	Extensions:
+somente estas	only these
+todas, menos estas	all except these
+Nome contém:	Name contains:
+Tamanho de:	Size from:
+até:	to:
+Data:	Date:
+Ignorar pastas:	Skip folders:
+qualquer	any
+sem limite	no limit
+qualquer data	any date
+parados há +30 dias	untouched for 30+ days
+parados há +6 meses	untouched for 6+ months
+parados há +1 ano	untouched for 1+ year
+parados há +2 anos	untouched for 2+ years
+parados há +5 anos	untouched for 5+ years
+modificados nos últimos 7 dias	modified in the last 7 days
+modificados nos últimos 30 dias	modified in the last 30 days
+modificados no último ano	modified in the last year
+trecho do caminho (ex.: \\Fotos\\Originais)	part of the path (e.g. \\Photos\\Originals)
+trechos separados por ; (ex.: backup;node_modules)	fragments separated by ; (e.g. backup;node_modules)
+Comparar por:	Compare by:
+conteúdo idêntico (SHA-256, mais seguro)	identical content (SHA-256, safest)
+mesmo nome e tamanho (rápido)	same name and size (fast)
+mesmo nome (tamanhos diferentes)	same name (different sizes)
+imagens semelhantes (visual, qualquer resolução)	similar images (visual, any resolution)
+vídeos semelhantes (duração + aparência, qualquer resolução)	similar videos (duration + appearance, any resolution)
+conteúdo idêntico	identical content
+mesmo nome e tamanho	same name and size
+mesmo nome	same name
+imagens	images
+vídeos	videos
+ semelhantes (diferença 	 similar (difference 
+Similaridade:	Similarity:
+muito alta (quase idênticas)	very high (nearly identical)
+baixa (mais resultados)	low (more results)
+alta	high
+média	medium
+Manter:	Keep:
+a mais antiga	the oldest
+a mais nova	the newest
+caminho mais curto	shortest path
+caminho mais longo	longest path
+a da pasta preferida	the one in the preferred folder
+a de maior qualidade (resolução/tamanho)	the highest quality (resolution/size)
+Pasta preferida:	Preferred folder:
+Buscar duplicados	Find duplicates
+Coincidências — marcado = vai para a Lixeira	Matches — checked = goes to the Recycle Bin
+Selecione um item para ver a prévia	Select an item to see the preview
+Grupo	Group
+Arquivo	File
+Pasta	Folder
+Resolução / qualidade	Resolution / quality
+Ação	Action
+manter	keep
+APAGAR	DELETE
+Aplicar regra “Manter”	Apply “Keep” rule
+Desmarcar tudo	Uncheck all
+Revisar e mover para a Lixeira…	Review and move to Recycle Bin…
+Abrir local	Show in folder
+Exportar CSV…	Export CSV…
+Critério	Criterion
+Tamanho (bytes)	Size (bytes)
+Nada para exportar.	Nothing to export.
+Exportado.	Exported.
+Não foi possível gravar o arquivo.	Could not write the file.
+Não foi possível gravar.	Could not write.
+Escolha ao menos uma pasta.	Choose at least one folder.
+Pasta inválida: 	Invalid folder: 
+Pasta para procurar duplicados	Folder to search for duplicates
+Listando arquivos… 	Listing files… 
+Analisando 	Analyzing 
+Comparando: 	Comparing: 
+Busca cancelada — resultado parcial.	Search cancelled — partial result.
+Nenhuma duplicata encontrada com esses filtros.	No duplicates found with these filters.
+ arquivo(s) sem miniatura/codec do Windows foram ignorados.	 file(s) without a Windows thumbnail/codec were skipped.
+ grupos · marcados para a Lixeira: 	 groups · checked for the Recycle Bin: 
+ arquivo(s) = 	 file(s) = 
+ liberados	 freed
+No grupo 	In group 
+ todas as cópias estão marcadas. Desmarque ao menos uma para não perder o arquivo.	 all copies are checked. Uncheck at least one so you don't lose the file.
+Nada marcado.	Nothing checked.
+Duplicados	Duplicates
+… e mais 	… and 
+ grupo(s)\r\n	 more group(s)\r\n
+ cópias · 	 copies · 
+ no total, 	 in total, 
+ recuperáveis	 recoverable
+   APAGAR  	   DELETE  
+   manter  	   keep    
+Mover 	Move 
+ arquivo(s) para a Lixeira	 file(s) to the Recycle Bin
+Libera 	Frees 
+. Os arquivos vão para a Lixeira e podem ser restaurados.\r\n\r\n	. The files go to the Recycle Bin and can be restored.\r\n\r\n
+ arquivo(s) movidos para a Lixeira.	 file(s) moved to the Recycle Bin.
+a Lixeira recusou alguns arquivos (código 	the Recycle Bin refused some files (code 
+Ferramentas de arquivos	File tools
+Ache o que ocupa espaço, arquivos esquecidos, pastas vazias; organize por tipo ou data e renomeie em lote. Tudo com prévia antes de aplicar.	Find what takes up space, forgotten files and empty folders; organize by type or date and batch rename. Everything with a preview before applying.
+Ferramenta, pasta e filtros	Tool, folder and filters
+Ferramenta:	Tool:
+Resultado	Result
+Padrão:	Pattern:
+incluir subpastas	include subfolders
+Ferias_{n}  ou  texto antigo=>novo	Holiday_{n}  or  old text=>new
+Item	Item
+Detalhe / destino	Detail / destination
+Marcar todos	Check all
+Desmarcar	Uncheck
+Arquivos grandes	Large files
+Arquivos antigos / parados	Old / idle files
+Pastas que mais ocupam espaço	Folders using the most space
+Arquivos vazios (0 bytes)	Empty files (0 bytes)
+Pastas vazias	Empty folders
+Estatísticas por extensão	Statistics by extension
+Organizar por tipo	Organize by type
+Organizar por data (ano/mês)	Organize by date (year/month)
+Renomear em lote	Batch rename
+Mover marcados para a Lixeira	Move checked to Recycle Bin
+Excluir pastas marcadas	Delete checked folders
+Mover marcados para as pastas	Move checked to folders
+Renomear marcados	Rename checked
+Os maiores arquivos da pasta (use os filtros de tipo e tamanho).	The largest files in the folder (use the type and size filters).
+Arquivos que você não modifica há muito tempo — escolha a data em “Data” (ex.: parados há +1 ano).	Files you haven't modified in a long time — pick the date under “Date” (e.g. untouched for 1+ year).
+Ranking de pastas por tamanho total, para achar onde o espaço foi parar.	Ranking of folders by total size, to find where the space went.
+Arquivos sem conteúdo, geralmente sobras.	Files with no content, usually leftovers.
+Pastas sem nenhum arquivo dentro (nem em subpastas).	Folders with no files inside (not even in subfolders).
+Quantidade e espaço por extensão, do maior para o menor.	Count and space per extension, largest first.
+Separa os arquivos soltos da pasta em Imagens, Vídeos, Áudio, Documentos, Compactados e Programas. Nada é apagado.	Sorts the loose files of the folder into Images, Videos, Audio, Documents, Archives and Programs. Nothing is deleted.
+Separa os arquivos soltos da pasta em subpastas Ano\\Ano-Mês pela data de modificação.	Sorts the loose files of the folder into Year\\Year-Month subfolders by modification date.
+Padrão: {n} contador, {nome} nome atual, {data} AAAA-MM-DD. Ex.: Ferias_{n}  ·  ou troque texto: IMG_=>Foto_	Pattern: {n} counter, {nome} current name, {data} YYYY-MM-DD. E.g. Holiday_{n}  ·  or replace text: IMG_=>Photo_
+ arquivos serão 	 files will be 
+renomeados	renamed
+movidos	moved
+ (confira antes de aplicar)	 (check before applying)
+ pastas (somando subpastas)	 folders (including subfolders)
+ pastas vazias	 empty folders
+ extensões	 extensions
+ arquivos · 	 files · 
+ (mostrando os 2000 primeiros)	 (showing the first 2000)
+. Todos marcados.	. All checked.
+(sem extensão)	(no extension)
+Escolha uma pasta válida.	Choose a valid folder.
+Digite o padrão de renomeação.	Enter the renaming pattern.
+Renomear 	Rename 
+Excluir 	Delete 
+ pasta(s) vazia(s)	 empty folder(s)
+ serão liberados. Dá para restaurar pela Lixeira.\r\n\r\n	 will be freed. You can restore from the Recycle Bin.\r\n\r\n
+ pasta(s) não puderam ser removidas (não estão mais vazias ou estão em uso).	 folder(s) could not be removed (no longer empty or in use).
+ arquivo(s) falharam: 	 file(s) failed: 
+Concluído. Clique em “Analisar” para atualizar.	Done. Click “Analyze” to refresh.
+Atenção	Attention
+Confirmar	Confirm
+ — setor 	 — sector 
+Setor 0 (512 bytes):\r\n	Sector 0 (512 bytes):\r\n
+\r\nSetor 0 (512 bytes):\r\n	\r\nSector 0 (512 bytes):\r\n
+Assinatura	Signature
+Limpeza	Cleanup
++ Nova tarefa	+ New task
+Editar…	Edit…
+Excluir	Delete
+Fazer backup agora	Back up now
+Ativar / desativar	Enable / disable
+Abrir pasta de destino	Open destination folder
+Configurações	Settings
+Frequência	Frequency
+Último backup	Last backup
+Próximo	Next
+Manter	Keep
+Estado	Status
+Todo dia às 	Every day at 
+A cada 	Every 
+minuto(s)	minute(s)
+hora(s)	hour(s)
+dia(s)	day(s)
+Executando…	Running…
+Na fila	Queued
+OK	OK
+Sem alterações (pulado)	No changes (skipped)
+Erro: 	Error: 
+desativado	disabled
+pausado	paused
+todos	all
+tarefa(s)	task(s)
+ativa(s)	active
+AGENDAMENTO PAUSADO	SCHEDULING PAUSED
+arquivos	files
+Iniciando backup: 	Starting backup: 
+Backup cancelado: 	Backup cancelled: 
+origem não encontrada	source not found
+destino não definido	destination not set
+o destino está dentro da origem	the destination is inside the source
+não foi possível criar a pasta de destino	could not create the destination folder
+falha ao finalizar a cópia	failed to finish the copy
+Falha no backup de 	Backup failed for 
+Sem alterações em 	No changes in 
+ — backup pulado	 — backup skipped
+Backup concluído: 	Backup complete: 
+falha(s)	failure(s)
+antigo(s) removido(s)	old one(s) removed
+arquivo(s) não copiado(s)	file(s) not copied
+Pasta de origem (o que será copiado)	Source folder (what will be copied)
+Pasta de destino (onde os backups serão guardados)	Destination folder (where backups are stored)
+Horário inválido. Use HH:MM (ex.: 03:30).	Invalid time. Use HH:MM (e.g. 03:30).
+Informe a frequência (número maior que zero).	Enter the frequency (a number greater than zero).
+A pasta de origem não existe.	The source folder does not exist.
+O destino não pode ficar dentro da pasta de origem (o backup copiaria a si mesmo).	The destination cannot be inside the source folder (the backup would copy itself).
+Nova tarefa de backup	New backup task
+Editar tarefa de backup	Edit backup task
+Nome:	Name:
+Origem (de onde):	Source (from where):
+Destino (para onde):	Destination (to where):
+Cada backup é salvo em uma pasta nova: “nome da origem - AAAA-MM-DD-HH-MM-SS”.	Each backup is saved in a new folder: “source name - YYYY-MM-DD-HH-MM-SS”.
+Frequência:	Frequency:
+A cada	Every
+Todo dia às	Every day at
+Manter os últimos:	Keep the last:
+backups (0 = manter todos; os mais antigos além disso são APAGADOS após um backup bem-sucedido)	backups (0 = keep all; older ones beyond that are DELETED after a successful backup)
+Pular o backup agendado se nada mudou desde o último	Skip the scheduled backup if nothing changed since the last one
+Tarefa ativa	Task enabled
+Salvar	Save
+Iniciar com o Windows (em segundo plano, na bandeja)	Start with Windows (in the background, in the tray)
+Mostrar notificações quando um backup terminar	Show notifications when a backup finishes
+Pausar todos os agendamentos	Pause all schedules
+Fechar a janela não encerra o programa: ele continua na bandeja. Para sair, use o menu do ícone da bandeja › Sair.	Closing the window does not quit the program: it keeps running in the tray. To quit, use the tray icon menu › Exit.
+Selecione uma tarefa na lista.	Select a task in the list.
+Tarefa criada: 	Task created: 
+Tarefa excluída: 	Task deleted: 
+Excluir a tarefa “	Delete the task “
+”?\n\nOs backups já feitos na pasta de destino NÃO serão apagados.	”?\n\nBackups already made in the destination folder will NOT be deleted.
+Há um backup em andamento. Sair agora cancela e descarta a cópia parcial. Sair mesmo assim?	A backup is in progress. Exiting now cancels it and discards the partial copy. Exit anyway?
+Abrir WhiteHats Backup	Open WhiteHats Backup
+Fazer todos os backups agora	Run all backups now
+Pausar agendamentos	Pause schedules
+Sair	Exit
+WhiteHats Backup iniciado.	WhiteHats Backup started.
+Bem-vindo! Crie uma tarefa em “+ Nova tarefa”: escolha a origem, o destino e a frequência. O programa fica na bandeja do sistema e inicia com o Windows (dá para desligar em Configurações).	Welcome! Create a task with “+ New task”: choose the source, destination and frequency. The program stays in the system tray and starts with Windows (you can turn this off in Settings).
+SAÚDE E REPARO	STORAGE HEALTH & REPAIR
+Saúde e diagnóstico	Health & diagnostics
+Resgate de disco	Disk rescue
+Pendrives e cartões	USB drives & cards
+Celulares e tablets	Phones & tablets
+SMART / saúde NVMe, teste de velocidade e varredura de superfície para achar setores ruins. Tudo só LÊ o disco — funciona em HD, SSD, M.2, pendrive e cartão.	SMART / NVMe health, speed test and surface scan to find bad sectors. Everything only READS the disk — works on HDD, SSD, M.2, USB drives and cards.
+Ler saúde (SMART)	Read health (SMART)
+Teste de velocidade	Speed test
+Varredura de superfície	Surface scan
+Salvar relatório…	Save report…
+Isolar setores ruins no sistema de arquivos (chkdsk /r)…	Isolate bad sectors in the file system (chkdsk /r)…
+=== Saúde — 	=== Health — 
+Veredito: 	Verdict: 
+BOM	GOOD
+ATENÇÃO	WARNING
+RUIM — faça backup agora	BAD — back up now
+RUIM — o disco prevê falha	BAD — the drive predicts failure
+BOM (o disco não prevê falha)	GOOD (the drive predicts no failure)
+=== Velocidade — 	=== Speed — 
+Leitura sequencial (início): 	Sequential read (start): 
+\r\nLeitura sequencial (meio): 	\r\nSequential read (middle): 
+\r\nLeitura sequencial (fim): 	\r\nSequential read (end): 
+Leitura aleatória 4K:	Random read 4K:
+IOPS · média	IOPS · average
+ms · pior	ms · worst
+Dispositivo pequeno demais para o teste ou cancelado.	Device too small for the test, or cancelled.
+=== Varredura de superfície — 	=== Surface scan — 
+Nenhum setor ilegível encontrado.	No unreadable sectors found.
+ATENÇÃO: há setores ilegíveis. Faça backup/imagem agora (Resgate de disco) e depois use “Isolar setores ruins”.	WARNING: there are unreadable sectors. Back up / image the disk now (Disk rescue), then use “Isolate bad sectors”.
+Selecione um volume (o disco precisa ter uma letra).	Select a volume (the disk needs a drive letter).
+Isolar setores ruins	Isolate bad sectors
+O chkdsk vai varrer TODO o volume 	chkdsk will scan the ENTIRE volume 
+: procurando setores defeituosos e marcá-los para o sistema de arquivos não usá-los mais (pode levar horas). Dados em setores ruins podem ser movidos/perdidos; antes disso faça uma imagem do disco (página Resgate).	: looking for defective sectors and marking them so the file system stops using them (can take hours). Data in bad sectors may be moved/lost; make a disk image first (Rescue page).
+\r\n=== chkdsk /r 	\r\n=== chkdsk /r 
+Resgate de disco com defeito	Rescue a failing disk
+Cópia em várias passadas para discos que estão falhando: pega primeiro o que lê fácil, depois volta nas áreas ruins. Dá para parar e continuar depois (arquivo de mapa).	Multi-pass copy for failing disks: grabs what reads easily first, then returns to the bad areas. You can stop and resume later (map file).
+Novas tentativas por setor:	Retries per sector:
+O arquivo precisa ficar em OUTRO disco. Ao lado dele é criado “.map”: com ele você pode parar e continuar. Depois, abra a imagem em Recuperação de arquivos › Abrir imagem…	The file must be on ANOTHER disk. A “.map” is created beside it: with it you can stop and resume. Afterwards, open the image in File recovery › Open image…
+Iniciar / continuar resgate	Start / resume rescue
+Destino e execução	Destination & run
+Parado (dá para continuar depois)	Stopped (you can resume later)
+ recuperados · 	 recovered · 
+ ilegíveis (	 unreadable (
+ faixas)	 ranges)
+\n\nImagem: 	\n\nImage: 
+\nMapa: 	\nMap: 
+\n\nAgora abra a imagem em Recuperação de arquivos › Abrir imagem…	\n\nNow open the image in File recovery › Open image…
+Este é o disco do Windows: as alterações estão bloqueadas aqui.	This is the Windows disk: changes are blocked here.
+Reparo de pendrive, cartão SD e discos externos: arquivos escondidos por vírus de atalho, capacidade falsa, erros do sistema de arquivos e proteção contra gravação.	Repair for USB drives, SD cards and external disks: files hidden by the shortcut virus, fake capacity, file system errors and write protection.
+Recuperar arquivos apagados…	Recover deleted files…
+Formatar / particionar…	Format / partition…
+Os arquivos sumiram e só aparecem atalhos? É o vírus de atalho: os dados costumam estar escondidos.	Files vanished and only shortcuts show? That is the shortcut virus: the data is usually just hidden.
+Mostrar arquivos escondidos	Show hidden files
+Detecta pendrive/cartão com capacidade falsa: grava dados no espaço livre, lê de volta e confere. Seus arquivos não são tocados.	Detects USB drives/cards with fake capacity: writes data to free space, reads it back and verifies. Your files are not touched.
+Limite (MB, 0 = todo o espaço livre):	Limit (MB, 0 = all free space):
+Testar capacidade	Test capacity
+Sistema de arquivos (chkdsk): verifique, corrija erros ou isole setores defeituosos.	File system (chkdsk): check, fix errors or isolate defective sectors.
+Somente verificar	Check only
+Corrigir erros	Fix errors
+Localizar e isolar setores ruins	Find and isolate bad sectors
+Proteção contra gravação: se o disco aparece como somente leitura no Windows, dá para remover aqui (chave física do pendrive/cartão não).	Write protection: if the disk shows as read-only in Windows you can remove it here (not the physical switch on the drive/card).
+Verificar	Check
+Remover somente leitura	Remove read-only
+Arquivos escondidos / vírus de atalho	Hidden files / shortcut virus
+Teste de capacidade (capacidade falsa)	Capacity test (fake capacity)
+Reparar sistema de arquivos	Repair file system
+Proteção contra gravação	Write protection
+Vai remover os atributos Oculto e Sistema de todos os arquivos e pastas de 	This will remove the Hidden and System attributes from all files and folders on 
+:. Nenhum arquivo é apagado ou movido.	:. No file is deleted or moved.
+Corrigido em 	Fixed on 
+Analisado em 	Analyzed 
+ arquivos, 	 files, 
+ pastas; escondidos: 	 folders; hidden: 
+ (agora visíveis)	 (now visible)
+  Atalho suspeito (chama cmd/script): 	  Suspicious shortcut (calls cmd/script): 
+  Dica: apague esses atalhos .lnk do pendrive; eles são o vírus. Os seus arquivos reais são as pastas escondidas.	  Tip: delete these .lnk shortcuts from the drive; they are the virus. Your real files are the hidden folders.
+Teste de capacidade	Capacity test
+Vai gravar arquivos de teste no espaço livre de 	Test files will be written to the free space of 
+: e depois apagá-los. Em pendrives lentos pode levar bastante tempo. Seus arquivos não são alterados.	: and then deleted. On slow drives this can take a long time. Your files are not changed.
+Testando 	Testing 
+ — gravados 	 — written 
+ · conferidos 	 · verified 
+RESULTADO: CAPACIDADE FALSA OU MÍDIA DEFEITUOSA — dados voltaram diferentes a partir de 	RESULT: FAKE CAPACITY OR DEFECTIVE MEDIA — data came back different starting at 
+RESULTADO: OK — toda a área testada guardou e devolveu os dados corretamente	RESULT: OK — the whole tested area stored and returned the data correctly
+O chkdsk vai 	chkdsk will 
+corrigir erros do sistema de arquivos	fix file system errors
+varrer todo o volume atrás de setores ruins e isolá-los (pode levar horas)	scan the whole volume for bad sectors and isolate them (can take hours)
+:. Se houver arquivos importantes, faça backup/imagem antes.	:. If there are important files, back up / image first.
+Não foi possível ler os atributos do disco (execute como administrador).	Could not read the disk attributes (run as administrator).
+: SOMENTE LEITURA (atributo do Windows).	: READ-ONLY (Windows attribute).
+: gravável (atributo do Windows). Se ainda não grava, a chave física/o cartão pode estar travado ou a mídia falhou.	: writable (Windows attribute). If it still cannot write, the physical switch / card may be locked or the media failed.
+O atributo somente leitura já está desligado.	The read-only attribute is already off.
+Somente leitura removido.	Read-only removed.
+Nenhum celular/dispositivo encontrado.\r\n\r\nNo Android: conecte o cabo, desbloqueie a tela e escolha “Transferência de arquivos” (MTP) na notificação USB. No iPhone: toque em “Confiar”.	No phone/device found.\r\n\r\nOn Android: connect the cable, unlock the screen and choose “File transfer” (MTP) in the USB notification. On iPhone: tap “Trust”.
+Modelo: 	Model: 
+  ·  Fabricante: 	  ·  Manufacturer: 
+Versão: 	Version: 
+Série: 	Serial: 
+Bateria: 	Battery: 
+Armazenamento “	Storage “
+ no total · 	 total · 
+ livres\r\n	 free\r\n
+Conecte o aparelho por USB (modo “Transferência de arquivos”). Veja armazenamento e bateria, navegue pelas pastas e faça backup de fotos, vídeos e arquivos.	Connect the device by USB (“File transfer” mode). See storage and battery, browse folders and back up photos, videos and files.
+↻ Procurar	↻ Search
+↑ Subir	↑ Up
+Copiar selecionados para o PC…	Copy selected to PC…
+Backup completo do aparelho…	Full device backup…
+Arquivos apagados do aparelho não podem ser lidos por USB. Se estavam no cartão SD, tire o cartão e use Recuperação de arquivos. Backups repetidos só copiam o que falta.	Files deleted from the device cannot be read over USB. If they were on the SD card, remove the card and use File recovery. Repeated backups only copy what is missing.
+Arquivos do aparelho	Device files
+Conecte e abra um dispositivo primeiro.	Connect and open a device first.
+Pasta de destino no computador	Destination folder on the computer
+Copiando: 	Copying: 
+ arquivos copiados (	 files copied (
+ já existiam · 	 already existed · 
+ falhas	 failures
+\n\nDestino: 	\n\nDestination: 
+Dispositivo	Device
+Dispositivo:	Device:
+Volume:	Volume:
+Armazenamento	Storage
+Copiando…	Copying…
+Parado	Stopped
+Concluído: 	Finished: 
+Lido: 	Read: 
+ de 	 of 
+Velocidade média: 	Average speed: 
+ (mín 	 (min 
+ · máx 	 · max 
+Blocos ok: 	Blocks ok: 
+ · lentos: 	 · slow: 
+ · com erro: 	 · with errors: 
+ · maior latência: 	 · max latency: 
+Setores ilegíveis: 	Unreadable sectors: 
+ faixa(s)	 range(s)
+Nenhum indicador de problema nos atributos SMART lidos.	No problem indicators in the SMART attributes read.
+Nenhum indicador de problema no log de saúde NVMe.	No problem indicators in the NVMe health log.
+Setores realocados: 	Reallocated sectors: 
+ (setores instáveis — faça backup agora)	 (unstable sectors — back up now)
+Erros CRC de interface: 	Interface CRC errors: 
+ (troque o cabo/porta)	 (change the cable/port)
+Temperatura alta: 	High temperature: 
+Temperatura elevada: 	Elevated temperature: 
+Vida restante do SSD: 	SSD remaining life: 
+Desgaste usado: 	Wear used: 
+Reserva disponível baixa: 	Low available spare: 
+Erros de integridade de mídia: 	Media integrity errors: 
+Aviso crítico: capacidade reserva abaixo do limite	Critical warning: spare capacity below threshold
+Aviso crítico: temperatura fora do limite	Critical warning: temperature out of range
+Aviso crítico: confiabilidade degradada	Critical warning: reliability degraded
+Aviso crítico: mídia em somente leitura	Critical warning: media is read-only
+O próprio disco sinalizou falha iminente (SMART).	The drive itself flagged imminent failure (SMART).
+Este dispositivo não expõe SMART/saúde ao Windows (comum em pendrives, cartões SD e muitos adaptadores USB). Use a varredura de superfície e o teste de velocidade para avaliar.	This device does not expose SMART/health to Windows (common on USB drives, SD cards and many USB adapters). Use the surface scan and speed test to evaluate it.
+Não foi possível abrir o disco (execute como Administrador).	Could not open the disk (run as Administrator).
+Temperatura: 	Temperature: 
+Horas ligado: 	Power-on hours: 
+Setores pendentes (instáveis)	Pending (unstable) sectors
+Setores realocados	Reallocated sectors
+Temperatura	Temperature
+Horas ligado	Power-on hours
+Ciclos de energia	Power cycles
+Erros incorrigíveis	Uncorrectable errors
+Vida restante do SSD	SSD remaining life
+Total gravado (LBAs)	Total written (LBAs)
+Total lido (LBAs)	Total read (LBAs)
+Desligamentos inesperados	Unexpected power loss
+Erros CRC de cabo/interface	Cable/interface CRC errors
+Taxa de erros de leitura	Read error rate
+a da pasta indicada (apaga as de fora dela)	the one in the indicated folder (deletes those outside it)
+a de fora da pasta indicada (apaga as de dentro dela)	the one outside the indicated folder (deletes those inside it)
+Pasta indicada:	Indicated folder:
+pasta ou trecho do caminho; vários separados por ; (ex.: D:\\Backup)	folder or path fragment; several separated by ; (e.g. D:\\Backup)
+Informe a pasta no campo “Pasta indicada”.	Enter the folder in the “Indicated folder” field.
+Link simbólico	Symbolic link
+Sistema de arquivos: 	File system: 
+Rótulo: 	Label: 
+Identificador (UUID/serial): 	Identifier (UUID/serial): 
+Partição: início no setor 	Partition: starts at sector 
+ · tamanho 	 · size 
+O sistema de arquivos ocupa 	The file system occupies 
+, menos que a partição (	, less than the partition (
+ sobram — não estendido).\r\n	 left over — not extended).\r\n
+⚠ O sistema de arquivos declara 	⚠ The file system declares 
+, MAIOR que a partição: tabela ou cópia incorreta.\r\n	, LARGER than the partition: wrong table or bad copy.\r\n
+Usado: 	Used: 
+Entropia do conteúdo: 	Content entropy: 
+\r\nSomente leitura: navegue pelas pastas abaixo (duplo clique) e extraia para o Windows.\r\n	\r\nRead-only: browse the folders below (double-click) and extract to Windows.\r\n
+\r\nNão foi possível abrir como ext: 	\r\nCould not open as ext: 
+\r\nUse a página “Recuperação de arquivos” para ler/recuperar (NTFS, FAT e exFAT têm leitor completo, inclusive arquivos apagados).\r\n	\r\nUse the “File recovery” page to read/recover (NTFS, FAT and exFAT have a full reader, including deleted files).\r\n
+\r\nPara tentar resgatar arquivos mesmo sem leitor do sistema de arquivos, use a “Recuperação de arquivos” (varredura profunda por assinaturas).\r\n	\r\nTo try rescuing files even without a file system reader, use “File recovery” (deep signature scan).\r\n
+(sem tabela — imagem de uma única partição)	(no table — image of a single partition)
+sim (somente leitura)	yes (read-only)
+ partição(ões)	 partition(s)
+Nenhuma partição encontrada. Tente “Partições perdidas”.	No partition found. Try “Lost partitions”.
+Lendo partições…	Reading partitions…
+Explorar partições	Explore partitions
+Lê o que dá de cada partição — Windows (NTFS, FAT, exFAT), Linux (ext2/3/4 com navegação e extração; Btrfs, XFS, F2FS, swap, LVM, RAID, LUKS reconhecidos) e RAW. Só lê.	Reads whatever it can from each partition — Windows (NTFS, FAT, exFAT), Linux (ext2/3/4 with browsing and extraction; Btrfs, XFS, F2FS, swap, LVM, RAID, LUKS recognized) and RAW. Read-only.
+Ler disco	Read disk
+Abrir imagem (.img/.vhd/.iso)…	Open image (.img/.vhd/.iso)…
+Tipo na tabela	Table type
+Sistema de arquivos	File system
+Usado / total	Used / total
+Navegável	Browsable
+Extrair selecionados…	Extract selected…
+Extrair a partição toda…	Extract the whole partition…
+Recuperação de arquivos…	File recovery…
+Primeiro setor (hex)	First sector (hex)
+Partições	Partitions
+Conteúdo da partição selecionada	Selected partition contents
+Lendo imagem…	Reading image…
+Selecione uma partição ext2/3/4 para extrair arquivos.	Select an ext2/3/4 partition to extract files.
+Pasta de destino no Windows	Destination folder in Windows
+ pastas	 folders
+Extração concluída	Extraction finished
+Cria um arquivo de imagem (backup) de UMA partição. A origem só é lida.	Creates an image file (backup) of ONE partition. The source is only read.
+Cria um arquivo de imagem (backup) do disco INTEIRO, com tabela e todas as partições. A origem só é lida.	Creates an image file (backup) of the WHOLE disk, with its table and all partitions. The source is only read.
+Grava uma imagem por cima de uma partição (restaurar). O conteúdo atual do destino é APAGADO.	Writes an image over a partition (restore). The current contents of the destination are ERASED.
+Grava uma imagem no disco inteiro (restaurar). Tudo que está no destino é APAGADO.	Writes an image to the whole disk (restore). Everything on the destination is ERASED.
+Copia uma partição direto para outra (espelho) sem arquivo intermediário. O destino é APAGADO e precisa ser do mesmo tamanho ou maior.	Copies a partition straight to another (mirror) with no intermediate file. The destination is ERASED and must be the same size or larger.
+Espelha o disco INTEIRO em outro disco (clone). O disco de destino é APAGADO e precisa ser do mesmo tamanho ou maior.	Mirrors the WHOLE disk onto another disk (clone). The destination disk is ERASED and must be the same size or larger.
+o destino (	the destination (
+Cancelado (arquivo parcial removido).	Cancelled (partial file removed).
+Imagem criada: 	Image created: 
+\nTamanho: 	\nSize: 
+\n⚠ Blocos com setores ilegíveis (gravados como zero): 	\n⚠ Blocks with unreadable sectors (written as zero): 
+\nArquivo .vhd fixo: monte em Gerenciamento de Disco › Ação › Anexar VHD.	\nFixed .vhd file: mount it in Disk Management › Action › Attach VHD.
+Cancelado — o destino ficou incompleto/inconsistente. Refaça a cópia antes de usá-lo.	Cancelled — the destination is incomplete/inconsistent. Redo the copy before using it.
+Cópia concluída: 	Copy finished: 
+\n⚠ Blocos de origem ilegíveis (zerados): 	\n⚠ Unreadable source blocks (zeroed): 
+\n✔ Conferência: o destino é idêntico ao que foi lido.	\n✔ Verification: the destination is identical to what was read.
+\n✖ A conferência FALHOU: o destino difere da origem.	\n✖ Verification FAILED: the destination differs from the source.
+Backup e espelho de partições/discos	Partition/disk backup and mirror
+Salva uma partição ou disco em arquivo de imagem (.img / .vhd), restaura, ou espelha direto de uma partição/disco para outro. Origem só é lida; o destino é conferido por SHA-256.	Saves a partition or disk to an image file (.img / .vhd), restores it, or mirrors directly from one partition/disk to another. The source is only read; the destination is verified by SHA-256.
+Operação:	Operation:
+Partição → arquivo de imagem (backup)	Partition → image file (backup)
+Disco inteiro → arquivo de imagem (backup)	Whole disk → image file (backup)
+Arquivo de imagem → partição (restaurar)	Image file → partition (restore)
+Arquivo de imagem → disco inteiro (restaurar)	Image file → whole disk (restore)
+Partição → outra partição (espelho direto)	Partition → another partition (direct mirror)
+Disco → outro disco (espelho/clone direto)	Disk → another disk (direct mirror/clone)
+↻ Atualizar discos	↻ Refresh disks
+Partição:	Partition:
+Imagem crua (.img) — qualquer ferramenta lê	Raw image (.img) — any tool can read it
+VHD fixo (.vhd) — o Windows monta direto	Fixed VHD (.vhd) — Windows mounts it directly
+Conferir o destino depois de copiar (recomendado; dobra o tempo)	Verify the destination after copying (recommended; doubles the time)
+Gerar novos identificadores do disco (evita conflito de “disco duplicado” no Windows)	Generate new disk identifiers (avoids the “duplicate disk” conflict in Windows)
+Operação	Operation
+Execução	Run
+Selecione o disco de origem.	Select the source disk.
+Selecione a partição de origem (aguarde a lista carregar).	Select the source partition (wait for the list to load).
+Escolha o arquivo de imagem de origem.	Choose the source image file.
+Selecione o disco de destino.	Select the destination disk.
+Selecione a partição de destino (aguarde a lista carregar).	Select the destination partition (wait for the list to load).
+Escolha onde salvar o arquivo de imagem.	Choose where to save the image file.
+A origem está vazia ou ilegível.	The source is empty or unreadable.
+Origem e destino são o mesmo disco.	Source and destination are the same disk.
+Origem e destino são a mesma partição (ou se sobrepõem).	Source and destination are the same partition (or overlap).
+O arquivo já existe e será substituído:\n	The file already exists and will be replaced:\n
+a partição 	the partition 
+ do disco 	 of disk 
+TODO o disco 	the WHOLE disk 
+Vai gravar 	This will write 
+ e APAGAR o conteúdo atual de 	 and ERASE the current contents of 
+.\n\nOrigem: 	.\n\nSource: 
+Letras do destino (serão desmontadas): 	Destination letters (will be dismounted): 
+Isto NÃO pode ser desfeito. Confira bem o destino.	This CANNOT be undone. Double-check the destination.
+Backup e espelho	Backup & mirror
+Estilo atual: 	Current style: 
+  ·  disco do Windows: não pode ser convertido aqui	  ·  Windows disk: cannot be converted here
+Conversor de partições	Partition converter
+Converte o tipo de tabela (MBR ⇄ GPT), FAT/FAT32 → NTFS e arquivos de imagem (.img ⇄ .vhd), sempre preservando os dados.	Converts the table type (MBR ⇄ GPT), FAT/FAT32 → NTFS and image files (.img ⇄ .vhd), always preserving the data.
+Converter para GPT…	Convert to GPT…
+Converter para MBR…	Convert to MBR…
+Só a tabela é regravada — os dados das partições não mudam. Um backup do início/fim do disco é salvo antes (dá para desfazer em Setor zero › Restaurar). Não altera o disco do Windows.	Only the table is rewritten — partition data does not change. A backup of the start/end of the disk is saved first (can be undone in Sector zero › Restore). Does not alter the Windows disk.
+Converter FAT/FAT32 → NTFS…	Convert FAT/FAT32 → NTFS…
+Usa o conversor do próprio Windows (convert.exe), sem perder arquivos. NTFS → FAT32/exFAT e outros formatos não têm conversão segura: faça Backup, formate no Particionador e copie de volta.	Uses Windows' own converter (convert.exe), without losing files. NTFS → FAT32/exFAT and other formats have no safe conversion: make a Backup, format in the Partitioner and copy back.
+Converter .img → .vhd	Convert .img → .vhd
+Converter .vhd → .img	Convert .vhd → .img
+VHD fixo é a imagem crua com um rodapé de 512 bytes; o Windows monta em Gerenciamento de Disco › Anexar VHD. A conversão cria um arquivo novo ao lado do original.	A fixed VHD is the raw image plus a 512-byte footer; Windows mounts it in Disk Management › Attach VHD. The conversion creates a new file next to the original.
+Tabela de partições: MBR ⇄ GPT	Partition table: MBR ⇄ GPT
+Sistema de arquivos: FAT/FAT32 → NTFS	File system: FAT/FAT32 → NTFS
+Arquivos de imagem: .img ⇄ .vhd	Image files: .img ⇄ .vhd
+Selecione um volume.	Select a volume.
+O volume 	The volume 
+: é 	: is 
+. Só FAT/FAT32 se converte para NTFS (exFAT não é suportado pelo Windows).	. Only FAT/FAT32 can be converted to NTFS (exFAT is not supported by Windows).
+Não convertemos o volume do Windows por aqui.	We do not convert the Windows volume from here.
+Converter para NTFS	Convert to NTFS
+: será convertido de 	: will be converted from 
+ para NTFS sem apagar arquivos. A conversão NÃO é reversível (NTFS não volta para FAT sem formatar). Faça backup do que for importante antes. Dispositivos antigos (câmeras, TVs, consoles, aparelhos de som) podem não ler NTFS.	 to NTFS without deleting files. The conversion is NOT reversible (NTFS cannot go back to FAT without formatting). Back up anything important first. Old devices (cameras, TVs, consoles, stereos) may not read NTFS.
+Terminou, mas o volume ainda é 	It finished, but the volume is still 
+Esse arquivo já é um VHD fixo.	That file is already a fixed VHD.
+Esse arquivo não é um VHD fixo.	That file is not a fixed VHD.
+Já existe:\n	Already exists:\n
+Convertendo 	Converting 
+Criado: 	Created: 
+Arquivo criado:\n	File created:\n
+\n\nO original foi mantido.	\n\nThe original was kept.
+(nome ilegível)	(unreadable name)
+Início da partição todo zerado: sem sistema de arquivos (ou apagada/TRIM).	Partition start is all zeros: no file system (or erased/TRIM).
+Cluster de 	Cluster of 
+Volume criptografado pelo BitLocker: é preciso a senha/chave de recuperação (use o Windows para desbloquear).	Volume encrypted with BitLocker: the password/recovery key is required (use Windows to unlock).
+Pode ser a partição do sistema EFI (boot) ou um pendrive/cartão.	It may be the EFI system (boot) partition or a USB drive/card.
+Bloco de 	Block of 
+Sistema de arquivos com subvolumes/snapshots	File system with subvolumes/snapshots
+; faz parte de um conjunto de 	; part of a set of 
+ discos.	 disks.
+ Listagem de arquivos ainda não suportada: use a Recuperação de arquivos (varredura profunda) ou monte no Linux.	 File listing is not supported yet: use File recovery (deep scan) or mount it in Linux.
+Listagem de arquivos ainda não suportada: use a Recuperação de arquivos (varredura profunda) ou monte no Linux.	File listing is not supported yet: use File recovery (deep scan) or mount it in Linux.
+Usado em Android/celulares e alguns SSDs. Listagem não suportada.	Used on Android/phones and some SSDs. Listing not supported.
+Sistema de arquivos somente leitura (Android/imagens do sistema).	Read-only file system (Android/system images).
+Imagem comprimida somente leitura (live CD, snap, firmware).	Compressed read-only image (live CD, snap, firmware).
+Volume Linux criptografado (LUKS	Encrypted Linux volume (LUKS
+): é preciso a senha para ler o conteúdo (cryptsetup no Linux).	): the password is required to read the contents (cryptsetup on Linux).
+Área de troca (memória virtual) do Linux, página de 	Linux swap area (virtual memory), page size 
+. O conteúdo é só pedaços temporários da memória RAM; não tem arquivos.	. The content is just temporary pieces of RAM; it has no files.
+LVM2 (volume físico)	LVM2 (physical volume)
+Volume físico do LVM: contém volumes lógicos (ext4/btrfs/swap…). Para ler, monte o grupo de volumes no Linux.	LVM physical volume: holds logical volumes (ext4/btrfs/swap…). To read it, activate the volume group in Linux.
+Linux RAID (mdadm)	Linux RAID (mdadm)
+Membro de um RAID por software do Linux (md). Precisa dos outros discos para montar.	Member of a Linux software RAID (md). It needs the other disks to be assembled.
+Sistema de arquivos do macOS (antigo).	macOS file system (legacy).
+Contêiner APFS do macOS/iOS.	APFS container from macOS/iOS.
+Imagem de disco óptico/instalador.	Optical disc/installer image.
+Membro de um pool ZFS; importe o pool no Linux/FreeBSD (zpool import).	Member of a ZFS pool; import the pool in Linux/FreeBSD (zpool import).
+tabela de partição aninhada?	nested partition table?
+Setor com assinatura 55AA e sem sistema de arquivos conhecido: pode ser um disco inteiro dentro da partição (imagem de VM, por exemplo).	Sector with a 55AA signature and no known file system: may be a whole disk inside the partition (a VM image, for example).
+RAW (desconhecido)	RAW (unknown)
+Conteúdo com aparência totalmente aleatória (entropia 	Content that looks completely random (entropy 
+/8): provavelmente criptografado (VeraCrypt/dm-crypt sem cabeçalho) ou comprimido. Sem a senha não dá para ler.	/8): probably encrypted (VeraCrypt/dm-crypt without header) or compressed. Without the password it cannot be read.
+Nenhum sistema de arquivos conhecido (entropia 	No known file system (entropy 
+/8). Pode estar danificada ou ser de um formato não suportado — use a Recuperação de arquivos (varredura profunda por assinaturas) para tentar resgatar arquivos.	/8). It may be damaged or in an unsupported format — use File recovery (deep signature scan) to try to rescue files.
+Extraindo… 	Extracting… 
+Copiando 	Copying 
+Um volume do destino está em uso (feche programas/janelas que o usam, ou desconecte-o) e tente de novo.	A destination volume is in use (close programs/windows using it, or disconnect it) and try again.
+origem e destino têm tamanhos de setor diferentes (512 x 4096): a cópia direta não é segura	source and destination have different sector sizes (512 vs 4096): a direct copy is not safe
+Conferindo 	Verifying 
+GPT refeita no fim do disco	GPT rebuilt at the end of the disk
+Nova assinatura de disco MBR gravada.	New MBR disk signature written.
+Converter MBR → GPT	Convert MBR → GPT
+Converter GPT → MBR	Convert GPT → MBR
+As partições e seus dados NÃO são alterados; só a tabela. 	Partitions and their data are NOT changed; only the table. 
+ partição(ões) serão listadas na GPT (as lógicas viram partições comuns). O MBR passa a ser o protetor.\r\nAtenção: sistemas que iniciam por BIOS/Legacy (Windows ou Linux antigos) deixam de dar boot em disco GPT.	 partition(s) will be listed in the GPT (logical ones become regular partitions). The MBR becomes the protective one.\r\nWarning: systems that boot via BIOS/Legacy (old Windows or Linux) can no longer boot from a GPT disk.
+ passa do limite de 2 TiB do MBR.	 goes past the MBR 2 TiB limit.
+o MBR só comporta 4 partições primárias; o disco tem 	MBR only supports 4 primary partitions; the disk has 
+. Apague/una partições antes.	. Delete/merge partitions first.
+\r\nOs cabeçalhos GPT (início e fim do disco) serão zerados para o disco não ser confundido com GPT.	\r\nThe GPT headers (start and end of the disk) will be zeroed so the disk is not mistaken for GPT.
+\r\nPartição(ões) descartada(s) por não terem uso no MBR: 	\r\nPartition(s) dropped because they have no use in MBR: 
+O que significam estes termos?	What do these terms mean?
+O que são as encontradas?	What are the found ones?
+No Windows	In Windows
+Ativa (inicializável)	Active (bootable)
+Ativa (inicializável) · oculta	Active (bootable) · hidden
+Normal	Normal
+Reservada/oculta	Reserved/hidden
+Sem letra	No letter
+Não usada pelo Windows	Not used by Windows
+Em uso (	In use (
+conteúdo não reconhecido — pode estar danificada ou ser de outro sistema	content not recognized — may be damaged or from another system
+área de troca do Linux (sem arquivos)	Linux swap area (no files)
+já listada na tabela	already listed in the table
+AUSENTE da tabela	MISSING from the table
+Partições encontradas a mais	Extra partitions found
+Partições: o que é cada coisa	Partitions: what each thing means
+PARTIÇÃO ATIVA (inicializável)\nÉ só uma marca do MBR que diz à BIOS antiga “inicie o sistema por esta partição”. Não quer dizer “em uso” nem “a principal”. Discos GPT/UEFI não usam essa marca (usam a partição EFI).\n\nNO WINDOWS\n“Em uso (D:)” = tem letra e aparece no Explorador. “Sem letra” = existe, mas o Windows não a mostra. “Reservada/oculta” = EFI, recuperação ou reservada da Microsoft (não mexa). “Não usada pelo Windows” = partição Linux/swap: o Windows não lê, mas o programa lê ext2/3/4 em ‘Explorar partições’.\n\nOCULTA\nA partição não recebe letra automaticamente (EFI, recuperação, reservada).\n\nSISTEMA DE ARQUIVOS\nO formato interno: NTFS/exFAT/FAT32 (Windows), ext4/Btrfs/XFS (Linux), swap (memória virtual do Linux), RAW = nada reconhecido.\n\nPARTIÇÕES ENCONTRADAS A MAIS (página ‘Partições perdidas’)\nSão partições que o programa achou no disco lendo os setores, mesmo sem constarem na tabela. “ausente da tabela” = foi apagada ou a tabela está danificada (dá para recuperar os arquivos ou gravá-la de volta na tabela). “já listada” = já existe normalmente. Também podem ser restos de partições antigas — por isso há a coluna Confiança.	ACTIVE PARTITION (bootable)\nIt is only an MBR flag telling the old BIOS “boot the system from this partition”. It does not mean “in use” or “the main one”. GPT/UEFI disks do not use this flag (they use the EFI partition).\n\nIN WINDOWS\n“In use (D:)” = has a letter and shows in Explorer. “No letter” = exists, but Windows does not show it. “Reserved/hidden” = EFI, recovery or Microsoft reserved (do not touch). “Not used by Windows” = Linux/swap partition: Windows cannot read it, but this program reads ext2/3/4 in ‘Explore partitions’.\n\nHIDDEN\nThe partition does not get a letter automatically (EFI, recovery, reserved).\n\nFILE SYSTEM\nThe internal format: NTFS/exFAT/FAT32 (Windows), ext4/Btrfs/XFS (Linux), swap (Linux virtual memory), RAW = nothing recognized.\n\nEXTRA PARTITIONS FOUND (‘Lost partitions’ page)\nThese are partitions the program found on the disk by reading sectors, even though they are not in the table. “MISSING from the table” = it was deleted or the table is damaged (you can recover its files or write it back to the table). “already listed in the table” = it exists normally. They can also be leftovers of old partitions — that is why there is a Confidence column.
+ · tipo na tabela: 	 · table type: 
+ · nome: 	 · name: 
+ · livre: 	 · free: 
+ arquivos (	 files (
+ · ignorados (links/dispositivos/criptografados): 	 · skipped (links/devices/encrypted): 
+ · falhas: 	 · failures: 
+) é menor que a origem (	) is smaller than the source (
+ Precisa de recuperação do journal (desligamento sujo).	 Needs journal recovery (unclean shutdown).
+ Tem criptografia de arquivos (nomes/conteúdo ilegíveis).	 Has file encryption (names/content unreadable).
+ · blocos com erro: 	 · blocks with errors: 
+ com novo GUID de disco.	 with a new disk GUID.
+Conversor	Converter
+Iniciar	Start
+Formato:	Format:
+Arquivo:	File:
+Atualizar	Refresh
+(vazia)	(empty)
+Todas as pastas	All folders
+outros	other
+ arquivo(s) em pastas marcadas — use “Recuperar selecionados”.	 file(s) in checked folders — use “Recover selected”.
+Registros MFT antigos: 	Old MFT records: 
+ arquivos com nome	 files with names
+registro MFT antigo (volume reformatado ou MFT movida)	old MFT record (reformatted volume or moved MFT)
+nome e pasta recuperados da MFT	name and folder recovered from the MFT
+; arquivo fragmentado: montado saltando 	; fragmented file: assembled by skipping 
+ trecho(s) em uso	 in-use section(s)
+Reparar vídeos	Repair videos
+Reparar vídeos (MP4/MOV)	Repair videos (MP4/MOV)
+Conserta vídeos que não abrem por falta do índice (moov) — comum em vídeos recuperados ou gravações interrompidas. Usa um vídeo bom da MESMA câmera/celular como modelo.	Fixes videos that will not open because the index (moov) is missing — common in recovered videos or interrupted recordings. Uses a good video from the SAME camera/phone as a model.
+Vídeo danificado:	Damaged video:
+Vídeo de referência (que abre normalmente):	Reference video (one that plays normally):
+Salvar como:	Save as:
+Reparar	Repair
+Reparar todos de uma pasta…	Repair all in a folder…
+A referência fornece codec, resolução e velocidade (fps); o programa procura os quadros dentro dos dados do arquivo e refaz o índice. Só vídeo H.264/H.265; o áudio não é recuperado. Vídeos com quadros B podem ficar com a reprodução irregular. O original nunca é alterado.	The reference provides codec, resolution and speed (fps); the program finds the frames inside the file data and rebuilds the index. H.264/H.265 video only; audio is not recovered. Videos with B-frames may play unevenly. The original is never changed.
+Vídeos (*.mp4;*.mov;*.m4v;*.3gp)\0*.mp4;*.mov;*.m4v;*.3gp\0Todos\0*.*\0	Videos (*.mp4;*.mov;*.m4v;*.3gp)\0*.mp4;*.mov;*.m4v;*.3gp\0All\0*.*\0
+Referência válida: 	Valid reference: 
+ · ignorado (áudio/outros): 	 · skipped (audio/other): 
+Escolha o vídeo de referência (um vídeo bom da mesma câmera/celular).	Choose the reference video (a good video from the same camera/phone).
+Escolha o vídeo danificado.	Choose the damaged video.
+O arquivo de saída não pode ser o próprio original.	The output file cannot be the original itself.
+Vídeo reparado:\n	Repaired video:\n
+Abra no seu player. Se a imagem ficar estranha ou travada, tente outra referência da mesma câmera.	Open it in your player. If the picture looks odd or freezes, try another reference from the same camera.
+Não foi possível reparar	Could not repair
+Pasta com os vídeos danificados	Folder with the damaged videos
+Procurando vídeos sem índice em: 	Looking for videos without an index in: 
+Os arquivos reparados ficam na subpasta “reparados” ao lado de cada original.	Repaired files are placed in a “reparados” subfolder next to each original.
+Procurando quadros de vídeo: 	Looking for video frames: 
+sem índice (moov) — use “Reparar vídeos” (precisa de um vídeo bom da mesma câmera)	no index (moov) — use “Repair videos” (needs a good video from the same camera)
+a referência não tem moov (precisa ser um vídeo que abre normalmente)	the reference has no moov (it must be a video that plays normally)
+codec não suportado (só H.264 e H.265)	unsupported codec (only H.264 and H.265)
+o arquivo já tem moov — não precisa deste reparo (tente outro player ou a referência trocada)	the file already has a moov — it does not need this repair (try another player)
+não encontrei quadros de vídeo compatíveis com a referência (codec/formato diferente?)	I found no video frames compatible with the reference (different codec/format?)
+não achei a caixa mdat (dados de vídeo)	I could not find the mdat box (video data)
+não achei ftyp/mdat: não parece MP4/MOV	ftyp/mdat not found: it does not look like MP4/MOV
+Buscar	Search
+Chance mínima	Minimum chance
+Limpar filtros	Clear filters
+Qualquer tamanho	Any size
+maior que 100 KB	larger than 100 KB
+maior que 1 MB	larger than 1 MB
+maior que 10 MB	larger than 10 MB
+maior que 100 MB	larger than 100 MB
+maior que 1 GB	larger than 1 GB
+Todas as origens	All sources
+Sistema de arquivos (nome e pasta)	File system (name and folder)
+Assinatura (varredura profunda)	Signature (deep scan)
+Recuperar também o áudio (a referência precisa ter áudio)	Also recover the audio (the reference must have audio)
+A referência fornece codec, resolução, fps e o formato do áudio; o programa procura os quadros de vídeo e de áudio dentro dos dados do arquivo e refaz o índice. Vídeo H.264/H.265. O áudio é separado pelo padrão de início de quadro da referência (AAC é experimental: pode haver pequenos estalos); PCM e G.711 são exatos. Vídeos com quadros B podem ficar com a reprodução irregular. O original nunca é alterado.	The reference provides codec, resolution, fps and the audio format; the program finds the video and audio frames inside the file data and rebuilds the index. H.264/H.265 video. Audio is split using the reference's frame-start pattern (AAC is experimental: there may be small clicks); PCM and G.711 are exact. Videos with B-frames may play unevenly. The original is never changed.
+áudio: 	audio: 
+quadros	frames
+a referência não tem áudio: o vídeo ficou sem som	the reference has no audio: the video has no sound
+não foi possível separar o áudio	could not split the audio
+áudio da referência sem tabelas legíveis	reference audio has no readable tables
+não consegui ler quadros de áudio da referência	could not read audio frames from the reference
+o áudio da referência não tem um padrão de início de quadro que permita separar os quadros	the reference audio has no frame-start pattern that allows splitting the frames
+não achei quadros de áudio compatíveis com o da referência	I found no audio frames compatible with the reference
+Tamanho mínimo	Minimum size
+Tamanho máximo	Maximum size
+Extensões	Extensions
+Nome contém	Name contains
+Data	Date
+Ignorar pastas	Ignore folders
+Modo das extensões	Extension mode
+Como comparar e o que manter	How to compare and what to keep
+depois de aplicar	after applying
+Disco protegido.	Protected disk.
+Selecione um disco para ver o mapa das partições.	Select a disk to see its partition map.
+Agora (como está no disco)	Now (as it is on the disk)
+Depois de aplicar	After applying
+sem alterações	no changes
+Espaço livre	Free space
+FAT / exFAT	FAT / exFAT
+Linux (ext, Btrfs…)	Linux (ext, Btrfs…)
+EFI / reservada / oculta	EFI / reserved / hidden
+Desconhecida / RAW	Unknown / RAW
+Nova	New
+nova	new
+Livre	Free
+A faixa escura embaixo de cada partição é a parte usada; a clara é o espaço livre dentro dela. A linha vermelha pontilhada marca onde a borda estava.	The dark strip under each partition is the used part; the light one is the free space inside it. The dotted red line marks where the edge used to be.
+(nenhuma alteração — monte o que quiser no mapa acima; nada é gravado até clicar em Aplicar)	(no changes — build what you want on the map above; nothing is written until you click Apply)
+Partição nova (ainda não existe no disco)	New partition (does not exist on the disk yet)
+sem formatar	not formatted
+será formatada	will be formatted
+pode ir de	can range from
+até	to
+NTFS é ajustado junto	NTFS is adjusted along with it
+só a tabela é alterada	only the table is changed
+início em	starts at
+Inicialize o disco (GPT ou MBR) para poder criar partições.	Initialize the disk (GPT or MBR) to be able to create partitions.
+Escolha o tamanho, o sistema de arquivos e clique em Criar.	Choose the size and file system, then click Create.
+Criar partição aqui	Create partition here
+Criar partição	Create partition
+Clique numa partição ou num espaço livre do mapa. Arraste a borda direita da partição selecionada para redimensionar.	Click a partition or a free area on the map. Drag the right edge of the selected partition to resize it.
+mín.	min.
+máx.	max.
+⚠ Disco do Windows: edição bloqueada.	⚠ Windows disk: editing is locked.
+⚠ Disco somente leitura.	⚠ Read-only disk.
+Disco sem tabela de partições.	Disk without a partition table.
+Sem admin: só aplica como administrador.	No admin: you can plan, but applying needs administrator.
+nº de série	serial no.
+tabela	table
+setor	sector
+Lendo a tabela de partições…	Reading the partition table…
+Nenhuma alteração para aplicar.	No changes to apply.
+Serão feitas, nesta ordem:	These will be done, in this order:
+Antes de gravar, um backup da tabela de partições é salvo; depois a gravação é conferida. Excluir e formatar APAGAM dados e não podem ser desfeitos. Feche os programas que usam as unidades afetadas.	Before writing, a backup of the partition table is saved; afterwards the write is verified. Deleting and formatting ERASE data and cannot be undone. Close programs that use the affected drives.
+Aplicar alterações	Apply changes
+Aplicar	Apply
+Alterações aplicadas.	Changes applied.
+Alterações aplicadas e conferidas.	Changes applied and verified.
+Backup da tabela:	Table backup:
+O disco pode ter sido alterado parcialmente: a lista foi relida para mostrar o estado real.	The disk may have been partially changed: the list was re-read to show the real state.
+Monte as mudanças no mapa (criar, excluir, redimensionar arrastando ou digitando, formatar, mudar letra), veja o resultado e só então clique em Aplicar.	Build your changes on the map (create, delete, resize by dragging or typing, format, change letter), check the result and only then click Apply.
+(não formatar)	(do not format)
+(automática)	(automatic)
+Excluir partição	Delete partition
+Inicializar como GPT	Initialize as GPT
+Inicializar como MBR	Initialize as MBR
+(só para disco sem tabela — RAW)	(only for a disk without a table — RAW)
+Desfazer última	Undo last
+Descartar tudo	Discard all
+Mapa do disco — clique numa partição e arraste a borda direita para redimensionar	Disk map — click a partition and drag its right edge to resize
+Item selecionado	Selected item
+Alterações pendentes — nada é gravado até clicar em Aplicar	Pending changes — nothing is written until you click Apply
+Há alterações montadas e ainda não aplicadas. Descartá-las e reler o disco?	There are planned changes that were not applied. Discard them and re-read the disk?
+Há alterações montadas e ainda não aplicadas neste disco. Descartá-las e trocar de disco?	There are planned changes not yet applied on this disk. Discard them and switch disks?
+Escolha o sistema de arquivos (NTFS, exFAT ou FAT32) ao lado.	Choose the file system (NTFS, exFAT or FAT32) next to it.
+Escolha a letra no campo Letra.	Choose the letter in the Letter field.
+Redimensionar	Resize
+Tamanho:	Size:
+Formatar	Format
+na teoria	in theory
+Partições lógicas (estendida) não são redimensionadas aqui.	Logical partitions (extended) cannot be resized here.
+Volume criptografado com BitLocker: o Windows não permite redimensionar por aqui. Descriptografe antes.	BitLocker-encrypted volume: Windows does not allow resizing from here. Decrypt it first.
+O Windows não redimensiona FAT/exFAT sem apagar. Alternativa: crie outra partição, copie os arquivos (Backup e espelho › arquivos) e formate.	Windows cannot resize FAT/exFAT without erasing. Alternative: create another partition, copy the files (Backup and mirror › files) and format.
+ReFS não pode ser encolhido; para crescer, use o Gerenciamento de Disco.	ReFS cannot be shrunk; to grow it, use Disk Management.
+Sistema de arquivos não reconhecido: por segurança não redimensiono para não perder dados.	Unrecognized file system: for safety I do not resize, to avoid losing data.
+Inicializar como 	Initialize as 
+O disco já tem tabela de partições.	The disk already has a partition table.
+Disco com mais de 2 TiB: use GPT.	Disk larger than 2 TiB: use GPT.
+Partição marcada para exclusão.	Partition marked for deletion.
+Menor que o mínimo (	Smaller than the minimum (
+: dados já ocupados + folga	: data already used + margin
+Maior que o espaço livre depois da partição (máximo 	Larger than the free space after the partition (maximum 
+Menor que o sistema de arquivos (	Smaller than the file system (
+Inicialize o disco (GPT ou MBR) primeiro.	Initialize the disk (GPT or MBR) first.
+Espaço livre não encontrado.	Free space not found.
+O mínimo é 8 MB.	The minimum is 8 MB.
+O MBR comporta só 4 partições primárias (use GPT).	MBR holds only 4 primary partitions (use GPT).
+O disco tem partições lógicas (estendida): não dá para criar aqui.	The disk has logical (extended) partitions: cannot create here.
+Letra inválida (use D–Z).	Invalid letter (use D–Z).
+A letra 	The letter 
+: já está em uso.	: is already in use.
+Partições lógicas não são excluídas aqui.	Logical partitions cannot be deleted here.
+Escolha o sistema de arquivos.	Choose the file system.
+Este é o disco do Windows. Por segurança o programa não altera as partições dele (use o Gerenciamento de Disco ou a mídia de instalação).	This is the Windows disk. For safety the program does not change its partitions (use Disk Management or the installation media).
+Disco somente leitura.	Read-only disk.
+Disco sem tabela: inicialize-o primeiro.	Disk without a table: initialize it first.
+Disco sem tabela: inicialize-o antes de criar partições.	Disk without a table: initialize it before creating partitions.
+O disco tem partições lógicas (estendida): este programa não regrava esse tipo de MBR — use o Gerenciamento de Disco.	The disk has logical (extended) partitions: this program does not rewrite that kind of MBR — use Disk Management.
+O MBR comporta no máximo 4 partições primárias.	MBR holds at most 4 primary partitions.
+Inicializar o disco como	Initialize the disk as
+Redimensionar partição	Resize partition
+NTFS ajustado junto	NTFS adjusted along
+só a tabela	table only
+Formatar partição	Format partition
+como	as
+APAGA os dados	ERASES the data
+Mudar letra de	Change letter of
+para	to
+Não achei o volume NTFS da partição 	I could not find the NTFS volume of partition 
+ para encolher (ele precisa estar montado).	 to shrink it (it must be mounted).
+Não foi possível abrir o volume para encolher o NTFS	Could not open the volume to shrink NTFS
+O Windows não conseguiu encolher o NTFS até 	Windows could not shrink NTFS down to 
+ (arquivos imóveis, como pagefile ou MFT, impedem)	 (unmovable files such as pagefile or MFT prevent it)
+. Escolha um tamanho maior. Nada foi alterado.	. Choose a larger size. Nothing was changed.
+Falha ao confirmar o encolhimento do NTFS	Failed to commit the NTFS shrink
+O Windows não remontou o volume da partição 	Windows did not remount the volume of partition 
+ depois de aumentá-la (atualize a lista e use ‘Estender’ no Gerenciamento de Disco).	 after enlarging it (refresh the list and use ‘Extend’ in Disk Management).
+Não foi possível abrir o volume para estender o NTFS	Could not open the volume to extend NTFS
+A partição foi aumentada, mas o NTFS não estendeu	The partition was enlarged, but NTFS did not extend
+. Use ‘Estender volume’ no Gerenciamento de Disco.	. Use ‘Extend volume’ in Disk Management.
+Nada a aplicar.	Nothing to apply.
+O disco mudou desde que foi lido. Atualize a lista e refaça as alterações.	The disk changed since it was read. Refresh the list and redo the changes.
+Cancelado antes de gravar — nada foi alterado.	Cancelled before writing — nothing was changed.
+Encolhendo o NTFS da partição 	Shrinking the NTFS of partition 
+Gravando a tabela de partições (com backup)	Writing the partition table (with backup)
+Não foi possível abrir o disco para escrita: 	Could not open the disk for writing: 
+Estendendo o NTFS da partição 	Extending the NTFS of partition 
+: só a tabela foi alterada	: only the table was changed
+ — estenda o sistema de arquivos no próprio sistema (ex.: resize2fs no Linux).	 — extend the file system from inside its own OS (e.g. resize2fs on Linux).
+Cancelado: as etapas restantes (formatar/letras) não foram feitas.	Cancelled: the remaining steps (format/letters) were not done.
+Mudando a letra 	Changing the letter 
+O Windows não criou o volume da partição 	Windows did not create the volume of partition 
+: formate/dê letra pela lista.	: format/assign a letter from the list.
+Sem letras livres.	No free letters.
+Atribuindo a letra 	Assigning the letter 
+Reparar arquivos	Repair files
+CD, DVD e Blu-ray	CD, DVD and Blu-ray
+ZIP (e DOCX, XLSX, PPTX, APK, JAR, EPUB…)	ZIP (and DOCX, XLSX, PPTX, APK, JAR, EPUB…)
+foto JPEG	JPEG photo
+imagem PNG	PNG image
+imagem GIF	GIF image
+imagem BMP	BMP image
+imagem de disco (ISO, IMG, BIN, DD)	disk image (ISO, IMG, BIN, DD)
+⚠ Tipo não reconhecido. Suportados: ZIP, RAR, JPEG, PNG, GIF, BMP, ISO/IMG/BIN.	⚠ Type not recognized. Supported: ZIP, RAR, JPEG, PNG, GIF, BMP, ISO/IMG/BIN.
+Tipo detectado: 	Detected type: 
+formato não identificado	format not identified
+setores brutos de 2352 bytes	raw 2352-byte sectors
+Tipo de arquivo não reconhecido.	File type not recognized.
+íntegros	intact
+parciais	partial
+perdidos	lost
+Conserta ZIP (e Office/APK), RAR, fotos JPEG/PNG/GIF/BMP e imagens de disco (.iso, .img, .bin). Sempre grava uma cópia — o original nunca é alterado.	Repairs ZIP (and Office/APK), RAR, JPEG/PNG/GIF/BMP photos and disk images (.iso, .img, .bin). It always writes a copy — the original is never changed.
+Arquivo danificado:	Damaged file:
+Salvar a cópia reparada como:	Save the repaired copy as:
+Foto de referência (só para JPEG sem cabeçalho — uma foto boa da MESMA câmera/celular):	Reference photo (only for JPEGs missing the header — a good photo from the SAME camera/phone):
+Só analisar (não salva)	Analyze only (does not save)
+Extrair o conteúdo da imagem…	Extract the image contents…
+Salvar miniatura da foto…	Save the photo thumbnail…
+ZIP: refaz o índice e salva o que dá de cada arquivo. RAR: refaz os cabeçalhos e descarta o trecho cortado (não refaz dados corrompidos). JPEG: remove lixo, fecha o arquivo cortado e reconstrói cabeçalho perdido com uma foto de referência. PNG: refaz os blocos e completa as linhas que faltam. ISO/IMG: completa o tamanho, converte CD bruto (2352) e extrai arquivos mesmo de imagem cortada (ISO 9660, Joliet, UDF).	ZIP: rebuilds the index and saves what it can of each file. RAR: rebuilds headers and drops the cut-off part (does not fix corrupted data). JPEG: removes junk, closes a truncated file and rebuilds a lost header from a reference photo. PNG: rebuilds the chunks and fills in missing rows. ISO/IMG: completes the size, converts raw CD (2352) and extracts files even from a truncated image (ISO 9660, Joliet, UDF).
+Ações	Actions
+Escolha o arquivo danificado.	Choose the damaged file.
+Cópia reparada salva em:\n	Repaired copy saved to:\n
+Análise: dá para reparar.\n\n	Analysis: it can be repaired.\n\n
+Análise	Analysis
+Reparado	Repaired
+Escolha o arquivo de imagem (.iso, .img, .bin).	Choose the image file (.iso, .img, .bin).
+Esta função extrai arquivos de imagens de disco (.iso, .img, .bin). Para ZIP/RAR use Reparar.	This function extracts files from disk images (.iso, .img, .bin). For ZIP/RAR use Repair.
+Pasta onde extrair o conteúdo da imagem	Folder to extract the image contents to
+partes ilegíveis viraram zeros:	unreadable parts became zeros:
+Extraído	Extracted
+Não foi possível extrair	Could not extract
+Escolha uma foto JPEG. A miniatura embutida (EXIF) é uma versão pequena que as câmeras guardam dentro da foto — serve quando a foto principal não tem salvação.	Choose a JPEG photo. The embedded thumbnail (EXIF) is a small version cameras keep inside the photo — useful when the main photo cannot be saved.
+Miniatura salva em:\n	Thumbnail saved to:\n
+Miniatura	Thumbnail
+Pasta com os arquivos danificados (ZIP, RAR, fotos)	Folder with the damaged files (ZIP, RAR, photos)
+Procurando em: 	Searching in: 
+reparados	repaired
+sem conserto	unrepairable
+já estavam íntegros (ignorados)	were already intact (skipped)
+As cópias reparadas ficam na subpasta “reparados” ao lado de cada original.	Repaired copies are placed in the “reparados” subfolder next to each original.
+Nenhuma unidade de CD/DVD/Blu-ray, disquete ou removível encontrada. Conecte o leitor e clique em Atualizar.	No CD/DVD/Blu-ray, floppy or removable drive found. Connect the reader and click Refresh.
+Disco de áudio: use o passo 3 para salvar as faixas em WAV.	Audio disc: use step 3 to save the tracks as WAV.
+Capacidade lida do disco: 	Capacity read from the disc: 
+ · setor de 	 · sector of 
+Coloque um disco no leitor e clique em Atualizar.	Put a disc in the drive and click Refresh.
+Recupera dados de discos riscados ou com defeito: CD, DVD, Blu-ray, CD de áudio, disquete e outras mídias. Só lê; insiste nos setores ruins e guarda o progresso.	Recovers data from scratched or faulty discs: CD, DVD, Blu-ray, audio CD, floppy and other media. Read-only; it retries bad sectors and saves progress.
+Salvar imagem em:	Save image to:
+Tentativas por setor ruim:	Retries per bad sector:
+Ler primeiro o que está bom e deixar as áreas ruins para o fim (recomendado)	Read the good parts first and leave bad areas for last (recommended)
+Copiar disco para imagem	Copy disc to image
+Pasta de destino:	Destination folder:
+Copiar os arquivos do disco	Copy the files from the disc
+Salvar faixas em WAV	Save tracks as WAV
+Reparar uma imagem (.iso/.bin/.img) que já tenho…	Repair an image (.iso/.bin/.img) I already have…
+Unidade e disco	Drive and disc
+Copiar o disco inteiro para uma imagem (resgate setor a setor)	Copy the whole disc to an image (sector-by-sector rescue)
+Copiar só os arquivos (leitura tolerante)	Copy only the files (tolerant reading)
+CD de áudio → arquivos WAV	Audio CD → WAV files
+Pasta de destino dos arquivos	Destination folder for the files
+Pasta de destino das faixas	Destination folder for the tracks
+Selecione a unidade.	Select the drive.
+Não há disco no leitor (ou ele não foi reconhecido).	There is no disc in the drive (or it was not recognized).
+Este é um CD de áudio (ou o tamanho não pôde ser lido). Use o passo 3 para salvar as faixas em WAV.	This is an audio CD (or the size could not be read). Use step 3 to save the tracks as WAV.
+Continuando o resgate de 	Resuming the rescue of 
+Concluído. 	Done. 
+Parado. 	Stopped. 
+Incompleto. 	Incomplete. 
+Lido:	Read:
+ilegível:	unreadable:
+falta ler:	left to read:
+Para continuar de onde parou, clique em Copiar disco para imagem de novo com o mesmo arquivo (o mapa .mapa guarda o progresso).	To continue where it stopped, click Copy disc to image again with the same file (the .mapa map keeps the progress).
+Áreas que não foram lidas (posição em bytes na imagem):	Areas that could not be read (position in bytes in the image):
+Os arquivos que ficam nessas áreas estarão incompletos; os demais saem normalmente. Use ‘Reparar arquivos › Extrair o conteúdo da imagem’ para tirar o que der.	Files located in those areas will be incomplete; the others come out normally. Use ‘Repair files › Extract the image contents’ to get out what you can.
+Selecione uma unidade com um disco de dados.	Select a drive with a data disc.
+Copiando arquivos de 	Copying files from 
+Copiados:	Copied:
+FALHAS:	FAILURES:
+setores ilegíveis (zeros):	unreadable sectors (zeros):
+Arquivos com trechos ilegíveis foram gravados com zeros nesses trechos. Se faltar coisa, use a cópia por imagem (passo 1), que tenta mais vezes.	Files with unreadable parts were written with zeros in those parts. If something is missing, use the image copy (step 1), which tries more times.
+Coloque um CD de áudio no leitor e selecione a unidade.	Put an audio CD in the drive and select it.
+Extraindo faixas de áudio de 	Extracting audio tracks from 
+faixa(s) salva(s) em	track(s) saved to
+setores ilegíveis (silêncio no lugar):	unreadable sectors (silence in their place):
+ · sem mídia	 · no media
+ · CD de áudio	 · audio CD
+Acesso negado — execute como administrador.	Access denied — run as administrator.
+Não foi possível abrir o leitor.	Could not open the drive.
+Não foi possível ler o índice (TOC) do disco: não há CD no leitor?	Could not read the disc's table of contents (TOC): is there a CD in the drive?
+Removível	Removable
+Disquete	Floppy
+Tamanho da mídia desconhecido (há um disco no leitor?).	Unknown media size (is there a disc in the drive?).
+Não foi possível abrir 	Could not open 
+Não foi possível criar 	Could not create 
+ · lidos 	 · read 
+ · ilegíveis: 	 · unreadable: 
+A mídia foi removida ou o leitor não está pronto. Reinsira o disco e continue (o progresso foi salvo).	The media was removed or the drive is not ready. Reinsert the disc and continue (progress was saved).
+A mídia foi removida ou o leitor não está pronto. Reinsira o disco e continue.	The media was removed or the drive is not ready. Reinsert the disc and continue.
+Passada 1: lendo	Pass 1: reading
+Passada 2: áreas puladas	Pass 2: skipped areas
+Passada 3: setores problemáticos	Pass 3: problem sectors
+Calculando SHA-256…	Computing SHA-256…
+O disco não tem faixas.	The disc has no tracks.
+ é de dados (use “Copiar do disco para imagem”).	 is a data track (use “Copy disc to image”).
+ setor(es) ilegível(is) (silêncio no lugar).	 unreadable sector(s) (silence in their place).
+Nenhuma faixa de áudio encontrada.	No audio track found.
+A origem não é uma pasta/unidade acessível: 	The source is not an accessible folder/drive: 
+O destino está dentro da origem — isso copiaria a pasta para dentro dela mesma. Escolha outro destino.	The destination is inside the source — that would copy the folder into itself. Choose another destination.
+A origem está dentro do destino. No modo espelho isso poderia mover a própria origem. Escolha outro destino.	The source is inside the destination. In mirror mode that could move the source itself. Choose another destination.
+Origem e destino são a mesma pasta.	Source and destination are the same folder.
+Não foi possível criar/usar o destino: 	Could not create/use the destination: 
+Lendo a lista de arquivos…	Reading the file list…
+ setor(es) ilegível(is) gravados como zeros	 unreadable sector(s) written as zeros
+: falhou (erro 	: failed (error 
+: a conferência por SHA-256 falhou	: the SHA-256 check failed
+: não foi possível mover para _removidos	: could not move to _removidos
+Pasta ou unidade → outra pasta ou unidade (espelho de arquivos)	Folder or drive → another folder or drive (file mirror)
+Copia uma pasta, ou uma partição inteira pela letra (ex.: D:\\), para outra pasta/unidade, só o que mudou. Nada é apagado: o que sobra no destino vai para _removidos_.	Copies a folder, or a whole partition by its letter (e.g. D:\\), to another folder/drive, only what changed. Nothing is deleted: what is left over in the destination goes to _removidos_.
+Pasta ou unidade:	Folder or drive:
+Pasta…	Folder…
+Escolher unidade…	Choose drive…
+Espelhar: o que não existe mais na origem sai do destino (é movido para a pasta _removidos_, nunca apagado)	Mirror: what no longer exists in the source leaves the destination (moved to the _removidos_ folder, never deleted)
+Pular arquivos iguais (mesmo tamanho e data)	Skip identical files (same size and date)
+Continuar se houver setores ilegíveis (grava zeros)	Continue if there are unreadable sectors (writes zeros)
+Escolha a pasta ou unidade de origem (ela precisa existir).	Choose the source folder or drive (it must exist).
+Escolha a pasta ou unidade de destino.	Choose the destination folder or drive.
+Espelho de arquivos	File mirror
+Pasta de origem	Source folder
+Pasta de destino	Destination folder
+Os arquivos do destino que não existem na origem serão MOVIDOS para a subpasta _removidos_ (nada é apagado).\n\n	Files in the destination that do not exist in the source will be MOVED to the _removidos_ subfolder (nothing is deleted).\n\n
+Nada será removido do destino.\n\n	Nothing will be removed from the destination.\n\n
+A origem só é lida. Continuar?	The source is only read. Continue?
+Espelhar\n\n	Mirror\n\n
+Cancelado. 	Cancelled. 
+Copiados: 	Copied: 
+ · iguais (ignorados): 	 · identical (skipped): 
+ · removidos do destino: 	 · removed from the destination: 
+ · FALHAS: 	 · FAILURES: 
+ · setores ilegíveis zerados: 	 · unreadable sectors zeroed: 
+O que não existe mais na origem foi MOVIDO (não apagado) para:\n	What no longer exists in the source was MOVED (not deleted) to:\n
+HD / SSD	HDD / SSD
+Formato	Format
+Usado / livre	Used / free
+ livres	 free
+  ·  removível	  ·  removable
+  ·  rede	  ·  network
+ — nº de série 	 — serial no. 
+ — tabela 	 — table 
+Não foi possível abrir o arquivo.	Could not open the file.
+Não foi possível criar o arquivo de saída.	Could not create the output file.
+Nenhum registro de arquivo ZIP (PK) foi encontrado: o conteúdo não parece um ZIP.	No ZIP (PK) file record was found: the content does not look like a ZIP.
+ de dados antes do primeiro arquivo (ignorados).	 of data before the first file (ignored).
+Procurando e conferindo arquivos dentro do ZIP… 	Finding and checking files inside the ZIP… 
+: criptografado — copiado sem poder conferir	: encrypted — copied without being able to verify
+: criptografado e sem tamanho conhecido — descartado	: encrypted and of unknown size — discarded
+: truncado (	: truncated (
+) — salvo como .parcial	) — saved as .parcial
+: o CRC não confere (dados alterados) — copiado assim mesmo	: the CRC does not match (altered data) — copied anyway
+: o CRC/tamanho do cabeçalho não confere — usei o do conteúdo descompactado	: the header CRC/size does not match — I used the one of the decompressed content
+: truncado	: truncated
+: dados corrompidos	: corrupted data
+ — salvou 	 — saved 
+: não foi possível recuperar nada	: nothing could be recovered
+: método de compressão 	: compression method 
+ não suportado para reparo — descartado	 not supported for repair — discarded
+Não foi possível recuperar nenhum arquivo deste ZIP.	Could not recover any file from this ZIP.
+O resultado passa de 65 535 arquivos ou 4 GB (ZIP64 não suportado nesta versão).	The result exceeds 65,535 files or 4 GB (ZIP64 is not supported in this version).
+Falha ao gravar o arquivo de saída (disco cheio?).	Failed to write the output file (disk full?).
+ arquivo(s) íntegro(s)	 intact file(s)
+ parcial(is)	 partial
+ perdido(s)	 lost
+Assinatura do RAR (Rar!) não encontrada: o arquivo não parece um RAR.	RAR signature (Rar!) not found: the file does not look like a RAR.
+ de dados antes do RAR (ignorados).	 of data before the RAR (ignored).
+Percorrendo os blocos do RAR… 	Walking through the RAR blocks… 
+ arquivo(s)	 file(s)
+Trecho danificado de 	Damaged stretch of 
+ no deslocamento 	 at offset 
+ — retomei no próximo bloco válido.	 — resumed at the next valid block.
+Os cabeçalhos deste RAR são criptografados: não é possível reparar sem a senha.	This RAR's headers are encrypted: it cannot be repaired without the password.
+último arquivo	last file
+: os dados terminam antes do fim (truncado) — removido do resultado	: the data ends early (truncated) — removed from the result
+Nenhum arquivo inteiro pôde ser recuperado deste RAR.	No complete file could be recovered from this RAR.
+: depende de blocos perdidos (arquivo sólido) — não recuperável	: depends on lost blocks (solid archive) — not recoverable
+Falha ao gravar o arquivo de saída.	Failed to write the output file.
+Nenhum arquivo ficou utilizável.	No file remained usable.
+ arquivo(s) íntegro(s) reaproveitado(s)	 intact file(s) reused
+. Comentários e registro de recuperação foram descartados.	. Comments and the recovery record were discarded.
+ de lixo antes do início da imagem.	 of junk before the start of the image.
+O cabeçalho da imagem está danificado. Informe uma foto boa da MESMA câmera (mesma resolução/configuração) como referência para refazer o cabeçalho.	The image header is damaged. Provide a good photo from the SAME camera (same resolution/settings) as a reference to rebuild the header.
+Não foi possível abrir a referência.	Could not open the reference.
+A referência também não é um JPEG válido.	The reference is not a valid JPEG either.
+Não achei o começo dos dados da imagem (marcador SOS) no arquivo danificado.	I could not find the start of the image data (SOS marker) in the damaged file.
+Cabeçalho refeito a partir da referência (	Header rebuilt from the reference (
+) — se as cores/tamanho saírem errados, a referência não é da mesma câmera.	) — if the colors/size come out wrong, the reference is not from the same camera.
+ byte(s) 0xFF soltos nos dados da imagem.	 stray 0xFF byte(s) in the image data.
+Faltava o marcador de fim (EOI) — arquivo truncado; acrescentei. A parte final da imagem pode aparecer cinza/repetida.	The end marker (EOI) was missing — truncated file; I added it. The last part of the image may look gray/repeated.
+ depois do fim da imagem.	 after the end of the image.
+Falha ao gravar.	Write failed.
+ de dados de imagem	 of image data
+ (truncado)	 (truncated)
+Este arquivo não tem EXIF.	This file has no EXIF.
+EXIF ilegível.	Unreadable EXIF.
+Não há miniatura embutida.	There is no embedded thumbnail.
+Não há miniatura embutida utilizável.	There is no usable embedded thumbnail.
+Não foi possível criar a saída.	Could not create the output.
+Miniatura de 	Thumbnail of 
+ extraída (resolução baixa, mas é a foto).	 extracted (low resolution, but it is the photo).
+Não é um PNG (assinatura e IHDR ausentes).	Not a PNG (signature and IHDR missing).
+A assinatura do PNG estava danificada — restaurei.	The PNG signature was damaged — I restored it.
+Bloco ilegível em 	Unreadable block at 
+ — retomei em 	 — resumed at 
+O cabeçalho (IHDR) do PNG está ausente ou ilegível; não dá para saber o tamanho da imagem.	The PNG header (IHDR) is missing or unreadable; the image size cannot be known.
+Dimensões inválidas no IHDR.	Invalid dimensions in the IHDR.
+ bloco(s) com CRC errado — CRCs refeitos.	 block(s) with a wrong CRC — CRCs recomputed.
+O arquivo termina no meio dos dados da imagem.	The file ends in the middle of the image data.
+O PNG não tem dados de imagem (IDAT).	The PNG has no image data (IDAT).
+PNG entrelaçado danificado: não dá para refazer os dados; só os blocos foram consertados.	Damaged interlaced PNG: the data cannot be rebuilt; only the chunks were fixed.
+ linhas (	 rows (
+%); o resto ficou preto/transparente.	%); the rest became black/transparent.
+ · imagem completa	 · complete image
+ · imagem parcial	 · partial image
+Não é um GIF (cabeçalho GIF8 ausente).	Not a GIF (GIF8 header missing).
+Faltava o terminador (;) do GIF — acrescentei; os quadros finais podem estar incompletos.	The GIF terminator (;) was missing — I added it; the final frames may be incomplete.
+Não é um BMP (cabeçalho BM ausente).	Not a BMP (BM header missing).
+Dimensões ou profundidade inválidas no cabeçalho.	Invalid dimensions or depth in the header.
+O deslocamento dos pixels estava errado — recalculado.	The pixel offset was wrong — recalculated.
+Dados cortados: 	Cut-off data: 
+ linhas existiam; o resto ficou preto.	 rows existed; the rest became black.
+UDF: ponteiro AVDP não encontrado.	UDF: AVDP pointer not found.
+UDF com mapa de partição virtual/esparsa (CD-RW por pacotes): não suportado.	UDF with a virtual/sparse partition map (packet-written CD-RW): not supported.
+UDF: descritores de volume incompletos.	UDF: incomplete volume descriptors.
+UDF: conjunto de arquivos (FSD) ilegível.	UDF: unreadable file set (FSD).
+ de dados antes do início da imagem.	 of data before the start of the image.
+ISO 9660 + UDF (DVD/Blu-ray em modo ponte)	ISO 9660 + UDF (DVD/Blu-ray in bridge mode)
+UDF (DVD / Blu-ray)	UDF (DVD / Blu-ray)
+ISO 9660 + Joliet (CD/DVD)	ISO 9660 + Joliet (CD/DVD)
+ISO 9660 (CD/DVD)	ISO 9660 (CD/DVD)
+É uma imagem BRUTA de CD (setores de 2352 bytes): converta para .iso (2048) para montar.	This is a RAW CD image (2352-byte sectors): convert it to .iso (2048) to mount it.
+Imagem de volume NTFS	NTFS volume image
+Imagem FAT	FAT image
+ (disquete)	 (floppy)
+Imagem de disco com GPT	Disk image with GPT
+Imagem de disco com MBR	Disk image with MBR
+Formato não reconhecido (pode estar sem a área inicial ou ser outro tipo de arquivo)	Format not recognized (the start area may be missing, or it is another type of file)
+A imagem está CORTADA: declara 	The image is TRUNCATED: it declares 
+ mas tem 	 but has 
+ (faltam 	 (missing 
+Falta o descritor de término do volume.	The volume terminator descriptor is missing.
+Não reconheço este arquivo como imagem de CD/DVD/disquete: 	I do not recognize this file as a CD/DVD/floppy image: 
+Copiando setores… 	Copying sectors… 
+Convertida de 2352 para 2048 bytes por setor (	Converted from 2352 to 2048 bytes per sector (
+ setores).	 sectors).
+ de lixo no início.	 of junk at the start.
+Completei com zeros até o tamanho declarado (	I padded with zeros up to the declared size (
+): arquivos que estavam nessa parte vêm zerados, mas as pastas e o resto ficam acessíveis.	): files that were in that part come out zeroed, but the folders and the rest stay accessible.
+Falta o descritor de término do volume (não foi possível posicioná-lo com segurança).	The volume terminator descriptor is missing (it could not be placed safely).
+Completei com zeros até o tamanho declarado no volume (	I padded with zeros up to the size declared in the volume (
+Falha ao gravar a saída (disco cheio?).	Failed to write the output (disk full?).
+ · rótulo “	 · label “
+A estrutura básica está íntegra: nada precisou ser consertado.	The basic structure is intact: nothing needed fixing.
+Não foi possível abrir a imagem.	Could not open the image.
+Não consegui criar 	I could not create 
+Não encontrei um sistema de arquivos ISO 9660 ou UDF legível nesta imagem.	I did not find a readable ISO 9660 or UDF file system in this image.
+A imagem não contém arquivos legíveis.	The image contains no readable files.
+Partes ilegíveis ou ausentes: 	Unreadable or missing parts: 
+ foram gravadas como zeros.	 were written as zeros.

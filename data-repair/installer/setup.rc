@@ -1,0 +1,25 @@
+1 24 "res/app.manifest"
+2 ICON "res/whitehats.ico"
+3 RCDATA "bin/WhiteHatsDataRepair.exe"
+4 RCDATA "bin/recover.exe"
+5 RCDATA "bin/WhiteHatsBackup.exe"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "041604b0"
+    BEGIN
+      VALUE "CompanyName", "WhiteHats"
+      VALUE "FileDescription", "Instalador do WhiteHats Data Repair"
+      VALUE "ProductName", "WhiteHats Data Repair"
+      VALUE "FileVersion", "1.0.0"
+      VALUE "ProductVersion", "1.0.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x416, 1200
+  END
+END
