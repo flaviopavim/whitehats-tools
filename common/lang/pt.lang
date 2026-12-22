@@ -2028,3 +2028,115 @@ The file is already in that format.	O arquivo já está nesse formato.
 Pictures can only become PDF here.	Aqui imagens só podem virar PDF.
 This conversion needs LibreOffice (free) or Microsoft Word installed.	Esta conversão precisa do LibreOffice (grátis) ou do Microsoft Word instalado.
 Word could not convert this file.	O Word não conseguiu converter este arquivo.
+Scan files	Verificar arquivos
+Updating the right-click menu	Atualizando o menu do botão direito
+STEGANOGRAPHY	ESTEGANOGRAFIA
+Hide in a file	Esconder em arquivo
+Reveal	Revelar
+Hide	Esconder
+Hide inside a file	Esconder dentro de um arquivo
+Steganography: encrypts files or a message and hides them inside an image, video, audio or any other file.	Esteganografia: cifra arquivos ou uma mensagem e esconde dentro de imagem, vídeo, áudio ou qualquer outro arquivo.
+What to hide, and where	O que esconder, e onde
+Carrier file:	Arquivo portador:
+Choose…	Escolher…
+Method:	Método:
+Inside the image pixels (saves a PNG)	Dentro dos pixels da imagem (salva um PNG)
+At the end of the file (any type)	No fim do arquivo (qualquer tipo)
+Secret message (optional):	Mensagem secreta (opcional):
+Send the result as a file: apps that recompress photos and videos destroy what is hidden. A forensic analysis can tell that something is there.	Envie o resultado como arquivo: aplicativos que recomprimem fotos e vídeos destroem o conteúdo escondido. Uma perícia consegue perceber que há algo ali.
+Reveal hidden content	Revelar conteúdo escondido
+Recovers what was hidden with WhiteHats Crypt, into a new folder. Nothing is overwritten.	Recupera o que foi escondido com o WhiteHats Crypt, em uma pasta nova. Nada é sobrescrito.
+File with hidden content	Arquivo com conteúdo escondido
+Choose the file that will carry the secret.	Escolha o arquivo que vai carregar o segredo.
+Add a file or type a message.	Adicione um arquivo ou digite uma mensagem.
+Choose the file.	Escolha o arquivo.
+Only images can hide data in the pixels. Choose the "end of the file" method.	Só imagens podem esconder dados nos pixels. Escolha o método "no fim do arquivo".
+Nothing hidden by WhiteHats was found in this file.	Nada escondido pelo WhiteHats foi encontrado neste arquivo.
+Empty Recycle Bin for good…	Triturar a Lixeira…
+Wipe free space…	Limpar espaço livre…
+7 passes (very slow)	7 passadas (muito lento)
+Empty the Recycle Bin for good	Triturar a Lixeira
+Everything in the Recycle Bin of the internal drives is overwritten and erased. This cannot be undone.	Tudo o que está na Lixeira dos discos internos é sobrescrito e apagado. Não dá para desfazer.
+Wipe free space	Limpar espaço livre
+The free space of this drive is filled with random data and then released. Your files are not touched. It can take hours, and the drive is full while it runs.	O espaço livre deste disco é preenchido com dados aleatórios e depois liberado. Seus arquivos não são tocados. Pode levar horas, e o disco fica cheio enquanto roda.
+Choose a folder on the drive whose free space will be wiped	Escolha uma pasta no disco cujo espaço livre será limpo
+Overwriting free space…	Sobrescrevendo o espaço livre…
+NETWORK	REDE
+IT	TI
+Diagnostics	Diagnóstico
+Devices on my network	Aparelhos na minha rede
+Open ports	Portas abertas
+Computer inventory	Inventário do computador
+Network diagnostics	Diagnóstico de rede
+Is it reachable? Which way does the traffic go? What does the name resolve to?	Está respondendo? Por onde o tráfego passa? Para qual endereço o nome aponta?
+Host or IP:	Nome ou IP:
+Trace route	Rota
+DNS lookup	Consultar DNS
+My network settings	Minha configuração
+Test	Testar
+Who is connected: computers, phones, printers, cameras and anything you did not expect.	Quem está conectado: computadores, celulares, impressoras, câmeras e o que você não esperava.
+Local network	Rede local
+Searching the network…	Procurando na rede…
+IP address	Endereço IP
+MAC address	Endereço MAC
+MAC address:	Endereço MAC:
+Which services a device of your network is offering (router, camera, printer, NAS, this PC).	Quais serviços um aparelho da sua rede está oferecendo (roteador, câmera, impressora, NAS, este PC).
+Checking the ports…	Verificando as portas…
+Port	Porta
+Usual service	Serviço comum
+Only addresses of your own local network can be scanned.	Só endereços da sua própria rede local podem ser verificados.
+Type a host name or an IP address.	Digite um nome ou endereço IP.
+Turns on a computer of your network. Wake on LAN must be enabled on it (BIOS and network card).	Liga um computador da sua rede. O Wake on LAN precisa estar ativado nele (BIOS e placa de rede).
+Computer to turn on	Computador a ligar
+Wake	Ligar
+Wake-up signal sent.	Sinal para ligar enviado.
+Type the MAC address like AA:BB:CC:DD:EE:FF.	Digite o endereço MAC como AA:BB:CC:DD:EE:FF.
+Model, serial number, Windows, processor, memory, disks and network adapters, ready to file away.	Modelo, número de série, Windows, processador, memória, discos e placas de rede, pronto para arquivar.
+This computer	Este computador
+Collect	Coletar
+Use it on networks you take care of.	Use nas redes que você administra.
+Network and IT tools: diagnostics, devices, ports, inventory	Ferramentas de rede e TI: diagnóstico, aparelhos, portas, inventário
+SIGNATURES AND CODES	ASSINATURAS E CÓDIGOS
+Signatures	Assinaturas
+Codes and ciphers	Códigos e cifras
+MD5, SHA-1, SHA-2, SHA-3, CRC32 and HMAC of a text or a file.	MD5, SHA-1, SHA-2, SHA-3, CRC32 e HMAC de um texto ou arquivo.
+Input	Entrada
+Text:	Texto:
+or a file:	ou um arquivo:
+HMAC key (optional):	Chave HMAC (opcional):
+Compare with:	Comparar com:
+Calculate	Calcular
+Calculating…	Calculando…
+The value matches.	O valor confere.
+The value does NOT match.	O valor NÃO confere.
+MD5 and SHA-1 are only good to detect accidental damage: both can be forged.	MD5 e SHA-1 só servem para detectar dano acidental: os dois podem ser falsificados.
+Encodings, classic ciphers and real text encryption, compatible with the tools on the WhiteHats website.	Codificações, cifras clássicas e criptografia de texto de verdade, compatíveis com as ferramentas do site WhiteHats.
+Key:	Chave:
+Result:	Resultado:
+Encode / encrypt	Codificar / cifrar
+Decode / decrypt	Decodificar / decifrar
+Result → Text	Resultado → Texto
+Encoding only: anyone can read it back. It protects nothing.	Só codificação: qualquer um lê de volta. Não protege nada.
+Classic or obsolete cipher: for study and games, it can be broken.	Cifra clássica ou obsoleta: para estudo e jogos, pode ser quebrada.
+Real encryption: safe as long as the password is strong.	Criptografia de verdade: segura enquanto a senha for forte.
+Proves who signed a file and that it did not change. ECDSA P-384 with SHA-384; not compatible with PGP.	Prova quem assinou um arquivo e que ele não mudou. ECDSA P-384 com SHA-384; não é compatível com PGP.
+My keys	Minhas chaves
+Sign a file	Assinar um arquivo
+Verify a signature	Verificar uma assinatura
+Key name:	Nome da chave:
+Create keys…	Criar chaves…
+Private key:	Chave privada:
+Public key:	Chave pública:
+Signature:	Assinatura:
+Sign	Assinar
+Verify	Verificar
+Working…	Trabalhando…
+Folder for the new keys	Pasta para as novas chaves
+Type a name for the keys.	Digite um nome para as chaves.
+Keys created. Fingerprint: 	Chaves criadas. Impressão digital: 
+Choose the file and the private key and type its password.	Escolha o arquivo e a chave privada e digite a senha dela.
+Signature created: 	Assinatura criada: 
+INVALID: the file is not the one that was signed.	INVÁLIDA: o arquivo não é o que foi assinado.
+VALID: signed by the public key you chose.	VÁLIDA: assinado pela chave pública que você escolheu.
+The file is intact, but it was signed by ANOTHER key.	O arquivo está íntegro, mas foi assinado por OUTRA chave.
+The file is intact. Check that this fingerprint really belongs to the sender:	O arquivo está íntegro. Confirme que esta impressão digital é mesmo de quem enviou:

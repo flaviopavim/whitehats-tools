@@ -6,32 +6,6 @@
 // ================================================================== file management: cleanup, duplicates, tools
 static void lvChecks(HWND l) { ListView_SetExtendedListViewStyleEx(l, LVS_EX_CHECKBOXES, LVS_EX_CHECKBOXES); }
 static std::string fmtDate(i64 t) { return t ? fmt_time(t) : ""; }
-// ---- temporary files cleanup
-enum { C_LIST = 700, C_ANALYZE, C_CLEAN, C_PROG, C_INFO, C_ALLB };
-static HWND cList, cAnalyze, cClean, cProg, cInfo, cStatus; static std::vector<fm::CleanCat> cCats; static Control cctl; static bool cBusy = false;
-static void cFill() {
-    ListView_DeleteAllItems(cList);
-    for (auto& c : cCats) { int i = lvAddT(cList, {c.name, c.id == "recycle" || !c.roots.empty() ? (c.bytes || c.files ? fmt_size(c.bytes) : "—") : "(not found)", c.files ? std::to_string(c.files) : "", c.admin && !gAdmin ? "needs administrator" : ""}); ListView_SetCheckState(cList, i, c.def && (!c.admin || gAdmin) && (c.id == "recycle" || !c.roots.empty())); }
-}
-static void cSetBusy(bool b) { cBusy = b; EnableWindow(cAnalyze, !b); EnableWindow(cClean, !b); }
-static void buildClean() {
-    int p = PG_CLEAN; building = p; pg[p].title = L"Temp file cleanup"; pg[p].sub = L"Free up space by deleting disposable files: temporary files, caches, error reports and the Recycle Bin. See how much each item uses before cleaning.";
-    cList = mkList(C_LIST); lvInit(cList, {{L"Category", 330}, {L"Size", 110}, {L"Files", 90}, {L"Note", 220}}, {1, 2}); lvChecks(cList);
-    cAnalyze = mkBtn(L"Analyze", C_ANALYZE); cClean = mkBtn(L"Clean selected", C_CLEAN, 1); cProg = mk(PROGRESS_CLASSW, L"", 0, C_PROG); cInfo = mkInfo(C_INFO); cStatus = mkLbl(L"Click “Analyze” to calculate the space.", cMUTED);
-    pg[p].layout = [](int w, int h) { const int P = PG_CLEAN; pg[P].cards.clear(); card(P, 24, 78, w - 48, h - 90, L"Disposable files");
-        at(cAnalyze, 38, 116, 130, 30); at(cClean, 176, 116, 190, 30); at(cProg, 380, 123, 300, 16); at(cList, 38, 158, w - 76, std::max(80, h - 158 - 110)); at(cInfo, 38, h - 100, w - 76, 52); at(cStatus, 38, h - 42, w - 76, 20); };
-    pg[p].cmd = [](int id, int) {
-        if (id == C_ANALYZE && !cBusy) { cctl = Control(); cSetBusy(true); setText(cStatus, "Analyzing…"); cctl.hook = [](u64, u64, const std::string&) {};
-            thread([] { auto cats = fm::clean_categories(); int n = 0; for (auto& c : cats) { fm::clean_measure(c, cctl); n++; postFn([n, tot = cats.size()] { SendMessage(cProg, PBM_SETPOS, 100 * n / tot, 0); }); }
-                postFn([cats] { cCats = cats; cFill(); cSetBusy(false); SendMessage(cProg, PBM_SETPOS, 0, 0); u64 t = 0; for (auto& c : cCats) t += c.bytes; setText(cStatus, "Total found: " + fmt_size(t)); }); }); }
-        else if (id == C_CLEAN && !cBusy) { if (cCats.empty()) { info("Click “Analyze” first.", "Cleanup"); return; } std::vector<int> sel; u64 tot = 0; for (size_t i = 0; i < cCats.size(); i++) if (ListView_GetCheckState(cList, (int)i)) { sel.push_back((int)i); tot += cCats[i].bytes; }
-            if (sel.empty()) { info("Check at least one category.", "Cleanup"); return; } bool rb = false; for (int i : sel) if (cCats[i].id == "recycle") rb = true;
-            if (!ask("Delete " + fmt_size(tot) + " in " + std::to_string(sel.size()) + " category(ies)?" + (rb ? "\n\nThe Recycle Bin will be emptied permanently." : "") + "\n\nFiles in use will be skipped.", "Clean")) return;
-            cctl = Control(); cSetBusy(true); setText(cStatus, "Cleaning…"); auto cats = cCats; thread([sel, cats]() mutable { fm::CleanResult all; std::string rep; int n = 0;
-                for (int i : sel) { auto r = fm::clean_run(cats[i], cctl); all.freed += r.freed; all.files += r.files; all.failed += r.failed; rep += cats[i].name + ": " + fmt_size(r.freed) + (r.failed ? " (" + std::to_string(r.failed) + " in use/skipped)" : "") + "\r\n"; n++; postFn([n, k = sel.size()] { SendMessage(cProg, PBM_SETPOS, 100 * n / k, 0); }); }
-                postFn([all, rep] { cSetBusy(false); SendMessage(cProg, PBM_SETPOS, 0, 0); setText(cInfo, rep); setText(cStatus, "Freed: " + fmt_size(all.freed) + " in " + std::to_string(all.files) + " files."); info("Freed " + fmt_size(all.freed) + ".\n" + std::to_string(all.failed) + " file(s) were in use and were skipped.", "Cleanup complete"); }); }); } };
-    pg[p].notify = [](NMHDR* n) -> LRESULT { if (n->idFrom == C_LIST && n->code == LVN_ITEMCHANGED && (((NMLISTVIEW*)n)->uNewState & LVIS_SELECTED)) { int i = lvSel(cList); if (i >= 0 && i < (int)cCats.size()) { auto& c = cCats[i]; std::string t = c.desc + "\r\n"; for (auto& r : c.roots) t += r.u8string() + "\r\n"; setText(cInfo, t); } } return 0; };
-}
 // ---- shared filter bar (duplicates and tools)
 struct FBar { HWND type, exts, extMode, name, minS, maxS, date, excl, lbl[7]; };
 static const u64 MINSZ[] = {0, 1024, 100 * 1024, MB, 10 * MB, 100 * MB, 500 * MB, 1024 * MB}, MAXSZ[] = {0, 100 * 1024, MB, 10 * MB, 100 * MB, 1024 * MB};

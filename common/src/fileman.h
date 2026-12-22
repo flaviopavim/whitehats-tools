@@ -1,5 +1,5 @@
 #pragma once
-// File management: temporary files cleanup, duplicates, large files, empty folders and organizing by type.
+// File management: duplicates, large files, empty folders and organizing by type.
 #include "core.h"
 #include "imaging.h"
 #include <fstream>
@@ -29,61 +29,8 @@ template <class F> static void walk_files(const fsys::path& root, F f, const std
     }
 }
 static std::string lowname(const fsys::path& p) { return lower(p.filename().u8string()); }
-
-// ------------------------------------------------------------------ temporary files cleanup
-struct CleanCat { std::string id, name, desc; std::vector<fsys::path> roots; std::string prefix; bool admin = false, def = true; u64 bytes = 0, files = 0; };
-struct CleanResult { u64 freed = 0, files = 0, failed = 0; };
-
-static std::vector<CleanCat> clean_categories() {
-    std::vector<CleanCat> v; fsys::path win = envp(L"WINDIR"), local = envp(L"LOCALAPPDATA"), pd = envp(L"ProgramData"), temp = envp(L"TEMP");
-    auto add = [&](const char* id, const char* name, const char* desc, std::vector<fsys::path> roots, bool admin = false, bool def = true, std::string prefix = "") {
-        std::vector<fsys::path> ok; std::error_code ec; for (auto& r : roots) if (!r.empty() && fsys::exists(r, ec)) ok.push_back(r);
-        CleanCat c; c.id = id; c.name = name; c.desc = desc; c.roots = ok; c.admin = admin; c.def = def; c.prefix = prefix; v.push_back(c); };
-    add("temp", "User temporary files", "Files programs left in %TEMP%. Those in use are skipped.", {temp, local / "Temp"});
-    add("wtemp", "Windows temporary files", "C:\\Windows\\Temp (needs administrator).", {win / "Temp"}, true);
-    add("wu", "Windows Update cache", "Already-applied installers in SoftwareDistribution\\Download. Windows downloads them again if needed.", {win / "SoftwareDistribution" / "Download"}, true);
-    add("do", "Delivery Optimization", "Cache of downloads shared between PCs.", {win / "ServiceProfiles" / "NetworkService" / "AppData" / "Local" / "Microsoft" / "Windows" / "DeliveryOptimization" / "Cache"}, true);
-    add("thumbs", "Explorer thumbnails", "thumbcache_*.db — Windows recreates it as you open folders.", {local / "Microsoft" / "Windows" / "Explorer"}, false, true, "thumbcache");
-    add("dumps", "Error reports and memory dumps", "Crash dumps, Minidump, MEMORY.DMP and WER reports.", {local / "CrashDumps", win / "Minidump", win / "MEMORY.DMP", pd / "Microsoft" / "Windows" / "WER" / "ReportArchive", pd / "Microsoft" / "Windows" / "WER" / "ReportQueue", local / "Microsoft" / "Windows" / "WER"}, false);
-    std::vector<fsys::path> br; std::error_code ec;
-    for (auto base : {local / "Google" / "Chrome" / "User Data", local / "Microsoft" / "Edge" / "User Data", local / "BraveSoftware" / "Brave-Browser" / "User Data"}) {
-        if (!fsys::exists(base, ec)) continue; for (auto& e : fsys::directory_iterator(base, ec)) { auto n = e.path().filename().u8string(); if (n == "Default" || n.rfind("Profile ", 0) == 0) for (auto s : {"Cache", "Code Cache", "GPUCache"}) br.push_back(e.path() / s); } }
-    add("browser", "Browser caches (Chrome, Edge, Brave)", "Stored pages and images. Passwords, bookmarks and history are NOT touched. Close the browser first.", br, false, false);
-    std::vector<fsys::path> ff; auto fp = local / "Mozilla" / "Firefox" / "Profiles"; if (fsys::exists(fp, ec)) for (auto& e : fsys::directory_iterator(fp, ec)) ff.push_back(e.path() / "cache2");
-    add("firefox", "Firefox cache", "Only the cache2 folder of each profile.", ff, false, false);
-    add("prefetch", "Prefetch", "Speeds up program launches; Windows recreates it with use (the first launch is slightly slower).", {win / "Prefetch"}, true, false);
-    fsys::path roam = envp(L"APPDATA");
-    add("logs", "Windows logs", "CBS and DISM logs (C:\\Windows\\Logs\\CBS, DISM) and old reports.", {win / "Logs" / "CBS", win / "Logs" / "DISM", win / "Panther"}, true, false);
-    add("shader", "Shader cache (GPU/DirectX)", "NVIDIA, AMD and DirectX shader cache. Games rebuild it on the next start (there may be a short slowdown at first).", {local / "D3DSCache", local / "NVIDIA" / "DXCache", local / "NVIDIA" / "GLCache", local / "AMD" / "DxCache", local / "AMD" / "GLCache"}, false, false);
-    add("apps", "App caches (Teams, Discord, Slack, Spotify)", "Cache folders only. Accounts and messages are NOT touched. Close the apps first.", {roam / "discord" / "Cache", roam / "discord" / "Code Cache", roam / "Slack" / "Cache", roam / "Slack" / "Code Cache", roam / "Microsoft" / "Teams" / "Cache", local / "Microsoft" / "Teams" / "Cache", local / "Spotify" / "Storage", local / "Spotify" / "Date"}, false, false);
-    add("devcache", "Development caches (npm, pip, NuGet, Gradle)", "Downloaded packages that the tools fetch again if needed.", {roam / "npm-cache", local / "npm-cache", local / "pip" / "Cache", local / "NuGet" / "v3-cache", envp(L"USERPROFILE") / ".gradle" / "caches", envp(L"USERPROFILE") / ".nuget" / "packages" / ".tools"}, false, false);
-    add("recent", "Recent files list and jump list shortcuts", "Clears Explorer's 'Recent' history. Does not delete your files.", {roam / "Microsoft" / "Windows" / "Recent"}, false, false);
-    add("inet", "Old Internet Explorer / WebView cache", "INetCache e WebCache antigos.", {local / "Microsoft" / "Windows" / "INetCache", local / "Microsoft" / "Windows" / "WebCache"}, false, false);
-    add("wlogs", "Usage and diagnostic reports", "Diagnostic .etl files and already processed Windows Defender logs.", {pd / "Microsoft" / "Diagnosis" / "ETLLogs", pd / "Microsoft" / "Windows Defender" / "Scans" / "History" / "Results" / "Quick"}, true, false);
-    add("wold", "Previous Windows installation (Windows.old)", "Can be several GB. Removes the option of going back to the previous Windows version. Use only if Windows is stable.", {fsys::path(L"C:\\Windows.old")}, true, false);
-    CleanCat rb; rb.id = "recycle"; rb.name = "Recycle Bin"; rb.desc = "Empties the Recycle Bin of ALL drives. Afterwards nothing can be restored from the Recycle Bin."; rb.def = false; v.push_back(rb);
-    return v;
-}
-static bool safe_root(const fsys::path& r) { std::string s = r.u8string(); return s.size() > 8 && r.has_relative_path() && r != r.root_path(); }
-static void clean_measure(CleanCat& c, Control& ctl) {
-    c.bytes = c.files = 0;
-    if (c.id == "recycle") { SHQUERYRBINFO q{sizeof q}; if (SHQueryRecycleBinW(nullptr, &q) == S_OK) { c.bytes = (u64)q.i64Size; c.files = (u64)q.i64NumItems; } return; }
-    for (auto& r : c.roots) { if (!safe_root(r)) continue; walk_files(r, [&](const fsys::path& p, u64 sz) { if (!c.prefix.empty() && lowname(p).rfind(c.prefix, 0) != 0) return; c.bytes += sz; c.files++; }, nullptr, &ctl.cancel); }
-}
-static CleanResult clean_run(CleanCat& c, Control& ctl) {
-    CleanResult res;
-    if (c.id == "recycle") { SHEmptyRecycleBinW(nullptr, nullptr, SHERB_NOCONFIRMATION | SHERB_NOPROGRESSUI | SHERB_NOSOUND); res.freed = c.bytes; res.files = c.files; return res; }
-    for (auto& r : c.roots) {
-        if (!safe_root(r)) continue; std::vector<fsys::path> dirs; std::error_code ec;
-        if (fsys::is_directory(r, ec)) { fsys::recursive_directory_iterator it(r, fsys::directory_options::skip_permission_denied, ec), end; while (!ec && it != end) { std::error_code e2; if (it->is_directory(e2) && !it->is_symlink(e2)) dirs.push_back(it->path()); it.increment(ec); } }
-        std::vector<std::pair<fsys::path, u64>> fl; walk_files(r, [&](const fsys::path& p, u64 sz) { if (c.prefix.empty() || lowname(p).rfind(c.prefix, 0) == 0) fl.push_back({p, sz}); }, nullptr, &ctl.cancel);
-        for (auto& f : fl) { if (ctl.cancel) return res; std::error_code e3; SetFileAttributesW(f.first.c_str(), FILE_ATTRIBUTE_NORMAL); if (fsys::remove(f.first, e3) && !e3) { res.freed += f.second; res.files++; } else res.failed++; }
-        if (c.prefix.empty()) for (auto it = dirs.rbegin(); it != dirs.rend(); ++it) { std::error_code e4; fsys::remove(*it, e4); }   // removes only folders that became empty
-    }
-    return res;
-}
-
 static bool skip_sys_dir(const fsys::path& p) { std::string n = lowname(p); return n == "$recycle.bin" || n == "system volume information" || n == "winsxs" || n == "windows" || n == "$windows.~bt" || n == ".git" || n == "node_modules"; }
+
 // ------------------------------------------------------------------ filtros comuns
 struct Filter {
     std::set<std::string> exts; bool invert = false;                      // extensions (without dot); invert = everything EXCEPT these

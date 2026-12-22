@@ -20,3 +20,11 @@ Everything runs locally. Two features contact external services, only when you u
 ## Integration
 
 Optional right-click menu "Scan with WhiteHats Shield" (under "Show more options" on Windows 11) and `whitehats-shield://` links (`av`, `clean`, `audit`…). The window is in English and Portuguese.
+
+## Block sites
+
+Paste an address to block it. Whole sites go to the Windows hosts file and to the Chrome, Edge and Firefox block lists; single pages only to the browser lists. Needs administrator.
+
+## Ports
+
+Lists every TCP and UDP port open on the PC with the program and Windows services using it, and blocks or unblocks incoming connections with Windows Firewall rules (needs administrator).

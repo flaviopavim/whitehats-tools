@@ -53,7 +53,7 @@ function categories() {
         { id: 'delivery_opt', group: 'system', safe: true, admin: true, paths: () => [path.join(sysRoot(), 'ServiceProfiles', 'NetworkService', 'AppData', 'Local', 'Microsoft', 'Windows', 'DeliveryOptimization', 'Cache')] },
         { id: 'shader_cache', group: 'system', safe: true, paths: () => [path.join(L, 'D3DSCache'), path.join(L, 'NVIDIA', 'DXCache'), path.join(L, 'NVIDIA', 'GLCache'), path.join(L, 'AMD', 'DxCache')] },
         { id: 'inet_cache', group: 'system', safe: true, paths: () => [path.join(L, 'Microsoft', 'Windows', 'INetCache')] },
-        { id: 'win_logs', group: 'system', safe: true, admin: true, minAgeMs: 7 * DAY, paths: () => [path.join(sysRoot(), 'Logs'), path.join(sysRoot(), 'Temp', 'CBS'), path.join(progData(), 'Microsoft', 'Windows', 'Power Efficiency Diagnostics')] },
+        { id: 'win_logs', group: 'system', safe: true, admin: true, minAgeMs: 7 * DAY, paths: () => [path.join(sysRoot(), 'Logs'), path.join(sysRoot(), 'Temp', 'CBS'), path.join(sysRoot(), 'Panther'), path.join(progData(), 'Microsoft', 'Diagnosis', 'ETLLogs'), path.join(progData(), 'Microsoft', 'Windows Defender', 'Scans', 'History', 'Results', 'Quick'), path.join(progData(), 'Microsoft', 'Windows', 'Power Efficiency Diagnostics')] },
         { id: 'prefetch', group: 'system', safe: true, admin: true, minAgeMs: 14 * DAY, paths: () => [path.join(sysRoot(), 'Prefetch')] },
         { id: 'windows_old', group: 'system', safe: false, admin: true, paths: () => [path.join(path.parse(sysRoot()).root, 'Windows.old'), path.join(path.parse(sysRoot()).root, '$Windows.~BT')] },
         { id: 'recycle', group: 'system', safe: false, special: 'recycle', paths: () => [] },
@@ -66,7 +66,7 @@ function categories() {
         { id: 'teams', group: 'apps', safe: true, paths: () => [...electronApp(path.join(R, 'Microsoft', 'Teams')), path.join(L, 'Packages', 'MSTeams_8wekyb3d8bbwe', 'LocalCache')] },
         { id: 'vscode', group: 'apps', safe: true, paths: () => [path.join(R, 'Code', 'Cache'), path.join(R, 'Code', 'CachedData'), path.join(R, 'Code', 'CachedExtensionVSIXs'), path.join(R, 'Code', 'GPUCache'), path.join(R, 'Code', 'logs')] },
         { id: 'spotify', group: 'apps', safe: true, paths: () => [path.join(L, 'Spotify', 'Data'), path.join(L, 'Spotify', 'Storage')] },
-        { id: 'dev_caches', group: 'dev', safe: false, paths: () => [path.join(L, 'npm-cache'), path.join(L, 'pip', 'Cache'), path.join(L, 'NuGet', 'v3-cache'), path.join(L, 'Yarn', 'Cache'), path.join(L, 'pnpm-cache')] },
+        { id: 'dev_caches', group: 'dev', safe: false, paths: () => [path.join(L, 'npm-cache'), path.join(L, 'pip', 'Cache'), path.join(L, 'NuGet', 'v3-cache'), path.join(L, 'Yarn', 'Cache'), path.join(L, 'pnpm-cache'), path.join(os.homedir(), '.gradle', 'caches')] },
         { id: 'recent', group: 'privacy', safe: false, paths: () => [path.join(R, 'Microsoft', 'Windows', 'Recent')] },
     ];
 }

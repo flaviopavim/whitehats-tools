@@ -29,6 +29,6 @@ One job per tool: if a feature fits two, it goes where the user would look for i
 
 ## Other tools
 
-- [ ] Shield: move the temp/cache cleanup out of File Manager so it exists in one place only
+- [x] Shield: move the temp/cache cleanup out of File Manager so it exists in one place only
 - [ ] Shield: large-file report (browser caches are already cleaned)
 - [ ] Backup: versions with restore screen, verification after copy, backup on USB plug-in, encrypted destination

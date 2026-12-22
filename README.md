@@ -11,7 +11,8 @@ In the order the installer lists them:
 | Tool | Folder | What it does | Needs admin |
 |---|---|---|---|
 | [WhiteHats Shield](shield/README.md) | `shield/` | Antivirus helper (Microsoft Defender + heuristics), Windows audit, cleanup, performance, passwords | Only for some actions |
-| [WhiteHats File Manager](file-manager/README.md) | `file-manager/` | Temporary files cleanup, duplicates, similar photos/videos, empty folders, batch tools | Only for system folders |
+| [WhiteHats Network](network/README.md) | `network/` | Network diagnostics, devices on the network, open ports, Wake on LAN, computer inventory | No |
+| [WhiteHats File Manager](file-manager/README.md) | `file-manager/` | Duplicates, similar photos/videos, empty folders, batch tools | Only for system folders |
 | [WhiteHats Backup](file-manager/README.md#whitehats-backup) | `file-manager/` | Scheduled backups from the system tray | No |
 | [WhiteHats Converter](converter/README.md) | `converter/` | Converts compressed files, video, audio and images | No |
 | [WhiteHats Crypt](crypt/README.md) | `crypt/` | Encrypts files and folders into a password protected `.wh` file | No |

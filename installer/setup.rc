@@ -11,6 +11,12 @@
 108 RCDATA "build/WhiteHatsCrypt.exe"
 110 RCDATA "build/WhiteHatsConverter.exe"
 109 RCDATA "build/WhiteHatsShredder.exe"
+111 RCDATA "build/WhiteHatsNetwork.exe"
+#ifdef HAVE_SHELLEXT
+120 RCDATA "build/shellext/WhiteHatsShell.dll"
+121 RCDATA "build/shellext/WhiteHats.msix"
+122 RCDATA "build/shellext/WhiteHats.cer"
+#endif
 1 VERSIONINFO
 FILEVERSION 2,0,0,0
 PRODUCTVERSION 2,0,0,0

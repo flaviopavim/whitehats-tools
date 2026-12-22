@@ -75,6 +75,8 @@
         av: '<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/>',
         audit: '<path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 13l2 2 4-4"/>',
         net: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+        ports: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9v3M12 9v3M16 9v3M7 19v-3h10v3"/>',
+        block: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
         startup: '<path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>',
         clean: '<path d="M4 20l8-8M13 5l6 6-7 7-6-6z"/><path d="M16 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>',
         perf: '<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/>',
@@ -84,7 +86,7 @@
         pw: '<rect x="5" y="11" width="14" height="9" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     };
     const sections = {};
-    const order = ['dash', 'av', 'audit', 'net', 'startup', '-', 'clean', 'perf', 'files', 'more', 'pw', '-', 'repair'];
+    const order = ['dash', 'av', 'audit', 'net', 'ports', 'block', 'startup', '-', 'clean', 'perf', 'files', 'more', 'pw', '-', 'repair'];
     let current = null;
     const timers = new Set();
     function show(id) {
@@ -491,6 +493,90 @@
         el.append(head(T('audit.title'), T('audit.sub'), runBtn), body);
         let ran = false;
         return { el, setResult: (r) => { ran = true; render(r); }, onShow() { if (!ran) { ran = true; runBtn.click(); } } };
+    }
+
+    // -- Ports
+    function buildPorts() {
+        const el = h('div');
+        const box = h('div', { class: 'list' });
+        const filter = h('input', { type: 'text', class: 'grow', placeholder: T('ports.filter') });
+        const number = h('input', { type: 'text', style: 'width:110px', placeholder: T('ports.number'), maxlength: '5' });
+        const proto = h('select', {}, h('option', { value: 'TCP', text: 'TCP' }), h('option', { value: 'UDP', text: 'UDP' }));
+        const blockBtn = h('button', { class: 'btn primary', text: T('block.add') });
+        const refresh = h('button', { class: 'btn', text: T('common.refresh') });
+        let list = [];
+        const paint = () => {
+            const q = filter.value.trim().toLowerCase();
+            const shown = list.filter((p) => !q || `${p.proto} ${p.port} ${p.process ?? ''} ${p.usual ?? ''} ${p.services.join(' ')}`.toLowerCase().includes(q));
+            box.replaceChildren(...(shown.length ? shown.map((p) => h('div', { class: 'item' },
+                h('span', { class: `dot ${p.blocked ? 'ok' : p.reachable ? 'warn' : ''}`, style: 'margin-top:6px' }),
+                h('div', { class: 'grow' },
+                    h('div', { class: 't', text: `${p.proto} ${p.port}${p.usual ? ` · ${p.usual}` : ''}` }),
+                    h('div', { class: 'd', title: p.path ?? '', text: `${p.process ?? T('ports.nobody')}${p.services.length ? ` (${p.services.join(', ')})` : ''} · ${T(p.blocked ? 'ports.blocked' : p.reachable ? 'ports.network' : 'ports.local')}` })),
+                h('button', { class: 'btn sm', text: T(p.blocked ? 'block.remove' : 'block.add'), onclick: () => change(p.proto, p.port, !p.blocked) }))) : [h('div', { class: 'empty', text: T('ports.none') })]));
+        };
+        async function load() {
+            box.replaceChildren(h('div', { class: 'empty' }, h('span', { class: 'spin' })));
+            list = (await guard(() => S.ports.list(), [])) ?? [];
+            paint();
+        }
+        async function change(pr, port, block) {
+            const r = await guard(() => (block ? S.ports.block(pr, port) : S.ports.unblock(pr, port)), null);
+            if (!r) return;
+            if (r.error) toast(T(`ports.err_${r.error}`));
+            else await load();
+        }
+        filter.addEventListener('input', paint);
+        refresh.addEventListener('click', () => busy(refresh, load));
+        blockBtn.addEventListener('click', () => change(proto.value, Number(number.value), true));
+        el.append(head(T('ports.title'), T('ports.sub'), refresh),
+            h('div', { class: 'card row', style: 'gap:10px' }, proto, number, blockBtn, filter),
+            h('p', { class: 'dim small', text: T('ports.note') }), box);
+        return { el, onShow() { load(); } };
+    }
+
+    // -- Blocked sites
+    function buildBlock() {
+        const el = h('div');
+        const box = h('div', { class: 'list' });
+        const input = h('input', { type: 'text', class: 'grow', placeholder: T('block.placeholder'), maxlength: '2048' });
+        const btn = h('button', { class: 'btn primary', text: T('block.add') });
+        const paint = (list) => {
+            box.replaceChildren(...(list.length ? list.map((e) => h('div', { class: 'item' },
+                h('div', { class: 'grow' }, h('div', { class: 't', text: e.host + e.path }), h('div', { class: 'd', text: T(e.path ? 'block.page' : 'block.site') })),
+                h('button', { class: 'btn sm', text: T('block.remove'), onclick: () => change(S.block.remove(e.host + e.path)) }))) : [h('div', { class: 'empty', text: T('block.empty') })]));
+        };
+        async function change(promise) {
+            const r = await guard(() => promise, null);
+            if (!r) return false;
+            if (r.list) paint(r.list);
+            if (r.error) toast(T(`block.err_${r.error}`));
+            else toast(T('block.done'));
+            return !r.error;
+        }
+        const submit = () => busy(btn, async () => { if (await change(S.block.add(input.value))) input.value = ''; });
+        btn.addEventListener('click', submit);
+        input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') submit(); });
+        el.append(head(T('block.title'), T('block.sub')), h('div', { class: 'card row', style: 'gap:10px' }, input, btn),
+            h('p', { class: 'dim small', text: T('block.note') }), h('h2', { text: T('block.list') }), box);
+        const ipBox = h('div', { class: 'list' });
+        const ip = h('input', { type: 'text', class: 'grow', placeholder: T('ip.placeholder'), maxlength: '50' });
+        const ipBtn = h('button', { class: 'btn primary', text: T('block.add') });
+        const paintIps = async () => {
+            const list = await S.ip.list().catch(() => []);
+            ipBox.replaceChildren(...(list.length ? list.map((a) => h('div', { class: 'item' }, h('div', { class: 'grow t', text: a }),
+                h('button', { class: 'btn sm', text: T('block.remove'), onclick: () => changeIp(S.ip.unblock(a)) }))) : [h('div', { class: 'empty', text: T('block.empty') })]));
+        };
+        async function changeIp(promise) {
+            const r = await guard(() => promise, null);
+            if (!r) return;
+            if (r.error) { toast(T(`ip.err_${r.error}`)); return; }
+            ip.value = '';
+            await paintIps();
+        }
+        ipBtn.addEventListener('click', () => busy(ipBtn, () => changeIp(S.ip.block(ip.value))));
+        el.append(h('h2', { text: T('ip.title') }), h('p', { class: 'dim small', text: T('ip.note') }), h('div', { class: 'card row', style: 'gap:10px' }, ip, ipBtn), ipBox);
+        return { el, async onShow() { paintIps(); paint(await S.block.list().catch(() => [])); } };
     }
 
     // ── REDE ────────────────────────────────────────────────────────────────────────────────────
@@ -992,6 +1078,8 @@
     sections.av = buildAv();
     sections.audit = buildAudit();
     sections.net = buildNet();
+    sections.ports = buildPorts();
+    sections.block = buildBlock();
     sections.startup = buildStartup();
     sections.clean = buildClean();
     sections.perf = buildPerf();

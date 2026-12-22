@@ -4,6 +4,8 @@ const fs = require('node:fs');
 const { BrowserWindow, Notification, dialog, ipcMain, safeStorage, shell, nativeImage } = require('electron');
 const { execFile } = require('node:child_process');
 const { createCleaner } = require('./cleaner.cjs');
+const { createBlocker } = require('./blocker.cjs');
+const { createPorts } = require('./ports.cjs');
 const { createAv, createGuard } = require('./av.cjs');
 const { createDisk } = require('./disk.cjs');
 const { createStartup } = require('./startup.cjs');
@@ -49,6 +51,8 @@ function createToolkit({ app, settings, system, globalShortcut }) {
     const startup = createStartup();
     const processes = perf.createProcesses();
     const cleaner = createCleaner({ isAdmin });
+    const ports = createPorts({ isAdmin });
+    const blocker = createBlocker({ dir: app.getPath('userData'), isAdmin });
 
     const guard = createGuard({
         folder: path.join(require('node:os').homedir(), 'Downloads'),
@@ -257,6 +261,15 @@ function createToolkit({ app, settings, system, globalShortcut }) {
     handle('tk:audit:last', () => settings.get().lastAudit ?? null);
     handle('tk:net:snapshot', () => network.snapshot());
     handle('tk:net:flushdns', () => network.flushDns());
+    handle('tk:ports:list', () => ports.list());
+    handle('tk:ports:block', (proto, port) => ports.block(proto, port));
+    handle('tk:ports:unblock', (proto, port) => ports.unblock(proto, port));
+    handle('tk:ip:list', () => ports.blockedAddresses());
+    handle('tk:ip:block', (address) => ports.blockAddress(address));
+    handle('tk:ip:unblock', (address) => ports.unblockAddress(address));
+    handle('tk:block:list', () => blocker.list());
+    handle('tk:block:add', (address) => blocker.add(String(address ?? '').slice(0, 2048)));
+    handle('tk:block:remove', (key) => blocker.remove(key));
 
     // ── Senhas ──────────────────────────────────────────────────────────────────────────────────
     handle('tk:pw:gen', (opts) => passwords.generate(opts ?? {}));

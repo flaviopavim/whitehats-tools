@@ -125,3 +125,45 @@ static Result shred(const std::vector<std::wstring>& paths, int passes, Control&
 }
 
 }  // namespace shd
+
+namespace shd {
+// Shreds what is in the Recycle Bin of every drive (only the items this user can reach).
+static Result shred_recycle_bin(int passes, Control& ctl) {
+    std::vector<std::wstring> items; DWORD drives = GetLogicalDrives();
+    for (int i = 0; i < 26; i++) {
+        if (!(drives & (1u << i))) continue;
+        std::wstring bin = std::wstring(1, (wchar_t)(L'A' + i)) + L":\\$Recycle.Bin";
+        if (GetDriveTypeW(bin.substr(0, 3).c_str()) != DRIVE_FIXED) continue;
+        for (auto& user : children(bin))
+            for (auto& item : children(user.first)) { std::wstring n = item.first.substr(item.first.find_last_of(L'\\') + 1); if (n.size() > 2 && n[0] == L'$' && (n[1] == L'R' || n[1] == L'I')) items.push_back(item.first); }
+    }
+    Result r; u64 done = 0, total = 0;
+    for (auto& p : items) total += tree_size(p, GetFileAttributesW(lp(p).c_str()));
+    for (auto& p : items) { if (ctl.cancel) break; walk(p, GetFileAttributesW(lp(p).c_str()), passes, ctl, done, total, r); }
+    SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
+    return r;
+}
+
+// Fills the free space of the drive that holds `folder` with random data and then removes it, so that files deleted
+// earlier cannot be recovered. Existing files are not touched. `limit` (bytes) is only used by the tests.
+static Result wipe_free_space(const std::wstring& folder, Control& ctl, u64 limit = ~0ull) {
+    Result r; std::wstring dir = folder; if (!dir.empty() && dir.back() != L'\\') dir += L'\\'; dir += L"whitehats-wipe-" + random_name();
+    if (!CreateDirectoryW(lp(dir).c_str(), nullptr)) { r.errors.push_back("Could not create the temporary folder on this drive."); return r; }
+    ULARGE_INTEGER avail{}; GetDiskFreeSpaceExW(dir.c_str(), &avail, nullptr, nullptr);
+    u64 total = std::min<u64>(avail.QuadPart, limit);
+    std::vector<u8> buf(4u << 20); std::vector<std::wstring> files; bool full = false;
+    while (!full && !ctl.cancel && r.bytes < limit) {   // one file per 1 GB, so FAT32 drives work too
+        std::wstring p = dir + L"\\" + random_name(); HANDLE h = CreateFileW(lp(p).c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW, FILE_FLAG_WRITE_THROUGH, nullptr);
+        if (h == INVALID_HANDLE_VALUE) break; files.push_back(p); u64 in_file = 0; size_t block = buf.size();
+        while (in_file < (1ull << 30) && !ctl.cancel && r.bytes < limit) {
+            random_fill(buf); DWORD w = 0, want = (DWORD)std::min<u64>(block, limit - r.bytes);
+            if (!WriteFile(h, buf.data(), want, &w, nullptr) || !w) { if (block <= 4096) { full = true; break; } block /= 16; continue; }   // shrink to fill the last gaps
+            in_file += w; r.bytes += w; if (ctl.hook) ctl.hook(r.bytes, total, "Overwriting free space…");
+        }
+        FlushFileBuffers(h); CloseHandle(h);
+    }
+    for (auto& p : files) if (DeleteFileW(lp(p).c_str())) r.files++; else r.errors.push_back("A temporary file could not be removed: " + u8s(p));
+    RemoveDirectoryW(lp(dir).c_str());
+    return r;
+}
+}

@@ -1,4 +1,5 @@
 // Self-tests (recover.exe selftest): synthetic MBR/GPT images, lost partitions, filters, image/SHA-256, partitioner. No administrator needed.
+#include <winsock2.h>
 #include "engine.h"
 #include "partscan.h"
 #include "diskfix.h"
@@ -20,6 +21,9 @@
 #include "memscan.h"
 #include "whcrypt.h"
 #include "shred.h"
+#include "stego.h"
+#include "sign.h"
+#include "net.h"
 #include "volumes.h"
 #include "convert.h"
 #include "diskimage.h"
@@ -92,9 +96,7 @@ int selftest() {
       ff.exts = {"bin"}; ff.invert = true; CHECK(fm::find_duplicates({root}, ff, 0, c).empty()); fm::Filter fn; fn.minSize = 1; auto g2 = fm::find_duplicates({root}, fn, 1, c); CHECK(g2.empty()); auto fs2 = fm::folder_sizes(root, fm::Filter(), 10, c); CHECK(!fs2.empty() && fs2[0].second >= 600000);
       CHECK(fm::keep_index(g[0], 0, "") == 0); auto ed = fm::find_empty_dirs(root, c); auto rn = fm::plan_rename(root / "b", "Foto_{n}", fm::Filter()); CHECK(rn.size() == 3); CHECK(ed.size() == 2 && ed[0].find("sub") != std::string::npos);
       auto mv = fm::plan_organize(root); CHECK(mv.size() == 2); std::string er; for (auto& m : mv) CHECK(fm::apply_move(m, er)); CHECK(fsys::exists(root / "Images" / "foto.jpg") && fsys::exists(root / "Documents" / "doc.pdf"));
-      fm::CleanCat cat; cat.id = "t"; cat.roots = {root / "b"}; fm::clean_measure(cat, c); CHECK(cat.files == 3); auto cr = fm::clean_run(cat, c); CHECK(cr.files == 3 && cr.freed > 600000); CHECK(!fsys::exists(root / "b" / "copia.bin"));
-      fm::CleanCat bad; bad.roots = {fsys::path("C:\\")}; fm::clean_measure(bad, c); CHECK(bad.files == 0);   // a drive root is never cleaned
-      CHECK(!fm::clean_categories().empty()); fsys::remove_all(root, ec); }
+      fsys::remove_all(root, ec); }
     { // extra video signatures
       std::string pth = tmpdir() + "\\vid.bin"; std::string d(1 << 20, '\0'); const char mk[] = "\x1a\x45\xdf\xa3\x84\x42\x82\x80\x00\x18\x53\x80\x67\x44\x00"; memcpy(&d[0], mk, sizeof mk - 1); for (int i = 0; i < 300; i++) d[8192 + i * 188] = 0x47;
       { std::ofstream f(pth, std::ios::binary); f << d; } Volume v; std::string e; CHECK(v.open(pth, e)); Reader r(v, 512);
@@ -474,6 +476,61 @@ int selftest() {
             auto pdf = slurp(cv::image_to_pdf(spit(L"p.bmp", bmp), d)); CHECK(pdf.rfind("%PDF-1.4", 0) == 0 && pdf.find("/DCTDecode") != std::string::npos && pdf.find("%%EOF") != std::string::npos);
         } catch (std::exception& e) { printf("documents: %s\n", e.what()); CHECK(false); }
         THROWS(cv::convert_file(d / L"t.csv", L"srt", d, c)); THROWS(cv::json_to_table("{bad"));
+    }
+    { // steganography (both methods) and free space wipe
+        namespace sfs = std::filesystem; std::error_code ec; sfs::path d = sfs::u8path(tmpdir() + "\\stego"); sfs::remove_all(d, ec); sfs::create_directories(d); Control c; c.quiet = true;
+        auto slurp = [](const sfs::path& p) { std::ifstream f(p, std::ios::binary); return std::string((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>()); };
+        auto spit = [&](const wchar_t* n, const std::string& v) { std::ofstream(d / n, std::ios::binary) << v; return (d / n).wstring(); };
+        try {
+            auto secret = spit(L"secret.txt", "the secret"), video = spit(L"v.mp4", std::string(1000, 'v'));
+            auto out = stg::hide(video, {secret}, "a message", L"password123", false, L"", c);
+            CHECK(slurp(out).compare(0, 1000, std::string(1000, 'v')) == 0 && slurp(out).compare(1004, 4, "free") == 0);
+            sfs::path got = stg::reveal(out, L"password123", L"", c); int found = 0;
+            for (auto& e : sfs::recursive_directory_iterator(got.has_extension() ? got.parent_path() : got)) if (e.is_regular_file()) { auto t = slurp(e.path()); if (t == "the secret" || t == "a message") found++; }
+            CHECK(found >= 2);
+            std::string bmp = "BM"; auto lb = [&](u32 v, int n) { for (int i = 0; i < n; i++) bmp += (char)(v >> (8 * i)); }; lb(30054, 4); lb(0, 4); lb(54, 4); lb(40, 4); lb(100, 4); lb(100, 4); lb(1, 2); lb(24, 2); lb(0, 4); lb(30000, 4); lb(0, 4); lb(0, 4); lb(0, 4); lb(0, 4); bmp += std::string(30000, (char)90);
+            auto png = stg::hide(spit(L"p.bmp", bmp), {secret}, "", L"password123", true, L"", c); CHECK(sfs::path(png).extension() == L".png");
+            stg::Bytes pl; CHECK(!stg::from_end(png, pl) && stg::from_pixels(png, pl) && !pl.empty());
+            THROWS(stg::reveal(png, L"wrong password", L"", c)); THROWS(stg::reveal(secret, L"password123", L"", c));
+        } catch (std::exception& e) { printf("stego: %s\n", e.what()); CHECK(false); }
+        auto w = shd::wipe_free_space(d.wstring(), c, 6u << 20); CHECK(w.bytes == (6u << 20) && w.errors.empty());
+        for (auto& e : sfs::directory_iterator(d)) CHECK(e.path().filename().wstring().rfind(L"whitehats-wipe-", 0) != 0);
+        sfs::remove_all(d, ec);
+    }
+    { // network helpers (no traffic leaves this machine)
+        u32 ip = 0; CHECK(net::resolve("127.0.0.1", ip) && net::is_local(ip)); CHECK(!net::is_local(inet_addr("8.8.8.8")) && net::is_local(inet_addr("172.31.0.1")) && !net::is_local(inet_addr("172.32.0.1")));
+        CHECK(net::valid_target("example.com") && !net::valid_target("-t") && !net::valid_target("a & calc") && !net::valid_target(""));
+        std::vector<u8> pk; CHECK(net::magic_packet("AA-BB-CC-DD-EE-FF", pk) && pk.size() == 102 && pk[0] == 0xFF && pk[6] == 0xAA && pk[101] == 0xFF); CHECK(!net::magic_packet("AA:BB", pk));
+        Control c; c.quiet = true; THROWS(net::open_ports(inet_addr("8.8.8.8"), c));
+        std::string out; net::run_command(L"ipconfig.exe", L"", c, [&](const std::string& s) { out += s; }); CHECK(out.find("IP") != std::string::npos);
+    }
+    { // hashes, codes, ciphers and signatures
+        namespace sfs = std::filesystem; std::error_code ec;
+        try {
+            auto dg = [](const std::string& t) { cdc::Bytes d(t.begin(), t.end()); return cdc::digests([d] { auto h = std::make_shared<cdc::Bytes>(d); auto r = cdc::mem_reader(*h); return std::function<size_t(u8*, size_t)>([h, r](u8* b, size_t n) { return r(b, n); }); }); };
+            auto v = dg("abc"); auto val = [&](const char* n) { for (auto& x : v) if (!strcmp(x.name, n)) return x.value; return std::wstring(); };
+            CHECK(val("MD5") == L"900150983cd24fb0d6963f7d28e17f72"); CHECK(val("SHA-1") == L"a9993e364706816aba3e25717850c26c9cd0d89d"); CHECK(val("SHA-256") == L"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+            CHECK(val("SHA3-256") == L"3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532"); CHECK(val("CRC32") == L"352441c2");
+            auto r = [](int m, const wchar_t* t, const wchar_t* k = L"", bool d = false) { return cdc::run(m, t, k, d); };
+            CHECK(r(cdc::M_B64, L"hello") == L"aGVsbG8="); CHECK(r(cdc::M_B32, L"foo") == L"MZXW6==="); CHECK(r(cdc::M_MORSE, L"sos") == L"... --- ..."); CHECK(r(cdc::M_CAESAR, L"abc") == L"def");
+            CHECK(r(cdc::M_VIGENERE, L"ATTACKATDAWN", L"LEMON") == L"LXFOPVEFRNHR"); CHECK(r(cdc::M_RAIL, L"WEAREDISCOVERED", L"3") == L"WECRERDSOEEAIVD"); CHECK(r(cdc::M_XOR, L"a", L"a") == L"00");
+            const wchar_t* sample = L"Ola mundo 123"; int bad = 0;
+            for (int m = 0; m < cdc::M_COUNT; m++) {
+                const wchar_t* key = m == cdc::M_AFFINE ? L"5,8" : m == cdc::M_CAESAR || m == cdc::M_RAIL ? L"4" : L"segredo";
+                std::wstring back = cdc::run(m, cdc::run(m, sample, key, false), key, true), want = sample;
+                if (m == cdc::M_MORSE || m == cdc::M_NATO || m == cdc::M_A1Z26 || m == cdc::M_BRAILLE || m == cdc::M_BACON || m == cdc::M_POLYBIUS || m == cdc::M_PLAYFAIR || m == cdc::M_LEET) continue;   // these lose case, spaces or digits by design
+                if (back != want) { bad++; printf("method %d failed\n", m); }
+            }
+            CHECK(bad == 0); CHECK(r(cdc::M_BRAILLE, r(cdc::M_BRAILLE, L"abc 12").c_str(), L"", true) == L"abc 12");
+            THROWS(cdc::open_text(cdc::seal_text(0, L"x", L"right"), L"wrong"));
+            sfs::path d = sfs::u8path(tmpdir() + "\\sign"); sfs::remove_all(d, ec); sfs::create_directories(d);
+            std::ofstream(d / L"doc.txt") << "contract";
+            auto fp = sig::create_keys(d, L"me", L"password123"); CHECK(fp.size() == 39);
+            auto sf = sig::sign(d / L"doc.txt", d / L"me.whkey", L"password123"); auto ok = sig::verify(d / L"doc.txt", sf, d / L"me.whpub"); CHECK(ok.intact && ok.trusted && ok.signer == fp);
+            sig::create_keys(d, L"other", L"password123"); auto o = sig::verify(d / L"doc.txt", sf, d / L"other.whpub"); CHECK(o.intact && !o.trusted);
+            std::ofstream(d / L"doc.txt", std::ios::app) << "!"; CHECK(!sig::verify(d / L"doc.txt", sf).intact);
+            THROWS(sig::sign(d / L"doc.txt", d / L"me.whkey", L"wrongpassword")); sfs::remove_all(d, ec);
+        } catch (std::exception& e) { printf("codes: %s\n", e.what()); CHECK(false); }
     }
     printf(g_fail ? "%d of %d checks FAILED\n" : "OK: %d checks\n", g_fail ? g_fail : g_n, g_n); return g_fail ? 1 : 0;
 }
