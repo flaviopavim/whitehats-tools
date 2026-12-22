@@ -34,10 +34,7 @@ popd
 if exist build\shield.zip del build\shield.zip
 "%SystemRoot%\System32\tar.exe" -a -c -f build\shield.zip -C "shield\dist\win-unpacked" . || exit /b 1
 rem ---- single installer, with every tool inside
-call shellext\build.bat || exit /b 1
 cd /d "%~dp0"
-set SX=
-if exist build\shellext\WhiteHats.msix set SX=-DHAVE_SHELLEXT
-windres -I. %SX% installer\setup.rc -O coff -o build\obj\setup.res.o || exit /b 1
+windres -I. installer\setup.rc -O coff -o build\obj\setup.res.o || exit /b 1
 g++ %GUI% -o dist\WhiteHatsTools-Setup.exe installer\setup.cpp build\obj\setup.res.o %LIBS% || exit /b 1
 echo OK - programas em build\ e instalador em dist\WhiteHatsTools-Setup.exe

@@ -112,31 +112,12 @@ static fs::path menuDir() { return fs::path(folder(CSIDL_COMMON_PROGRAMS)) / APP
 static fs::path deskLink(const Comp& c) { return fs::path(folder(CSIDL_COMMON_DESKTOPDIRECTORY)) / (T(c.title) + L".lnk"); }
 
 // ---- Explorer right-click menu "WhiteHats" (all users).
-// Windows 11 top menu: the signed sparse package built from shellext\. When the installer was built without the signing
-// key, or Windows refuses the package, a classic "WhiteHats" submenu is registered instead ("Show more options").
+// A classic "WhiteHats" submenu, under "Show more options" on Windows 11. The top menu of Windows 11 needs a signed
+// package (shellext\\); installing it meant trusting our own certificate and running PowerShell, which antivirus
+// programs rightly distrust, so it waits for a code signing certificate from a recognized authority.
 static void regKey(const std::wstring& path, const wchar_t* name, const std::wstring& value) {
     HKEY k; if (RegCreateKeyExW(HKEY_LOCAL_MACHINE, (L"Software\\Classes\\" + path).c_str(), 0, 0, 0, KEY_WRITE, 0, &k, 0) == ERROR_SUCCESS) { regStr(k, name, value); RegCloseKey(k); }
 }
-static std::wstring systemExe(const wchar_t* name) { wchar_t sys[MAX_PATH]; GetSystemDirectoryW(sys, MAX_PATH); return L"\"" + std::wstring(sys) + L"\\" + name + L"\""; }
-static bool powershell(const std::wstring& command) { return run(systemExe(L"WindowsPowerShell\\v1.0\\powershell.exe") + L" -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"" + command + L"\""); }
-static std::wstring psQuote(const std::wstring& v) { std::wstring o = L"'"; for (wchar_t c : v) { o += c; if (c == L'\'') o += c; } return o + L"'"; }
-
-static void removePackage() { powershell(L"Get-AppxPackage -Name WhiteHatsTools.ShellExtension | Remove-AppxPackage"); }
-
-static bool installPackage(const fs::path& dir) {
-    if (!FindResourceW(0, MAKEINTRESOURCEW(120), RT_RCDATA)) return false;
-    std::error_code ec; fs::path sx = dir / L"shellext"; fs::create_directories(sx, ec);
-    const std::pair<int, const wchar_t*> files[] = {{120, L"WhiteHatsShell.dll"}, {121, L"WhiteHats.msix"}, {122, L"WhiteHats.cer"}};
-    for (auto& f : files) {
-        fs::path target = sx / f.second;
-        // Explorer may still hold the previous DLL: a file in use can be renamed, not overwritten.
-        if (fs::exists(target, ec) && !fs::remove(target, ec)) { fs::path old = target; old += L".old"; fs::remove(old, ec); fs::rename(target, old, ec); MoveFileExW(old.c_str(), nullptr, MOVEFILE_DELAY_UNTIL_REBOOT); }
-        std::wstring err; if (!writeRes(f.first, target, err)) return false;
-    }
-    if (!run(systemExe(L"certutil.exe") + L" -addstore -f TrustedPeople \"" + (sx / L"WhiteHats.cer").wstring() + L"\"")) return false;
-    return powershell(L"$ErrorActionPreference='Stop'; Add-AppxPackage -Path " + psQuote((sx / L"WhiteHats.msix").wstring()) + L" -ExternalLocation " + psQuote(dir.wstring()));
-}
-
 struct MenuItem { const wchar_t* comp; const wchar_t* key; const wchar_t* label; const wchar_t* flag; };
 static const MenuItem MENU[] = {
     {L"shield", L"1scan", L"Scan files", L"\"--scan=%1\""},
@@ -167,9 +148,8 @@ static void classicMenu(const std::set<std::wstring>& done, const fs::path& dir)
 }
 
 static void updateMenu(const std::set<std::wstring>& done, const fs::path& dir) {
-    removeMenu(); removePackage();
-    bool any = false; for (auto& m : MENU) any = any || done.count(m.comp) > 0;
-    if (any && !installPackage(dir)) classicMenu(done, dir);
+    removeMenu();
+    classicMenu(done, dir);
 }
 
 static void registerMenus(const Comp& c, const fs::path& dir) {
@@ -250,7 +230,7 @@ static void uninstall(bool quiet) {
     if (!quiet && MessageBoxW(0, (T(L"Remove all WhiteHats Tools from") + L"\n" + dir.wstring() + L" ?\n\n" + T(L"Your files, recoveries and backups will not be deleted.")).c_str(), T(L"Uninstall").c_str(), MB_YESNO | MB_ICONQUESTION) != IDYES) return;
     std::wstring busy = busyFile(dir); if (!busy.empty()) { if (!quiet) MessageBoxW(0, (T(L"Close the WhiteHats programs and try again. In use: ") + busy).c_str(), APP, MB_ICONWARNING); return; }
     for (auto& c : COMPS) removeComp(c, dir);
-    removeMenu(); removePackage();
+    removeMenu();
     { std::error_code e; fs::remove_all(dir / L"shellext", e); }
     std::error_code ec; fs::remove_all(menuDir(), ec); RegDeleteKeyW(HKEY_LOCAL_MACHINE, REGKEY);
     std::wstring cmd = L"cmd.exe /c ping 127.0.0.1 -n 3 >nul & del /f /q \"" + std::wstring(self) + L"\" & rmdir \"" + dir.wstring() + L"\""; STARTUPINFOW si{sizeof si}; si.dwFlags = STARTF_USESHOWWINDOW; si.wShowWindow = SW_HIDE; PROCESS_INFORMATION pi{};
