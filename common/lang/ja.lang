@@ -1,0 +1,1573 @@
+# key (English source text)<TAB>translation. Escapes: \n \r \t \\
+RECOVERY	復元
+DISKS AND PARTITIONS	ディスクとパーティション
+FILE MANAGEMENT	ファイル管理
+File recovery	ファイルの復元
+Disks and partitions	ディスクとパーティション
+Lost partitions	失われたパーティション
+Sector zero / tables	セクタ0 / テーブル
+Disk image	ディスクイメージ
+Partitioner	パーティション管理
+Temp file cleanup	一時ファイルの削除
+Duplicate files	重複ファイル
+Duplicates and similar	重複と類似
+Tools	ツール
+Language:	言語:
+● Administrator	● 管理者
+● No admin privileges	● 管理者権限なし
+Reading never writes to the source.	読み取りで元のディスクに書き込むことはありません。
+Choose where and what to search for. Scanning only reads the disk — nothing is written to the source.	検索場所と対象を選択します。スキャンはディスクを読み取るだけで、元には何も書き込みません。
+Where to search and filters	検索場所とフィルター
+Where to search	検索場所
+What to search for	検索対象
+Scan	スキャン
+Results	結果
+Drive:	ドライブ:
+Open image…	イメージを開く…
+Folder:	フォルダー:
+Browse…	参照…
+subfolders	サブフォルダー
+All	すべて
+Others:	その他:
+Quick scan	クイックスキャン
+Deep scan	ディープスキャン
+Stop	停止
+deep scan on the whole volume	ボリューム全体をディープスキャン
+Quick: reads the file system records (original names and folders) and the Recycle Bin. Deep: searches by content — finds more, but without names or folders.	クイック: ファイルシステムの記録（元の名前とフォルダー）とごみ箱を読み取ります。ディープ: 内容で検索します。より多く見つかりますが、名前とフォルダーはありません。
+Search:	検索:
+Min. chance:	最小成功率:
+hide system/temporary	システム/一時ファイルを隠す
+Images	画像
+Videos	動画
+Documents	ドキュメント
+Audio	音声
+Archives	圧縮ファイル
+Programs	プログラム
+Databases	データベース
+Other	その他
+Name	名前
+Original folder	元のフォルダー
+Size	サイズ
+Modified	更新日時
+Type	種類
+Chance	成功率
+Source	ソース
+Save to:	保存先:
+keep folders	フォルダーを維持
+Recover everything in list	リストをすべて復元
+Recover selected	選択項目を復元
+Pick a drive and click “Quick scan”.	ドライブを選択して「クイックスキャン」をクリックしてください。
+⚠ SSD/NVMe detected	⚠ SSD/NVMe を検出
+ with TRIM enabled	 （TRIM 有効）
+: deleted files usually show up zeroed out. Run the quick scan right away, write nothing to this disk and save the results to another one.	: 削除されたファイルはゼロで埋められていることが多いです。すぐにクイックスキャンを行い、このディスクには何も書き込まず、結果は別のディスクに保存してください。
+Shadow copy: shows the disk as it was when Windows created the snapshot. Files deleted after it are usually here, intact, even on SSDs.	シャドウコピー: Windows がスナップショットを作成した時点のディスクを表示します。その後に削除されたファイルは、SSD でも無傷で見つかることがよくあります。
+[shadow copy #	[シャドウコピー #
+· old snapshot · 	· 過去のスナップショット · 
+(no label)	(ラベルなし)
+Select a drive.	ドライブを選択してください。
+Drive	ドライブ
+Deep scan finds files by content and cannot know which folder they were in — the folder filter will be ignored (the type filter still applies).	ディープスキャンは内容でファイルを検出するため、元のフォルダーは分かりません。フォルダーフィルターは無視されます（種類フィルターは有効です）。
+Starting…	開始中…
+Cancelling…	キャンセル中…
+Error.	エラー。
+Error	エラー
+ items found · 	 件見つかりました · 
+ — cancelled	 — キャンセル
+No item selected.	項目が選択されていません。
+Recover	復元
+Choose the destination folder.	保存先フォルダーを選択してください。
+The destination is on the source drive/disk (	保存先が元のドライブ/ディスク上です (
+:) — writing to it may destroy the data you want to recover.\nChoose another drive (another disk or USB stick).	:) — 書き込むと復元したいデータが破壊される可能性があります。\n別のドライブ（別のディスクや USB メモリ）を選択してください。
+Invalid destination	無効な保存先
+Destination	保存先
+Recover 	復元: 
+ file(s) to\n	 個のファイルを次の場所へ復元:\n
+Recovering 	復元中 
+ intact, 	 件は無傷、
+ with warnings, 	 件は警告あり、
+ failed.\nDestination: 	 件は失敗。\n保存先: 
+\n\nWarnings:	\n\n警告:
+Recovery complete.	復元が完了しました。
+Recovery complete	復元完了
+That folder is on 	このフォルダーは次にあります: 
+:, but the selected drive is 	:ですが、選択したドライブは次です: 
+Destination folder (on ANOTHER drive)	保存先フォルダー（別のドライブ）
+Folder where the files were	ファイルがあったフォルダー
+Name: 	名前: 
+\r\nFolder: 	\r\nフォルダー: 
+\r\nSize: 	\r\nサイズ: 
+   Modified: 	   更新: 
+   Chance: 	   成功率: 
+\r\nNotes: 	\r\nメモ: 
+(unknown)	(不明)
+File system '	ファイルシステム '
+': listing deleted files is not supported. Deep scan can still find files by signature.	': 削除済みファイルの一覧表示には対応していません。ディープスキャンならシグネチャでファイルを検出できる場合があります。
+[partition] Disk 	[パーティション] ディスク 
+[image] 	[イメージ] 
+ · start 	 · 開始 
+Connected disks	接続されているディスク
+Map and partitions of the selected disk	選択したディスクのマップとパーティション
+HDDs, SSDs, M.2/NVMe and USB sticks, with the partition map — including hidden, letterless, EFI and recovery partitions.	HDD、SSD、M.2/NVMe、USB メモリのパーティションマップ（非表示、ドライブ文字なし、EFI、回復パーティションを含む）。
+↻ Refresh list	↻ 一覧を更新
+↻ Refresh	↻ 更新
+Model	モデル
+Table	テーブル
+Letters	文字
+Notes	備考
+Note	備考
+Windows disk	Windows のディスク
+read-only	読み取り専用
+no media	メディアなし
+Windows TRIM: ENABLED — on SSDs, deleted files are usually zeroed.	Windows の TRIM: 有効 — SSD では削除されたファイルはゼロ化されることが多いです。
+Windows TRIM: disabled.	Windows の TRIM: 無効。
+Type: SSD/NVMe — recovery works, but with TRIM deleted blocks are zeroed. Lost partitions (erased table) are usually intact — use 'Lost partitions'.\r\n	種類: SSD/NVMe — 復元は可能ですが、TRIM により削除済みブロックはゼロ化されます。失われたパーティション（テーブル削除）は無傷なことが多いので「失われたパーティション」を使ってください。\r\n
+⚠ Windows disk: changes are blocked here.	⚠ Windows のディスク: ここでの変更はブロックされています。
+Reading partition table…	パーティションテーブルを読み取り中…
+Select a partition in the list.	リストからパーティションを選択してください。
+Partition	パーティション
+Partition 	パーティション 
+(unallocated space)	(未割り当て領域)
+(free space)	(空き領域)
+Hidden	非表示
+Active	アクティブ
+Visible	表示
+unrecognized content — may be damaged	内容を認識できません — 破損している可能性があります
+encrypted (BitLocker)	暗号化済み (BitLocker)
+Start (sector)	開始 (セクタ)
+File system	システム
+Letter	文字
+Visibility	表示状態
+Warning	警告
+Recover files from this partition	このパーティションのファイルを復元
+View first sector (hex)	先頭セクタを表示 (16進)
+First sector of partition 	パーティションの先頭セクタ: 
+Finds deleted, accidentally formatted or damaged-table partitions through their boot sectors (NTFS, exFAT, FAT32, FAT16). The search is read-only.	ブートセクタ (NTFS, exFAT, FAT32, FAT16) から、削除された・誤ってフォーマットされた・テーブルが壊れたパーティションを探します。検索は読み取り専用です。
+Search	検索
+Disk:	ディスク:
+Fast (every 1 MiB — seconds on SSD; ideal for aligned partitions)	高速 (1 MiB ごと — SSD なら数秒。アラインされたパーティション向け)
+Full (every sector — reads the whole disk)	完全 (全セクタ — ディスク全体を読み取り)
+Find partitions	パーティションを検索
+Partitions found	見つかったパーティション
+Confidence	信頼度
+In table?	テーブル内?
+already there	登録済み
+MISSING	未登録
+Label	ラベル
+Label:	ラベル:
+ partition(s) found	 件のパーティションが見つかりました
+ (cancelled)	 (キャンセル)
+No partitions found. Try the Full search.	パーティションが見つかりません。完全検索をお試しください。
+Select a partition from the list.	リストからパーティションを選択してください。
+Recover files from the selected partition	選択したパーティションのファイルを復元
+Write to table:	テーブルに書き込み:
+Write selected…	選択項目を書き込み…
+Writing to the table modifies the disk (with automatic backup and confirmation). To just copy your files, prefer 'Recover files' — it writes nothing to the disk.	テーブルへの書き込みはディスクを変更します（自動バックアップと確認付き）。ファイルをコピーするだけなら「ファイルの復元」を使ってください。ディスクには何も書き込みません。
+Select the partitions you want to write to the table.	テーブルに書き込むパーティションを選択してください。
+WARNING: the disk uses 	警告: このディスクは次を使用しています: 
+; it will be converted to 	 — 次に変換されます: 
+Run as administrator to read disks.	ディスクを読み取るには管理者として実行してください。
+Sector zero and partition tables	セクタ0とパーティションテーブル
+View sector 0 (MBR) and the GPT, back up and restore. If the table is corrupted, repair the GPT from the copy at the end of the disk or rebuild it with the partition search.	セクタ0 (MBR) と GPT を確認し、バックアップと復元ができます。テーブルが壊れている場合は、ディスク末尾のコピーから GPT を修復するか、パーティション検索で再構築してください。
+Disk	ディスク
+Disk 	ディスク 
+Repair (writes to the disk — automatic backup + confirmation)	修復 (ディスクに書き込み — 自動バックアップ + 確認)
+Diagnostics and sector 0	診断とセクタ0
+Read sector 0 and diagnose	セクタ0を読み取って診断
+Back up (MBR + GPT)…	バックアップ (MBR + GPT)…
+Repair GPT (use the good copy)	GPT を修復 (正常なコピーを使用)
+Restore from a backup…	バックアップから復元…
+Table erased completely? Use ‘Lost partitions’ to rebuild it.	テーブルが完全に消えましたか? 「失われたパーティション」で再構築できます。
+Reading…	読み取り中…
+Backup saved to:\n	バックアップの保存先:\n
+This is the disk Windows is running from. For safety the program does not alter its table. Use Windows recovery media for that.	これは Windows が動作しているディスクです。安全のため、このプログラムはそのテーブルを変更しません。その場合は Windows の回復メディアを使用してください。
+Could not open the disk for writing:\n	書き込み用にディスクを開けませんでした:\n
+\n\nIf there are volumes in use on it, close the programs using them.	\n\n使用中のボリュームがある場合は、それを使用しているプログラムを閉じてください。
+Not possible	実行できません
+Before writing, a backup of the first and last sectors will be saved to:\r\n	書き込み前に、先頭と末尾のセクタのバックアップを次に保存します:\r\n
+\r\nIt lets you undo (Sector zero › Restore).	\r\nこれにより元に戻せます (セクタ0 › 復元)。
+Run	実行
+Failed: 	失敗: 
+\n\nBackup (if already created): 	\n\nバックアップ (作成済みの場合): 
+Written and verified.\n\nBackup: 	書き込みと検証が完了しました。\n\nバックアップ: 
+To continue, type 	続行するには次を入力してください: 
+Cancel	キャンセル
+Disk image (sector-by-sector backup)	ディスクイメージ (セクタ単位のバックアップ)
+If the disk is failing, make an image of it first and recover from the image. The source is only read; unreadable sectors become zeros and are logged.	ディスクが故障しかけている場合は、まずイメージを作成し、そこから復元してください。元は読み取りのみで、読めないセクタはゼロになり記録されます。
+Copy:	コピー対象:
+Whole disk	ディスク全体
+Image file:	イメージファイル:
+The file must be on ANOTHER disk, with free space equal to the amount copied.	ファイルは別のディスクに置く必要があり、コピーするサイズと同じ空き容量が必要です。
+Create image	イメージを作成
+Choose the image file.	イメージファイルを選択してください。
+Done	完了
+Cancelled	キャンセル
+ copied · 	 コピー済み · 
+ blocks with errors	 個のエラーブロック
+\n\nReport: 	\n\nレポート: 
+Create, format and delete partitions and change letters. Every action asks for confirmation. The Windows disk stays protected. Formatted by mistake? Use ‘Lost partitions’.	パーティションの作成・フォーマット・削除、ドライブ文字の変更ができます。すべての操作で確認が必要です。Windows のディスクは保護されます。誤ってフォーマットした場合は「失われたパーティション」を使ってください。
+Partitions (as the program reads the table)	パーティション (テーブルの読み取り結果)
+New partition / initialize	新しいパーティション / 初期化
+Format…	フォーマット…
+Change letter…	文字を変更…
+Delete partition…	パーティションを削除…
+Size (GB, empty = all free):	サイズ (GB、空欄 = 空き領域すべて):
+Letter:	文字:
+File system:	システム:
+Create partition…	パーティションを作成…
+Initialize as GPT…	GPT として初期化…
+Initialize as MBR…	MBR として初期化…
+(only for disks without a table — RAW)	(テーブルのないディスク — RAW 専用)
+Disk without a partition table. Initialize it (step 3) — or, if it had data, look for lost partitions before anything else.	パーティションテーブルのないディスクです。初期化してください (手順3)。データがあった場合は、まず失われたパーティションを探してください。
+Only partitions with a letter can be formatted (use ‘Change letter’ first).	文字のあるパーティションのみフォーマットできます (先に「文字を変更」を使用)。
+C: cannot be formatted from here.	C: はここからフォーマットできません。
+C: cannot be changed.	C: は変更できません。
+Not allowed	許可されていません
+Format 	フォーマット: 
+ERASES all data on 	次のすべてのデータを消去します: 
+) and creates a 	) し、次のファイルシステムを作成します: 
+.\r\nIf you still need them, recover them first.	.\r\nまだ必要な場合は、先に復元してください。
+no label	ラベルなし
+Formatting…	フォーマット中…
+Done.	完了しました。
+Enter the new letter (D–Z) in the Letter field.	「文字」欄に新しい文字 (D–Z) を入力してください。
+Change 	変更: 
+:?\nPrograms using the old letter will no longer find the files.	:?\n古い文字を使用しているプログラムはファイルを見つけられなくなります。
+: to 	: → 
+The partition has no letter.	パーティションに文字がありません。
+Letter changed.	文字を変更しました。
+Change letter	文字を変更
+Select a disk.	ディスクを選択してください。
+Select a partition.	パーティションを選択してください。
+The partition disappears from the table, but it can be recovered with ‘Lost partitions’ if nothing is written over it.\r\n\r\n	パーティションはテーブルから消えますが、上書きされていなければ「失われたパーティション」で復元できます。\r\n\r\n
+Invalid size.	サイズが無効です。
+Invalid letter or already in use.	文字が無効か、すでに使用されています。
+After writing the table the partition will be formatted (	テーブル書き込み後、パーティションはフォーマットされます (
+Creating volume and formatting…	ボリュームを作成してフォーマット中…
+Windows did not create the volume (try refreshing the list and formatting from the list).	Windows がボリュームを作成しませんでした (一覧を更新して一覧からフォーマットしてください)。
+no free letters	空き文字なし
+Partition created and formatted at 	パーティションを作成してフォーマットしました: 
+The disk already has a partition table. Initializing again would ERASE everything — recover the data first. If the table was lost, use ‘Lost partitions’.	このディスクにはすでにパーティションテーブルがあります。再初期化するとすべて消去されます — 先にデータを復元してください。テーブルを失った場合は「失われたパーティション」を使ってください。
+Free up space by deleting disposable files: temporary files, caches, error reports and the Recycle Bin. See how much each item uses before cleaning.	不要なファイル（一時ファイル、キャッシュ、エラーレポート、ごみ箱）を削除して空き容量を確保します。削除前に各項目のサイズを確認できます。
+Disposable files	不要なファイル
+Category	カテゴリ
+Files	ファイル
+Analyze	分析
+Clean selected	選択項目を削除
+Analyzing…	分析中…
+Click “Analyze” to calculate the space.	「分析」をクリックして容量を計算してください。
+Click “Analyze” first.	先に「分析」をクリックしてください。
+Total found: 	合計: 
+(not found)	(見つかりません)
+needs administrator	管理者権限が必要
+Check at least one category.	カテゴリを 1 つ以上選択してください。
+Delete 	削除: 
+ category(ies)?	 個のカテゴリですか?
+\n\nThe Recycle Bin will be emptied permanently.	\n\nごみ箱は完全に空になります。
+\n\nFiles in use will be skipped.	\n\n使用中のファイルはスキップされます。
+Clean	削除
+Cleaning…	削除中…
+Freed: 	解放: 
+Freed 	解放しました: 
+ in use/skipped)	 使用中/スキップ)
+ file(s) were in use and were skipped.	 個のファイルは使用中のためスキップされました。
+Cleanup complete	削除完了
+User temporary files	ユーザーの一時ファイル
+Files programs left in %TEMP%. Those in use are skipped.	プログラムが %TEMP% に残したファイル。使用中のものはスキップされます。
+Windows temporary files	Windows の一時ファイル
+C:\\Windows\\Temp (needs administrator).	C:\\Windows\\Temp (管理者権限が必要)。
+Windows Update cache	Windows Update のキャッシュ
+Already-applied installers in SoftwareDistribution\\Download. Windows downloads them again if needed.	SoftwareDistribution\\Download にある適用済みのインストーラー。必要なら Windows が再ダウンロードします。
+Delivery Optimization	配信の最適化
+Cache of downloads shared between PCs.	PC 間で共有されるダウンロードのキャッシュ。
+Explorer thumbnails	エクスプローラーのサムネイル
+thumbcache_*.db — Windows recreates it as you open folders.	thumbcache_*.db — フォルダーを開くと Windows が再作成します。
+Error reports and memory dumps	エラーレポートとメモリダンプ
+Crash dumps, Minidump, MEMORY.DMP and WER reports.	クラッシュダンプ、Minidump、MEMORY.DMP、WER レポート。
+Browser caches (Chrome, Edge, Brave)	ブラウザーのキャッシュ (Chrome, Edge, Brave)
+Stored pages and images. Passwords, bookmarks and history are NOT touched. Close the browser first.	保存されたページと画像。パスワード、ブックマーク、履歴には影響しません。先にブラウザーを閉じてください。
+Firefox cache	Firefox のキャッシュ
+Only the cache2 folder of each profile.	各プロファイルの cache2 フォルダーのみ。
+Speeds up program launches; Windows recreates it with use (the first launch is slightly slower).	プログラムの起動を高速化します。使用すると Windows が再作成します (初回起動はやや遅くなります)。
+Recycle Bin	ごみ箱
+Empties the Recycle Bin of ALL drives. Afterwards nothing can be restored from the Recycle Bin.	すべてのドライブのごみ箱を空にします。その後はごみ箱から復元できません。
+Filter where and what to search, see matches grouped, and review exactly what will be deleted. Nothing is deleted permanently: it goes to the Recycle Bin.	検索場所と対象を絞り込み、一致をグループ表示し、削除内容を正確に確認できます。完全には削除されず、ごみ箱に移動します。
+Folders:	フォルダー:
+Add…	追加…
+Type:	種類:
+All types	すべての種類
+Extensions:	拡張子:
+only these	これらのみ
+all except these	これら以外すべて
+Name contains:	名前に含む:
+Size from:	サイズ (下限):
+to:	上限:
+Date:	日付:
+Skip folders:	除外フォルダー:
+any	指定なし
+no limit	上限なし
+any date	指定なし
+untouched for 30+ days	30日以上更新なし
+untouched for 6+ months	6か月以上更新なし
+untouched for 1+ year	1年以上更新なし
+untouched for 2+ years	2年以上更新なし
+untouched for 5+ years	5年以上更新なし
+modified in the last 7 days	過去7日以内に更新
+modified in the last 30 days	過去30日以内に更新
+modified in the last year	過去1年以内に更新
+part of the path (e.g. \\Photos\\Originals)	パスの一部 (例: \\Photos\\Originals)
+fragments separated by ; (e.g. backup;node_modules)	; で区切った断片 (例: backup;node_modules)
+Compare by:	比較方法:
+identical content (SHA-256, safest)	内容が同一 (SHA-256、最も安全)
+same name and size (fast)	名前とサイズが同じ (高速)
+same name (different sizes)	名前が同じ (サイズ違い)
+similar images (visual, any resolution)	類似画像 (見た目、解像度不問)
+similar videos (duration + appearance, any resolution)	類似動画 (長さ + 見た目、解像度不問)
+identical content	内容が同一
+same name and size	名前とサイズが同じ
+same name	名前が同じ
+images	画像
+videos	動画
+ similar (difference 	 の類似 (差 
+Similarity:	類似度:
+very high (nearly identical)	非常に高い (ほぼ同一)
+low (more results)	低い (結果が多い)
+high	高い
+medium	中程度
+Keep:	残す:
+the oldest	最も古いもの
+the newest	最も新しいもの
+shortest path	最短のパス
+longest path	最長のパス
+the one in the preferred folder	優先フォルダーのもの
+the highest quality (resolution/size)	最高品質のもの (解像度/サイズ)
+Preferred folder:	優先フォルダー:
+Find duplicates	重複を検索
+Matches — checked = goes to the Recycle Bin	一致項目 — チェック = ごみ箱へ移動
+Select an item to see the preview	項目を選択するとプレビューが表示されます
+Group	グループ
+File	ファイル
+Folder	フォルダー
+Resolution / quality	解像度 / 品質
+Action	操作
+keep	保持
+DELETE	削除
+Apply “Keep” rule	「残す」ルールを適用
+Uncheck all	すべて解除
+Review and move to Recycle Bin…	確認してごみ箱へ移動…
+Show in folder	場所を開く
+Export CSV…	CSV に出力…
+Criterion	基準
+Size (bytes)	サイズ (バイト)
+Nothing to export.	出力する項目がありません。
+Exported.	出力しました。
+Could not write the file.	ファイルを書き込めませんでした。
+Could not write.	書き込めませんでした。
+Choose at least one folder.	フォルダーを 1 つ以上選択してください。
+Invalid folder: 	無効なフォルダー: 
+Folder to search for duplicates	重複を検索するフォルダー
+Listing files… 	ファイルを一覧化中… 
+Analyzing 	分析中 
+Comparing: 	比較中: 
+Search cancelled — partial result.	検索をキャンセルしました — 部分的な結果です。
+No duplicates found with these filters.	これらのフィルターでは重複が見つかりませんでした。
+ file(s) without a Windows thumbnail/codec were skipped.	 個のファイルは Windows のサムネイル/コーデックがないためスキップされました。
+ groups · checked for the Recycle Bin: 	 グループ · ごみ箱へ移動: 
+ file(s) = 	 個のファイル = 
+ freed	 解放
+In group 	グループ 
+ all copies are checked. Uncheck at least one so you don't lose the file.	 のすべてのコピーにチェックが入っています。ファイルを失わないよう、1 つ以上のチェックを外してください。
+Nothing checked.	何もチェックされていません。
+Duplicates	重複
+… and 	… 他 
+ more group(s)\r\n	 グループ\r\n
+ copies · 	 コピー · 
+ in total, 	 合計、
+ recoverable	 回収可能
+   DELETE  	   削除  
+   keep    	   保持  
+Move 	移動: 
+ file(s) to the Recycle Bin	 個のファイルをごみ箱へ
+Frees 	解放: 
+. The files go to the Recycle Bin and can be restored.\r\n\r\n	。ファイルはごみ箱に移動され、復元できます。\r\n\r\n
+ file(s) moved to the Recycle Bin.	 個のファイルをごみ箱へ移動しました。
+the Recycle Bin refused some files (code 	ごみ箱が一部のファイルを受け付けませんでした (コード 
+File tools	ファイルツール
+Find what takes up space, forgotten files and empty folders; organize by type or date and batch rename. Everything with a preview before applying.	容量を使っているもの、忘れられたファイル、空フォルダーを見つけ、種類や日付で整理し、一括で名前を変更できます。適用前にすべてプレビューされます。
+Tool, folder and filters	ツール、フォルダー、フィルター
+Tool:	ツール:
+Result	結果
+Pattern:	パターン:
+include subfolders	サブフォルダーを含める
+Holiday_{n}  or  old text=>new	Holiday_{n}  または  古い文字=>新しい文字
+Item	項目
+Detail / destination	詳細 / 移動先
+Check all	すべて選択
+Uncheck	解除
+Large files	大きなファイル
+Old / idle files	古い / 更新されていないファイル
+Folders using the most space	容量を多く使っているフォルダー
+Empty files (0 bytes)	空のファイル (0 バイト)
+Empty folders	空のフォルダー
+Statistics by extension	拡張子別の統計
+Organize by type	種類で整理
+Organize by date (year/month)	日付で整理 (年/月)
+Batch rename	一括名前変更
+Move checked to Recycle Bin	チェックした項目をごみ箱へ
+Delete checked folders	チェックしたフォルダーを削除
+Move checked to folders	チェックした項目をフォルダーへ移動
+Rename checked	チェックした項目の名前を変更
+The largest files in the folder (use the type and size filters).	フォルダー内の大きなファイル (種類とサイズのフィルターを使用)。
+Files you haven't modified in a long time — pick the date under “Date” (e.g. untouched for 1+ year).	長期間更新していないファイル — 「日付」で期間を選択してください (例: 1年以上更新なし)。
+Ranking of folders by total size, to find where the space went.	フォルダーを合計サイズ順に表示し、容量の行き先を探します。
+Files with no content, usually leftovers.	内容のないファイル。たいてい不要な残りです。
+Folders with no files inside (not even in subfolders).	ファイルが 1 つもないフォルダー (サブフォルダー内も含む)。
+Count and space per extension, largest first.	拡張子ごとの数と容量 (大きい順)。
+Sorts the loose files of the folder into Images, Videos, Audio, Documents, Archives and Programs. Nothing is deleted.	フォルダー内のファイルを画像、動画、音声、ドキュメント、圧縮ファイル、プログラムに振り分けます。何も削除されません。
+Sorts the loose files of the folder into Year\\Year-Month subfolders by modification date.	更新日時に基づき、フォルダー内のファイルを 年\\年-月 のサブフォルダーに振り分けます。
+Pattern: {n} counter, {name} current name, {date} YYYY-MM-DD. E.g. Holiday_{n}  ·  or replace text: IMG_=>Photo_	パターン: {n} 連番、{name} 現在の名前、{date} YYYY-MM-DD。例: Holiday_{n}  ·  または文字置換: IMG_=>Photo_
+ files will be 	 個のファイルが次の処理をされます: 
+renamed	名前変更
+moved	移動
+ (check before applying)	 (適用前に確認してください)
+ folders (including subfolders)	 フォルダー (サブフォルダーを含む)
+ empty folders	 個の空フォルダー
+ extensions	 種類の拡張子
+ files · 	 ファイル · 
+ (showing the first 2000)	 (先頭の 2000 件を表示)
+. All checked.	。すべてチェック済み。
+(no extension)	(拡張子なし)
+Choose a valid folder.	有効なフォルダーを選択してください。
+Enter the renaming pattern.	名前変更のパターンを入力してください。
+Rename 	名前変更: 
+ empty folder(s)	 個の空フォルダー
+ will be freed. You can restore from the Recycle Bin.\r\n\r\n	 が解放されます。ごみ箱から復元できます。\r\n\r\n
+ folder(s) could not be removed (no longer empty or in use).	 個のフォルダーは削除できませんでした (空でなくなったか使用中です)。
+ file(s) failed: 	 個のファイルが失敗しました: 
+Done. Click “Analyze” to refresh.	完了しました。「分析」をクリックして更新してください。
+Attention	注意
+Confirm	確認
+ — sector 	 — セクタ 
+Sector 0 (512 bytes):\r\n	セクタ 0 (512 バイト):\r\n
+\r\nSector 0 (512 bytes):\r\n	\r\nセクタ 0 (512 バイト):\r\n
+Signature	シグネチャ
+Cleanup	クリーンアップ
++ New task	+ 新しいタスク
+Edit…	編集…
+Delete	削除
+Back up now	今すぐバックアップ
+Enable / disable	有効 / 無効
+Open destination folder	保存先フォルダーを開く
+Settings	設定
+Frequency	頻度
+Last backup	前回のバックアップ
+Next	次回
+Keep	保持数
+Status	状態
+Every day at 	毎日 
+Every 	毎 
+minute(s)	分
+hour(s)	時間
+day(s)	日
+Running…	実行中…
+Queued	待機中
+No changes (skipped)	変更なし (スキップ)
+Error: 	エラー: 
+disabled	無効
+paused	一時停止中
+all	すべて
+task(s)	件のタスク
+active	件が有効
+SCHEDULING PAUSED	スケジュール一時停止中
+files	ファイル
+Starting backup: 	バックアップ開始: 
+Backup cancelled: 	バックアップをキャンセル: 
+source not found	ソースが見つかりません
+destination not set	保存先が未設定です
+the destination is inside the source	保存先がソースの内部にあります
+could not create the destination folder	保存先フォルダーを作成できません
+failed to finish the copy	コピーの完了に失敗しました
+Backup failed for 	バックアップに失敗: 
+No changes in 	変更なし: 
+ — backup skipped	 — バックアップをスキップ
+Backup complete: 	バックアップ完了: 
+failure(s)	件の失敗
+old one(s) removed	件の古いバックアップを削除
+file(s) not copied	個のファイルをコピーできません
+Source folder (what will be copied)	ソースフォルダー (コピー対象)
+Destination folder (where backups are stored)	保存先フォルダー (バックアップの保存場所)
+Invalid time. Use HH:MM (e.g. 03:30).	時刻が無効です。HH:MM 形式 (例: 03:30) で入力してください。
+Enter the frequency (a number greater than zero).	頻度 (0 より大きい数) を入力してください。
+The source folder does not exist.	ソースフォルダーが存在しません。
+The destination cannot be inside the source folder (the backup would copy itself).	保存先をソースフォルダー内にすることはできません (バックアップが自分自身をコピーしてしまいます)。
+New backup task	新しいバックアップタスク
+Edit backup task	バックアップタスクの編集
+Name:	名前:
+Source (from where):	ソース (コピー元):
+Destination (to where):	保存先 (コピー先):
+Each backup is saved in a new folder: “source name - YYYY-MM-DD-HH-MM-SS”.	バックアップごとに新しいフォルダーに保存されます: 「ソース名 - YYYY-MM-DD-HH-MM-SS」。
+Frequency:	頻度:
+Every	毎
+Every day at	毎日
+Keep the last:	保持する数:
+backups (0 = keep all; older ones beyond that are DELETED after a successful backup)	件 (0 = すべて保持。超過した古いものは、バックアップ成功後に削除されます)
+Skip the scheduled backup if nothing changed since the last one	前回から変更がなければ、スケジュールされたバックアップをスキップ
+Task enabled	タスクを有効にする
+Save	保存
+Start with Windows (in the background, in the tray)	Windows と同時に起動 (バックグラウンド、トレイ)
+Show notifications when a backup finishes	バックアップ完了時に通知を表示
+Pause all schedules	すべてのスケジュールを一時停止
+Closing the window does not quit the program: it keeps running in the tray. To quit, use the tray icon menu › Exit.	ウィンドウを閉じてもプログラムは終了せず、トレイに常駐します。終了するにはトレイアイコンのメニュー › 終了 を使用してください。
+Select a task in the list.	リストからタスクを選択してください。
+Task created: 	タスクを作成: 
+Task deleted: 	タスクを削除: 
+Delete the task “	次のタスクを削除しますか: 「
+”?\n\nBackups already made in the destination folder will NOT be deleted.	」?\n\n保存先フォルダーにある既存のバックアップは削除されません。
+A backup is in progress. Exiting now cancels it and discards the partial copy. Exit anyway?	バックアップ実行中です。今終了するとキャンセルされ、途中のコピーは破棄されます。終了しますか?
+Open WhiteHats Backup	WhiteHats Backup を開く
+Run all backups now	すべてのバックアップを今すぐ実行
+Pause schedules	スケジュールを一時停止
+Exit	終了
+WhiteHats Backup started.	WhiteHats Backup を開始しました。
+Welcome! Create a task with “+ New task”: choose the source, destination and frequency. The program stays in the system tray and starts with Windows (you can turn this off in Settings).	ようこそ! 「+ 新しいタスク」でタスクを作成し、ソース、保存先、頻度を選択してください。プログラムはシステムトレイに常駐し、Windows と同時に起動します (設定でオフにできます)。
+STORAGE HEALTH & REPAIR	ストレージの診断と修復
+Health & diagnostics	診断とヘルスチェック
+Disk rescue	ディスクレスキュー
+USB drives & cards	USBメモリとカード
+Phones & tablets	スマホ・タブレット
+SMART / NVMe health, speed test and surface scan to find bad sectors. Everything only READS the disk — works on HDD, SSD, M.2, USB drives and cards.	SMART/NVMeの状態、速度テスト、不良セクタを探す表面スキャン。すべて読み取りのみ。HDD・SSD・M.2・USBメモリ・カードに対応。
+Read health (SMART)	状態を読む (SMART)
+Speed test	速度テスト
+Surface scan	表面スキャン
+Save report…	レポートを保存…
+Isolate bad sectors in the file system (chkdsk /r)…	ファイルシステムの不良セクタを隔離 (chkdsk /r)…
+=== Health — 	=== 状態 — 
+Verdict: 	判定: 
+GOOD	良好
+WARNING	注意
+BAD — back up now	不良 — 今すぐバックアップ
+BAD — the drive predicts failure	不良 — ドライブが故障を予測
+GOOD (the drive predicts no failure)	良好 (故障の予測なし)
+=== Speed — 	=== 速度 — 
+Sequential read (start): 	シーケンシャル読み込み (先頭): 
+\r\nSequential read (middle): 	\r\nシーケンシャル読み込み (中間): 
+\r\nSequential read (end): 	\r\nシーケンシャル読み込み (末尾): 
+Random read 4K:	ランダム読み込み 4K:
+IOPS · average	IOPS · 平均
+ms · worst	ms · 最悪
+Device too small for the test, or cancelled.	テストには小さすぎるか、キャンセルされました。
+=== Surface scan — 	=== 表面スキャン — 
+No unreadable sectors found.	読み取れないセクタは見つかりませんでした。
+WARNING: there are unreadable sectors. Back up / image the disk now (Disk rescue), then use “Isolate bad sectors”.	注意: 読み取れないセクタがあります。今すぐバックアップ/イメージ化 (ディスクレスキュー) してから「不良セクタを隔離」を使ってください。
+Select a volume (the disk needs a drive letter).	ボリュームを選択してください (ドライブ文字が必要です)。
+Isolate bad sectors	不良セクタを隔離
+chkdsk will scan the ENTIRE volume 	chkdsk はボリューム全体 
+: looking for defective sectors and marking them so the file system stops using them (can take hours). Data in bad sectors may be moved/lost; make a disk image first (Rescue page).	: を調べ、不良セクタを使わないようにマークします (数時間かかることがあります)。不良セクタ内のデータは移動/消失する可能性があるため、先にディスクイメージを作成してください (レスキューページ)。
+Rescue a failing disk	故障ディスクのレスキュー
+Multi-pass copy for failing disks: grabs what reads easily first, then returns to the bad areas. You can stop and resume later (map file).	故障しているディスク向けの多段コピー: まず読みやすい部分を取得し、その後不良領域に戻ります。中断して後で再開できます (マップファイル)。
+Retries per sector:	セクタごとの再試行:
+The file must be on ANOTHER disk. A “.map” is created beside it: with it you can stop and resume. Afterwards, open the image in File recovery › Open image…	ファイルは別のディスクに置く必要があります。隣に「.map」が作られ、中断・再開に使えます。その後、ファイル復元 › イメージを開く… で開いてください。
+Start / resume rescue	レスキュー開始 / 再開
+Destination & run	保存先と実行
+Stopped (you can resume later)	停止 (後で再開できます)
+ recovered · 	 回収 · 
+ unreadable (	 読み取り不可 (
+ ranges)	 範囲)
+\n\nImage: 	\n\nイメージ: 
+\nMap: 	\nマップ: 
+\n\nNow open the image in File recovery › Open image…	\n\nファイル復元 › イメージを開く… でイメージを開いてください。
+This is the Windows disk: changes are blocked here.	これはWindowsのディスクです。ここでの変更はブロックされています。
+Repair for USB drives, SD cards and external disks: files hidden by the shortcut virus, fake capacity, file system errors and write protection.	USBメモリ、SDカード、外付けディスクの修復: ショートカットウイルスによる隠しファイル、容量偽装、ファイルシステムエラー、書き込み禁止。
+Recover deleted files…	削除ファイルを復元…
+Format / partition…	フォーマット / パーティション…
+Files vanished and only shortcuts show? That is the shortcut virus: the data is usually just hidden.	ファイルが消えてショートカットだけ? ショートカットウイルスです。データは隠されていることが多いです。
+Show hidden files	隠しファイルを表示
+Detects USB drives/cards with fake capacity: writes data to free space, reads it back and verifies. Your files are not touched.	容量偽装のUSB/カードを検出: 空き領域に書き込み、読み戻して照合します。既存のファイルには触れません。
+Limit (MB, 0 = all free space):	上限 (MB、0 = 空き容量すべて):
+Test capacity	容量をテスト
+File system (chkdsk): check, fix errors or isolate defective sectors.	ファイルシステム (chkdsk): 検査、エラー修正、不良セクタの隔離。
+Check only	検査のみ
+Fix errors	エラーを修正
+Find and isolate bad sectors	不良セクタを検出して隔離
+Write protection: if the disk shows as read-only in Windows you can remove it here (not the physical switch on the drive/card).	書き込み禁止: Windowsで読み取り専用になっている場合はここで解除できます (本体の物理スイッチは不可)。
+Check	確認
+Remove read-only	読み取り専用を解除
+Hidden files / shortcut virus	隠しファイル / ショートカットウイルス
+Capacity test (fake capacity)	容量テスト (容量偽装)
+Repair file system	ファイルシステムの修復
+Write protection	書き込み禁止
+This will remove the Hidden and System attributes from all files and folders on 	次のドライブの全ファイル・フォルダから「隠し」「システム」属性を外します: 
+:. No file is deleted or moved.	:。ファイルの削除・移動はありません。
+Fixed on 	修正しました: 
+Analyzed 	分析しました: 
+ files, 	 ファイル、
+ folders; hidden: 	 フォルダ; 隠し: 
+ (now visible)	 (表示されました)
+  Suspicious shortcut (calls cmd/script): 	  不審なショートカット (cmd/スクリプトを呼び出し): 
+  Tip: delete these .lnk shortcuts from the drive; they are the virus. Your real files are the hidden folders.	  ヒント: これらの .lnk ショートカットはウイルスなので削除してください。本当のファイルは隠しフォルダにあります。
+Capacity test	容量テスト
+Test files will be written to the free space of 	テストファイルを次のドライブの空き領域に書き込みます: 
+: and then deleted. On slow drives this can take a long time. Your files are not changed.	:、その後削除されます。低速なUSBでは時間がかかります。既存のファイルは変更されません。
+Testing 	テスト中: 
+ — written 	 — 書き込み 
+ · verified 	 · 検証 
+RESULT: FAKE CAPACITY OR DEFECTIVE MEDIA — data came back different starting at 	結果: 容量偽装またはメディア不良 — 次の位置からデータが異なっていました: 
+RESULT: OK — the whole tested area stored and returned the data correctly	結果: OK — テストした全領域でデータが正しく保存・読み出されました
+chkdsk will 	chkdsk は次を行います: 
+fix file system errors	ファイルシステムのエラー修正
+scan the whole volume for bad sectors and isolate them (can take hours)	ボリューム全体の不良セクタを検出して隔離 (数時間かかることがあります)
+:. If there are important files, back up / image first.	:。重要なファイルがある場合は、先にバックアップ/イメージ化してください。
+Could not read the disk attributes (run as administrator).	ディスク属性を読めませんでした (管理者として実行してください)。
+: READ-ONLY (Windows attribute).	: 読み取り専用 (Windowsの属性)。
+: writable (Windows attribute). If it still cannot write, the physical switch / card may be locked or the media failed.	: 書き込み可能 (Windowsの属性)。それでも書けない場合は、物理スイッチのロックまたはメディア故障の可能性があります。
+The read-only attribute is already off.	読み取り専用属性は既に解除されています。
+Read-only removed.	読み取り専用を解除しました。
+No phone/device found.\r\n\r\nOn Android: connect the cable, unlock the screen and choose “File transfer” (MTP) in the USB notification. On iPhone: tap “Trust”.	スマホ/デバイスが見つかりません。\r\n\r\nAndroid: ケーブルを接続し、画面のロックを解除して、USB通知で「ファイル転送」(MTP) を選択。iPhone: 「信頼」をタップ。
+Model: 	モデル: 
+  ·  Manufacturer: 	  ·  メーカー: 
+Version: 	バージョン: 
+Serial: 	シリアル: 
+Battery: 	バッテリー: 
+Storage “	ストレージ「
+ total · 	 合計 · 
+ free\r\n	 空き\r\n
+Connect the device by USB (“File transfer” mode). See storage and battery, browse folders and back up photos, videos and files.	USBでデバイスを接続してください (「ファイル転送」モード)。ストレージとバッテリーの確認、フォルダの参照、写真・動画・ファイルのバックアップができます。
+↻ Search	↻ 検索
+↑ Up	↑ 上へ
+Copy selected to PC…	選択項目をPCにコピー…
+Full device backup…	デバイス全体をバックアップ…
+Files deleted from the device cannot be read over USB. If they were on the SD card, remove the card and use File recovery. Repeated backups only copy what is missing.	デバイスから削除されたファイルはUSB経由では読めません。SDカード上だった場合はカードを取り出してファイル復元を使ってください。繰り返しのバックアップは不足分のみコピーします。
+Device files	デバイス内のファイル
+Connect and open a device first.	先にデバイスを接続して開いてください。
+Destination folder on the computer	PC上の保存先フォルダ
+Copying: 	コピー中: 
+ files copied (	 ファイルをコピー (
+ already existed · 	 既存 · 
+ failures	 失敗
+\n\nDestination: 	\n\n保存先: 
+Device	デバイス
+Device:	デバイス:
+Volume:	ボリューム:
+Storage	ストレージ
+Copying…	コピー中…
+Stopped	停止
+Finished: 	完了: 
+Read: 	読み取り: 
+ of 	 / 
+Average speed: 	平均速度: 
+ (min 	 (最小 
+ · max 	 · 最大 
+Blocks ok: 	正常ブロック: 
+ · slow: 	 · 低速: 
+ · with errors: 	 · エラー: 
+ · max latency: 	 · 最大遅延: 
+Unreadable sectors: 	読み取り不可のセクタ: 
+ range(s)	 範囲
+No problem indicators in the SMART attributes read.	読み取ったSMART属性に問題の兆候はありません。
+No problem indicators in the NVMe health log.	NVMeヘルスログに問題の兆候はありません。
+Reallocated sectors: 	代替処理済みセクタ: 
+ (unstable sectors — back up now)	 (不安定なセクタ — 今すぐバックアップ)
+Interface CRC errors: 	インターフェースCRCエラー: 
+ (change the cable/port)	 (ケーブル/ポートを交換)
+High temperature: 	高温: 
+Elevated temperature: 	温度上昇: 
+SSD remaining life: 	SSDの残り寿命: 
+Wear used: 	使用済み摩耗: 
+Low available spare: 	予備領域が少ない: 
+Media integrity errors: 	メディア整合性エラー: 
+Critical warning: spare capacity below threshold	重大な警告: 予備容量がしきい値未満
+Critical warning: temperature out of range	重大な警告: 温度が範囲外
+Critical warning: reliability degraded	重大な警告: 信頼性が低下
+Critical warning: media is read-only	重大な警告: メディアが読み取り専用
+The drive itself flagged imminent failure (SMART).	ドライブ自体が故障間近と通知しています (SMART)。
+This device does not expose SMART/health to Windows (common on USB drives, SD cards and many USB adapters). Use the surface scan and speed test to evaluate it.	このデバイスはSMART/ヘルス情報をWindowsに公開していません (USBメモリ、SDカード、多くのUSBアダプタで一般的)。表面スキャンと速度テストで評価してください。
+Could not open the disk (run as Administrator).	ディスクを開けません (管理者として実行してください)。
+Temperature: 	温度: 
+Power-on hours: 	通電時間: 
+Pending (unstable) sectors	保留中 (不安定) セクタ
+Reallocated sectors	代替処理済みセクタ
+Temperature	温度
+Power-on hours	通電時間
+Power cycles	電源投入回数
+Uncorrectable errors	訂正不能エラー
+SSD remaining life	SSDの残り寿命
+Total written (LBAs)	総書き込み量 (LBA)
+Total read (LBAs)	総読み込み量 (LBA)
+Unexpected power loss	予期しない電源断
+Cable/interface CRC errors	ケーブル/インターフェースCRCエラー
+Read error rate	読み取りエラー率
+the one in the indicated folder (deletes those outside it)	指定フォルダー内のもの (外側を削除)
+the one outside the indicated folder (deletes those inside it)	指定フォルダー外のもの (内側を削除)
+Indicated folder:	指定フォルダー:
+folder or path fragment; several separated by ; (e.g. D:\\Backup)	フォルダーまたはパスの一部。複数は ; で区切る (例: D:\\Backup)
+Enter the folder in the “Indicated folder” field.	「指定フォルダー」欄にフォルダーを入力してください。
+Symbolic link	シンボリックリンク
+File system: 	ファイルシステム: 
+Label: 	ラベル: 
+Identifier (UUID/serial): 	識別子 (UUID/シリアル): 
+Partition: starts at sector 	パーティション: 開始セクタ 
+ · size 	 · サイズ 
+The file system occupies 	ファイルシステムの大きさは 
+, less than the partition (	で、パーティションより小さく (
+ left over — not extended).\r\n	 余り — 拡張されていません)。\r\n
+⚠ The file system declares 	⚠ ファイルシステムの宣言サイズ: 
+, LARGER than the partition: wrong table or bad copy.\r\n	で、パーティションより大きい: テーブルまたはコピーの誤りです。\r\n
+Used: 	使用済み: 
+Content entropy: 	内容のエントロピー: 
+\r\nRead-only: browse the folders below (double-click) and extract to Windows.\r\n	\r\n読み取り専用: 下のフォルダーを参照 (ダブルクリック) してWindowsに取り出せます。\r\n
+\r\nCould not open as ext: 	\r\nextとして開けませんでした: 
+\r\nUse the “File recovery” page to read/recover (NTFS, FAT and exFAT have a full reader, including deleted files).\r\n	\r\n「ファイル復元」ページで読み取り/復元してください (NTFS・FAT・exFATは削除済みファイルも含め完全対応)。\r\n
+\r\nTo try rescuing files even without a file system reader, use “File recovery” (deep signature scan).\r\n	\r\nファイルシステムの読み取りに対応していなくても、「ファイル復元」(シグネチャ詳細スキャン) で救出を試せます。\r\n
+(no table — image of a single partition)	(テーブルなし — 単一パーティションのイメージ)
+yes (read-only)	可 (読み取り専用)
+ partition(s)	 パーティション
+No partition found. Try “Lost partitions”.	パーティションが見つかりません。「失われたパーティション」を試してください。
+Reading partitions…	パーティションを読み取り中…
+Explore partitions	パーティションを調べる
+Reads whatever it can from each partition — Windows (NTFS, FAT, exFAT), Linux (ext2/3/4 with browsing and extraction; Btrfs, XFS, F2FS, swap, LVM, RAID, LUKS recognized) and RAW. Read-only.	各パーティションから読めるものを読み取ります — Windows (NTFS・FAT・exFAT)、Linux (ext2/3/4は参照と取り出し可、Btrfs・XFS・F2FS・swap・LVM・RAID・LUKSは識別)、RAW。読み取り専用。
+Read disk	ディスクを読む
+Open image (.img/.vhd/.iso)…	イメージを開く (.img/.vhd/.iso)…
+Table type	テーブル上の種類
+Used / total	使用済み / 合計
+Browsable	参照可否
+Extract selected…	選択項目を取り出す…
+Extract the whole partition…	パーティション全体を取り出す…
+File recovery…	ファイル復元…
+First sector (hex)	先頭セクタ (16進)
+Partitions	パーティション
+Selected partition contents	選択したパーティションの内容
+Reading image…	イメージを読み取り中…
+Select an ext2/3/4 partition to extract files.	ファイルを取り出すにはext2/3/4パーティションを選択してください。
+Destination folder in Windows	Windows上の保存先フォルダ
+ folders	 フォルダ
+Extraction finished	取り出し完了
+Creates an image file (backup) of ONE partition. The source is only read.	1つのパーティションのイメージファイル (バックアップ) を作成します。元は読み取りのみ。
+Creates an image file (backup) of the WHOLE disk, with its table and all partitions. The source is only read.	ディスク全体 (テーブルと全パーティション) のイメージファイルを作成します。元は読み取りのみ。
+Writes an image over a partition (restore). The current contents of the destination are ERASED.	イメージをパーティションに書き込みます (復元)。宛先の現在の内容は消去されます。
+Writes an image to the whole disk (restore). Everything on the destination is ERASED.	イメージをディスク全体に書き込みます (復元)。宛先の内容はすべて消去されます。
+Copies a partition straight to another (mirror) with no intermediate file. The destination is ERASED and must be the same size or larger.	中間ファイルなしでパーティションを別のパーティションに直接コピーします (ミラー)。宛先は消去され、同じかそれ以上の大きさが必要です。
+Mirrors the WHOLE disk onto another disk (clone). The destination disk is ERASED and must be the same size or larger.	ディスク全体を別のディスクにミラーします (クローン)。宛先ディスクは消去され、同じかそれ以上の大きさが必要です。
+the destination (	宛先 (
+Cancelled (partial file removed).	キャンセル (不完全なファイルを削除)。
+Image created: 	イメージを作成しました: 
+\nSize: 	\nサイズ: 
+\n⚠ Blocks with unreadable sectors (written as zero): 	\n⚠ 読み取れないセクタを含むブロック (ゼロで書き込み): 
+\nFixed .vhd file: mount it in Disk Management › Action › Attach VHD.	\n固定 .vhd ファイル: ディスクの管理 › 操作 › VHDの接続 でマウントできます。
+Cancelled — the destination is incomplete/inconsistent. Redo the copy before using it.	キャンセル — 宛先は不完全/不整合です。使用前にコピーをやり直してください。
+Copy finished: 	コピー完了: 
+\n⚠ Unreadable source blocks (zeroed): 	\n⚠ 読み取れない元ブロック (ゼロ化): 
+\n✔ Verification: the destination is identical to what was read.	\n✔ 検証: 宛先は読み取った内容と同一です。
+\n✖ Verification FAILED: the destination differs from the source.	\n✖ 検証に失敗: 宛先が元と異なります。
+Partition/disk backup and mirror	パーティション/ディスクのバックアップとミラー
+Saves a partition or disk to an image file (.img / .vhd), restores it, or mirrors directly from one partition/disk to another. The source is only read; the destination is verified by SHA-256.	パーティションやディスクをイメージファイル (.img / .vhd) に保存、復元、または別のパーティション/ディスクへ直接ミラーします。元は読み取りのみ、宛先はSHA-256で検証。
+Operation:	操作:
+Partition → image file (backup)	パーティション → イメージファイル (バックアップ)
+Whole disk → image file (backup)	ディスク全体 → イメージファイル (バックアップ)
+Image file → partition (restore)	イメージファイル → パーティション (復元)
+Image file → whole disk (restore)	イメージファイル → ディスク全体 (復元)
+Partition → another partition (direct mirror)	パーティション → 別のパーティション (直接ミラー)
+Disk → another disk (direct mirror/clone)	ディスク → 別のディスク (直接ミラー/クローン)
+↻ Refresh disks	↻ ディスクを更新
+Partition:	パーティション:
+Raw image (.img) — any tool can read it	生イメージ (.img) — どのツールでも読める
+Fixed VHD (.vhd) — Windows mounts it directly	固定VHD (.vhd) — Windowsで直接マウント
+Verify the destination after copying (recommended; doubles the time)	コピー後に宛先を検証する (推奨; 時間が2倍に)
+Generate new disk identifiers (avoids the “duplicate disk” conflict in Windows)	新しいディスク識別子を生成 (Windowsの「重複ディスク」の競合を回避)
+Operation	操作
+Select the source disk.	元のディスクを選択してください。
+Select the source partition (wait for the list to load).	元のパーティションを選択してください (リストの読み込みをお待ちください)。
+Choose the source image file.	元のイメージファイルを選択してください。
+Select the destination disk.	宛先のディスクを選択してください。
+Select the destination partition (wait for the list to load).	宛先のパーティションを選択してください (リストの読み込みをお待ちください)。
+Choose where to save the image file.	イメージファイルの保存先を選択してください。
+The source is empty or unreadable.	元が空か読み取れません。
+Source and destination are the same disk.	元と宛先が同じディスクです。
+Source and destination are the same partition (or overlap).	元と宛先が同じパーティションです (または重なっています)。
+The file already exists and will be replaced:\n	ファイルは既に存在し、置き換えられます:\n
+the partition 	パーティション 
+ of disk 	 (ディスク 
+the WHOLE disk 	ディスク全体 
+This will write 	書き込み量: 
+ and ERASE the current contents of 	 、次の現在の内容は消去されます: 
+.\n\nSource: 	。\n\n元: 
+Destination letters (will be dismounted): 	宛先のドライブ文字 (マウント解除されます): 
+This CANNOT be undone. Double-check the destination.	この操作は元に戻せません。宛先をよく確認してください。
+Backup & mirror	バックアップとミラー
+Current style: 	現在のスタイル: 
+  ·  Windows disk: cannot be converted here	  ·  Windowsのディスク: ここでは変換できません
+Partition converter	パーティション変換
+Converts the table type (MBR ⇄ GPT), FAT/FAT32 → NTFS and image files (.img ⇄ .vhd), always preserving the data.	テーブル形式 (MBR ⇄ GPT)、FAT/FAT32 → NTFS、イメージファイル (.img ⇄ .vhd) を、常にデータを保持して変換します。
+Convert to GPT…	GPTに変換…
+Convert to MBR…	MBRに変換…
+Only the table is rewritten — partition data does not change. A backup of the start/end of the disk is saved first (can be undone in Sector zero › Restore). Does not alter the Windows disk.	書き換えるのはテーブルのみで、パーティション内のデータは変わりません。事前にディスクの先頭/末尾をバックアップします (セクタ0 › 復元 で元に戻せます)。Windowsのディスクは変更しません。
+Convert FAT/FAT32 → NTFS…	FAT/FAT32 → NTFSに変換…
+Uses Windows' own converter (convert.exe), without losing files. NTFS → FAT32/exFAT and other formats have no safe conversion: make a Backup, format in the Partitioner and copy back.	Windows標準の変換ツール (convert.exe) を使い、ファイルは失われません。NTFS → FAT32/exFATなど他の形式に安全な変換はありません: バックアップ後にパーティション管理でフォーマットして戻してください。
+Convert .img → .vhd	.img → .vhd に変換
+Convert .vhd → .img	.vhd → .img に変換
+A fixed VHD is the raw image plus a 512-byte footer; Windows mounts it in Disk Management › Attach VHD. The conversion creates a new file next to the original.	固定VHDは生イメージに512バイトのフッターを付けたものです。Windowsのディスクの管理 › VHDの接続 でマウントできます。変換は元ファイルの隣に新しいファイルを作成します。
+Partition table: MBR ⇄ GPT	パーティションテーブル: MBR ⇄ GPT
+File system: FAT/FAT32 → NTFS	ファイルシステム: FAT/FAT32 → NTFS
+Image files: .img ⇄ .vhd	イメージファイル: .img ⇄ .vhd
+Select a volume.	ボリュームを選択してください。
+The volume 	ボリューム 
+: is 	: は 
+. Only FAT/FAT32 can be converted to NTFS (exFAT is not supported by Windows).	。NTFSに変換できるのはFAT/FAT32のみです (exFATはWindowsが非対応)。
+We do not convert the Windows volume from here.	Windowsのボリュームはここでは変換しません。
+Convert to NTFS	NTFSに変換
+: will be converted from 	: 次から変換されます: 
+ to NTFS without deleting files. The conversion is NOT reversible (NTFS cannot go back to FAT without formatting). Back up anything important first. Old devices (cameras, TVs, consoles, stereos) may not read NTFS.	 からNTFSへ、ファイルを消さずに変換します。この変換は元に戻せません (フォーマットなしでFATには戻せません)。事前に重要なデータをバックアップしてください。古い機器 (カメラ、テレビ、ゲーム機、オーディオ) はNTFSを読めない場合があります。
+It finished, but the volume is still 	完了しましたが、ボリュームは依然として 
+That file is already a fixed VHD.	このファイルは既に固定VHDです。
+That file is not a fixed VHD.	このファイルは固定VHDではありません。
+Already exists:\n	既に存在します:\n
+Converting 	変換中: 
+Created: 	作成しました: 
+File created:\n	ファイルを作成しました:\n
+\n\nThe original was kept.	\n\n元のファイルは残してあります。
+(unreadable name)	(読めない名前)
+Partition start is all zeros: no file system (or erased/TRIM).	パーティションの先頭がすべてゼロ: ファイルシステムなし (または消去/TRIM)。
+Cluster of 	クラスタ: 
+Volume encrypted with BitLocker: the password/recovery key is required (use Windows to unlock).	BitLockerで暗号化されたボリューム: パスワード/回復キーが必要です (Windowsでロック解除してください)。
+It may be the EFI system (boot) partition or a USB drive/card.	EFIシステム (ブート) パーティション、またはUSBメモリ/カードの可能性があります。
+Block of 	ブロック: 
+File system with subvolumes/snapshots	サブボリューム/スナップショット対応のファイルシステム
+; part of a set of 	; 次の数のディスクで構成: 
+ disks.	 台。
+ File listing is not supported yet: use File recovery (deep scan) or mount it in Linux.	 ファイル一覧は未対応です: ファイル復元 (詳細スキャン) を使うか、Linuxでマウントしてください。
+File listing is not supported yet: use File recovery (deep scan) or mount it in Linux.	ファイル一覧は未対応です: ファイル復元 (詳細スキャン) を使うか、Linuxでマウントしてください。
+Used on Android/phones and some SSDs. Listing not supported.	Android/スマホや一部のSSDで使用。一覧表示は未対応です。
+Read-only file system (Android/system images).	読み取り専用ファイルシステム (Android/システムイメージ)。
+Compressed read-only image (live CD, snap, firmware).	圧縮された読み取り専用イメージ (ライブCD、snap、ファームウェア)。
+Encrypted Linux volume (LUKS	暗号化されたLinuxボリューム (LUKS
+): the password is required to read the contents (cryptsetup on Linux).	): 内容を読むにはパスワードが必要です (Linuxのcryptsetup)。
+Linux swap area (virtual memory), page size 	Linuxのスワップ領域 (仮想メモリ)、ページサイズ 
+. The content is just temporary pieces of RAM; it has no files.	。内容はRAMの一時的な断片だけで、ファイルはありません。
+LVM2 (physical volume)	LVM2 (物理ボリューム)
+LVM physical volume: holds logical volumes (ext4/btrfs/swap…). To read it, activate the volume group in Linux.	LVMの物理ボリューム: 論理ボリューム (ext4/btrfs/swapなど) を含みます。読むにはLinuxでボリュームグループを有効化してください。
+Member of a Linux software RAID (md). It needs the other disks to be assembled.	Linuxソフトウェア RAID (md) のメンバー。組み立てには他のディスクが必要です。
+macOS file system (legacy).	macOSのファイルシステム (旧形式)。
+APFS container from macOS/iOS.	macOS/iOSのAPFSコンテナ。
+Optical disc/installer image.	光ディスク/インストーラーのイメージ。
+Member of a ZFS pool; import the pool in Linux/FreeBSD (zpool import).	ZFSプールのメンバー。Linux/FreeBSDでプールをインポートしてください (zpool import)。
+nested partition table?	入れ子のパーティションテーブル?
+Sector with a 55AA signature and no known file system: may be a whole disk inside the partition (a VM image, for example).	55AAシグネチャがあり既知のファイルシステムがないセクタ: パーティション内にディスク全体 (VMイメージなど) がある可能性があります。
+RAW (unknown)	RAW (不明)
+Content that looks completely random (entropy 	完全にランダムに見える内容 (エントロピー 
+/8): probably encrypted (VeraCrypt/dm-crypt without header) or compressed. Without the password it cannot be read.	/8): 暗号化 (ヘッダーなしのVeraCrypt/dm-crypt) または圧縮の可能性があります。パスワードなしでは読めません。
+No known file system (entropy 	既知のファイルシステムなし (エントロピー 
+/8). It may be damaged or in an unsupported format — use File recovery (deep signature scan) to try to rescue files.	/8)。破損しているか未対応の形式の可能性があります — ファイル復元 (シグネチャ詳細スキャン) で救出を試してください。
+Extracting… 	取り出し中… 
+Copying 	コピー中: 
+A destination volume is in use (close programs/windows using it, or disconnect it) and try again.	宛先のボリュームが使用中です (使用しているプログラム/ウィンドウを閉じるか切断して) もう一度お試しください。
+source and destination have different sector sizes (512 vs 4096): a direct copy is not safe	元と宛先でセクタサイズが異なります (512 と 4096): 直接コピーは安全ではありません
+Verifying 	検証中: 
+GPT rebuilt at the end of the disk	ディスク末尾のGPTを再作成しました
+New MBR disk signature written.	新しいMBRディスクシグネチャを書き込みました。
+Convert MBR → GPT	MBR → GPT に変換
+Convert GPT → MBR	GPT → MBR に変換
+Partitions and their data are NOT changed; only the table. 	パーティションとそのデータは変更されず、テーブルのみ書き換えます。 
+ partition(s) will be listed in the GPT (logical ones become regular partitions). The MBR becomes the protective one.\r\nWarning: systems that boot via BIOS/Legacy (old Windows or Linux) can no longer boot from a GPT disk.	 個のパーティションがGPTに登録されます (論理パーティションは通常のパーティションになります)。MBRは保護MBRになります。\r\n注意: BIOS/レガシーで起動するシステム (古いWindowsやLinux) はGPTディスクから起動できなくなります。
+ goes past the MBR 2 TiB limit.	 がMBRの2 TiB上限を超えています。
+MBR only supports 4 primary partitions; the disk has 	MBRはプライマリパーティションを4つまでしか扱えません。このディスクには次の数あります: 
+. Delete/merge partitions first.	。先にパーティションを削除/結合してください。
+\r\nThe GPT headers (start and end of the disk) will be zeroed so the disk is not mistaken for GPT.	\r\nGPTヘッダー (ディスクの先頭と末尾) はゼロで消去され、GPTと誤認されないようにします。
+\r\nPartition(s) dropped because they have no use in MBR: 	\r\nMBRでは不要なため破棄されるパーティション: 
+What do these terms mean?	これらの用語の意味は?
+What are the found ones?	見つかったものとは?
+In Windows	Windowsでの状態
+Active (bootable)	アクティブ (起動可能)
+Active (bootable) · hidden	アクティブ (起動可能) · 非表示
+Normal	通常
+Reserved/hidden	予約済み/非表示
+No letter	文字なし
+Not used by Windows	Windowsでは未使用
+In use (	使用中 (
+content not recognized — may be damaged or from another system	内容を認識できません — 破損しているか別のシステムのものの可能性
+Linux swap area (no files)	Linuxのスワップ領域 (ファイルなし)
+already listed in the table	テーブルに登録済み
+MISSING from the table	テーブルに未登録
+Extra partitions found	余分に見つかったパーティション
+Partitions: what each thing means	パーティション: 各項目の意味
+ACTIVE PARTITION (bootable)\nIt is only an MBR flag telling the old BIOS “boot the system from this partition”. It does not mean “in use” or “the main one”. GPT/UEFI disks do not use this flag (they use the EFI partition).\n\nIN WINDOWS\n“In use (D:)” = has a letter and shows in Explorer. “No letter” = exists, but Windows does not show it. “Reserved/hidden” = EFI, recovery or Microsoft reserved (do not touch). “Not used by Windows” = Linux/swap partition: Windows cannot read it, but this program reads ext2/3/4 in ‘Explore partitions’.\n\nHIDDEN\nThe partition does not get a letter automatically (EFI, recovery, reserved).\n\nFILE SYSTEM\nThe internal format: NTFS/exFAT/FAT32 (Windows), ext4/Btrfs/XFS (Linux), swap (Linux virtual memory), RAW = nothing recognized.\n\nEXTRA PARTITIONS FOUND (‘Lost partitions’ page)\nThese are partitions the program found on the disk by reading sectors, even though they are not in the table. “MISSING from the table” = it was deleted or the table is damaged (you can recover its files or write it back to the table). “already listed in the table” = it exists normally. They can also be leftovers of old partitions — that is why there is a Confidence column.	アクティブパーティション (起動可能)\nMBRの印で、古いBIOSに「このパーティションからOSを起動せよ」と伝えるだけのものです。「使用中」や「メイン」という意味ではありません。GPT/UEFIディスクはこの印を使いません (EFIパーティションを使います)。\n\nWINDOWSでの状態\n「使用中 (D:)」= 文字があり、エクスプローラーに表示されます。「文字なし」= 存在しますがWindowsは表示しません。「予約済み/非表示」= EFI・回復・Microsoft予約 (触らないでください)。「Windowsでは未使用」= Linux/スワップのパーティション: Windowsは読めませんが、このプログラムは「パーティションを調べる」でext2/3/4を読めます。\n\n非表示\nパーティションに自動で文字が割り当てられません (EFI・回復・予約)。\n\nファイルシステム\n内部の形式: NTFS/exFAT/FAT32 (Windows)、ext4/Btrfs/XFS (Linux)、swap (Linuxの仮想メモリ)、RAW = 何も認識できない。\n\n余分に見つかったパーティション (「失われたパーティション」ページ)\nテーブルに載っていなくても、セクタを読んでディスク上に見つけたパーティションです。「テーブルに未登録」= 削除された、またはテーブルが壊れています (ファイルの復元やテーブルへの書き戻しができます)。「テーブルに登録済み」= 通常どおり存在します。古いパーティションの残骸の場合もあるため、信頼度の列があります。
+ · table type: 	 · テーブル上の種類: 
+ · name: 	 · 名前: 
+ · free: 	 · 空き: 
+ files (	 ファイル (
+ · skipped (links/devices/encrypted): 	 · スキップ (リンク/デバイス/暗号化): 
+ · failures: 	 · 失敗: 
+) is smaller than the source (	）は元より小さい (
+ Needs journal recovery (unclean shutdown).	 ジャーナルの回復が必要です (異常終了)。
+ Has file encryption (names/content unreadable).	 ファイル暗号化あり (名前/内容は読めません)。
+ · blocks with errors: 	 · エラーのブロック: 
+ with a new disk GUID.	 、ディスクGUIDも新しくしました。
+Converter	変換
+Start	開始
+Format:	形式:
+File:	ファイル:
+Refresh	更新
+(empty)	(空)
+All folders	すべてのフォルダー
+other	その他
+ file(s) in checked folders — use “Recover selected”.	 個のファイルがチェックしたフォルダーにあります — 「選択を復元」を使ってください。
+Old MFT records: 	古いMFTレコード: 
+ files with names	 個の名前付きファイル
+old MFT record (reformatted volume or moved MFT)	古いMFTレコード (再フォーマットまたはMFT移動)
+name and folder recovered from the MFT	名前とフォルダーをMFTから復元
+; fragmented file: assembled by skipping 	; 断片化ファイル: 使用中の領域を飛ばして再構成 (
+ in-use section(s)	 箇所)
+Repair videos	動画を修復
+Repair videos (MP4/MOV)	動画を修復 (MP4/MOV)
+Fixes videos that will not open because the index (moov) is missing — common in recovered videos or interrupted recordings. Uses a good video from the SAME camera/phone as a model.	インデックス (moov) がなく開けない動画を修復します — 復元した動画や中断された録画でよく起こります。同じカメラ/スマホで撮った正常な動画をお手本に使います。
+Damaged video:	破損した動画:
+Reference video (one that plays normally):	参照動画 (正常に再生できるもの):
+Save as:	保存名:
+Repair	修復
+Repair all in a folder…	フォルダー内をすべて修復…
+The reference provides codec, resolution and speed (fps); the program finds the frames inside the file data and rebuilds the index. H.264/H.265 video only; audio is not recovered. Videos with B-frames may play unevenly. The original is never changed.	参照動画からコーデック・解像度・速度 (fps) を取得し、ファイル内のデータからフレームを探してインデックスを作り直します。H.264/H.265の映像のみ対応で、音声は復元されません。Bフレームのある動画は再生が不安定になることがあります。元のファイルは変更されません。
+Videos (*.mp4;*.mov;*.m4v;*.3gp)\\0*.mp4;*.mov;*.m4v;*.3gp\\0All\\0*.*\\0	動画 (*.mp4;*.mov;*.m4v;*.3gp)\\0*.mp4;*.mov;*.m4v;*.3gp\\0すべて\\0*.*\\0
+Valid reference: 	有効な参照: 
+ · skipped (audio/other): 	 · スキップ (音声/その他): 
+Choose the reference video (a good video from the same camera/phone).	参照動画 (同じカメラ/スマホで撮った正常な動画) を選択してください。
+Choose the damaged video.	破損した動画を選択してください。
+The output file cannot be the original itself.	出力ファイルを元のファイルにすることはできません。
+Repaired video:\n	修復した動画:\n
+Open it in your player. If the picture looks odd or freezes, try another reference from the same camera.	プレーヤーで開いてください。映像がおかしい、または止まる場合は、同じカメラの別の参照動画を試してください。
+Could not repair	修復できませんでした
+Folder with the damaged videos	破損した動画のフォルダー
+Looking for videos without an index in: 	インデックスのない動画を検索中: 
+Repaired files are placed in a “reparados” subfolder next to each original.	修復したファイルは、元のファイルと同じ場所の「reparados」サブフォルダーに保存されます。
+Looking for video frames: 	動画フレームを検索中: 
+no index (moov) — use “Repair videos” (needs a good video from the same camera)	インデックス (moov) なし — 「動画を修復」を使用 (同じカメラの正常な動画が必要)
+the reference has no moov (it must be a video that plays normally)	参照動画にmoovがありません (正常に再生できる動画が必要です)
+unsupported codec (only H.264 and H.265)	未対応のコーデックです (H.264とH.265のみ)
+the file already has a moov — it does not need this repair (try another player)	このファイルには既にmoovがあります — この修復は不要です (別のプレーヤーをお試しください)
+I found no video frames compatible with the reference (different codec/format?)	参照動画と互換性のある映像フレームが見つかりません (コーデック/形式が違う?)
+I could not find the mdat box (video data)	mdatボックス (映像データ) が見つかりません
+ftyp/mdat not found: it does not look like MP4/MOV	ftyp/mdatが見つかりません: MP4/MOVではないようです
+Minimum chance	最低復元率
+Clear filters	フィルターをクリア
+Any size	すべてのサイズ
+larger than 100 KB	100 KB以上
+larger than 1 MB	1 MB以上
+larger than 10 MB	10 MB以上
+larger than 100 MB	100 MB以上
+larger than 1 GB	1 GB以上
+All sources	すべての取得元
+File system (name and folder)	ファイルシステム (名前とフォルダー)
+Signature (deep scan)	シグネチャ (詳細スキャン)
+Also recover the audio (the reference must have audio)	音声も復元する (参照動画に音声が必要)
+The reference provides codec, resolution, fps and the audio format; the program finds the video and audio frames inside the file data and rebuilds the index. H.264/H.265 video. Audio is split using the reference's frame-start pattern (AAC is experimental: there may be small clicks); PCM and G.711 are exact. Videos with B-frames may play unevenly. The original is never changed.	参照動画からコーデック・解像度・fps・音声形式を取得し、ファイル内のデータから映像と音声のフレームを探してインデックスを作り直します。H.264/H.265の映像に対応。音声は参照動画のフレーム開始パターンで分割します (AACは実験的でプチ音が入ることがあります。PCMとG.711は正確)。Bフレームのある動画は再生が不安定になることがあります。元のファイルは変更されません。
+audio: 	音声: 
+frames	フレーム
+the reference has no audio: the video has no sound	参照動画に音声がないため、無音の動画になりました
+could not split the audio	音声を分割できませんでした
+reference audio has no readable tables	参照動画の音声テーブルを読み取れません
+could not read audio frames from the reference	参照動画の音声フレームを読み取れません
+the reference audio has no frame-start pattern that allows splitting the frames	参照動画の音声には、フレームを分割できる開始パターンがありません
+I found no audio frames compatible with the reference	参照動画と互換性のある音声フレームが見つかりません
+Minimum size	最小サイズ
+Maximum size	最大サイズ
+Extensions	拡張子
+Name contains	名前に含む
+Date	日付
+Ignore folders	除外フォルダー
+Extension mode	拡張子の扱い
+How to compare and what to keep	比較方法と残すファイル
+after applying	適用後
+Protected disk.	保護されたディスクです。
+Select a disk to see its partition map.	ディスクを選ぶとパーティションマップが表示されます。
+Now (as it is on the disk)	現在(ディスク上の状態)
+After applying	適用後
+no changes	変更なし
+Free space	空き領域
+Linux (ext, Btrfs…)	Linux (ext、Btrfs…)
+EFI / reserved / hidden	EFI / 予約 / 非表示
+Unknown / RAW	不明 / RAW
+New	新規
+new	新規
+Free	空き
+The dark strip under each partition is the used part; the light one is the free space inside it. The dotted red line marks where the edge used to be.	各パーティション下の濃い帯は使用済み、薄い帯は内部の空き領域です。赤い点線は元の境界位置を示します。
+(no changes — build what you want on the map above; nothing is written until you click Apply)	(変更なし — 上のマップで編集してください。「適用」を押すまで何も書き込まれません)
+New partition (does not exist on the disk yet)	新しいパーティション(まだディスク上にはありません)
+not formatted	未フォーマット
+will be formatted	フォーマットされます
+can range from	サイズ範囲:
+to	〜
+NTFS is adjusted along with it	NTFS も同時に調整されます
+only the table is changed	テーブルのみ変更されます
+starts at	開始位置:
+Initialize the disk (GPT or MBR) to be able to create partitions.	パーティションを作成するにはディスクを初期化(GPT または MBR)してください。
+Choose the size and file system, then click Create.	サイズとファイルシステムを選び、「作成」を押してください。
+Create partition here	ここにパーティションを作成
+Create partition	パーティションを作成
+Click a partition or a free area on the map. Drag the right edge of the selected partition to resize it.	マップ上のパーティションまたは空き領域をクリックします。選択したパーティションの右端をドラッグするとサイズを変更できます。
+min.	最小
+max.	最大
+⚠ Windows disk: editing is locked.	⚠ Windows のディスク: 編集はロックされています。
+⚠ Read-only disk.	⚠ 読み取り専用ディスクです。
+Disk without a partition table.	パーティションテーブルのないディスクです。
+No admin: you can plan, but applying needs administrator.	管理者権限なし: 適用には管理者権限が必要です。
+serial no.	シリアル番号
+table	テーブル
+sector	セクター
+Reading the partition table…	パーティションテーブルを読み込み中…
+No changes to apply.	適用する変更はありません。
+These will be done, in this order:	次の順序で実行されます:
+Before writing, a backup of the partition table is saved; afterwards the write is verified. Deleting and formatting ERASE data and cannot be undone. Close programs that use the affected drives.	書き込み前にパーティションテーブルのバックアップを保存し、書き込み後に検証します。削除とフォーマットはデータを消去し、元に戻せません。対象ドライブを使用中のプログラムは閉じてください。
+Apply changes	変更を適用
+Apply	適用
+Changes applied.	変更を適用しました。
+Changes applied and verified.	変更を適用し、検証しました。
+Table backup:	テーブルのバックアップ:
+The disk may have been partially changed: the list was re-read to show the real state.	ディスクが部分的に変更された可能性があります。実際の状態を表示するため一覧を再読み込みしました。
+Build your changes on the map (create, delete, resize by dragging or typing, format, change letter), check the result and only then click Apply.	マップ上で変更を組み立て(作成・削除・ドラッグまたは入力でのサイズ変更・フォーマット・ドライブ文字変更)、結果を確認してから「適用」を押してください。
+(do not format)	(フォーマットしない)
+(automatic)	(自動)
+Delete partition	パーティションを削除
+Initialize as GPT	GPT で初期化
+Initialize as MBR	MBR で初期化
+(only for a disk without a table — RAW)	(テーブルのないディスク(RAW)専用)
+Undo last	直前を元に戻す
+Discard all	すべて破棄
+Disk map — click a partition and drag its right edge to resize	ディスクマップ — パーティションをクリックし、右端をドラッグしてサイズ変更
+Selected item	選択項目
+Pending changes — nothing is written until you click Apply	保留中の変更 — 「適用」を押すまで何も書き込まれません
+There are planned changes that were not applied. Discard them and re-read the disk?	未適用の変更があります。破棄してディスクを再読み込みしますか?
+There are planned changes not yet applied on this disk. Discard them and switch disks?	このディスクに未適用の変更があります。破棄して別のディスクに切り替えますか?
+Choose the file system (NTFS, exFAT or FAT32) next to it.	隣でファイルシステム(NTFS、exFAT、FAT32)を選んでください。
+Choose the letter in the Letter field.	「文字」欄でドライブ文字を選んでください。
+Resize	サイズ変更
+Size:	サイズ:
+Format	フォーマット
+in theory	仮想
+Logical partitions (extended) cannot be resized here.	論理パーティション(拡張)はここではサイズ変更できません。
+BitLocker-encrypted volume: Windows does not allow resizing from here. Decrypt it first.	BitLocker で暗号化されたボリューム: ここではサイズ変更できません。先に暗号化を解除してください。
+Windows cannot resize FAT/exFAT without erasing. Alternative: create another partition, copy the files (Backup and mirror › files) and format.	Windows は FAT/exFAT を消去せずにサイズ変更できません。代替策: 別のパーティションを作成し、ファイルをコピー(バックアップとミラー › ファイル)してからフォーマットします。
+ReFS cannot be shrunk; to grow it, use Disk Management.	ReFS は縮小できません。拡張にはディスクの管理を使用してください。
+Unrecognized file system: for safety I do not resize, to avoid losing data.	ファイルシステムを認識できません。データ損失を避けるためサイズ変更は行いません。
+Initialize as 	初期化: 
+The disk already has a partition table.	このディスクにはすでにパーティションテーブルがあります。
+Disk larger than 2 TiB: use GPT.	2 TiB を超えるディスク: GPT を使用してください。
+Partition marked for deletion.	パーティションは削除対象になっています。
+Smaller than the minimum (	最小サイズ未満です(
+: data already used + margin	(使用済みデータ+余裕)
+Larger than the free space after the partition (maximum 	パーティション後ろの空き領域を超えています(最大 
+Smaller than the file system (	ファイルシステムより小さい(
+Initialize the disk (GPT or MBR) first.	先にディスクを初期化(GPT または MBR)してください。
+Free space not found.	空き領域が見つかりません。
+The minimum is 8 MB.	最小サイズは 8 MB です。
+MBR holds only 4 primary partitions (use GPT).	MBR にはプライマリパーティションを 4 つまでしか作れません(GPT を使用してください)。
+The disk has logical (extended) partitions: cannot create here.	このディスクには論理(拡張)パーティションがあり、ここでは作成できません。
+Invalid letter (use D–Z).	無効な文字です(D〜Z を使用)。
+The letter 	文字 
+: is already in use.	: はすでに使用中です。
+Logical partitions cannot be deleted here.	論理パーティションはここでは削除できません。
+Choose the file system.	ファイルシステムを選んでください。
+This is the Windows disk. For safety the program does not change its partitions (use Disk Management or the installation media).	これは Windows のディスクです。安全のため、このプログラムはそのパーティションを変更しません(ディスクの管理またはインストールメディアを使用してください)。
+Read-only disk.	読み取り専用ディスクです。
+Disk without a table: initialize it first.	テーブルのないディスク: 先に初期化してください。
+Disk without a table: initialize it before creating partitions.	テーブルのないディスク: パーティション作成前に初期化してください。
+The disk has logical (extended) partitions: this program does not rewrite that kind of MBR — use Disk Management.	このディスクには論理(拡張)パーティションがあります。このプログラムはその種の MBR を書き換えません。ディスクの管理を使用してください。
+MBR holds at most 4 primary partitions.	MBR にはプライマリパーティションを最大 4 つまで作成できます。
+Initialize the disk as	ディスクを初期化:
+Resize partition	パーティションのサイズ変更
+NTFS adjusted along	NTFS も同時に調整
+table only	テーブルのみ
+Format partition	パーティションをフォーマット
+as	形式:
+ERASES the data	データを消去します
+Change letter of	文字を変更:
+I could not find the NTFS volume of partition 	次のパーティションの NTFS ボリュームが見つかりません: 
+ to shrink it (it must be mounted).	 (縮小するにはマウントされている必要があります)。
+Could not open the volume to shrink NTFS	NTFS を縮小するためボリュームを開けませんでした
+Windows could not shrink NTFS down to 	Windows は NTFS を次のサイズまで縮小できませんでした: 
+ (unmovable files such as pagefile or MFT prevent it)	(pagefile や MFT などの移動できないファイルが妨げています)
+. Choose a larger size. Nothing was changed.	。より大きいサイズを選んでください。何も変更されていません。
+Failed to commit the NTFS shrink	NTFS 縮小の確定に失敗しました
+Windows did not remount the volume of partition 	Windows は次のパーティションのボリュームを再マウントしませんでした: 
+ after enlarging it (refresh the list and use ‘Extend’ in Disk Management).	 (拡張後。一覧を更新し、ディスクの管理で「拡張」を使用してください)。
+Could not open the volume to extend NTFS	NTFS を拡張するためボリュームを開けませんでした
+The partition was enlarged, but NTFS did not extend	パーティションは拡張されましたが、NTFS は拡張されませんでした
+. Use ‘Extend volume’ in Disk Management.	。ディスクの管理で「ボリュームの拡張」を使用してください。
+Nothing to apply.	適用するものはありません。
+The disk changed since it was read. Refresh the list and redo the changes.	読み取り後にディスクが変更されました。一覧を更新して変更をやり直してください。
+Cancelled before writing — nothing was changed.	書き込み前にキャンセルされました。何も変更されていません。
+Shrinking the NTFS of partition 	NTFS を縮小中: パーティション 
+Writing the partition table (with backup)	パーティションテーブルを書き込み中(バックアップ付き)
+Could not open the disk for writing: 	書き込み用にディスクを開けませんでした: 
+Extending the NTFS of partition 	NTFS を拡張中: パーティション 
+: only the table was changed	: テーブルのみ変更されました
+ — extend the file system from inside its own OS (e.g. resize2fs on Linux).	 — ファイルシステムはそのOS側で拡張してください(例: Linux の resize2fs)。
+Cancelled: the remaining steps (format/letters) were not done.	キャンセル: 残りの手順(フォーマット/文字)は実行されていません。
+Changing the letter 	文字を変更中: 
+Windows did not create the volume of partition 	Windows は次のパーティションのボリュームを作成しませんでした: 
+: format/assign a letter from the list.	: 一覧からフォーマット/文字割り当てを行ってください。
+No free letters.	空いている文字がありません。
+Assigning the letter 	文字を割り当て中: 
+Repair files	ファイルの修復
+CD, DVD and Blu-ray	CD・DVD・Blu-ray
+ZIP (and DOCX, XLSX, PPTX, APK, JAR, EPUB…)	ZIP(および DOCX、XLSX、PPTX、APK、JAR、EPUB…)
+JPEG photo	JPEG 写真
+PNG image	PNG 画像
+GIF image	GIF 画像
+BMP image	BMP 画像
+disk image (ISO, IMG, BIN, DD)	ディスクイメージ(ISO、IMG、BIN、DD)
+⚠ Type not recognized. Supported: ZIP, RAR, JPEG, PNG, GIF, BMP, ISO/IMG/BIN.	⚠ 種類を認識できません。対応: ZIP、RAR、JPEG、PNG、GIF、BMP、ISO/IMG/BIN。
+Detected type: 	検出された種類: 
+format not identified	形式を特定できません
+raw 2352-byte sectors	2352 バイトの生セクター
+File type not recognized.	ファイルの種類を認識できません。
+intact	無傷
+partial	部分的
+lost	失われた
+Repairs ZIP (and Office/APK), RAR, JPEG/PNG/GIF/BMP photos and disk images (.iso, .img, .bin). It always writes a copy — the original is never changed.	ZIP(および Office/APK)、RAR、JPEG/PNG/GIF/BMP 写真、ディスクイメージ(.iso、.img、.bin)を修復します。常にコピーを書き出し、元のファイルは変更しません。
+Damaged file:	破損したファイル:
+Save the repaired copy as:	修復したコピーの保存先:
+Reference photo (only for JPEGs missing the header — a good photo from the SAME camera/phone):	参照写真(ヘッダーを失った JPEG 用 — 同じカメラ/スマホで撮った正常な写真):
+Analyze only (does not save)	解析のみ(保存しない)
+Extract the image contents…	イメージの内容を展開…
+Save the photo thumbnail…	写真のサムネイルを保存…
+ZIP: rebuilds the index and saves what it can of each file. RAR: rebuilds headers and drops the cut-off part (does not fix corrupted data). JPEG: removes junk, closes a truncated file and rebuilds a lost header from a reference photo. PNG: rebuilds the chunks and fills in missing rows. ISO/IMG: completes the size, converts raw CD (2352) and extracts files even from a truncated image (ISO 9660, Joliet, UDF).	ZIP: インデックスを再構築し、各ファイルから可能な範囲を保存します。RAR: ヘッダーを再構築し、途切れた部分を除外します(破損したデータは修復しません)。JPEG: ゴミを除去し、途切れたファイルを閉じ、失われたヘッダーを参照写真から再構築します。PNG: チャンクを再構築し、欠けた行を補います。ISO/IMG: サイズを補完し、生の CD(2352)を変換し、途切れたイメージ(ISO 9660、Joliet、UDF)からもファイルを展開します。
+Actions	操作
+Choose the damaged file.	破損したファイルを選んでください。
+Repaired copy saved to:\n	修復したコピーの保存先:\n
+Analysis: it can be repaired.\n\n	解析: 修復できます。\n\n
+Analysis	解析
+Repaired	修復完了
+Choose the image file (.iso, .img, .bin).	イメージファイル(.iso、.img、.bin)を選んでください。
+This function extracts files from disk images (.iso, .img, .bin). For ZIP/RAR use Repair.	この機能はディスクイメージ(.iso、.img、.bin)からファイルを展開します。ZIP/RAR には「修復」を使ってください。
+Folder to extract the image contents to	イメージの内容を展開するフォルダー
+unreadable parts became zeros:	読めない部分はゼロになりました:
+Extracted	展開しました
+Could not extract	展開できませんでした
+Choose a JPEG photo. The embedded thumbnail (EXIF) is a small version cameras keep inside the photo — useful when the main photo cannot be saved.	JPEG 写真を選んでください。埋め込みサムネイル(EXIF)はカメラが写真内に保存する小さなバージョンで、本体が救えない場合に役立ちます。
+Thumbnail saved to:\n	サムネイルの保存先:\n
+Thumbnail	サムネイル
+Folder with the damaged files (ZIP, RAR, photos)	破損したファイル(ZIP、RAR、写真)のフォルダー
+Searching in: 	検索中: 
+repaired	修復済み
+unrepairable	修復不可
+were already intact (skipped)	すでに正常(スキップ)
+Repaired copies are placed in the “reparados” subfolder next to each original.	修復したコピーは、各元ファイルの隣の「reparados」サブフォルダーに保存されます。
+No CD/DVD/Blu-ray, floppy or removable drive found. Connect the reader and click Refresh.	CD/DVD/Blu-ray、フロッピー、リムーバブルドライブが見つかりません。ドライブを接続して「更新」を押してください。
+Audio disc: use step 3 to save the tracks as WAV.	オーディオディスク: 手順 3 でトラックを WAV として保存してください。
+Capacity read from the disc: 	ディスクから読み取った容量: 
+ · sector of 	 · セクターサイズ 
+Put a disc in the drive and click Refresh.	ドライブにディスクを入れて「更新」を押してください。
+Recovers data from scratched or faulty discs: CD, DVD, Blu-ray, audio CD, floppy and other media. Read-only; it retries bad sectors and saves progress.	傷や不具合のあるディスク(CD、DVD、Blu-ray、音楽 CD、フロッピーなど)からデータを回復します。読み取り専用で、不良セクターを再試行し、進捗を保存します。
+Save image to:	イメージの保存先:
+Retries per bad sector:	不良セクターの再試行回数:
+Read the good parts first and leave bad areas for last (recommended)	正常な部分を先に読み、不良領域は最後にする(推奨)
+Copy disc to image	ディスクをイメージにコピー
+Destination folder:	保存先フォルダー:
+Copy the files from the disc	ディスクのファイルをコピー
+Save tracks as WAV	トラックを WAV で保存
+Repair an image (.iso/.bin/.img) I already have…	手元のイメージ(.iso/.bin/.img)を修復…
+Drive and disc	ドライブとディスク
+Copy the whole disc to an image (sector-by-sector rescue)	ディスク全体をイメージにコピー(セクター単位のレスキュー)
+Copy only the files (tolerant reading)	ファイルのみコピー(エラー許容読み取り)
+Audio CD → WAV files	音楽 CD → WAV ファイル
+Destination folder for the files	ファイルの保存先フォルダー
+Destination folder for the tracks	トラックの保存先フォルダー
+Select the drive.	ドライブを選んでください。
+There is no disc in the drive (or it was not recognized).	ドライブにディスクがありません(または認識されていません)。
+This is an audio CD (or the size could not be read). Use step 3 to save the tracks as WAV.	これは音楽 CD です(またはサイズを読み取れませんでした)。手順 3 でトラックを WAV として保存してください。
+Resuming the rescue of 	レスキューを再開: 
+Done. 	完了。
+Stopped. 	停止しました。
+Incomplete. 	未完了。
+Read:	読み取り済み:
+unreadable:	読み取り不可:
+left to read:	未読み取り:
+To continue where it stopped, click Copy disc to image again with the same file (the .mapa map keeps the progress).	中断したところから続けるには、同じファイルで「ディスクをイメージにコピー」をもう一度押してください(.mapa マップが進捗を保存しています)。
+Areas that could not be read (position in bytes in the image):	読み取れなかった領域(イメージ内のバイト位置):
+Files located in those areas will be incomplete; the others come out normally. Use ‘Repair files › Extract the image contents’ to get out what you can.	これらの領域にあるファイルは不完全になりますが、他は通常どおり取り出せます。「ファイルの修復 › イメージの内容を展開」で可能な範囲を取り出してください。
+Select a drive with a data disc.	データディスクの入ったドライブを選んでください。
+Copying files from 	ファイルをコピー中: 
+Copied:	コピー済み:
+FAILURES:	失敗:
+unreadable sectors (zeros):	読めないセクター(ゼロ):
+Files with unreadable parts were written with zeros in those parts. If something is missing, use the image copy (step 1), which tries more times.	読めない部分を含むファイルは、その部分がゼロで書き込まれています。足りないものがあれば、より多く再試行するイメージコピー(手順 1)を使ってください。
+Put an audio CD in the drive and select it.	音楽 CD をドライブに入れ、ドライブを選んでください。
+Extracting audio tracks from 	オーディオトラックを抽出中: 
+track(s) saved to	トラックを保存しました:
+unreadable sectors (silence in their place):	読めないセクター(代わりに無音):
+ · no media	 · メディアなし
+ · audio CD	 · 音楽 CD
+Access denied — run as administrator.	アクセスが拒否されました — 管理者として実行してください。
+Could not open the drive.	ドライブを開けませんでした。
+Could not read the disc's table of contents (TOC): is there a CD in the drive?	ディスクの目次(TOC)を読み取れません。ドライブに CD はありますか?
+Removable	リムーバブル
+Floppy	フロッピー
+Unknown media size (is there a disc in the drive?).	メディアのサイズが不明です(ドライブにディスクはありますか?)。
+Could not open 	開けませんでした: 
+Could not create 	作成できませんでした: 
+ · read 	 · 読み取り済み 
+ · unreadable: 	 · 読めない: 
+The media was removed or the drive is not ready. Reinsert the disc and continue (progress was saved).	メディアが取り出されたか、ドライブの準備ができていません。ディスクを入れ直して続行してください(進捗は保存されています)。
+The media was removed or the drive is not ready. Reinsert the disc and continue.	メディアが取り出されたか、ドライブの準備ができていません。ディスクを入れ直して続行してください。
+Pass 1: reading	パス 1: 読み取り中
+Pass 2: skipped areas	パス 2: スキップした領域
+Pass 3: problem sectors	パス 3: 問題のあるセクター
+Computing SHA-256…	SHA-256 を計算中…
+The disc has no tracks.	ディスクにトラックがありません。
+ is a data track (use “Copy disc to image”).	 はデータトラックです(「ディスクをイメージにコピー」を使用)。
+ unreadable sector(s) (silence in their place).	 個の読めないセクター(代わりに無音)。
+No audio track found.	オーディオトラックが見つかりません。
+The source is not an accessible folder/drive: 	コピー元はアクセス可能なフォルダー/ドライブではありません: 
+The destination is inside the source — that would copy the folder into itself. Choose another destination.	コピー先がコピー元の内部にあります。フォルダーが自分自身にコピーされてしまいます。別のコピー先を選んでください。
+The source is inside the destination. In mirror mode that could move the source itself. Choose another destination.	コピー元がコピー先の内部にあります。ミラーモードではコピー元自体が移動される恐れがあります。別のコピー先を選んでください。
+Source and destination are the same folder.	コピー元とコピー先が同じフォルダーです。
+Could not create/use the destination: 	コピー先を作成/使用できません: 
+Reading the file list…	ファイル一覧を読み込み中…
+ unreadable sector(s) written as zeros	 個の読めないセクターをゼロで書き込みました
+: failed (error 	: 失敗(エラー 
+: the SHA-256 check failed	: SHA-256 検証に失敗しました
+: could not move to _removidos	: _removidos へ移動できませんでした
+Folder or drive → another folder or drive (file mirror)	フォルダー/ドライブ → 別のフォルダー/ドライブ(ファイルのミラー)
+Copies a folder, or a whole partition by its letter (e.g. D:\\), to another folder/drive, only what changed. Nothing is deleted: what is left over in the destination goes to _removed_.	フォルダー、またはドライブ文字で指定した パーティション全体(例: D:\\)を別のフォルダー/ドライブへ、変更分のみコピーします。何も削除されず、コピー先に余ったものは _removed_ へ移動されます。
+Folder or drive:	フォルダー/ドライブ:
+Folder…	フォルダー…
+Choose drive…	ドライブを選択…
+Mirror: what no longer exists in the source leaves the destination (moved to the _removed_ folder, never deleted)	ミラー: コピー元にないものはコピー先から外します(_removed_ フォルダーへ移動し、削除はしません)
+Skip identical files (same size and date)	同じファイルをスキップ(サイズと日付が同じ)
+Continue if there are unreadable sectors (writes zeros)	読めないセクターがあっても続行(ゼロを書き込み)
+Choose the source folder or drive (it must exist).	コピー元のフォルダー/ドライブを選んでください(存在する必要があります)。
+Choose the destination folder or drive.	コピー先のフォルダー/ドライブを選んでください。
+File mirror	ファイルのミラー
+Source folder	コピー元フォルダー
+Destination folder	コピー先フォルダー
+Files in the destination that do not exist in the source will be MOVED to the _removed_ subfolder (nothing is deleted).\n\n	コピー先にあってコピー元にないファイルは、_removed_ サブフォルダーへ移動されます(削除はされません)。\n\n
+Nothing will be removed from the destination.\n\n	コピー先からは何も削除されません。\n\n
+The source is only read. Continue?	コピー元は読み取りのみです。続行しますか?
+Mirror\n\n	ミラー\n\n
+Cancelled. 	キャンセルしました。
+Copied: 	コピー済み: 
+ · identical (skipped): 	 · 同一(スキップ): 
+ · removed from the destination: 	 · コピー先から除外: 
+ · FAILURES: 	 · 失敗: 
+ · unreadable sectors zeroed: 	 · ゼロにした読めないセクター: 
+What no longer exists in the source was MOVED (not deleted) to:\n	コピー元にないものは次へ移動されました(削除はされていません):\n
+Used / free	使用 / 空き
+ free	 空き
+  ·  removable	  ·  リムーバブル
+  ·  network	  ·  ネットワーク
+ — serial no. 	 — シリアル番号 
+ — table 	 — テーブル 
+Could not open the file.	ファイルを開けませんでした。
+Could not create the output file.	出力ファイルを作成できませんでした。
+No ZIP (PK) file record was found: the content does not look like a ZIP.	ZIP(PK)のファイルレコードが見つかりません。内容は ZIP ではないようです。
+ of data before the first file (ignored).	 最初のファイルの前にあるデータ(無視しました)。
+Finding and checking files inside the ZIP… 	ZIP 内のファイルを検索・検証中… 
+: encrypted — copied without being able to verify	: 暗号化 — 検証できないままコピーしました
+: encrypted and of unknown size — discarded	: 暗号化されサイズ不明 — 破棄しました
+: truncated (	: 途切れています(
+) — saved as .parcial	)— .parcial として保存
+: the CRC does not match (altered data) — copied anyway	: CRC が一致しません(データが変化)— そのままコピーしました
+: the header CRC/size does not match — I used the one of the decompressed content	: ヘッダーの CRC/サイズが一致しません — 展開した内容のものを使用しました
+: truncated	: 途切れています
+: corrupted data	: データが破損しています
+ — saved 	 — 保存: 
+: nothing could be recovered	: 何も回復できませんでした
+: compression method 	: 圧縮方式 
+ not supported for repair — discarded	 は修復に未対応 — 破棄しました
+Could not recover any file from this ZIP.	この ZIP からファイルを回復できませんでした。
+The result exceeds 65,535 files or 4 GB (ZIP64 is not supported in this version).	結果が 65,535 ファイルまたは 4 GB を超えます(このバージョンは ZIP64 に未対応)。
+Failed to write the output file (disk full?).	出力ファイルの書き込みに失敗しました(ディスクが満杯?)。
+ intact file(s)	 個の無傷のファイル
+ partial	 個の部分的
+ lost	 個が消失
+RAR signature (Rar!) not found: the file does not look like a RAR.	RAR のシグネチャ(Rar!)が見つかりません。RAR ファイルではないようです。
+ of data before the RAR (ignored).	 RAR の前にあるデータ(無視しました)。
+Walking through the RAR blocks… 	RAR のブロックを走査中… 
+ file(s)	 個のファイル
+Damaged stretch of 	破損した区間: 
+ at offset 	 オフセット 
+ — resumed at the next valid block.	 — 次の有効なブロックから再開しました。
+This RAR's headers are encrypted: it cannot be repaired without the password.	この RAR のヘッダーは暗号化されています。パスワードなしでは修復できません。
+last file	最後のファイル
+: the data ends early (truncated) — removed from the result	: データが途中で終わっています(途切れ)— 結果から除外しました
+No complete file could be recovered from this RAR.	この RAR から完全なファイルを回復できませんでした。
+: depends on lost blocks (solid archive) — not recoverable	: 失われたブロックに依存(ソリッド書庫)— 回復不可
+Failed to write the output file.	出力ファイルの書き込みに失敗しました。
+No file remained usable.	使用可能なファイルは残りませんでした。
+ intact file(s) reused	 個の無傷のファイルを再利用
+. Comments and the recovery record were discarded.	。コメントとリカバリレコードは破棄されました。
+ of junk before the start of the image.	 画像の先頭より前にあるゴミデータ。
+The image header is damaged. Provide a good photo from the SAME camera (same resolution/settings) as a reference to rebuild the header.	画像のヘッダーが破損しています。ヘッダーを再構築するため、同じカメラ(同じ解像度/設定)で撮った正常な写真を参照として指定してください。
+Could not open the reference.	参照ファイルを開けませんでした。
+The reference is not a valid JPEG either.	参照ファイルも有効な JPEG ではありません。
+I could not find the start of the image data (SOS marker) in the damaged file.	破損ファイル内で画像データの開始位置(SOS マーカー)が見つかりません。
+Header rebuilt from the reference (	参照からヘッダーを再構築しました(
+) — if the colors/size come out wrong, the reference is not from the same camera.	。色やサイズがおかしい場合、参照は同じカメラのものではありません。
+ stray 0xFF byte(s) in the image data.	 画像データ内の余分な 0xFF バイト。
+The end marker (EOI) was missing — truncated file; I added it. The last part of the image may look gray/repeated.	終端マーカー(EOI)がありません(ファイルが途切れています)。追加しました。画像の最後の部分は灰色や繰り返しになることがあります。
+ after the end of the image.	 画像の終端より後ろ。
+Write failed.	書き込みに失敗しました。
+ of image data	 の画像データ
+ (truncated)	(途切れ)
+This file has no EXIF.	このファイルには EXIF がありません。
+Unreadable EXIF.	EXIF を読み取れません。
+There is no embedded thumbnail.	埋め込みサムネイルはありません。
+There is no usable embedded thumbnail.	使用できる埋め込みサムネイルはありません。
+Could not create the output.	出力を作成できませんでした。
+Thumbnail of 	サムネイル: 
+ extracted (low resolution, but it is the photo).	 を抽出しました(低解像度ですが写真です)。
+Not a PNG (signature and IHDR missing).	PNG ではありません(シグネチャと IHDR がありません)。
+The PNG signature was damaged — I restored it.	PNG のシグネチャが破損していたため復元しました。
+Unreadable block at 	読めないブロック: 
+ — resumed at 	 — 再開位置 
+The PNG header (IHDR) is missing or unreadable; the image size cannot be known.	PNG のヘッダー(IHDR)がないか読めません。画像サイズが分かりません。
+Invalid dimensions in the IHDR.	IHDR の寸法が無効です。
+ block(s) with a wrong CRC — CRCs recomputed.	 個のブロックの CRC が不正 — CRC を再計算しました。
+The file ends in the middle of the image data.	ファイルが画像データの途中で終わっています。
+The PNG has no image data (IDAT).	PNG に画像データ(IDAT)がありません。
+Damaged interlaced PNG: the data cannot be rebuilt; only the chunks were fixed.	破損したインターレース PNG: データは再構築できません。チャンクのみ修復しました。
+ rows (	 行(
+%); the rest became black/transparent.	%)。残りは黒/透明になりました。
+ · complete image	 · 完全な画像
+ · partial image	 · 部分的な画像
+Not a GIF (GIF8 header missing).	GIF ではありません(GIF8 ヘッダーがありません)。
+The GIF terminator (;) was missing — I added it; the final frames may be incomplete.	GIF の終端(;)がありません。追加しました。最後のフレームは不完全かもしれません。
+Not a BMP (BM header missing).	BMP ではありません(BM ヘッダーがありません)。
+Invalid dimensions or depth in the header.	ヘッダーの寸法またはビット深度が無効です。
+The pixel offset was wrong — recalculated.	ピクセルのオフセットが誤っていたため再計算しました。
+Cut-off data: 	途切れたデータ: 
+ rows existed; the rest became black.	 行が存在し、残りは黒になりました。
+UDF: AVDP pointer not found.	UDF: AVDP ポインターが見つかりません。
+UDF with a virtual/sparse partition map (packet-written CD-RW): not supported.	仮想/スパースパーティションマップの UDF(パケットライト CD-RW): 非対応です。
+UDF: incomplete volume descriptors.	UDF: ボリュームディスクリプターが不完全です。
+UDF: unreadable file set (FSD).	UDF: ファイルセット(FSD)を読み取れません。
+ of data before the start of the image.	 イメージの先頭より前のデータ。
+ISO 9660 + UDF (DVD/Blu-ray in bridge mode)	ISO 9660 + UDF(ブリッジモードの DVD/Blu-ray)
+UDF (DVD / Blu-ray)	UDF(DVD / Blu-ray)
+ISO 9660 + Joliet (CD/DVD)	ISO 9660 + Joliet(CD/DVD)
+ISO 9660 (CD/DVD)	ISO 9660(CD/DVD)
+This is a RAW CD image (2352-byte sectors): convert it to .iso (2048) to mount it.	生の CD イメージ(2352 バイトセクター)です。マウントするには .iso(2048)に変換してください。
+NTFS volume image	NTFS ボリュームのイメージ
+FAT image	FAT イメージ
+ (floppy)	(フロッピー)
+Disk image with GPT	GPT のディスクイメージ
+Disk image with MBR	MBR のディスクイメージ
+Format not recognized (the start area may be missing, or it is another type of file)	形式を認識できません(先頭領域が欠けているか、別の種類のファイルかもしれません)
+The image is TRUNCATED: it declares 	イメージが途切れています。宣言サイズ: 
+ but has 	 実際のサイズ: 
+ (missing 	 (不足: 
+The volume terminator descriptor is missing.	ボリューム終端ディスクリプターがありません。
+I do not recognize this file as a CD/DVD/floppy image: 	このファイルを CD/DVD/フロッピーのイメージとして認識できません: 
+Copying sectors… 	セクターをコピー中… 
+Converted from 2352 to 2048 bytes per sector (	1 セクター 2352 バイトから 2048 バイトへ変換しました(
+ sectors).	 セクター)。
+ of junk at the start.	 先頭のゴミデータ。
+I padded with zeros up to the declared size (	宣言されたサイズまでゼロで埋めました(
+): files that were in that part come out zeroed, but the folders and the rest stay accessible.	):その部分にあったファイルはゼロになりますが、フォルダーとそれ以外は利用できます。
+The volume terminator descriptor is missing (it could not be placed safely).	ボリューム終端ディスクリプターがありません(安全に配置できませんでした)。
+I padded with zeros up to the size declared in the volume (	ボリュームで宣言されたサイズまでゼロで埋めました(
+Failed to write the output (disk full?).	出力の書き込みに失敗しました(ディスクが満杯?)。
+ · label “	 · ラベル「
+The basic structure is intact: nothing needed fixing.	基本構造は正常です。修復は不要でした。
+Could not open the image.	イメージを開けませんでした。
+I could not create 	作成できませんでした: 
+I did not find a readable ISO 9660 or UDF file system in this image.	このイメージに読み取れる ISO 9660 または UDF ファイルシステムが見つかりません。
+The image contains no readable files.	イメージに読み取れるファイルがありません。
+Unreadable or missing parts: 	読めない、または欠けた部分: 
+ were written as zeros.	 はゼロで書き込まれました。
+This tool is not installed. Run the WhiteHats Tools installer and select it.	このツールはインストールされていません。WhiteHats Tools のインストーラーで選択してください。
+Could not open the drive. Check that a floppy disk is inserted and try as administrator.	ドライブを開けません。フロッピーが入っていることを確認し、管理者として試してください。
+This drive is larger than a floppy. For USB drives and disks use WhiteHats Disk Repair.	このドライブはフロッピーより大きいです。USB やディスクには WhiteHats Disk Repair を使ってください。
+Reading the floppy… bad sectors: 	フロッピーを読み込み中… 不良セクタ: 
+No sector could be read. The floppy is missing, unformatted or the drive failed.	どのセクタも読めません。フロッピーがないか、未フォーマットか、ドライブの故障です。
+The size is not that of a floppy disk (up to 2.88 MB).	サイズがフロッピーのものではありません (最大 2.88 MB)。
+Could not read the whole image.	イメージ全体を読み込めませんでした。
+Image too small to be a floppy disk.	フロッピーとしてはイメージが小さすぎます。
+Boot sector unreadable or invalid: rebuilt from the floppy size.	ブートセクタが読めないか不正です: サイズから再構築しました。
+FAT entries recovered from the second copy: 	2 番目のコピーから復元した FAT エントリ: 
+No files in the directory. For deleted files use WhiteHats Disk Repair recovery on the image.	ディレクトリにファイルがありません。削除したファイルは WhiteHats Disk Repair でイメージから復元してください。
+The original is never changed.	元のファイルは変更されません。
+REPAIR	修復
+Floppy disks	フロッピー
+(use an image file)	(イメージファイルを使う)
+Choose the floppy drive or an image file.	フロッピードライブかイメージファイルを選んでください。
+Save to another drive, never onto the floppy itself.	保存先は別のドライブにし、フロッピー自体には保存しないでください。
+Reading drive 	ドライブを読み込み中 
+Opening: 	開いています: 
+unreadable sectors:	読めないセクタ:
+files:	ファイル:
+damaged:	破損:
+unreadable parts were filled with zeros	読めない部分はゼロで埋めました
+cluster chain rebuilt	クラスタ連鎖を再構築
+Not everything could be written. Check free space and permissions.	一部を保存できませんでした。空き容量と権限を確認してください。
+Saved to:	保存先:
+Recovers faulty floppies: retries bad sectors, rebuilds the boot sector and FAT and extracts the files. The floppy is only read, never written.	不良フロッピーを救出します: 不良セクタを再試行し、ブートセクタと FAT を再構築してファイルを取り出します。フロッピーは読むだけで書き込みません。
+Or image:	またはイメージ:
+Retries:	再試行:
+quick	高速
+normal	標準
+maximum (slow)	最大 (低速)
+Recover and repair	復元して修復
+\\Recovered floppies	\\復元したフロッピー
+You review before deleting.	削除前に確認できます。
+ folder(s) removed.	 個のフォルダーを削除しました。
+Finds folders with no files, including those that only hold other empty folders. You review the list before deleting.	ファイルのないフォルダー (空フォルダーだけを含むものも) を探します。削除前に一覧を確認できます。
+treat as empty a folder that only has Thumbs.db, desktop.ini or .DS_Store	Thumbs.db、desktop.ini、.DS_Store だけのフォルダーは空とみなす
+Find empty folders	空フォルダーを検索
+Folders found	見つかったフォルダー
+Find what takes up space and forgotten files; organize by type or date and batch rename. Everything is previewed first.	容量を使うファイルや忘れたファイルを探し、種類や日付で整理、一括リネーム。実行前にすべてプレビューします。
+Know what you are doing!	理解した上で操作を
+frozen	固定中
+Type the value shown in the program and click “First scan”.	プログラムに表示されている値を入力して「初回検索」を押してください。
+This is a Windows system process. Changing its memory crashes the computer, so the program will not open it.	これは Windows のシステムプロセスです。メモリを変更すると PC が停止するため開きません。
+Choose a process.	プロセスを選んでください。
+The process has ended. Refresh the list and choose again.	プロセスは終了しました。一覧を更新して選び直してください。
+For the first scan use “Exact value” or “Unknown value”.	初回検索では「完全一致」か「不明な値」を使ってください。
+“Unknown value” only applies to the first scan.	「不明な値」は初回検索でのみ使えます。
+That value does not fit the chosen type.	その値は選んだ型に合いません。
+For text you must enter the value.	テキストは値の入力が必要です。
+The next scan text must have the same length as the first.	次の検索の文字列は初回と同じ長さにしてください。
+Not enough memory to keep the results. Use “Exact value” or a larger type.	結果を保持するメモリが足りません。「完全一致」か大きい型を使ってください。
+ addresses found	 件のアドレスが見つかりました
+ (showing the 	 (先頭の 
+ first ones; filter more)	 件を表示。絞り込んでください)
+. Too many results: the list was cut. Prefer a less common value.	。結果が多すぎるため一覧を切り詰めました。珍しい値を使ってください。
+Select an address in the list below.	下の一覧でアドレスを選んでください。
+Type the new value in the field beside.	横の欄に新しい値を入力してください。
+The new text is longer than the original and may corrupt the program. Use one of the same length or shorter.	新しい文字列が元より長く、プログラムが壊れる恐れがあります。同じ長さ以下にしてください。
+Could not write to that address. It may no longer exist.	そのアドレスに書き込めません。すでに存在しない可能性があります。
+Process memory	プロセスメモリ
+WARNING: changing memory can crash the program, corrupt data or break the rules of games and services. Use it only on what is yours and if you know what you are doing.	注意: メモリの変更はプログラムの停止、データ破損、ゲームやサービスの規約違反につながります。自分のもので、内容を理解している場合のみ使ってください。
+Process:	プロセス:
+Scan:	検索:
+Exact value	完全一致
+Unknown value	不明な値
+Changed	変化した
+Unchanged	変化なし
+Increased	増加した
+Decreased	減少した
+Value:	値:
+aligned addresses only (faster)	整列アドレスのみ (高速)
+First scan	初回検索
+Next scan	次の検索
+New scan	新しい検索
+Address	アドレス
+Current value	現在の値
+At last scan	前回の検索時
+Keep selected ↓	選択を保存 ↓
+New value:	新しい値:
+Change value	値を変更
+Freeze / release	固定 / 解除
+Remove from list	一覧から削除
+Saved addresses	保存したアドレス
+Warning: only touch this if you know what you are doing	注意: 内容を理解している場合のみ操作してください
+WhiteHats Memory reads and changes the memory of running programs.\r\n\r\n	WhiteHats Memory は実行中のプログラムのメモリを読み書きします。\r\n\r\n
+• A wrong value can crash the program, lose unsaved work or corrupt files and saved games.\r\n	• 誤った値はプログラムの停止、未保存データの消失、ファイルやセーブデータの破損を招きます。\r\n
+• Online games and protected services treat this as cheating and may ban the account.\r\n	• オンラインゲームや保護されたサービスはこれを不正とみなし、アカウントを停止することがあります。\r\n
+• Use it only on your own programs, or ones you are authorized to analyze.\r\n\r\n	• 自分のプログラムか、解析を許可されたものにのみ使ってください。\r\n\r\n
+Save anything open before continuing.	続行する前に開いている作業を保存してください。
+Continue	続行
+WARNING: ADVANCED	注意: 上級者向け
+1-byte integer	整数 1 バイト
+2-byte integer	整数 2 バイト
+4-byte integer	整数 4 バイト
+8-byte integer	整数 8 バイト
+Decimal (float)	小数 (float)
+Decimal (double)	小数 (double)
+Text (UTF-8)	テキスト (UTF-8)
+Text (UTF-16)	テキスト (UTF-16)
+Windows did not allow opening this process (protected or owned by another user).	Windows がこのプロセスを開くことを許可しませんでした (保護または他ユーザー)。
+Scanning memory…	メモリを検索中…
+Filtering…	絞り込み中…
+No password, no recovery.	パスワードがないと復元不可
+Add the files or folders.	ファイルかフォルダーを追加してください。
+The password needs at least 8 characters.	パスワードは 8 文字以上にしてください。
+The two passwords differ.	2 つのパスワードが一致しません。
+Preparing…	準備中…
+ file(s), 	 ファイル, 
+ link(s) skipped.\r\n	 件のリンクを除外しました。\r\n
+ Originals sent to the Recycle Bin.	 元のファイルをごみ箱へ移動しました。
+The originals were kept because not everything went into the file.\r\n	すべてを格納できなかったため元のファイルは残しました。\r\n
+Add the .wh files.	.wh ファイルを追加してください。
+Type the password.	パスワードを入力してください。
+Nothing was opened.	何も開けませんでした。
+Opened in: 	展開先: 
+Encrypt	暗号化
+Decrypt	復号
+Puts files and folders into a single password-protected .wh file (AES-256). Names and folders are encrypted too.	ファイルとフォルダーをパスワード保護された 1 つの .wh にまとめます (AES-256)。名前も暗号化されます。
+Opens .wh files into a new folder next to each one. Nothing is overwritten.	.wh ファイルをそれぞれの隣の新しいフォルダーに展開します。上書きはしません。
+Path	パス
+Add files…	ファイルを追加…
+Add folder…	フォルダーを追加…
+Remove	削除
+Password:	パスワード:
+Repeat it:	確認入力:
+show password	パスワードを表示
+compress	圧縮
+then send the originals to the Recycle Bin	完了後、元をごみ箱へ
+Keep the password safe: without it the files cannot be recovered. Use at least 8 characters.	パスワードは大切に保管してください。ないと復元できません。8 文字以上にしてください。
+What to encrypt	暗号化する対象
+.wh files	.wh ファイル
+Password	パスワード
+.WH FILES	.WH ファイル
+Could not pick a free name.	空いている名前が見つかりません。
+Could not write (check free space and permissions).	書き込めません (空き容量と権限を確認してください)。
+Could not generate random numbers.	乱数を生成できませんでした。
+Windows cryptography failed.	Windows の暗号化機能でエラーが発生しました。
+Encryption failed.	暗号化に失敗しました。
+Could not start compression.	圧縮を開始できません。
+Compression failed.	圧縮に失敗しました。
+Path too long.	パスが長すぎます。
+: could not be read	: 読み取れません
+: could not be read (in use or no permission)	: 読み取れません (使用中か権限なし)
+: the file changed or failed while being read	: 読み取り中に変化または失敗しました
+Nothing to encrypt.	暗号化するものがありません。
+Not found: 	見つかりません: 
+Could not create the .wh file in this folder.	このフォルダーに .wh を作成できません。
+The file is incomplete or corrupted.	ファイルが不完全か破損しています。
+The file is corrupted.	ファイルが破損しています。
+Wrong password (or the file was changed).	パスワードが違います (またはファイルが改変されています)。
+The file was changed or is corrupted.	ファイルが改変または破損しています。
+There is data after the end of the file.	ファイルの終端の後にデータがあります。
+Could not start decompression.	展開を開始できません。
+The file contains an unsafe path and was not opened.	安全でないパスが含まれるため開きませんでした。
+Could not create the folders at the destination.	保存先にフォルダーを作成できません。
+This is not a WhiteHats .wh file.	WhiteHats の .wh ファイルではありません。
+ (decrypted)	 (復号済み)
+Shredded is gone.	消去すると戻せません
+Files (and everything inside folders) are overwritten and erased, bypassing the Recycle Bin. This cannot be undone.	ファイル (フォルダー内のすべて) は上書きして削除され、ごみ箱を経由しません。元に戻せません。
+Shred for good	完全に消去
+Shred	消去
+Shredded: 	消去済み: 
+ folder(s), 	 フォルダー, 
+Shred files	ファイルの完全消去
+Overwrites with random data, renames and deletes. For when nobody must recover the content.	ランダムデータで上書きし、名前を変えて削除します。誰にも復元させたくない場合に使います。
+Passes:	上書き回数:
+1 pass (fast)	1 回 (高速)
+3 passes (slow)	3 回 (低速)
+On SSDs, USB drives and cards, overwriting does not guarantee every trace is gone. Cloud copies, backups and previous versions are not erased.	SSD や USB、カードでは上書きしても痕跡が残る場合があります。クラウド、バックアップ、以前のバージョンは消えません。
+What to shred	消去する対象
+ERASE FOR GOOD	完全消去
+it is the root of a drive	ドライブのルートです
+it is the root of a share	共有のルートです
+it is a system or programs folder	システムまたはプログラムのフォルダーです
+it is a main user or system folder	ユーザーまたはシステムの主要フォルダーです
+: in use or no permission	: 使用中か権限なし
+: another name points to the same content (hard link); left untouched	: 同じ内容を指す別名 (ハードリンク) があるため処理しません
+: cancelled midway (the content may already be damaged)	: 途中で中止 (内容は壊れている可能性があります)
+: overwrite failed	: 上書きに失敗
+: overwritten but could not be deleted	: 上書き済みですが削除できません
+: could not remove the link	: リンクを削除できません
+: the folder is not empty or is in use	: フォルダーが空でないか使用中です
+: refused, 	: 拒否しました, 
+: not found	: 見つかりません
+Clear list	一覧を消去
+Disk Repair	Disk Repair
+WhiteHats Disk Repair	WhiteHats Disk Repair
+Data Repair	Data Repair
+WhiteHats Data Repair	WhiteHats Data Repair
+File Manager	File Manager
+WhiteHats File Manager	WhiteHats File Manager
+Memory	Memory
+WhiteHats Memory	WhiteHats Memory
+Crypt	Crypt
+WhiteHats Crypt	WhiteHats Crypt
+WhiteHats Backup	WhiteHats Backup
+WhiteHats Shield	WhiteHats Shield
+WhiteHats Tools	WhiteHats Tools

@@ -1,0 +1,23 @@
+{
+  "tray.quit": "Quit",
+  "menu.shield": "WhiteHats Shield: security, cleanup and performance",
+  "guard.title": "WhiteHats Shield: suspicious file",
+  "guard.body": "{name} was downloaded and looks {verdict}. Open Shield to review and quarantine it.",
+  "guard.verdict_suspicious": "suspicious",
+  "guard.verdict_malicious": "malicious",
+  "tk.restore": "Restore",
+  "tk.cancel": "Cancel",
+  "tk.restore_warn": "Restore this file from quarantine? It may be dangerous.",
+  "tk.delete_forever": "Delete forever",
+  "tk.delete_warn": "Permanently delete this quarantined file?",
+  "system.shortcut_desc": "WhiteHats Shield: security, cleanup and performance",
+  "system.ctx_scan": "Scan with WhiteHats Shield",
+  "system.task_shield": "Open WhiteHats Shield",
+  "system.task_shield_d": "Security, cleanup and performance",
+  "system.task_scan": "Quick scan",
+  "system.task_scan_d": "Scan Downloads, Desktop and startup items",
+  "system.task_clean": "Clean temporary files",
+  "system.task_clean_d": "Free disk space",
+  "system.task_audit": "Security check-up",
+  "system.task_audit_d": "Audit Windows security settings"
+}

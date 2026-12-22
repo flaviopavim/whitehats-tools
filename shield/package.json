@@ -1,0 +1,41 @@
+{
+  "name": "whitehats-shield",
+  "productName": "WhiteHats Shield",
+  "version": "2.0.0",
+  "description": "WhiteHats Shield: computer security, cleanup and performance.",
+  "author": "WhiteHats <contato@whitehats.com.br>",
+  "homepage": "https://whitehats.com.br",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.cjs\"",
+    "pack": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "br.com.whitehats.shield",
+    "productName": "WhiteHats Shield",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "dir"
+      ]
+    },
+    "electronDist": "node_modules/electron/dist"
+  }
+}

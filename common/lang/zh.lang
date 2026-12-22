@@ -1,0 +1,1573 @@
+# key (English source text)<TAB>translation. Escapes: \n \r \t \\
+RECOVERY	恢复
+DISKS AND PARTITIONS	磁盘与分区
+FILE MANAGEMENT	文件管理
+File recovery	文件恢复
+Disks and partitions	磁盘与分区
+Lost partitions	丢失的分区
+Sector zero / tables	零扇区 / 分区表
+Disk image	磁盘映像
+Partitioner	分区工具
+Temp file cleanup	临时文件清理
+Duplicate files	重复文件
+Duplicates and similar	重复与相似
+Tools	工具
+Language:	语言：
+● Administrator	● 管理员
+● No admin privileges	● 无管理员权限
+Reading never writes to the source.	读取从不会写入源盘。
+Choose where and what to search for. Scanning only reads the disk — nothing is written to the source.	选择搜索位置和内容。扫描只读取磁盘，不会向源盘写入任何内容。
+Where to search and filters	搜索位置和筛选
+Where to search	搜索位置
+What to search for	搜索内容
+Scan	扫描
+Results	结果
+Drive:	驱动器：
+Open image…	打开映像…
+Folder:	文件夹：
+Browse…	浏览…
+subfolders	子文件夹
+All	全部
+Others:	其他：
+Quick scan	快速扫描
+Deep scan	深度扫描
+Stop	停止
+deep scan on the whole volume	对整个卷深度扫描
+Quick: reads the file system records (original names and folders) and the Recycle Bin. Deep: searches by content — finds more, but without names or folders.	快速：读取文件系统记录（原文件名和文件夹）及回收站。深度：按内容搜索——找到更多，但没有文件名和文件夹。
+Search:	搜索：
+Min. chance:	最低几率：
+hide system/temporary	隐藏系统/临时文件
+Images	图片
+Videos	视频
+Documents	文档
+Audio	音频
+Archives	压缩文件
+Programs	程序
+Databases	数据库
+Other	其他
+Name	名称
+Original folder	原文件夹
+Size	大小
+Modified	修改时间
+Type	类型
+Chance	几率
+Source	来源
+Save to:	保存到：
+keep folders	保留文件夹
+Recover everything in list	恢复列表中的全部
+Recover selected	恢复所选项
+Pick a drive and click “Quick scan”.	请选择驱动器并点击“快速扫描”。
+⚠ SSD/NVMe detected	⚠ 检测到 SSD/NVMe
+ with TRIM enabled	 （已启用 TRIM）
+: deleted files usually show up zeroed out. Run the quick scan right away, write nothing to this disk and save the results to another one.	：已删除的文件通常显示为全零。请立即执行快速扫描，不要向此磁盘写入任何内容，并把结果保存到其他磁盘。
+Shadow copy: shows the disk as it was when Windows created the snapshot. Files deleted after it are usually here, intact, even on SSDs.	卷影副本：显示 Windows 创建快照时磁盘的样子。快照之后被删除的文件通常完整保留在这里，即使是 SSD 也一样。
+[shadow copy #	[卷影副本 #
+· old snapshot · 	· 旧快照 ·
+(no label)	(无标签)
+Select a drive.	请选择驱动器。
+Drive	驱动器
+Deep scan finds files by content and cannot know which folder they were in — the folder filter will be ignored (the type filter still applies).	深度扫描按内容查找文件，无法得知它们原来所在的文件夹——文件夹筛选将被忽略（类型筛选仍然有效）。
+Starting…	正在启动…
+Cancelling…	正在取消…
+Error.	错误。
+Error	错误
+ items found · 	 个项目 ·
+ — cancelled	 — 已取消
+No item selected.	未选择任何项目。
+Recover	恢复
+Choose the destination folder.	请选择目标文件夹。
+The destination is on the source drive/disk (	目标位于源驱动器/磁盘上 (
+:) — writing to it may destroy the data you want to recover.\nChoose another drive (another disk or USB stick).	:) — 向其写入可能会破坏你想恢复的数据。\n请选择另一个驱动器（其他磁盘或U盘）。
+Invalid destination	无效的目标
+Destination	目标
+Recover 	恢复
+ file(s) to\n	 个文件到\n
+Recovering 	正在恢复
+ intact, 	 个完好，
+ with warnings, 	 个有警告，
+ failed.\nDestination: 	 个失败。\n目标：
+\n\nWarnings:	\n\n警告：
+Recovery complete.	恢复完成。
+Recovery complete	恢复完成
+That folder is on 	该文件夹位于
+:, but the selected drive is 	:，但所选驱动器是
+Destination folder (on ANOTHER drive)	目标文件夹（在另一个驱动器上）
+Folder where the files were	文件原来所在的文件夹
+Name: 	名称：
+\r\nFolder: 	\r\n文件夹：
+\r\nSize: 	\r\n大小：
+   Modified: 	   修改：
+   Chance: 	   几率：
+\r\nNotes: 	\r\n备注：
+(unknown)	(未知)
+File system '	文件系统 '
+': listing deleted files is not supported. Deep scan can still find files by signature.	'：不支持列出已删除文件。深度扫描仍可按特征码找到文件。
+[partition] Disk 	[分区] 磁盘
+[image] 	[映像]
+ · start 	 · 起始
+Connected disks	已连接的磁盘
+Map and partitions of the selected disk	所选磁盘的分区图与分区
+HDDs, SSDs, M.2/NVMe and USB sticks, with the partition map — including hidden, letterless, EFI and recovery partitions.	HDD、SSD、M.2/NVMe 和U盘及其分区图——包括隐藏、无盘符、EFI 和恢复分区。
+↻ Refresh list	↻ 刷新列表
+↻ Refresh	↻ 刷新
+Model	型号
+Table	分区表
+Letters	盘符
+Notes	备注
+Note	备注
+Windows disk	Windows 所在磁盘
+read-only	只读
+no media	无介质
+Windows TRIM: ENABLED — on SSDs, deleted files are usually zeroed.	Windows TRIM：已启用——在 SSD 上，已删除的文件通常会被清零。
+Windows TRIM: disabled.	Windows TRIM：已禁用。
+Type: SSD/NVMe — recovery works, but with TRIM deleted blocks are zeroed. Lost partitions (erased table) are usually intact — use 'Lost partitions'.\r\n	类型：SSD/NVMe——可以恢复，但启用 TRIM 后已删除的块会被清零。丢失的分区（分区表被删）通常完好，请使用“丢失的分区”。\r\n
+⚠ Windows disk: changes are blocked here.	⚠ Windows 所在磁盘：此处禁止修改。
+Reading partition table…	正在读取分区表…
+Select a partition in the list.	请在列表中选择一个分区。
+Partition	分区
+Partition 	分区
+(unallocated space)	(未分配空间)
+(free space)	(可用空间)
+Hidden	隐藏
+Active	活动
+Visible	可见
+unrecognized content — may be damaged	无法识别内容——可能已损坏
+encrypted (BitLocker)	已加密 (BitLocker)
+Start (sector)	起始 (扇区)
+File system	文件系统
+Letter	盘符
+Visibility	可见性
+Warning	警告
+Recover files from this partition	恢复此分区的文件
+View first sector (hex)	查看第一个扇区 (十六进制)
+First sector of partition 	分区的第一个扇区：
+Finds deleted, accidentally formatted or damaged-table partitions through their boot sectors (NTFS, exFAT, FAT32, FAT16). The search is read-only.	通过引导扇区（NTFS、exFAT、FAT32、FAT16）查找已删除、误格式化或分区表损坏的分区。搜索为只读。
+Search	搜索
+Disk:	磁盘：
+Fast (every 1 MiB — seconds on SSD; ideal for aligned partitions)	快速（每 1 MiB——SSD 上只需几秒；适合对齐的分区）
+Full (every sector — reads the whole disk)	完整（所有扇区——读取整个磁盘）
+Find partitions	查找分区
+Partitions found	找到的分区
+Confidence	可信度
+In table?	在分区表中？
+already there	已存在
+MISSING	缺失
+Label	标签
+Label:	标签：
+ partition(s) found	 个分区
+ (cancelled)	 （已取消）
+No partitions found. Try the Full search.	未找到分区。请尝试完整搜索。
+Select a partition from the list.	请从列表中选择分区。
+Recover files from the selected partition	恢复所选分区的文件
+Write to table:	写入分区表：
+Write selected…	写入所选项…
+Writing to the table modifies the disk (with automatic backup and confirmation). To just copy your files, prefer 'Recover files' — it writes nothing to the disk.	写入分区表会修改磁盘（带自动备份和确认）。如果只想拷贝文件，请使用“恢复文件”——它不会向磁盘写入任何内容。
+Select the partitions you want to write to the table.	请选择要写入分区表的分区。
+WARNING: the disk uses 	注意：此磁盘使用
+; it will be converted to 	；将被转换为
+Run as administrator to read disks.	请以管理员身份运行以读取磁盘。
+Sector zero and partition tables	零扇区与分区表
+View sector 0 (MBR) and the GPT, back up and restore. If the table is corrupted, repair the GPT from the copy at the end of the disk or rebuild it with the partition search.	查看扇区 0 (MBR) 和 GPT，进行备份与还原。若分区表损坏，可用磁盘末尾的副本修复 GPT，或通过分区搜索重建。
+Disk	磁盘
+Disk 	磁盘
+Repair (writes to the disk — automatic backup + confirmation)	修复（会写入磁盘——自动备份 + 确认）
+Diagnostics and sector 0	诊断与扇区 0
+Read sector 0 and diagnose	读取扇区 0 并诊断
+Back up (MBR + GPT)…	备份 (MBR + GPT)…
+Repair GPT (use the good copy)	修复 GPT（使用完好副本）
+Restore from a backup…	从备份还原…
+Table erased completely? Use ‘Lost partitions’ to rebuild it.	分区表被彻底删除？请使用“丢失的分区”重建。
+Reading…	正在读取…
+Backup saved to:\n	备份已保存到：\n
+This is the disk Windows is running from. For safety the program does not alter its table. Use Windows recovery media for that.	这是 Windows 正在运行的磁盘。为安全起见，本程序不会修改其分区表。请使用 Windows 恢复介质来完成。
+Could not open the disk for writing:\n	无法以写入方式打开磁盘：\n
+\n\nIf there are volumes in use on it, close the programs using them.	\n\n如果其上有正在使用的卷，请关闭使用它们的程序。
+Not possible	无法执行
+Before writing, a backup of the first and last sectors will be saved to:\r\n	写入前，会将首尾扇区的备份保存到：\r\n
+\r\nIt lets you undo (Sector zero › Restore).	\r\n可用它撤销（零扇区 › 还原）。
+Run	执行
+Failed: 	失败：
+\n\nBackup (if already created): 	\n\n备份（如已创建）：
+Written and verified.\n\nBackup: 	已写入并校验。\n\n备份：
+To continue, type 	要继续，请输入
+Cancel	取消
+Disk image (sector-by-sector backup)	磁盘映像（逐扇区备份）
+If the disk is failing, make an image of it first and recover from the image. The source is only read; unreadable sectors become zeros and are logged.	如果磁盘正在损坏，请先创建映像，再从映像恢复。源盘仅被读取；不可读的扇区会变为零并被记录。
+Copy:	复制：
+Whole disk	整个磁盘
+Image file:	映像文件：
+The file must be on ANOTHER disk, with free space equal to the amount copied.	文件必须位于另一个磁盘上，且可用空间不小于所复制的大小。
+Create image	创建映像
+Choose the image file.	请选择映像文件。
+Done	完成
+Cancelled	已取消
+ copied · 	 已复制 ·
+ blocks with errors	 个出错块
+\n\nReport: 	\n\n报告：
+Create, format and delete partitions and change letters. Every action asks for confirmation. The Windows disk stays protected. Formatted by mistake? Use ‘Lost partitions’.	创建、格式化、删除分区并更改盘符。每个操作都需要确认。Windows 所在磁盘受保护。误格式化了？请使用“丢失的分区”。
+Partitions (as the program reads the table)	分区（程序读取到的分区表）
+New partition / initialize	新建分区 / 初始化
+Format…	格式化…
+Change letter…	更改盘符…
+Delete partition…	删除分区…
+Size (GB, empty = all free):	大小（GB，留空 = 全部可用空间）：
+Letter:	盘符：
+File system:	文件系统：
+Create partition…	创建分区…
+Initialize as GPT…	初始化为 GPT…
+Initialize as MBR…	初始化为 MBR…
+(only for disks without a table — RAW)	（仅适用于无分区表的磁盘 — RAW）
+Disk without a partition table. Initialize it (step 3) — or, if it had data, look for lost partitions before anything else.	磁盘没有分区表。请初始化它（第3步）——如果它原来有数据，请先查找丢失的分区。
+Only partitions with a letter can be formatted (use ‘Change letter’ first).	只能格式化有盘符的分区（请先使用“更改盘符”）。
+C: cannot be formatted from here.	无法在此格式化 C:。
+C: cannot be changed.	无法更改 C:。
+Not allowed	不允许
+Format 	格式化
+ERASES all data on 	将清除以下位置的全部数据：
+) and creates a 	) 并创建
+.\r\nIf you still need them, recover them first.	.\r\n如果仍需要这些数据，请先恢复。
+no label	无标签
+Formatting…	正在格式化…
+Done.	完成。
+Enter the new letter (D–Z) in the Letter field.	请在“盘符”栏输入新盘符 (D–Z)。
+Change 	更改
+:?\nPrograms using the old letter will no longer find the files.	:？\n使用旧盘符的程序将找不到这些文件。
+: to 	: 改为
+The partition has no letter.	该分区没有盘符。
+Letter changed.	盘符已更改。
+Change letter	更改盘符
+Select a disk.	请选择磁盘。
+Select a partition.	请选择分区。
+The partition disappears from the table, but it can be recovered with ‘Lost partitions’ if nothing is written over it.\r\n\r\n	该分区将从分区表中消失，但只要没有被覆盖，仍可通过“丢失的分区”恢复。\r\n\r\n
+Invalid size.	大小无效。
+Invalid letter or already in use.	盘符无效或已被占用。
+After writing the table the partition will be formatted (	写入分区表后，该分区将被格式化 (
+Creating volume and formatting…	正在创建卷并格式化…
+Windows did not create the volume (try refreshing the list and formatting from the list).	Windows 未创建卷（请刷新列表后从列表中格式化）。
+no free letters	没有可用盘符
+Partition created and formatted at 	分区已创建并格式化于
+The disk already has a partition table. Initializing again would ERASE everything — recover the data first. If the table was lost, use ‘Lost partitions’.	该磁盘已有分区表。再次初始化将清除全部数据——请先恢复数据。如果分区表丢失，请使用“丢失的分区”。
+Free up space by deleting disposable files: temporary files, caches, error reports and the Recycle Bin. See how much each item uses before cleaning.	删除可丢弃的文件来释放空间：临时文件、缓存、错误报告和回收站。清理前可查看各项占用的大小。
+Disposable files	可丢弃的文件
+Category	类别
+Files	文件
+Analyze	分析
+Clean selected	清理所选项
+Analyzing…	正在分析…
+Click “Analyze” to calculate the space.	点击“分析”以计算空间。
+Click “Analyze” first.	请先点击“分析”。
+Total found: 	共找到：
+(not found)	(未找到)
+needs administrator	需要管理员权限
+Check at least one category.	请至少勾选一个类别。
+Delete 	删除
+ category(ies)?	 个类别？
+\n\nThe Recycle Bin will be emptied permanently.	\n\n回收站将被永久清空。
+\n\nFiles in use will be skipped.	\n\n使用中的文件将被跳过。
+Clean	清理
+Cleaning…	正在清理…
+Freed: 	已释放：
+Freed 	已释放
+ in use/skipped)	 使用中/已跳过)
+ file(s) were in use and were skipped.	 个文件正在使用，已跳过。
+Cleanup complete	清理完成
+User temporary files	用户临时文件
+Files programs left in %TEMP%. Those in use are skipped.	程序留在 %TEMP% 中的文件。使用中的会被跳过。
+Windows temporary files	Windows 临时文件
+C:\\Windows\\Temp (needs administrator).	C:\\Windows\\Temp（需要管理员权限）。
+Windows Update cache	Windows 更新缓存
+Already-applied installers in SoftwareDistribution\\Download. Windows downloads them again if needed.	SoftwareDistribution\\Download 中已安装的更新包。需要时 Windows 会重新下载。
+Delivery Optimization	传递优化
+Cache of downloads shared between PCs.	PC 之间共享下载的缓存。
+Explorer thumbnails	资源管理器缩略图
+thumbcache_*.db — Windows recreates it as you open folders.	thumbcache_*.db——打开文件夹时 Windows 会重新生成。
+Error reports and memory dumps	错误报告和内存转储
+Crash dumps, Minidump, MEMORY.DMP and WER reports.	崩溃转储、Minidump、MEMORY.DMP 和 WER 报告。
+Browser caches (Chrome, Edge, Brave)	浏览器缓存 (Chrome, Edge, Brave)
+Stored pages and images. Passwords, bookmarks and history are NOT touched. Close the browser first.	已缓存的网页和图片。密码、书签和历史记录不会被触及。请先关闭浏览器。
+Firefox cache	Firefox 缓存
+Only the cache2 folder of each profile.	仅每个配置文件的 cache2 文件夹。
+Speeds up program launches; Windows recreates it with use (the first launch is slightly slower).	加快程序启动；使用时 Windows 会重新生成（首次启动会稍慢）。
+Recycle Bin	回收站
+Empties the Recycle Bin of ALL drives. Afterwards nothing can be restored from the Recycle Bin.	清空所有驱动器的回收站。之后无法再从回收站还原。
+Filter where and what to search, see matches grouped, and review exactly what will be deleted. Nothing is deleted permanently: it goes to the Recycle Bin.	筛选搜索位置和内容，查看分组的重复项，并准确核对将被删除的内容。不会永久删除：文件会进入回收站。
+Folders:	文件夹：
+Add…	添加…
+Type:	类型：
+All types	所有类型
+Extensions:	扩展名：
+only these	仅这些
+all except these	除这些以外的全部
+Name contains:	名称包含：
+Size from:	大小自：
+to:	至：
+Date:	日期：
+Skip folders:	忽略文件夹：
+any	不限
+no limit	无上限
+any date	任意日期
+untouched for 30+ days	30 天以上未修改
+untouched for 6+ months	6 个月以上未修改
+untouched for 1+ year	1 年以上未修改
+untouched for 2+ years	2 年以上未修改
+untouched for 5+ years	5 年以上未修改
+modified in the last 7 days	最近 7 天内修改
+modified in the last 30 days	最近 30 天内修改
+modified in the last year	最近 1 年内修改
+part of the path (e.g. \\Photos\\Originals)	路径片段（例如：\\Photos\\Originals）
+fragments separated by ; (e.g. backup;node_modules)	用 ; 分隔的片段（例如：backup;node_modules）
+Compare by:	比较方式：
+identical content (SHA-256, safest)	内容相同 (SHA-256，最安全)
+same name and size (fast)	名称和大小相同（快速）
+same name (different sizes)	名称相同（大小不同）
+similar images (visual, any resolution)	相似图片（视觉，任意分辨率）
+similar videos (duration + appearance, any resolution)	相似视频（时长 + 外观，任意分辨率）
+identical content	内容相同
+same name and size	名称和大小相同
+same name	名称相同
+images	图片
+videos	视频
+ similar (difference 	 相似（差异
+Similarity:	相似度：
+very high (nearly identical)	很高（几乎相同）
+low (more results)	低（结果更多）
+high	高
+medium	中
+Keep:	保留：
+the oldest	最旧的
+the newest	最新的
+shortest path	路径最短的
+longest path	路径最长的
+the one in the preferred folder	首选文件夹中的
+the highest quality (resolution/size)	质量最高的（分辨率/大小）
+Preferred folder:	首选文件夹：
+Find duplicates	查找重复项
+Matches — checked = goes to the Recycle Bin	匹配项——勾选 = 移入回收站
+Select an item to see the preview	选择一项以查看预览
+Group	组
+File	文件
+Folder	文件夹
+Resolution / quality	分辨率 / 质量
+Action	操作
+keep	保留
+DELETE	删除
+Apply “Keep” rule	应用“保留”规则
+Uncheck all	全部取消勾选
+Review and move to Recycle Bin…	检查并移入回收站…
+Show in folder	打开所在位置
+Export CSV…	导出 CSV…
+Criterion	依据
+Size (bytes)	大小（字节）
+Nothing to export.	没有可导出的内容。
+Exported.	已导出。
+Could not write the file.	无法写入文件。
+Could not write.	无法写入。
+Choose at least one folder.	请至少选择一个文件夹。
+Invalid folder: 	无效的文件夹：
+Folder to search for duplicates	要查找重复项的文件夹
+Listing files… 	正在列出文件…
+Analyzing 	正在分析
+Comparing: 	正在比较：
+Search cancelled — partial result.	搜索已取消——部分结果。
+No duplicates found with these filters.	按这些筛选条件未找到重复项。
+ file(s) without a Windows thumbnail/codec were skipped.	 个文件因缺少 Windows 缩略图/编解码器而被跳过。
+ groups · checked for the Recycle Bin: 	 组 · 将移入回收站：
+ file(s) = 	 个文件 =
+ freed	 可释放
+In group 	在第
+ all copies are checked. Uncheck at least one so you don't lose the file.	 组中所有副本都被勾选。请至少取消勾选一个，以免丢失该文件。
+Nothing checked.	未勾选任何项目。
+Duplicates	重复项
+… and 	… 另有
+ more group(s)\r\n	 组\r\n
+ copies · 	 个副本 ·
+ in total, 	 合计，
+ recoverable	 可回收
+   DELETE  	   删除
+   keep    	   保留
+Move 	移动
+ file(s) to the Recycle Bin	 个文件到回收站
+Frees 	将释放
+. The files go to the Recycle Bin and can be restored.\r\n\r\n	。文件将进入回收站，可以还原。\r\n\r\n
+ file(s) moved to the Recycle Bin.	 个文件已移入回收站。
+the Recycle Bin refused some files (code 	回收站拒绝了部分文件（代码
+File tools	文件工具
+Find what takes up space, forgotten files and empty folders; organize by type or date and batch rename. Everything with a preview before applying.	查找占用空间的内容、被遗忘的文件和空文件夹；按类型或日期整理，并批量重命名。应用前均有预览。
+Tool, folder and filters	工具、文件夹和筛选
+Tool:	工具：
+Result	结果
+Pattern:	模式：
+include subfolders	包含子文件夹
+Holiday_{n}  or  old text=>new	Holiday_{n}  或  旧文本=>新文本
+Item	项目
+Detail / destination	详情 / 目标
+Check all	全部勾选
+Uncheck	取消勾选
+Large files	大文件
+Old / idle files	旧文件 / 长期未动的文件
+Folders using the most space	占用空间最多的文件夹
+Empty files (0 bytes)	空文件（0 字节）
+Empty folders	空文件夹
+Statistics by extension	按扩展名统计
+Organize by type	按类型整理
+Organize by date (year/month)	按日期整理（年/月）
+Batch rename	批量重命名
+Move checked to Recycle Bin	将勾选项移入回收站
+Delete checked folders	删除勾选的文件夹
+Move checked to folders	将勾选项移入文件夹
+Rename checked	重命名勾选项
+The largest files in the folder (use the type and size filters).	文件夹中最大的文件（可使用类型和大小筛选）。
+Files you haven't modified in a long time — pick the date under “Date” (e.g. untouched for 1+ year).	长时间未修改的文件——在“日期”中选择时间（例如：1 年以上未修改）。
+Ranking of folders by total size, to find where the space went.	按总大小对文件夹排名，找出空间去了哪里。
+Files with no content, usually leftovers.	没有内容的文件，通常是残留物。
+Folders with no files inside (not even in subfolders).	内部没有任何文件的文件夹（子文件夹中也没有）。
+Count and space per extension, largest first.	按扩展名统计数量和占用空间，从大到小。
+Sorts the loose files of the folder into Images, Videos, Audio, Documents, Archives and Programs. Nothing is deleted.	将文件夹中零散文件分类到 图片、视频、音频、文档、压缩文件 和 程序。不会删除任何内容。
+Sorts the loose files of the folder into Year\\Year-Month subfolders by modification date.	按修改日期将文件夹中零散文件分到 年\\年-月 子文件夹。
+Pattern: {n} counter, {name} current name, {date} YYYY-MM-DD. E.g. Holiday_{n}  ·  or replace text: IMG_=>Photo_	模式：{n} 序号，{name} 当前名称，{date} YYYY-MM-DD。例如：Holiday_{n}  ·  或替换文本：IMG_=>Photo_
+ files will be 	 个文件将被
+renamed	重命名
+moved	移动
+ (check before applying)	 （应用前请检查）
+ folders (including subfolders)	 个文件夹（含子文件夹）
+ empty folders	 个空文件夹
+ extensions	 种扩展名
+ files · 	 个文件 ·
+ (showing the first 2000)	 （显示前 2000 项）
+. All checked.	。已全部勾选。
+(no extension)	(无扩展名)
+Choose a valid folder.	请选择有效的文件夹。
+Enter the renaming pattern.	请输入重命名模式。
+Rename 	重命名
+ empty folder(s)	 个空文件夹
+ will be freed. You can restore from the Recycle Bin.\r\n\r\n	 将被释放。可从回收站还原。\r\n\r\n
+ folder(s) could not be removed (no longer empty or in use).	 个文件夹无法删除（已不为空或正在使用）。
+ file(s) failed: 	 个文件失败：
+Done. Click “Analyze” to refresh.	完成。点击“分析”以刷新。
+Attention	注意
+Confirm	确认
+ — sector 	 — 扇区
+Sector 0 (512 bytes):\r\n	扇区 0（512 字节）：\r\n
+\r\nSector 0 (512 bytes):\r\n	\r\n扇区 0（512 字节）：\r\n
+Signature	特征码
+Cleanup	清理
++ New task	+ 新建任务
+Edit…	编辑…
+Delete	删除
+Back up now	立即备份
+Enable / disable	启用 / 禁用
+Open destination folder	打开目标文件夹
+Settings	设置
+Frequency	频率
+Last backup	上次备份
+Next	下次
+Keep	保留
+Status	状态
+Every day at 	每天
+Every 	每
+minute(s)	分钟
+hour(s)	小时
+day(s)	天
+Running…	正在运行…
+Queued	排队中
+No changes (skipped)	无变化（已跳过）
+Error: 	错误：
+disabled	已禁用
+paused	已暂停
+all	全部
+task(s)	个任务
+active	个启用
+SCHEDULING PAUSED	计划已暂停
+files	文件
+Starting backup: 	开始备份：
+Backup cancelled: 	备份已取消：
+source not found	未找到来源
+destination not set	未设置目标
+the destination is inside the source	目标位于来源内部
+could not create the destination folder	无法创建目标文件夹
+failed to finish the copy	完成复制失败
+Backup failed for 	备份失败：
+No changes in 	无变化：
+ — backup skipped	 — 已跳过备份
+Backup complete: 	备份完成：
+failure(s)	个失败
+old one(s) removed	个旧备份已删除
+file(s) not copied	个文件未复制
+Source folder (what will be copied)	来源文件夹（将被复制的内容）
+Destination folder (where backups are stored)	目标文件夹（备份保存位置）
+Invalid time. Use HH:MM (e.g. 03:30).	时间无效。请使用 HH:MM（例如 03:30）。
+Enter the frequency (a number greater than zero).	请输入频率（大于零的数字）。
+The source folder does not exist.	来源文件夹不存在。
+The destination cannot be inside the source folder (the backup would copy itself).	目标不能位于来源文件夹内（备份会复制自身）。
+New backup task	新建备份任务
+Edit backup task	编辑备份任务
+Name:	名称：
+Source (from where):	来源（从哪里）：
+Destination (to where):	目标（到哪里）：
+Each backup is saved in a new folder: “source name - YYYY-MM-DD-HH-MM-SS”.	每次备份保存到新文件夹：“来源名称 - YYYY-MM-DD-HH-MM-SS”。
+Frequency:	频率：
+Every	每
+Every day at	每天
+Keep the last:	保留最近：
+backups (0 = keep all; older ones beyond that are DELETED after a successful backup)	份（0 = 全部保留；超出的旧备份会在成功备份后被删除）
+Skip the scheduled backup if nothing changed since the last one	如果自上次以来没有变化，则跳过计划备份
+Task enabled	启用任务
+Save	保存
+Start with Windows (in the background, in the tray)	随 Windows 启动（后台，托盘）
+Show notifications when a backup finishes	备份完成时显示通知
+Pause all schedules	暂停所有计划
+Closing the window does not quit the program: it keeps running in the tray. To quit, use the tray icon menu › Exit.	关闭窗口不会退出程序：它会继续在托盘中运行。要退出，请使用托盘图标菜单 › 退出。
+Select a task in the list.	请在列表中选择一个任务。
+Task created: 	已创建任务：
+Task deleted: 	已删除任务：
+Delete the task “	删除任务“
+”?\n\nBackups already made in the destination folder will NOT be deleted.	”？\n\n目标文件夹中已有的备份不会被删除。
+A backup is in progress. Exiting now cancels it and discards the partial copy. Exit anyway?	有备份正在进行。现在退出将取消并丢弃未完成的副本。仍要退出吗？
+Open WhiteHats Backup	打开 WhiteHats Backup
+Run all backups now	立即执行所有备份
+Pause schedules	暂停计划
+Exit	退出
+WhiteHats Backup started.	WhiteHats Backup 已启动。
+Welcome! Create a task with “+ New task”: choose the source, destination and frequency. The program stays in the system tray and starts with Windows (you can turn this off in Settings).	欢迎！请通过“+ 新建任务”创建任务：选择来源、目标和频率。程序会驻留在系统托盘并随 Windows 启动（可在设置中关闭）。
+STORAGE HEALTH & REPAIR	存储健康与修复
+Health & diagnostics	健康与诊断
+Disk rescue	磁盘抢救
+USB drives & cards	U盘与存储卡
+Phones & tablets	手机与平板
+SMART / NVMe health, speed test and surface scan to find bad sectors. Everything only READS the disk — works on HDD, SSD, M.2, USB drives and cards.	SMART / NVMe 健康状态、速度测试和表面扫描以查找坏扇区。全程只读 — 适用于 HDD、SSD、M.2、U盘和存储卡。
+Read health (SMART)	读取健康状态 (SMART)
+Speed test	速度测试
+Surface scan	表面扫描
+Save report…	保存报告…
+Isolate bad sectors in the file system (chkdsk /r)…	在文件系统中隔离坏扇区 (chkdsk /r)…
+=== Health — 	=== 健康状态 — 
+Verdict: 	结论: 
+GOOD	良好
+WARNING	注意
+BAD — back up now	不良 — 请立即备份
+BAD — the drive predicts failure	不良 — 磁盘预测将发生故障
+GOOD (the drive predicts no failure)	良好 (磁盘未预测故障)
+=== Speed — 	=== 速度 — 
+Sequential read (start): 	顺序读取 (开头): 
+\r\nSequential read (middle): 	\r\n顺序读取 (中间): 
+\r\nSequential read (end): 	\r\n顺序读取 (末尾): 
+Random read 4K:	随机读取 4K:
+IOPS · average	IOPS · 平均
+ms · worst	ms · 最差
+Device too small for the test, or cancelled.	设备太小无法测试,或已取消。
+=== Surface scan — 	=== 表面扫描 — 
+No unreadable sectors found.	未发现不可读扇区。
+WARNING: there are unreadable sectors. Back up / image the disk now (Disk rescue), then use “Isolate bad sectors”.	注意: 存在不可读扇区。请立即备份/制作镜像 (磁盘抢救),然后使用“隔离坏扇区”。
+Select a volume (the disk needs a drive letter).	请选择卷 (磁盘需要有盘符)。
+Isolate bad sectors	隔离坏扇区
+chkdsk will scan the ENTIRE volume 	chkdsk 将扫描整个卷 
+: looking for defective sectors and marking them so the file system stops using them (can take hours). Data in bad sectors may be moved/lost; make a disk image first (Rescue page).	: 查找有缺陷的扇区并标记,使文件系统不再使用它们 (可能需要数小时)。坏扇区中的数据可能被移动或丢失;请先制作磁盘镜像 (抢救页面)。
+Rescue a failing disk	抢救故障磁盘
+Multi-pass copy for failing disks: grabs what reads easily first, then returns to the bad areas. You can stop and resume later (map file).	针对故障磁盘的多遍复制:先读取容易读的部分,再回头处理坏区域。可以停止并稍后继续 (映射文件)。
+Retries per sector:	每扇区重试次数:
+The file must be on ANOTHER disk. A “.map” is created beside it: with it you can stop and resume. Afterwards, open the image in File recovery › Open image…	文件必须放在另一块磁盘上。旁边会创建“.map”文件,可用于停止和继续。之后在 文件恢复 › 打开镜像… 中打开镜像。
+Start / resume rescue	开始 / 继续抢救
+Destination & run	目标与执行
+Stopped (you can resume later)	已停止 (可稍后继续)
+ recovered · 	 已恢复 · 
+ unreadable (	 不可读 (
+ ranges)	 段)
+\n\nImage: 	\n\n镜像: 
+\nMap: 	\n映射: 
+\n\nNow open the image in File recovery › Open image…	\n\n现在在 文件恢复 › 打开镜像… 中打开镜像。
+This is the Windows disk: changes are blocked here.	这是 Windows 所在磁盘:此处已禁止修改。
+Repair for USB drives, SD cards and external disks: files hidden by the shortcut virus, fake capacity, file system errors and write protection.	U盘、SD卡和外置磁盘修复:快捷方式病毒隐藏的文件、虚假容量、文件系统错误和写保护。
+Recover deleted files…	恢复已删除文件…
+Format / partition…	格式化 / 分区…
+Files vanished and only shortcuts show? That is the shortcut virus: the data is usually just hidden.	文件不见了只剩快捷方式?这是快捷方式病毒:数据通常只是被隐藏了。
+Show hidden files	显示隐藏文件
+Detects USB drives/cards with fake capacity: writes data to free space, reads it back and verifies. Your files are not touched.	检测虚假容量的U盘/存储卡:向可用空间写入数据,读回并校验。不会触碰您的文件。
+Limit (MB, 0 = all free space):	上限 (MB,0 = 全部可用空间):
+Test capacity	测试容量
+File system (chkdsk): check, fix errors or isolate defective sectors.	文件系统 (chkdsk):检查、修复错误或隔离有缺陷的扇区。
+Check only	仅检查
+Fix errors	修复错误
+Find and isolate bad sectors	查找并隔离坏扇区
+Write protection: if the disk shows as read-only in Windows you can remove it here (not the physical switch on the drive/card).	写保护:如果磁盘在 Windows 中显示为只读,可在此解除 (U盘/存储卡的物理开关除外)。
+Check	检查
+Remove read-only	解除只读
+Hidden files / shortcut virus	隐藏文件 / 快捷方式病毒
+Capacity test (fake capacity)	容量测试 (虚假容量)
+Repair file system	修复文件系统
+Write protection	写保护
+This will remove the Hidden and System attributes from all files and folders on 	将移除以下驱动器上所有文件和文件夹的“隐藏”和“系统”属性: 
+:. No file is deleted or moved.	:。不会删除或移动任何文件。
+Fixed on 	已修复: 
+Analyzed 	已分析: 
+ files, 	 个文件,
+ folders; hidden: 	 个文件夹;隐藏: 
+ (now visible)	 (现已可见)
+  Suspicious shortcut (calls cmd/script): 	  可疑快捷方式 (调用 cmd/脚本): 
+  Tip: delete these .lnk shortcuts from the drive; they are the virus. Your real files are the hidden folders.	  提示:请删除U盘上的这些 .lnk 快捷方式,它们就是病毒。您真正的文件在隐藏的文件夹中。
+Capacity test	容量测试
+Test files will be written to the free space of 	将在以下驱动器的可用空间写入测试文件: 
+: and then deleted. On slow drives this can take a long time. Your files are not changed.	:,然后删除。慢速U盘可能耗时较长。您的文件不会被更改。
+Testing 	正在测试 
+ — written 	 — 已写入 
+ · verified 	 · 已校验 
+RESULT: FAKE CAPACITY OR DEFECTIVE MEDIA — data came back different starting at 	结果:虚假容量或介质损坏 — 从以下位置起数据读回不一致: 
+RESULT: OK — the whole tested area stored and returned the data correctly	结果:正常 — 整个测试区域都正确保存并读回了数据
+chkdsk will 	chkdsk 将会
+fix file system errors	修复文件系统错误
+scan the whole volume for bad sectors and isolate them (can take hours)	扫描整个卷查找坏扇区并将其隔离 (可能需要数小时)
+:. If there are important files, back up / image first.	:。如有重要文件,请先备份/制作镜像。
+Could not read the disk attributes (run as administrator).	无法读取磁盘属性 (请以管理员身份运行)。
+: READ-ONLY (Windows attribute).	:只读 (Windows 属性)。
+: writable (Windows attribute). If it still cannot write, the physical switch / card may be locked or the media failed.	:可写 (Windows 属性)。如果仍无法写入,可能是物理开关/存储卡被锁定或介质已损坏。
+The read-only attribute is already off.	只读属性已关闭。
+Read-only removed.	已解除只读。
+No phone/device found.\r\n\r\nOn Android: connect the cable, unlock the screen and choose “File transfer” (MTP) in the USB notification. On iPhone: tap “Trust”.	未找到手机/设备。\r\n\r\nAndroid:连接数据线,解锁屏幕,在USB通知中选择“文件传输”(MTP)。iPhone:点击“信任”。
+Model: 	型号: 
+  ·  Manufacturer: 	  ·  制造商: 
+Version: 	版本: 
+Serial: 	序列号: 
+Battery: 	电量: 
+Storage “	存储“
+ total · 	 总计 · 
+ free\r\n	 可用\r\n
+Connect the device by USB (“File transfer” mode). See storage and battery, browse folders and back up photos, videos and files.	通过 USB 连接设备 (“文件传输”模式)。可查看存储与电量、浏览文件夹并备份照片、视频和文件。
+↻ Search	↻ 搜索
+↑ Up	↑ 上一级
+Copy selected to PC…	将所选项复制到电脑…
+Full device backup…	设备完整备份…
+Files deleted from the device cannot be read over USB. If they were on the SD card, remove the card and use File recovery. Repeated backups only copy what is missing.	设备上已删除的文件无法通过 USB 读取。如果在SD卡上,请取出存储卡并使用文件恢复。重复备份只会复制缺少的内容。
+Device files	设备中的文件
+Connect and open a device first.	请先连接并打开设备。
+Destination folder on the computer	电脑上的目标文件夹
+Copying: 	正在复制: 
+ files copied (	 个文件已复制 (
+ already existed · 	 已存在 · 
+ failures	 失败
+\n\nDestination: 	\n\n目标: 
+Device	设备
+Device:	设备:
+Volume:	卷:
+Storage	存储
+Copying…	复制中…
+Stopped	已停止
+Finished: 	已完成: 
+Read: 	已读取: 
+ of 	 / 
+Average speed: 	平均速度: 
+ (min 	 (最小 
+ · max 	 · 最大 
+Blocks ok: 	正常块: 
+ · slow: 	 · 缓慢: 
+ · with errors: 	 · 出错: 
+ · max latency: 	 · 最大延迟: 
+Unreadable sectors: 	不可读扇区: 
+ range(s)	 段
+No problem indicators in the SMART attributes read.	所读取的 SMART 属性中没有问题迹象。
+No problem indicators in the NVMe health log.	NVMe 健康日志中没有问题迹象。
+Reallocated sectors: 	已重映射扇区: 
+ (unstable sectors — back up now)	 (不稳定扇区 — 请立即备份)
+Interface CRC errors: 	接口 CRC 错误: 
+ (change the cable/port)	 (请更换数据线/端口)
+High temperature: 	温度过高: 
+Elevated temperature: 	温度偏高: 
+SSD remaining life: 	SSD 剩余寿命: 
+Wear used: 	已用磨损: 
+Low available spare: 	可用备用空间不足: 
+Media integrity errors: 	介质完整性错误: 
+Critical warning: spare capacity below threshold	严重警告:备用容量低于阈值
+Critical warning: temperature out of range	严重警告:温度超出范围
+Critical warning: reliability degraded	严重警告:可靠性下降
+Critical warning: media is read-only	严重警告:介质已变为只读
+The drive itself flagged imminent failure (SMART).	磁盘自身报告即将发生故障 (SMART)。
+This device does not expose SMART/health to Windows (common on USB drives, SD cards and many USB adapters). Use the surface scan and speed test to evaluate it.	此设备不向 Windows 提供 SMART/健康信息 (U盘、SD卡和许多USB转接器常见)。请使用表面扫描和速度测试进行评估。
+Could not open the disk (run as Administrator).	无法打开磁盘 (请以管理员身份运行)。
+Temperature: 	温度: 
+Power-on hours: 	通电时间: 
+Pending (unstable) sectors	待处理 (不稳定) 扇区
+Reallocated sectors	已重映射扇区
+Temperature	温度
+Power-on hours	通电时间
+Power cycles	通电次数
+Uncorrectable errors	不可纠正错误
+SSD remaining life	SSD 剩余寿命
+Total written (LBAs)	总写入量 (LBA)
+Total read (LBAs)	总读取量 (LBA)
+Unexpected power loss	意外断电
+Cable/interface CRC errors	线缆/接口 CRC 错误
+Read error rate	读取错误率
+the one in the indicated folder (deletes those outside it)	指定文件夹中的 (删除其外的)
+the one outside the indicated folder (deletes those inside it)	指定文件夹之外的 (删除其内的)
+Indicated folder:	指定文件夹:
+folder or path fragment; several separated by ; (e.g. D:\\Backup)	文件夹或路径片段;多个用 ; 分隔 (例如 D:\\Backup)
+Enter the folder in the “Indicated folder” field.	请在“指定文件夹”栏中填写文件夹。
+Symbolic link	符号链接
+File system: 	文件系统:
+Label: 	卷标:
+Identifier (UUID/serial): 	标识符 (UUID/序列号):
+Partition: starts at sector 	分区:起始扇区
+ · size 	 · 大小
+The file system occupies 	文件系统占用
+, less than the partition (	,小于分区 (
+ left over — not extended).\r\n	 剩余 — 未扩展)。\r\n
+⚠ The file system declares 	⚠ 文件系统声明为
+, LARGER than the partition: wrong table or bad copy.\r\n	,大于分区:分区表或复制有误。\r\n
+Used: 	已用:
+Content entropy: 	内容熵:
+\r\nRead-only: browse the folders below (double-click) and extract to Windows.\r\n	\r\n只读:可在下方浏览文件夹 (双击) 并提取到 Windows。\r\n
+\r\nCould not open as ext: 	\r\n无法按 ext 打开:
+\r\nUse the “File recovery” page to read/recover (NTFS, FAT and exFAT have a full reader, including deleted files).\r\n	\r\n请使用“文件恢复”页面读取/恢复 (NTFS、FAT、exFAT 有完整读取器,包括已删除文件)。\r\n
+\r\nTo try rescuing files even without a file system reader, use “File recovery” (deep signature scan).\r\n	\r\n即使没有文件系统读取器,也可使用“文件恢复”(按特征深度扫描) 尝试抢救文件。\r\n
+(no table — image of a single partition)	(无分区表 — 单个分区的镜像)
+yes (read-only)	可 (只读)
+ partition(s)	 个分区
+No partition found. Try “Lost partitions”.	未找到分区。请尝试“丢失的分区”。
+Reading partitions…	正在读取分区…
+Explore partitions	浏览分区
+Reads whatever it can from each partition — Windows (NTFS, FAT, exFAT), Linux (ext2/3/4 with browsing and extraction; Btrfs, XFS, F2FS, swap, LVM, RAID, LUKS recognized) and RAW. Read-only.	尽可能读取每个分区的内容 — Windows (NTFS、FAT、exFAT)、Linux (ext2/3/4 可浏览和提取;可识别 Btrfs、XFS、F2FS、swap、LVM、RAID、LUKS) 及 RAW。只读。
+Read disk	读取磁盘
+Open image (.img/.vhd/.iso)…	打开镜像 (.img/.vhd/.iso)…
+Table type	表中类型
+Used / total	已用 / 总计
+Browsable	可浏览
+Extract selected…	提取所选项…
+Extract the whole partition…	提取整个分区…
+File recovery…	文件恢复…
+First sector (hex)	第一个扇区 (十六进制)
+Partitions	分区
+Selected partition contents	所选分区的内容
+Reading image…	正在读取镜像…
+Select an ext2/3/4 partition to extract files.	请选择 ext2/3/4 分区以提取文件。
+Destination folder in Windows	Windows 中的目标文件夹
+ folders	 个文件夹
+Extraction finished	提取完成
+Creates an image file (backup) of ONE partition. The source is only read.	为一个分区创建镜像文件 (备份)。源只读。
+Creates an image file (backup) of the WHOLE disk, with its table and all partitions. The source is only read.	为整个磁盘 (含分区表和所有分区) 创建镜像文件 (备份)。源只读。
+Writes an image over a partition (restore). The current contents of the destination are ERASED.	将镜像写入分区 (还原)。目标当前内容将被清除。
+Writes an image to the whole disk (restore). Everything on the destination is ERASED.	将镜像写入整个磁盘 (还原)。目标上的一切都将被清除。
+Copies a partition straight to another (mirror) with no intermediate file. The destination is ERASED and must be the same size or larger.	将一个分区直接复制到另一个分区 (镜像),无需中间文件。目标将被清除,且必须大小相同或更大。
+Mirrors the WHOLE disk onto another disk (clone). The destination disk is ERASED and must be the same size or larger.	将整个磁盘镜像到另一磁盘 (克隆)。目标磁盘将被清除,且必须大小相同或更大。
+the destination (	目标 (
+Cancelled (partial file removed).	已取消 (已删除不完整文件)。
+Image created: 	镜像已创建:
+\nSize: 	\n大小:
+\n⚠ Blocks with unreadable sectors (written as zero): 	\n⚠ 含不可读扇区的块 (以零写入):
+\nFixed .vhd file: mount it in Disk Management › Action › Attach VHD.	\n固定 .vhd 文件:可在 磁盘管理 › 操作 › 附加 VHD 中挂载。
+Cancelled — the destination is incomplete/inconsistent. Redo the copy before using it.	已取消 — 目标不完整/不一致。使用前请重新复制。
+Copy finished: 	复制完成:
+\n⚠ Unreadable source blocks (zeroed): 	\n⚠ 源中不可读的块 (已置零):
+\n✔ Verification: the destination is identical to what was read.	\n✔ 校验:目标与读取内容完全一致。
+\n✖ Verification FAILED: the destination differs from the source.	\n✖ 校验失败:目标与源不一致。
+Partition/disk backup and mirror	分区/磁盘备份与镜像
+Saves a partition or disk to an image file (.img / .vhd), restores it, or mirrors directly from one partition/disk to another. The source is only read; the destination is verified by SHA-256.	将分区或磁盘保存为镜像文件 (.img / .vhd)、还原,或直接镜像到另一分区/磁盘。源只读;目标用 SHA-256 校验。
+Operation:	操作:
+Partition → image file (backup)	分区 → 镜像文件 (备份)
+Whole disk → image file (backup)	整个磁盘 → 镜像文件 (备份)
+Image file → partition (restore)	镜像文件 → 分区 (还原)
+Image file → whole disk (restore)	镜像文件 → 整个磁盘 (还原)
+Partition → another partition (direct mirror)	分区 → 另一分区 (直接镜像)
+Disk → another disk (direct mirror/clone)	磁盘 → 另一磁盘 (直接镜像/克隆)
+↻ Refresh disks	↻ 刷新磁盘
+Partition:	分区:
+Raw image (.img) — any tool can read it	原始镜像 (.img) — 任何工具均可读取
+Fixed VHD (.vhd) — Windows mounts it directly	固定 VHD (.vhd) — Windows 可直接挂载
+Verify the destination after copying (recommended; doubles the time)	复制后校验目标 (推荐;耗时加倍)
+Generate new disk identifiers (avoids the “duplicate disk” conflict in Windows)	生成新的磁盘标识符 (避免 Windows 的“重复磁盘”冲突)
+Operation	操作
+Select the source disk.	请选择源磁盘。
+Select the source partition (wait for the list to load).	请选择源分区 (等待列表加载)。
+Choose the source image file.	请选择源镜像文件。
+Select the destination disk.	请选择目标磁盘。
+Select the destination partition (wait for the list to load).	请选择目标分区 (等待列表加载)。
+Choose where to save the image file.	请选择镜像文件的保存位置。
+The source is empty or unreadable.	源为空或不可读。
+Source and destination are the same disk.	源和目标是同一磁盘。
+Source and destination are the same partition (or overlap).	源和目标是同一分区 (或重叠)。
+The file already exists and will be replaced:\n	文件已存在,将被替换:\n
+the partition 	分区
+ of disk 	 所在磁盘
+the WHOLE disk 	整个磁盘
+This will write 	将写入
+ and ERASE the current contents of 	 并清除以下内容的当前数据:
+.\n\nSource: 	。\n\n源:
+Destination letters (will be dismounted): 	目标盘符 (将被卸载):
+This CANNOT be undone. Double-check the destination.	此操作无法撤销。请仔细核对目标。
+Backup & mirror	备份与镜像
+Current style: 	当前样式:
+  ·  Windows disk: cannot be converted here	  ·  Windows 所在磁盘:无法在此转换
+Partition converter	分区转换器
+Converts the table type (MBR ⇄ GPT), FAT/FAT32 → NTFS and image files (.img ⇄ .vhd), always preserving the data.	转换分区表类型 (MBR ⇄ GPT)、FAT/FAT32 → NTFS 以及镜像文件 (.img ⇄ .vhd),始终保留数据。
+Convert to GPT…	转换为 GPT…
+Convert to MBR…	转换为 MBR…
+Only the table is rewritten — partition data does not change. A backup of the start/end of the disk is saved first (can be undone in Sector zero › Restore). Does not alter the Windows disk.	仅重写分区表 — 分区数据不变。事先会备份磁盘开头/结尾 (可在 扇区零 › 还原 中撤销)。不会修改 Windows 所在磁盘。
+Convert FAT/FAT32 → NTFS…	转换 FAT/FAT32 → NTFS…
+Uses Windows' own converter (convert.exe), without losing files. NTFS → FAT32/exFAT and other formats have no safe conversion: make a Backup, format in the Partitioner and copy back.	使用 Windows 自带转换器 (convert.exe),不丢失文件。NTFS → FAT32/exFAT 及其他格式没有安全的转换方式:请先备份,在分区工具中格式化后再复制回来。
+Convert .img → .vhd	转换 .img → .vhd
+Convert .vhd → .img	转换 .vhd → .img
+A fixed VHD is the raw image plus a 512-byte footer; Windows mounts it in Disk Management › Attach VHD. The conversion creates a new file next to the original.	固定 VHD 是原始镜像加 512 字节页脚;Windows 可在 磁盘管理 › 附加 VHD 中挂载。转换会在原文件旁创建新文件。
+Partition table: MBR ⇄ GPT	分区表:MBR ⇄ GPT
+File system: FAT/FAT32 → NTFS	文件系统:FAT/FAT32 → NTFS
+Image files: .img ⇄ .vhd	镜像文件:.img ⇄ .vhd
+Select a volume.	请选择卷。
+The volume 	卷
+: is 	: 是
+. Only FAT/FAT32 can be converted to NTFS (exFAT is not supported by Windows).	。只有 FAT/FAT32 可转换为 NTFS (Windows 不支持 exFAT)。
+We do not convert the Windows volume from here.	不在此处转换 Windows 所在卷。
+Convert to NTFS	转换为 NTFS
+: will be converted from 	: 将从以下格式转换:
+ to NTFS without deleting files. The conversion is NOT reversible (NTFS cannot go back to FAT without formatting). Back up anything important first. Old devices (cameras, TVs, consoles, stereos) may not read NTFS.	 到 NTFS,不会删除文件。此转换不可逆 (不格式化无法回到 FAT)。请先备份重要数据。旧设备 (相机、电视、游戏机、音响) 可能无法读取 NTFS。
+It finished, but the volume is still 	已结束,但该卷仍是
+That file is already a fixed VHD.	该文件已经是固定 VHD。
+That file is not a fixed VHD.	该文件不是固定 VHD。
+Already exists:\n	已存在:\n
+Converting 	正在转换
+Created: 	已创建:
+File created:\n	文件已创建:\n
+\n\nThe original was kept.	\n\n已保留原文件。
+(unreadable name)	(名称不可读)
+Partition start is all zeros: no file system (or erased/TRIM).	分区开头全为零:没有文件系统 (或已擦除/TRIM)。
+Cluster of 	簇大小
+Volume encrypted with BitLocker: the password/recovery key is required (use Windows to unlock).	BitLocker 加密卷:需要密码/恢复密钥 (请在 Windows 中解锁)。
+It may be the EFI system (boot) partition or a USB drive/card.	可能是 EFI 系统 (引导) 分区,或 U盘/存储卡。
+Block of 	块大小
+File system with subvolumes/snapshots	带子卷/快照的文件系统
+; part of a set of 	;属于由以下数量磁盘组成的集合:
+ disks.	 个磁盘。
+ File listing is not supported yet: use File recovery (deep scan) or mount it in Linux.	 尚不支持文件列表:请使用文件恢复 (深度扫描) 或在 Linux 中挂载。
+File listing is not supported yet: use File recovery (deep scan) or mount it in Linux.	尚不支持文件列表:请使用文件恢复 (深度扫描) 或在 Linux 中挂载。
+Used on Android/phones and some SSDs. Listing not supported.	用于 Android/手机和部分 SSD。不支持列表。
+Read-only file system (Android/system images).	只读文件系统 (Android/系统镜像)。
+Compressed read-only image (live CD, snap, firmware).	压缩的只读镜像 (Live CD、snap、固件)。
+Encrypted Linux volume (LUKS	已加密的 Linux 卷 (LUKS
+): the password is required to read the contents (cryptsetup on Linux).	):读取内容需要密码 (Linux 的 cryptsetup)。
+Linux swap area (virtual memory), page size 	Linux 交换区 (虚拟内存),页大小
+. The content is just temporary pieces of RAM; it has no files.	。内容只是内存 (RAM) 的临时片段,没有文件。
+LVM2 (physical volume)	LVM2 (物理卷)
+LVM physical volume: holds logical volumes (ext4/btrfs/swap…). To read it, activate the volume group in Linux.	LVM 物理卷:包含逻辑卷 (ext4/btrfs/swap…)。要读取请在 Linux 中激活卷组。
+Member of a Linux software RAID (md). It needs the other disks to be assembled.	Linux 软件 RAID (md) 成员。需要其他磁盘才能组装。
+macOS file system (legacy).	macOS 文件系统 (旧版)。
+APFS container from macOS/iOS.	macOS/iOS 的 APFS 容器。
+Optical disc/installer image.	光盘/安装程序镜像。
+Member of a ZFS pool; import the pool in Linux/FreeBSD (zpool import).	ZFS 池成员;请在 Linux/FreeBSD 中导入池 (zpool import)。
+nested partition table?	嵌套的分区表?
+Sector with a 55AA signature and no known file system: may be a whole disk inside the partition (a VM image, for example).	扇区带有 55AA 签名但无已知文件系统:可能是分区内的整个磁盘 (例如虚拟机镜像)。
+RAW (unknown)	RAW (未知)
+Content that looks completely random (entropy 	看起来完全随机的内容 (熵
+/8): probably encrypted (VeraCrypt/dm-crypt without header) or compressed. Without the password it cannot be read.	/8):很可能已加密 (无头的 VeraCrypt/dm-crypt) 或已压缩。没有密码无法读取。
+No known file system (entropy 	无已知文件系统 (熵
+/8). It may be damaged or in an unsupported format — use File recovery (deep signature scan) to try to rescue files.	/8)。可能已损坏或为不支持的格式 — 请使用文件恢复 (按特征深度扫描) 尝试抢救文件。
+Extracting… 	正在提取…
+Copying 	正在复制
+A destination volume is in use (close programs/windows using it, or disconnect it) and try again.	目标卷正在使用 (请关闭使用它的程序/窗口,或断开连接) 后重试。
+source and destination have different sector sizes (512 vs 4096): a direct copy is not safe	源和目标扇区大小不同 (512 与 4096):直接复制不安全
+Verifying 	正在校验
+GPT rebuilt at the end of the disk	已在磁盘末尾重建 GPT
+New MBR disk signature written.	已写入新的 MBR 磁盘签名。
+Convert MBR → GPT	转换 MBR → GPT
+Convert GPT → MBR	转换 GPT → MBR
+Partitions and their data are NOT changed; only the table. 	分区及其数据不会改变;仅更改分区表。
+ partition(s) will be listed in the GPT (logical ones become regular partitions). The MBR becomes the protective one.\r\nWarning: systems that boot via BIOS/Legacy (old Windows or Linux) can no longer boot from a GPT disk.	 个分区将列入 GPT (逻辑分区变为普通分区)。MBR 变为保护 MBR。\r\n注意:通过 BIOS/Legacy 启动的系统 (旧版 Windows 或 Linux) 将无法从 GPT 磁盘启动。
+ goes past the MBR 2 TiB limit.	 超出 MBR 的 2 TiB 上限。
+MBR only supports 4 primary partitions; the disk has 	MBR 仅支持 4 个主分区;该磁盘有
+. Delete/merge partitions first.	。请先删除/合并分区。
+\r\nThe GPT headers (start and end of the disk) will be zeroed so the disk is not mistaken for GPT.	\r\nGPT 头 (磁盘开头和结尾) 将被清零,以免磁盘被误认为 GPT。
+\r\nPartition(s) dropped because they have no use in MBR: 	\r\n因在 MBR 中无用而被丢弃的分区:
+What do these terms mean?	这些术语是什么意思?
+What are the found ones?	“找到的”是什么?
+In Windows	在 Windows 中
+Active (bootable)	活动 (可引导)
+Active (bootable) · hidden	活动 (可引导) · 隐藏
+Normal	正常
+Reserved/hidden	保留/隐藏
+No letter	无盘符
+Not used by Windows	Windows 未使用
+In use (	使用中 (
+content not recognized — may be damaged or from another system	内容无法识别 — 可能已损坏或来自其他系统
+Linux swap area (no files)	Linux 交换区 (无文件)
+already listed in the table	已在表中列出
+MISSING from the table	表中缺失
+Extra partitions found	多找到的分区
+Partitions: what each thing means	分区:各项含义
+ACTIVE PARTITION (bootable)\nIt is only an MBR flag telling the old BIOS “boot the system from this partition”. It does not mean “in use” or “the main one”. GPT/UEFI disks do not use this flag (they use the EFI partition).\n\nIN WINDOWS\n“In use (D:)” = has a letter and shows in Explorer. “No letter” = exists, but Windows does not show it. “Reserved/hidden” = EFI, recovery or Microsoft reserved (do not touch). “Not used by Windows” = Linux/swap partition: Windows cannot read it, but this program reads ext2/3/4 in ‘Explore partitions’.\n\nHIDDEN\nThe partition does not get a letter automatically (EFI, recovery, reserved).\n\nFILE SYSTEM\nThe internal format: NTFS/exFAT/FAT32 (Windows), ext4/Btrfs/XFS (Linux), swap (Linux virtual memory), RAW = nothing recognized.\n\nEXTRA PARTITIONS FOUND (‘Lost partitions’ page)\nThese are partitions the program found on the disk by reading sectors, even though they are not in the table. “MISSING from the table” = it was deleted or the table is damaged (you can recover its files or write it back to the table). “already listed in the table” = it exists normally. They can also be leftovers of old partitions — that is why there is a Confidence column.	活动分区 (可引导)\n只是 MBR 中的一个标记,告诉旧版 BIOS“从此分区启动系统”。它不表示“正在使用”或“主分区”。GPT/UEFI 磁盘不使用此标记 (而是使用 EFI 分区)。\n\n在 WINDOWS 中\n“使用中 (D:)”= 有盘符并显示在资源管理器中。“无盘符”= 存在,但 Windows 不显示。“保留/隐藏”= EFI、恢复或 Microsoft 保留分区 (请勿改动)。“Windows 未使用”= Linux/交换分区:Windows 无法读取,但本程序可在“浏览分区”中读取 ext2/3/4。\n\n隐藏\n分区不会自动分配盘符 (EFI、恢复、保留)。\n\n文件系统\n内部格式:NTFS/exFAT/FAT32 (Windows)、ext4/Btrfs/XFS (Linux)、swap (Linux 虚拟内存)、RAW = 无法识别。\n\n多找到的分区 (“丢失的分区”页面)\n这些是程序通过读取扇区在磁盘上找到的分区,即使它们不在分区表中。“表中缺失”= 已被删除或分区表损坏 (可恢复其中文件或将其写回分区表)。“已在表中列出”= 正常存在。它们也可能是旧分区的残留,所以有“可信度”一列。
+ · table type: 	 · 表中类型: 
+ · name: 	 · 名称: 
+ · free: 	 · 可用: 
+ files (	 个文件 (
+ · skipped (links/devices/encrypted): 	 · 已跳过 (链接/设备/加密): 
+ · failures: 	 · 失败: 
+) is smaller than the source (	)小于源 (
+ Needs journal recovery (unclean shutdown).	 需要恢复日志 (非正常关机)。
+ Has file encryption (names/content unreadable).	 有文件加密 (名称/内容不可读)。
+ · blocks with errors: 	 · 出错的块: 
+ with a new disk GUID.	 并使用新的磁盘 GUID。
+Converter	转换器
+Start	开始
+Format:	格式:
+File:	文件:
+Refresh	刷新
+(empty)	(空)
+All folders	所有文件夹
+other	其他
+ file(s) in checked folders — use “Recover selected”.	 个文件位于已勾选的文件夹中 — 请使用“恢复所选”。
+Old MFT records: 	旧 MFT 记录: 
+ files with names	 个有名称的文件
+old MFT record (reformatted volume or moved MFT)	旧 MFT 记录 (卷被重新格式化或 MFT 已移动)
+name and folder recovered from the MFT	名称和文件夹已从 MFT 恢复
+; fragmented file: assembled by skipping 	; 文件碎片化:已跳过 
+ in-use section(s)	 段正在使用的区域
+Repair videos	修复视频
+Repair videos (MP4/MOV)	修复视频 (MP4/MOV)
+Fixes videos that will not open because the index (moov) is missing — common in recovered videos or interrupted recordings. Uses a good video from the SAME camera/phone as a model.	修复因缺少索引 (moov) 而无法打开的视频 — 常见于恢复的视频或中断的录制。使用同一相机/手机拍摄的正常视频作为模板。
+Damaged video:	损坏的视频:
+Reference video (one that plays normally):	参考视频 (可正常播放的):
+Save as:	另存为:
+Repair	修复
+Repair all in a folder…	修复文件夹中的全部…
+The reference provides codec, resolution and speed (fps); the program finds the frames inside the file data and rebuilds the index. H.264/H.265 video only; audio is not recovered. Videos with B-frames may play unevenly. The original is never changed.	参考视频提供编码、分辨率和速度 (fps);程序在文件数据中查找帧并重建索引。仅支持 H.264/H.265 视频;不恢复音频。含 B 帧的视频播放可能不流畅。原文件不会被修改。
+Videos (*.mp4;*.mov;*.m4v;*.3gp)\\0*.mp4;*.mov;*.m4v;*.3gp\\0All\\0*.*\\0	视频 (*.mp4;*.mov;*.m4v;*.3gp)\\0*.mp4;*.mov;*.m4v;*.3gp\\0全部\\0*.*\\0
+Valid reference: 	参考视频有效:
+ · skipped (audio/other): 	 · 已跳过 (音频/其他): 
+Choose the reference video (a good video from the same camera/phone).	请选择参考视频 (同一相机/手机拍摄的正常视频)。
+Choose the damaged video.	请选择损坏的视频。
+The output file cannot be the original itself.	输出文件不能是原文件本身。
+Repaired video:\n	已修复的视频:\n
+Open it in your player. If the picture looks odd or freezes, try another reference from the same camera.	请用播放器打开。如果画面异常或卡住,请换同一相机的另一个参考视频。
+Could not repair	无法修复
+Folder with the damaged videos	损坏视频所在文件夹
+Looking for videos without an index in: 	正在查找缺少索引的视频: 
+Repaired files are placed in a “reparados” subfolder next to each original.	修复后的文件保存在每个原文件旁的“reparados”子文件夹中。
+Looking for video frames: 	正在查找视频帧: 
+no index (moov) — use “Repair videos” (needs a good video from the same camera)	无索引 (moov) — 请使用“修复视频”(需要同一相机的正常视频)
+the reference has no moov (it must be a video that plays normally)	参考视频没有 moov (必须是可正常播放的视频)
+unsupported codec (only H.264 and H.265)	不支持的编码 (仅 H.264 和 H.265)
+the file already has a moov — it does not need this repair (try another player)	该文件已有 moov — 无需此修复 (请换一个播放器试试)
+I found no video frames compatible with the reference (different codec/format?)	未找到与参考视频兼容的视频帧 (编码/格式不同?)
+I could not find the mdat box (video data)	未找到 mdat 数据块 (视频数据)
+ftyp/mdat not found: it does not look like MP4/MOV	未找到 ftyp/mdat:不像 MP4/MOV
+Minimum chance	最低成功率
+Clear filters	清除筛选
+Any size	任意大小
+larger than 100 KB	大于 100 KB
+larger than 1 MB	大于 1 MB
+larger than 10 MB	大于 10 MB
+larger than 100 MB	大于 100 MB
+larger than 1 GB	大于 1 GB
+All sources	所有来源
+File system (name and folder)	文件系统 (名称和文件夹)
+Signature (deep scan)	特征 (深度扫描)
+Also recover the audio (the reference must have audio)	同时恢复音频 (参考视频必须有音频)
+The reference provides codec, resolution, fps and the audio format; the program finds the video and audio frames inside the file data and rebuilds the index. H.264/H.265 video. Audio is split using the reference's frame-start pattern (AAC is experimental: there may be small clicks); PCM and G.711 are exact. Videos with B-frames may play unevenly. The original is never changed.	参考视频提供编码、分辨率、fps 和音频格式;程序在文件数据中查找视频帧和音频帧并重建索引。支持 H.264/H.265 视频。音频按参考视频的帧起始特征分割 (AAC 为实验性,可能有轻微杂音;PCM 和 G.711 为精确)。含 B 帧的视频播放可能不流畅。原文件不会被修改。
+audio: 	音频: 
+frames	帧
+the reference has no audio: the video has no sound	参考视频没有音频:视频没有声音
+could not split the audio	无法分割音频
+reference audio has no readable tables	参考视频的音频表无法读取
+could not read audio frames from the reference	无法读取参考视频的音频帧
+the reference audio has no frame-start pattern that allows splitting the frames	参考视频的音频没有可用于分割帧的起始特征
+I found no audio frames compatible with the reference	未找到与参考视频兼容的音频帧
+Minimum size	最小大小
+Maximum size	最大大小
+Extensions	扩展名
+Name contains	名称包含
+Date	日期
+Ignore folders	忽略文件夹
+Extension mode	扩展名模式
+How to compare and what to keep	比较方式与保留规则
+after applying	应用后
+Protected disk.	受保护的磁盘。
+Select a disk to see its partition map.	选择磁盘以查看分区图。
+Now (as it is on the disk)	当前(磁盘上的状态)
+After applying	应用后
+no changes	无更改
+Free space	可用空间
+Linux (ext, Btrfs…)	Linux (ext、Btrfs…)
+EFI / reserved / hidden	EFI / 保留 / 隐藏
+Unknown / RAW	未知 / RAW
+New	新建
+new	新建
+Free	空闲
+The dark strip under each partition is the used part; the light one is the free space inside it. The dotted red line marks where the edge used to be.	每个分区下方的深色条为已用部分,浅色为其内部可用空间。红色虚线标出原来的边界位置。
+(no changes — build what you want on the map above; nothing is written until you click Apply)	(无更改 — 请在上方分区图中编辑;点击“应用”前不会写入任何内容)
+New partition (does not exist on the disk yet)	新分区(磁盘上尚不存在)
+not formatted	未格式化
+will be formatted	将被格式化
+can range from	可调整范围:
+to	至
+NTFS is adjusted along with it	NTFS 会同时调整
+only the table is changed	仅修改分区表
+starts at	起始于
+Initialize the disk (GPT or MBR) to be able to create partitions.	请先初始化磁盘(GPT 或 MBR)才能创建分区。
+Choose the size and file system, then click Create.	选择大小和文件系统,然后点击“创建”。
+Create partition here	在此创建分区
+Create partition	创建分区
+Click a partition or a free area on the map. Drag the right edge of the selected partition to resize it.	点击分区图中的分区或空闲区域。拖动所选分区的右边缘即可调整大小。
+min.	最小
+max.	最大
+⚠ Windows disk: editing is locked.	⚠ Windows 系统盘:已锁定编辑。
+⚠ Read-only disk.	⚠ 只读磁盘。
+Disk without a partition table.	磁盘没有分区表。
+No admin: you can plan, but applying needs administrator.	无管理员权限:仅管理员可应用。
+serial no.	序列号
+table	分区表
+sector	扇区
+Reading the partition table…	正在读取分区表…
+No changes to apply.	没有可应用的更改。
+These will be done, in this order:	将按以下顺序执行:
+Before writing, a backup of the partition table is saved; afterwards the write is verified. Deleting and formatting ERASE data and cannot be undone. Close programs that use the affected drives.	写入前会备份分区表,写入后会校验。删除和格式化会清除数据且无法撤销。请关闭正在使用相关驱动器的程序。
+Apply changes	应用更改
+Apply	应用
+Changes applied.	更改已应用。
+Changes applied and verified.	更改已应用并校验。
+Table backup:	分区表备份:
+The disk may have been partially changed: the list was re-read to show the real state.	磁盘可能已被部分修改:已重新读取列表以显示实际状态。
+Build your changes on the map (create, delete, resize by dragging or typing, format, change letter), check the result and only then click Apply.	在分区图上规划更改(创建、删除、拖动或输入调整大小、格式化、更改盘符),确认结果后再点击“应用”。
+(do not format)	(不格式化)
+(automatic)	(自动)
+Delete partition	删除分区
+Initialize as GPT	初始化为 GPT
+Initialize as MBR	初始化为 MBR
+(only for a disk without a table — RAW)	(仅适用于无分区表的 RAW 磁盘)
+Undo last	撤销上一步
+Discard all	全部放弃
+Disk map — click a partition and drag its right edge to resize	磁盘图 — 点击分区并拖动右边缘调整大小
+Selected item	所选项目
+Pending changes — nothing is written until you click Apply	待处理的更改 — 点击“应用”前不会写入
+There are planned changes that were not applied. Discard them and re-read the disk?	有尚未应用的已规划更改。是否放弃并重新读取磁盘?
+There are planned changes not yet applied on this disk. Discard them and switch disks?	此磁盘上有尚未应用的已规划更改。是否放弃并切换磁盘?
+Choose the file system (NTFS, exFAT or FAT32) next to it.	请在旁边选择文件系统(NTFS、exFAT 或 FAT32)。
+Choose the letter in the Letter field.	请在“盘符”栏选择盘符。
+Resize	调整大小
+Size:	大小:
+Format	格式化
+in theory	模拟
+Logical partitions (extended) cannot be resized here.	此处无法调整逻辑分区(扩展分区)的大小。
+BitLocker-encrypted volume: Windows does not allow resizing from here. Decrypt it first.	BitLocker 加密卷:无法在此调整大小,请先解密。
+Windows cannot resize FAT/exFAT without erasing. Alternative: create another partition, copy the files (Backup and mirror › files) and format.	Windows 无法在不清除数据的情况下调整 FAT/exFAT 的大小。替代方法:新建分区,复制文件(备份与镜像 › 文件),再格式化。
+ReFS cannot be shrunk; to grow it, use Disk Management.	ReFS 无法缩小;如需扩大,请使用“磁盘管理”。
+Unrecognized file system: for safety I do not resize, to avoid losing data.	无法识别文件系统:为避免丢失数据,不会调整大小。
+Initialize as 	初始化为 
+The disk already has a partition table.	该磁盘已有分区表。
+Disk larger than 2 TiB: use GPT.	超过 2 TiB 的磁盘:请使用 GPT。
+Partition marked for deletion.	分区已标记为删除。
+Smaller than the minimum (	小于最小值(
+: data already used + margin	(已用数据 + 余量)
+Larger than the free space after the partition (maximum 	超出分区后面的可用空间(最大 
+Smaller than the file system (	小于文件系统(
+Initialize the disk (GPT or MBR) first.	请先初始化磁盘(GPT 或 MBR)。
+Free space not found.	未找到可用空间。
+The minimum is 8 MB.	最小为 8 MB。
+MBR holds only 4 primary partitions (use GPT).	MBR 仅支持 4 个主分区(请使用 GPT)。
+The disk has logical (extended) partitions: cannot create here.	该磁盘有逻辑(扩展)分区:无法在此创建。
+Invalid letter (use D–Z).	盘符无效(请使用 D–Z)。
+The letter 	盘符 
+: is already in use.	: 已被占用。
+Logical partitions cannot be deleted here.	此处无法删除逻辑分区。
+Choose the file system.	请选择文件系统。
+This is the Windows disk. For safety the program does not change its partitions (use Disk Management or the installation media).	这是 Windows 系统盘。为安全起见,本程序不会修改其分区(请使用“磁盘管理”或安装介质)。
+Read-only disk.	只读磁盘。
+Disk without a table: initialize it first.	磁盘没有分区表:请先初始化。
+Disk without a table: initialize it before creating partitions.	磁盘没有分区表:创建分区前请先初始化。
+The disk has logical (extended) partitions: this program does not rewrite that kind of MBR — use Disk Management.	该磁盘有逻辑(扩展)分区:本程序不会重写此类 MBR — 请使用“磁盘管理”。
+MBR holds at most 4 primary partitions.	MBR 最多支持 4 个主分区。
+Initialize the disk as	将磁盘初始化为
+Resize partition	调整分区大小
+NTFS adjusted along	同时调整 NTFS
+table only	仅分区表
+Format partition	格式化分区
+as	为
+ERASES the data	将清除数据
+Change letter of	更改盘符:
+I could not find the NTFS volume of partition 	找不到分区的 NTFS 卷: 
+ to shrink it (it must be mounted).	 以便缩小(它必须已挂载)。
+Could not open the volume to shrink NTFS	无法打开卷以缩小 NTFS
+Windows could not shrink NTFS down to 	Windows 无法将 NTFS 缩小到 
+ (unmovable files such as pagefile or MFT prevent it)	 (pagefile 或 MFT 等不可移动文件阻碍)
+. Choose a larger size. Nothing was changed.	。请选择更大的大小。未做任何更改。
+Failed to commit the NTFS shrink	确认缩小 NTFS 失败
+Windows did not remount the volume of partition 	Windows 未重新挂载分区的卷: 
+ after enlarging it (refresh the list and use ‘Extend’ in Disk Management).	 在扩大之后(请刷新列表,并在“磁盘管理”中使用“扩展”)。
+Could not open the volume to extend NTFS	无法打开卷以扩展 NTFS
+The partition was enlarged, but NTFS did not extend	分区已扩大,但 NTFS 未扩展
+. Use ‘Extend volume’ in Disk Management.	。请在“磁盘管理”中使用“扩展卷”。
+Nothing to apply.	没有可应用的内容。
+The disk changed since it was read. Refresh the list and redo the changes.	磁盘在读取后发生了变化。请刷新列表并重新进行更改。
+Cancelled before writing — nothing was changed.	写入前已取消 — 未做任何更改。
+Shrinking the NTFS of partition 	正在缩小分区的 NTFS: 
+Writing the partition table (with backup)	正在写入分区表(含备份)
+Could not open the disk for writing: 	无法以写入方式打开磁盘: 
+Extending the NTFS of partition 	正在扩展分区的 NTFS: 
+: only the table was changed	: 仅修改了分区表
+ — extend the file system from inside its own OS (e.g. resize2fs on Linux).	 — 请在其自身系统中扩展文件系统(例如 Linux 的 resize2fs)。
+Cancelled: the remaining steps (format/letters) were not done.	已取消:其余步骤(格式化/盘符)未执行。
+Changing the letter 	正在更改盘符 
+Windows did not create the volume of partition 	Windows 未创建分区的卷: 
+: format/assign a letter from the list.	: 请在列表中格式化/分配盘符。
+No free letters.	没有可用盘符。
+Assigning the letter 	正在分配盘符 
+Repair files	修复文件
+CD, DVD and Blu-ray	CD、DVD 和蓝光
+ZIP (and DOCX, XLSX, PPTX, APK, JAR, EPUB…)	ZIP(及 DOCX、XLSX、PPTX、APK、JAR、EPUB…)
+JPEG photo	JPEG 照片
+PNG image	PNG 图像
+GIF image	GIF 图像
+BMP image	BMP 图像
+disk image (ISO, IMG, BIN, DD)	磁盘映像(ISO、IMG、BIN、DD)
+⚠ Type not recognized. Supported: ZIP, RAR, JPEG, PNG, GIF, BMP, ISO/IMG/BIN.	⚠ 无法识别类型。支持:ZIP、RAR、JPEG、PNG、GIF、BMP、ISO/IMG/BIN。
+Detected type: 	检测到的类型: 
+format not identified	无法识别格式
+raw 2352-byte sectors	2352 字节原始扇区
+File type not recognized.	无法识别文件类型。
+intact	完好
+partial	部分
+lost	丢失
+Repairs ZIP (and Office/APK), RAR, JPEG/PNG/GIF/BMP photos and disk images (.iso, .img, .bin). It always writes a copy — the original is never changed.	修复 ZIP(及 Office/APK)、RAR、JPEG/PNG/GIF/BMP 照片和磁盘映像(.iso、.img、.bin)。始终写入副本,不会修改原文件。
+Damaged file:	损坏的文件:
+Save the repaired copy as:	将修复后的副本保存为:
+Reference photo (only for JPEGs missing the header — a good photo from the SAME camera/phone):	参考照片(仅用于缺少头部的 JPEG — 同一相机/手机拍摄的完好照片):
+Analyze only (does not save)	仅分析(不保存)
+Extract the image contents…	提取映像内容…
+Save the photo thumbnail…	保存照片缩略图…
+ZIP: rebuilds the index and saves what it can of each file. RAR: rebuilds headers and drops the cut-off part (does not fix corrupted data). JPEG: removes junk, closes a truncated file and rebuilds a lost header from a reference photo. PNG: rebuilds the chunks and fills in missing rows. ISO/IMG: completes the size, converts raw CD (2352) and extracts files even from a truncated image (ISO 9660, Joliet, UDF).	ZIP:重建索引,尽可能保存每个文件的内容。RAR:重建头部并丢弃被截断的部分(不修复损坏的数据)。JPEG:清除垃圾数据,补全被截断的文件,并用参考照片重建丢失的头部。PNG:重建数据块并补全缺失的行。ISO/IMG:补全大小,转换原始 CD(2352),即使映像被截断也能提取文件(ISO 9660、Joliet、UDF)。
+Actions	操作
+Choose the damaged file.	请选择损坏的文件。
+Repaired copy saved to:\n	修复后的副本已保存到:\n
+Analysis: it can be repaired.\n\n	分析:可以修复。\n\n
+Analysis	分析
+Repaired	已修复
+Choose the image file (.iso, .img, .bin).	请选择映像文件(.iso、.img、.bin)。
+This function extracts files from disk images (.iso, .img, .bin). For ZIP/RAR use Repair.	此功能用于从磁盘映像(.iso、.img、.bin)提取文件。ZIP/RAR 请使用“修复”。
+Folder to extract the image contents to	提取映像内容的文件夹
+unreadable parts became zeros:	无法读取的部分已变为零:
+Extracted	已提取
+Could not extract	无法提取
+Choose a JPEG photo. The embedded thumbnail (EXIF) is a small version cameras keep inside the photo — useful when the main photo cannot be saved.	请选择 JPEG 照片。内嵌缩略图(EXIF)是相机存放在照片内的小图,主图无法挽救时可用。
+Thumbnail saved to:\n	缩略图已保存到:\n
+Thumbnail	缩略图
+Folder with the damaged files (ZIP, RAR, photos)	包含损坏文件(ZIP、RAR、照片)的文件夹
+Searching in: 	正在搜索: 
+repaired	已修复
+unrepairable	无法修复
+were already intact (skipped)	本就完好(已跳过)
+Repaired copies are placed in the “reparados” subfolder next to each original.	修复后的副本保存在每个原文件旁的“reparados”子文件夹中。
+No CD/DVD/Blu-ray, floppy or removable drive found. Connect the reader and click Refresh.	未找到 CD/DVD/蓝光、软盘或可移动驱动器。请连接读取设备并点击“刷新”。
+Audio disc: use step 3 to save the tracks as WAV.	音频光盘:请使用第 3 步将音轨保存为 WAV。
+Capacity read from the disc: 	从光盘读取的容量: 
+ · sector of 	 · 扇区 
+Put a disc in the drive and click Refresh.	请将光盘放入驱动器并点击“刷新”。
+Recovers data from scratched or faulty discs: CD, DVD, Blu-ray, audio CD, floppy and other media. Read-only; it retries bad sectors and saves progress.	从划伤或有缺陷的光盘(CD、DVD、蓝光、音频 CD、软盘等介质)中恢复数据。仅读取;会重试坏扇区并保存进度。
+Save image to:	映像保存到:
+Retries per bad sector:	每个坏扇区的重试次数:
+Read the good parts first and leave bad areas for last (recommended)	先读取完好部分,把坏区放到最后(推荐)
+Copy disc to image	将光盘复制为映像
+Destination folder:	目标文件夹:
+Copy the files from the disc	复制光盘中的文件
+Save tracks as WAV	将音轨保存为 WAV
+Repair an image (.iso/.bin/.img) I already have…	修复我已有的映像(.iso/.bin/.img)…
+Drive and disc	驱动器与光盘
+Copy the whole disc to an image (sector-by-sector rescue)	将整张光盘复制为映像(逐扇区抢救)
+Copy only the files (tolerant reading)	仅复制文件(容错读取)
+Audio CD → WAV files	音频 CD → WAV 文件
+Destination folder for the files	文件目标文件夹
+Destination folder for the tracks	音轨目标文件夹
+Select the drive.	请选择驱动器。
+There is no disc in the drive (or it was not recognized).	驱动器中没有光盘(或未被识别)。
+This is an audio CD (or the size could not be read). Use step 3 to save the tracks as WAV.	这是音频 CD(或无法读取大小)。请使用第 3 步将音轨保存为 WAV。
+Resuming the rescue of 	继续抢救 
+Done. 	完成。
+Stopped. 	已停止。
+Incomplete. 	未完成。
+Read:	已读取:
+unreadable:	无法读取:
+left to read:	尚未读取:
+To continue where it stopped, click Copy disc to image again with the same file (the .mapa map keeps the progress).	要从中断处继续,请用同一文件再次点击“将光盘复制为映像”(.mapa 映射文件保存了进度)。
+Areas that could not be read (position in bytes in the image):	未能读取的区域(映像中的字节位置):
+Files located in those areas will be incomplete; the others come out normally. Use ‘Repair files › Extract the image contents’ to get out what you can.	位于这些区域的文件将不完整,其他文件可正常取出。请使用“修复文件 › 提取映像内容”尽可能取出。
+Select a drive with a data disc.	请选择放有数据光盘的驱动器。
+Copying files from 	正在复制文件,来源 
+Copied:	已复制:
+FAILURES:	失败:
+unreadable sectors (zeros):	无法读取的扇区(零):
+Files with unreadable parts were written with zeros in those parts. If something is missing, use the image copy (step 1), which tries more times.	含有无法读取部分的文件,这些部分已用零写入。如有缺失,请使用映像复制(第 1 步),它会重试更多次。
+Put an audio CD in the drive and select it.	请将音频 CD 放入驱动器并选择该驱动器。
+Extracting audio tracks from 	正在提取音轨,来源 
+track(s) saved to	条音轨已保存到
+unreadable sectors (silence in their place):	无法读取的扇区(以静音代替):
+ · no media	 · 无介质
+ · audio CD	 · 音频 CD
+Access denied — run as administrator.	访问被拒绝 — 请以管理员身份运行。
+Could not open the drive.	无法打开驱动器。
+Could not read the disc's table of contents (TOC): is there a CD in the drive?	无法读取光盘目录(TOC):驱动器中有 CD 吗?
+Removable	可移动
+Floppy	软盘
+Unknown media size (is there a disc in the drive?).	介质大小未知(驱动器中有光盘吗?)
+Could not open 	无法打开 
+Could not create 	无法创建 
+ · read 	 · 已读 
+ · unreadable: 	 · 无法读取: 
+The media was removed or the drive is not ready. Reinsert the disc and continue (progress was saved).	介质已被取出或驱动器未就绪。请重新插入光盘后继续(进度已保存)。
+The media was removed or the drive is not ready. Reinsert the disc and continue.	介质已被取出或驱动器未就绪。请重新插入光盘后继续。
+Pass 1: reading	第 1 遍:读取中
+Pass 2: skipped areas	第 2 遍:跳过的区域
+Pass 3: problem sectors	第 3 遍:问题扇区
+Computing SHA-256…	正在计算 SHA-256…
+The disc has no tracks.	光盘没有音轨。
+ is a data track (use “Copy disc to image”).	 是数据轨(请使用“将光盘复制为映像”)。
+ unreadable sector(s) (silence in their place).	 个无法读取的扇区(以静音代替)。
+No audio track found.	未找到音轨。
+The source is not an accessible folder/drive: 	源不是可访问的文件夹/驱动器: 
+The destination is inside the source — that would copy the folder into itself. Choose another destination.	目标位于源内部 — 这会把文件夹复制到它自己里面。请选择其他目标。
+The source is inside the destination. In mirror mode that could move the source itself. Choose another destination.	源位于目标内部。在镜像模式下这可能移动源本身。请选择其他目标。
+Source and destination are the same folder.	源和目标是同一个文件夹。
+Could not create/use the destination: 	无法创建/使用目标: 
+Reading the file list…	正在读取文件列表…
+ unreadable sector(s) written as zeros	 个无法读取的扇区已写为零
+: failed (error 	: 失败(错误 
+: the SHA-256 check failed	: SHA-256 校验失败
+: could not move to _removidos	: 无法移动到 _removidos
+Folder or drive → another folder or drive (file mirror)	文件夹或驱动器 → 另一个文件夹或驱动器(文件镜像)
+Copies a folder, or a whole partition by its letter (e.g. D:\\), to another folder/drive, only what changed. Nothing is deleted: what is left over in the destination goes to _removed_.	将文件夹或按盘符指定的整个分区(如 D:\\)复制到另一个文件夹/驱动器,只复制有变化的内容。不会删除任何内容:目标中多余的文件会移到 _removed_。
+Folder or drive:	文件夹或驱动器:
+Folder…	文件夹…
+Choose drive…	选择驱动器…
+Mirror: what no longer exists in the source leaves the destination (moved to the _removed_ folder, never deleted)	镜像:源中已不存在的内容会从目标移出(移到 _removed_ 文件夹,绝不删除)
+Skip identical files (same size and date)	跳过相同文件(大小和日期相同)
+Continue if there are unreadable sectors (writes zeros)	遇到无法读取的扇区时继续(写入零)
+Choose the source folder or drive (it must exist).	请选择源文件夹或驱动器(必须存在)。
+Choose the destination folder or drive.	请选择目标文件夹或驱动器。
+File mirror	文件镜像
+Source folder	源文件夹
+Destination folder	目标文件夹
+Files in the destination that do not exist in the source will be MOVED to the _removed_ subfolder (nothing is deleted).\n\n	目标中源里不存在的文件将被移动到 _removed_ 子文件夹(不会删除任何内容)。\n\n
+Nothing will be removed from the destination.\n\n	不会从目标中移除任何内容。\n\n
+The source is only read. Continue?	源仅被读取。是否继续?
+Mirror\n\n	镜像\n\n
+Cancelled. 	已取消。
+Copied: 	已复制: 
+ · identical (skipped): 	 · 相同(已跳过): 
+ · removed from the destination: 	 · 从目标移出: 
+ · FAILURES: 	 · 失败: 
+ · unreadable sectors zeroed: 	 · 已清零的无法读取扇区: 
+What no longer exists in the source was MOVED (not deleted) to:\n	源中已不存在的内容已被移动(未删除)到:\n
+Used / free	已用 / 可用
+ free	 可用
+  ·  removable	  ·  可移动
+  ·  network	  ·  网络
+ — serial no. 	 — 序列号 
+ — table 	 — 分区表 
+Could not open the file.	无法打开文件。
+Could not create the output file.	无法创建输出文件。
+No ZIP (PK) file record was found: the content does not look like a ZIP.	未找到 ZIP(PK)文件记录:内容看起来不是 ZIP。
+ of data before the first file (ignored).	 第一个文件之前的数据(已忽略)。
+Finding and checking files inside the ZIP… 	正在查找并校验 ZIP 内的文件… 
+: encrypted — copied without being able to verify	: 已加密 — 已复制但无法校验
+: encrypted and of unknown size — discarded	: 已加密且大小未知 — 已丢弃
+: truncated (	: 被截断(
+) — saved as .parcial	)— 已另存为 .parcial
+: the CRC does not match (altered data) — copied anyway	: CRC 不匹配(数据已改变)— 仍已复制
+: the header CRC/size does not match — I used the one of the decompressed content	: 头部 CRC/大小不匹配 — 已使用解压内容的值
+: truncated	: 被截断
+: corrupted data	: 数据已损坏
+ — saved 	 — 已保存 
+: nothing could be recovered	: 无法恢复任何内容
+: compression method 	: 压缩方法 
+ not supported for repair — discarded	 不支持修复 — 已丢弃
+Could not recover any file from this ZIP.	无法从此 ZIP 恢复任何文件。
+The result exceeds 65,535 files or 4 GB (ZIP64 is not supported in this version).	结果超过 65,535 个文件或 4 GB(此版本不支持 ZIP64)。
+Failed to write the output file (disk full?).	写入输出文件失败(磁盘已满?)。
+ intact file(s)	 个完好文件
+ partial	 个部分
+ lost	 个丢失
+RAR signature (Rar!) not found: the file does not look like a RAR.	未找到 RAR 签名(Rar!):文件看起来不是 RAR。
+ of data before the RAR (ignored).	 RAR 之前的数据(已忽略)。
+Walking through the RAR blocks… 	正在遍历 RAR 数据块… 
+ file(s)	 个文件
+Damaged stretch of 	损坏的区段: 
+ at offset 	 位于偏移 
+ — resumed at the next valid block.	 — 已从下一个有效块继续。
+This RAR's headers are encrypted: it cannot be repaired without the password.	此 RAR 的头部已加密:没有密码无法修复。
+last file	最后一个文件
+: the data ends early (truncated) — removed from the result	: 数据提前结束(被截断)— 已从结果中移除
+No complete file could be recovered from this RAR.	无法从此 RAR 恢复任何完整文件。
+: depends on lost blocks (solid archive) — not recoverable	: 依赖已丢失的数据块(固实压缩)— 无法恢复
+Failed to write the output file.	写入输出文件失败。
+No file remained usable.	没有可用的文件。
+ intact file(s) reused	 个完好文件已复用
+. Comments and the recovery record were discarded.	。注释和恢复记录已被丢弃。
+ of junk before the start of the image.	 图像开头之前的垃圾数据。
+The image header is damaged. Provide a good photo from the SAME camera (same resolution/settings) as a reference to rebuild the header.	图像头部已损坏。请提供同一相机(相同分辨率/设置)拍摄的完好照片作为参考,以重建头部。
+Could not open the reference.	无法打开参考文件。
+The reference is not a valid JPEG either.	参考文件也不是有效的 JPEG。
+I could not find the start of the image data (SOS marker) in the damaged file.	在损坏的文件中找不到图像数据的起点(SOS 标记)。
+Header rebuilt from the reference (	已根据参考文件重建头部(
+) — if the colors/size come out wrong, the reference is not from the same camera.	)— 如果颜色/尺寸不对,说明参考文件并非同一相机拍摄。
+ stray 0xFF byte(s) in the image data.	 图像数据中多余的 0xFF 字节。
+The end marker (EOI) was missing — truncated file; I added it. The last part of the image may look gray/repeated.	缺少结束标记(EOI)— 文件被截断;已补上。图像末尾部分可能显示为灰色/重复。
+ after the end of the image.	 位于图像结尾之后。
+Write failed.	写入失败。
+ of image data	 的图像数据
+ (truncated)	(被截断)
+This file has no EXIF.	此文件没有 EXIF。
+Unreadable EXIF.	EXIF 无法读取。
+There is no embedded thumbnail.	没有内嵌缩略图。
+There is no usable embedded thumbnail.	没有可用的内嵌缩略图。
+Could not create the output.	无法创建输出。
+Thumbnail of 	缩略图: 
+ extracted (low resolution, but it is the photo).	 已提取(分辨率较低,但确是该照片)。
+Not a PNG (signature and IHDR missing).	不是 PNG(缺少签名和 IHDR)。
+The PNG signature was damaged — I restored it.	PNG 签名已损坏 — 已恢复。
+Unreadable block at 	无法读取的数据块,位于 
+ — resumed at 	 — 已从此处继续 
+The PNG header (IHDR) is missing or unreadable; the image size cannot be known.	PNG 头部(IHDR)缺失或无法读取;无法得知图像大小。
+Invalid dimensions in the IHDR.	IHDR 中的尺寸无效。
+ block(s) with a wrong CRC — CRCs recomputed.	 个数据块 CRC 错误 — 已重新计算 CRC。
+The file ends in the middle of the image data.	文件在图像数据中途结束。
+The PNG has no image data (IDAT).	PNG 没有图像数据(IDAT)。
+Damaged interlaced PNG: the data cannot be rebuilt; only the chunks were fixed.	隔行扫描 PNG 已损坏:无法重建数据,仅修复了数据块。
+ rows (	 行(
+%); the rest became black/transparent.	%);其余部分为黑色/透明。
+ · complete image	 · 完整图像
+ · partial image	 · 部分图像
+Not a GIF (GIF8 header missing).	不是 GIF(缺少 GIF8 头部)。
+The GIF terminator (;) was missing — I added it; the final frames may be incomplete.	缺少 GIF 结束符(;)— 已补上;最后几帧可能不完整。
+Not a BMP (BM header missing).	不是 BMP(缺少 BM 头部)。
+Invalid dimensions or depth in the header.	头部中的尺寸或位深无效。
+The pixel offset was wrong — recalculated.	像素偏移有误 — 已重新计算。
+Cut-off data: 	数据被截断: 
+ rows existed; the rest became black.	 行存在;其余部分为黑色。
+UDF: AVDP pointer not found.	UDF:未找到 AVDP 指针。
+UDF with a virtual/sparse partition map (packet-written CD-RW): not supported.	带虚拟/稀疏分区映射的 UDF(包写入 CD-RW):不支持。
+UDF: incomplete volume descriptors.	UDF:卷描述符不完整。
+UDF: unreadable file set (FSD).	UDF:文件集(FSD)无法读取。
+ of data before the start of the image.	 映像开头之前的数据。
+ISO 9660 + UDF (DVD/Blu-ray in bridge mode)	ISO 9660 + UDF(桥接模式的 DVD/蓝光)
+UDF (DVD / Blu-ray)	UDF(DVD / 蓝光)
+ISO 9660 + Joliet (CD/DVD)	ISO 9660 + Joliet(CD/DVD)
+ISO 9660 (CD/DVD)	ISO 9660(CD/DVD)
+This is a RAW CD image (2352-byte sectors): convert it to .iso (2048) to mount it.	这是原始 CD 映像(2352 字节扇区):请转换为 .iso(2048)后再挂载。
+NTFS volume image	NTFS 卷映像
+FAT image	FAT 映像
+ (floppy)	(软盘)
+Disk image with GPT	带 GPT 的磁盘映像
+Disk image with MBR	带 MBR 的磁盘映像
+Format not recognized (the start area may be missing, or it is another type of file)	无法识别格式(可能缺少起始区域,或是其他类型的文件)
+The image is TRUNCATED: it declares 	映像被截断:声明大小为 
+ but has 	 但实际只有 
+ (missing 	 (缺少 
+The volume terminator descriptor is missing.	缺少卷结束描述符。
+I do not recognize this file as a CD/DVD/floppy image: 	无法将此文件识别为 CD/DVD/软盘映像: 
+Copying sectors… 	正在复制扇区… 
+Converted from 2352 to 2048 bytes per sector (	已从每扇区 2352 字节转换为 2048 字节(
+ sectors).	 个扇区)。
+ of junk at the start.	 开头的垃圾数据。
+I padded with zeros up to the declared size (	已用零补足到声明的大小(
+): files that were in that part come out zeroed, but the folders and the rest stay accessible.	):位于该部分的文件将为全零,但文件夹及其余部分仍可访问。
+The volume terminator descriptor is missing (it could not be placed safely).	缺少卷结束描述符(无法安全放置)。
+I padded with zeros up to the size declared in the volume (	已用零补足到卷中声明的大小(
+Failed to write the output (disk full?).	写入输出失败(磁盘已满?)。
+ · label “	 · 卷标“
+The basic structure is intact: nothing needed fixing.	基本结构完好:无需修复。
+Could not open the image.	无法打开映像。
+I could not create 	无法创建 
+I did not find a readable ISO 9660 or UDF file system in this image.	在此映像中未找到可读的 ISO 9660 或 UDF 文件系统。
+The image contains no readable files.	映像中没有可读文件。
+Unreadable or missing parts: 	无法读取或缺失的部分: 
+ were written as zeros.	 已写为零。
+This tool is not installed. Run the WhiteHats Tools installer and select it.	未安装此工具。请运行 WhiteHats Tools 安装程序并勾选它。
+Could not open the drive. Check that a floppy disk is inserted and try as administrator.	无法打开驱动器。请确认已插入软盘，并以管理员身份重试。
+This drive is larger than a floppy. For USB drives and disks use WhiteHats Disk Repair.	此驱动器大于软盘。U 盘和磁盘请使用 WhiteHats Disk Repair。
+Reading the floppy… bad sectors: 	正在读取软盘… 坏扇区： 
+No sector could be read. The floppy is missing, unformatted or the drive failed.	无法读取任何扇区。软盘不存在、未格式化或驱动器故障。
+The size is not that of a floppy disk (up to 2.88 MB).	大小不符合软盘（最大 2.88 MB）。
+Could not read the whole image.	无法读取整个映像。
+Image too small to be a floppy disk.	映像太小，不像软盘。
+Boot sector unreadable or invalid: rebuilt from the floppy size.	引导扇区无法读取或无效：已按软盘大小重建。
+FAT entries recovered from the second copy: 	从第二副本恢复的 FAT 项： 
+No files in the directory. For deleted files use WhiteHats Disk Repair recovery on the image.	目录中没有文件。已删除的文件请用 WhiteHats Disk Repair 对映像进行恢复。
+The original is never changed.	原文件绝不会被修改。
+REPAIR	修复
+Floppy disks	软盘
+(use an image file)	（使用映像文件）
+Choose the floppy drive or an image file.	请选择软驱或映像文件。
+Save to another drive, never onto the floppy itself.	请保存到其他驱动器，切勿保存到该软盘上。
+Reading drive 	正在读取驱动器 
+Opening: 	正在打开： 
+unreadable sectors:	无法读取的扇区：
+files:	文件：
+damaged:	已损坏：
+unreadable parts were filled with zeros	无法读取的部分已填零
+cluster chain rebuilt	簇链已重建
+Not everything could be written. Check free space and permissions.	部分内容未能写入。请检查可用空间和权限。
+Saved to:	已保存到：
+Recovers faulty floppies: retries bad sectors, rebuilds the boot sector and FAT and extracts the files. The floppy is only read, never written.	恢复故障软盘：反复读取坏扇区，重建引导扇区和 FAT 并提取文件。只读取软盘，从不写入。
+Or image:	或映像：
+Retries:	重试强度：
+quick	快速
+normal	正常
+maximum (slow)	最大（较慢）
+Recover and repair	恢复并修复
+\\Recovered floppies	\\恢复的软盘
+You review before deleting.	删除前由您确认。
+ folder(s) removed.	 个文件夹已删除。
+Finds folders with no files, including those that only hold other empty folders. You review the list before deleting.	查找没有任何文件的文件夹（包括只含其他空文件夹的）。删除前请确认列表。
+treat as empty a folder that only has Thumbs.db, desktop.ini or .DS_Store	仅含 Thumbs.db、desktop.ini 或 .DS_Store 的文件夹视为空
+Find empty folders	查找空文件夹
+Folders found	找到的文件夹
+Find what takes up space and forgotten files; organize by type or date and batch rename. Everything is previewed first.	查找占用空间和被遗忘的文件；按类型或日期整理并批量重命名。应用前均可预览。
+Know what you are doing!	请确认您清楚操作
+frozen	已锁定
+Type the value shown in the program and click “First scan”.	输入程序中显示的数值，然后点击“首次搜索”。
+This is a Windows system process. Changing its memory crashes the computer, so the program will not open it.	这是 Windows 系统进程。修改其内存会导致电脑崩溃，因此本程序不会打开它。
+Choose a process.	请选择一个进程。
+The process has ended. Refresh the list and choose again.	该进程已结束。请刷新列表后重新选择。
+For the first scan use “Exact value” or “Unknown value”.	首次搜索请使用“精确值”或“未知值”。
+“Unknown value” only applies to the first scan.	“未知值”仅用于首次搜索。
+That value does not fit the chosen type.	该数值不适用于所选类型。
+For text you must enter the value.	文本类型必须输入内容。
+The next scan text must have the same length as the first.	下次搜索的文本长度须与首次相同。
+Not enough memory to keep the results. Use “Exact value” or a larger type.	内存不足，无法保存结果。请使用“精确值”或更大的类型。
+ addresses found	 个地址
+ (showing the 	 （显示前 
+ first ones; filter more)	 个；请继续筛选）
+. Too many results: the list was cut. Prefer a less common value.	。结果过多，列表已截断。请使用较少见的数值。
+Select an address in the list below.	请在下方列表中选择一个地址。
+Type the new value in the field beside.	请在旁边的输入框中输入新值。
+The new text is longer than the original and may corrupt the program. Use one of the same length or shorter.	新文本比原文长，可能损坏程序。请使用相同或更短的文本。
+Could not write to that address. It may no longer exist.	无法写入该地址，它可能已不存在。
+Process memory	进程内存
+WARNING: changing memory can crash the program, corrupt data or break the rules of games and services. Use it only on what is yours and if you know what you are doing.	警告：修改内存可能导致程序崩溃、数据损坏或违反游戏和服务规则。仅用于自己的程序，并确保清楚后果。
+Process:	进程：
+Scan:	搜索：
+Exact value	精确值
+Unknown value	未知值
+Changed	已变化
+Unchanged	未变化
+Increased	已增大
+Decreased	已减小
+Value:	数值：
+aligned addresses only (faster)	仅对齐地址（更快）
+First scan	首次搜索
+Next scan	下次搜索
+New scan	新搜索
+Address	地址
+Current value	当前值
+At last scan	上次搜索时
+Keep selected ↓	保存所选 ↓
+New value:	新值：
+Change value	修改数值
+Freeze / release	锁定 / 解除
+Remove from list	从列表移除
+Saved addresses	已保存地址
+Warning: only touch this if you know what you are doing	注意：仅在清楚自己在做什么时操作
+WhiteHats Memory reads and changes the memory of running programs.\r\n\r\n	WhiteHats Memory 可读取并修改运行中程序的内存。\r\n\r\n
+• A wrong value can crash the program, lose unsaved work or corrupt files and saved games.\r\n	• 错误的数值可能导致程序崩溃、丢失未保存的工作或损坏文件和存档。\r\n
+• Online games and protected services treat this as cheating and may ban the account.\r\n	• 网络游戏和受保护的服务视之为作弊，可能封号。\r\n
+• Use it only on your own programs, or ones you are authorized to analyze.\r\n\r\n	• 仅用于自己的程序或已获授权分析的程序。\r\n\r\n
+Save anything open before continuing.	继续前请保存已打开的内容。
+Continue	继续
+WARNING: ADVANCED	警告：高级功能
+1-byte integer	1 字节整数
+2-byte integer	2 字节整数
+4-byte integer	4 字节整数
+8-byte integer	8 字节整数
+Decimal (float)	小数 (float)
+Decimal (double)	小数 (double)
+Text (UTF-8)	文本 (UTF-8)
+Text (UTF-16)	文本 (UTF-16)
+Windows did not allow opening this process (protected or owned by another user).	Windows 不允许打开该进程（受保护或属于其他用户）。
+Scanning memory…	正在搜索内存…
+Filtering…	正在筛选…
+No password, no recovery.	无密码无法恢复
+Add the files or folders.	请添加文件或文件夹。
+The password needs at least 8 characters.	密码至少需要 8 个字符。
+The two passwords differ.	两次输入的密码不一致。
+Preparing…	正在准备…
+ file(s), 	 个文件， 
+ link(s) skipped.\r\n	 个链接已忽略。\r\n
+ Originals sent to the Recycle Bin.	 原文件已移入回收站。
+The originals were kept because not everything went into the file.\r\n	由于未全部写入，原文件已保留。\r\n
+Add the .wh files.	请添加 .wh 文件。
+Type the password.	请输入密码。
+Nothing was opened.	未打开任何内容。
+Opened in: 	已解开到： 
+Encrypt	加密
+Decrypt	解密
+Puts files and folders into a single password-protected .wh file (AES-256). Names and folders are encrypted too.	将文件和文件夹打包成一个受密码保护的 .wh（AES-256），名称也会加密。
+Opens .wh files into a new folder next to each one. Nothing is overwritten.	将 .wh 文件解到旁边的新文件夹，不覆盖任何内容。
+Path	路径
+Add files…	添加文件…
+Add folder…	添加文件夹…
+Remove	移除
+Password:	密码：
+Repeat it:	再次输入：
+show password	显示密码
+compress	压缩
+then send the originals to the Recycle Bin	完成后将原文件移入回收站
+Keep the password safe: without it the files cannot be recovered. Use at least 8 characters.	请妥善保管密码：没有密码无法恢复文件。至少 8 个字符。
+What to encrypt	要加密的内容
+.wh files	.wh 文件
+Password	密码
+.WH FILES	.WH 文件
+Could not pick a free name.	找不到可用的名称。
+Could not write (check free space and permissions).	无法写入（请检查空间和权限）。
+Could not generate random numbers.	无法生成随机数。
+Windows cryptography failed.	Windows 加密功能出错。
+Encryption failed.	加密失败。
+Could not start compression.	无法开始压缩。
+Compression failed.	压缩失败。
+Path too long.	路径过长。
+: could not be read	：无法读取
+: could not be read (in use or no permission)	：无法读取（占用中或无权限）
+: the file changed or failed while being read	：读取时文件发生变化或出错
+Nothing to encrypt.	没有要加密的内容。
+Not found: 	找不到： 
+Could not create the .wh file in this folder.	无法在此文件夹创建 .wh。
+The file is incomplete or corrupted.	文件不完整或已损坏。
+The file is corrupted.	文件已损坏。
+Wrong password (or the file was changed).	密码错误（或文件已被改动）。
+The file was changed or is corrupted.	文件已被改动或损坏。
+There is data after the end of the file.	文件结尾后还有数据。
+Could not start decompression.	无法开始解压。
+The file contains an unsafe path and was not opened.	文件包含不安全的路径，未打开。
+Could not create the folders at the destination.	无法在目标位置创建文件夹。
+This is not a WhiteHats .wh file.	这不是 WhiteHats 的 .wh 文件。
+ (decrypted)	 （已解密）
+Shredded is gone.	粉碎后无法恢复
+Files (and everything inside folders) are overwritten and erased, bypassing the Recycle Bin. This cannot be undone.	文件（及文件夹内所有内容）将被覆盖并删除，不经回收站，无法撤销。
+Shred for good	彻底粉碎
+Shred	粉碎
+Shredded: 	已粉碎： 
+ folder(s), 	 个文件夹， 
+Shred files	粉碎文件
+Overwrites with random data, renames and deletes. For when nobody must recover the content.	用随机数据覆盖、改名并删除，用于不希望任何人恢复内容时。
+Passes:	覆盖次数：
+1 pass (fast)	1 次（快速）
+3 passes (slow)	3 次（较慢）
+On SSDs, USB drives and cards, overwriting does not guarantee every trace is gone. Cloud copies, backups and previous versions are not erased.	在 SSD、U 盘和存储卡上，覆盖不保证清除所有痕迹。云端副本、备份和旧版本不会被删除。
+What to shred	要粉碎的内容
+ERASE FOR GOOD	彻底删除
+it is the root of a drive	是驱动器根目录
+it is the root of a share	是共享根目录
+it is a system or programs folder	是系统或程序文件夹
+it is a main user or system folder	是用户或系统的主要文件夹
+: in use or no permission	：占用中或无权限
+: another name points to the same content (hard link); left untouched	：另有名称指向同一内容（硬链接），未处理
+: cancelled midway (the content may already be damaged)	：中途取消（内容可能已损坏）
+: overwrite failed	：覆盖失败
+: overwritten but could not be deleted	：已覆盖但无法删除
+: could not remove the link	：无法删除链接
+: the folder is not empty or is in use	：文件夹非空或正在使用
+: refused, 	：已拒绝， 
+: not found	：未找到
+Clear list	清空列表
+Disk Repair	Disk Repair
+WhiteHats Disk Repair	WhiteHats Disk Repair
+Data Repair	Data Repair
+WhiteHats Data Repair	WhiteHats Data Repair
+File Manager	File Manager
+WhiteHats File Manager	WhiteHats File Manager
+Memory	Memory
+WhiteHats Memory	WhiteHats Memory
+Crypt	Crypt
+WhiteHats Crypt	WhiteHats Crypt
+WhiteHats Backup	WhiteHats Backup
+WhiteHats Shield	WhiteHats Shield
+WhiteHats Tools	WhiteHats Tools

@@ -1,12 +1,12 @@
 #pragma once
-// Reparo de MP4/MOV sem "moov" (estilo untrunc): usa um vídeo BOM da mesma câmera/celular como referência
-// (codec, resolução, timescale) e reconstrói a tabela de amostras percorrendo o mdat do arquivo danificado.
-// Suporta vídeo H.264 (avc1/avc3) e H.265 (hvc1/hev1) com NALs em formato AVCC/HVCC. Áudio é descartado.
+// Repair of MP4/MOV without "moov" (untrunc style): uses a GOOD video from the same camera/phone as reference
+// (codec, resolution, timescale) and rebuilds the sample table by walking the mdat of the damaged file.
+// Supports H.264 (avc1/avc3) and H.265 (hvc1/hev1) video with AVCC/HVCC NAL units. Audio is discarded.
 #include "core.h"
 #include <array>
 namespace mf {
 
-struct Rd {   // leitor com janela sobre um arquivo grande
+struct Rd {   // windowed reader over a large file
     FILE* f = nullptr; u64 size = 0, wb = 0; Bytes w;
     bool open(const std::string& p) { f = _wfopen(fsys::u8path(p).c_str(), L"rb"); if (!f) return false; _fseeki64(f, 0, SEEK_END); size = (u64)_ftelli64(f); return true; }
     ~Rd() { if (f) fclose(f); }
@@ -24,7 +24,7 @@ static bool next_box(Rd& r, u64 pos, u64 end, Box& b) {
     if (sz == 1) { if (!r.get(pos, h, 16)) return false; sz = ((u64)B32(h + 8) << 32) | B32(h + 12); b.hdr = 16; } else if (sz == 0) sz = end - pos;
     if (sz < b.hdr) return false; b.size = sz; return true;
 }
-// caixas dentro de um Bytes (moov carregado em memória)
+// boxes inside a Bytes buffer (moov loaded in memory)
 struct Mem {
     const Bytes& d; explicit Mem(const Bytes& x) : d(x) {}
     bool find(u64 s, u64 e, const char* t, u64& cs, u64& ce, u64* bs = nullptr) const {
@@ -37,34 +37,34 @@ struct Ref {
     bool ok = false; std::string err; Bytes hdlr, vmhd, dinf, stsd; u32 timescale = 0, delta = 0; Bytes matrix, wh; Bytes lang; int lenSize = 4; bool hevc = false; u32 w = 0, h = 0;
 };
 static Ref read_reference(const std::string& path) {
-    Ref R; Rd f; if (!f.open(path)) { R.err = "não foi possível abrir o arquivo de referência"; return R; }
+    Ref R; Rd f; if (!f.open(path)) { R.err = "could not open the reference file"; return R; }
     Box b; bool got = false; for (u64 pos = 0; next_box(f, pos, f.size, b); pos += b.size) if (b.type == fcc("moov")) { got = true; break; }
-    if (!got) { R.err = "a referência não tem moov (precisa ser um vídeo que abre normalmente)"; return R; }
+    if (!got) { R.err = "the reference has no moov (it must be a video that plays normally)"; return R; }
     Bytes mv = f.read(b.off + b.hdr, b.size - b.hdr); Mem m(mv); u64 s, e, a, c;
     u64 ts = 0, te = 0, pos = 0; bool video = false;
-    for (pos = 0; pos + 8 <= mv.size();) {   // percorre os trak
+    for (pos = 0; pos + 8 <= mv.size();) {   // walks the trak boxes
         u64 sz = B32(U(mv) + pos); u32 ty = B32(U(mv) + pos + 4); if (sz < 8 || pos + sz > mv.size()) break;
         if (ty == fcc("trak")) { ts = pos + 8; te = pos + sz; u64 ms, me; if (m.find(ts, te, "mdia", ms, me) && m.find(ms, me, "hdlr", a, c) && c - a >= 12 && !memcmp(mv.data() + a + 8, "vide", 4)) { video = true; break; } }
         pos += sz;
     }
-    if (!video) { R.err = "a referência não tem trilha de vídeo"; return R; }
+    if (!video) { R.err = "the reference has no video track"; return R; }
     u64 ms, me, ns, ne, bs;
-    if (!m.find(ts, te, "tkhd", s, e)) { R.err = "tkhd ausente"; return R; }
-    { u8 ver = (u8)mv[s]; size_t mo = ver ? 52 : 40, wo = ver ? 88 : 76; if (s + wo + 8 > e) { R.err = "tkhd inválido"; return R; } R.matrix = mv.substr(s + mo, 36); R.wh = mv.substr(s + wo, 8); R.w = B32(U(mv) + s + wo) >> 16; R.h = B32(U(mv) + s + wo + 4) >> 16; }
+    if (!m.find(ts, te, "tkhd", s, e)) { R.err = "tkhd missing"; return R; }
+    { u8 ver = (u8)mv[s]; size_t mo = ver ? 52 : 40, wo = ver ? 88 : 76; if (s + wo + 8 > e) { R.err = "invalid tkhd"; return R; } R.matrix = mv.substr(s + mo, 36); R.wh = mv.substr(s + wo, 8); R.w = B32(U(mv) + s + wo) >> 16; R.h = B32(U(mv) + s + wo + 4) >> 16; }
     m.find(ts, te, "mdia", ms, me);
-    if (!m.find(ms, me, "mdhd", s, e)) { R.err = "mdhd ausente"; return R; }
-    { u8 ver = (u8)mv[s]; size_t to = ver ? 20 : 12, lo = ver ? 32 : 20; if (s + lo + 2 > e) { R.err = "mdhd inválido"; return R; } R.timescale = B32(U(mv) + s + to); R.lang = mv.substr(s + lo, 2); }
-    if (!m.find(ms, me, "hdlr", s, e, &bs)) { R.err = "hdlr ausente"; return R; } R.hdlr = mv.substr(bs, e - bs);
-    if (!m.find(ms, me, "minf", ns, ne)) { R.err = "minf ausente"; return R; }
-    if (!m.find(ns, ne, "vmhd", s, e, &bs)) { R.err = "vmhd ausente"; return R; } R.vmhd = mv.substr(bs, e - bs);
-    if (!m.find(ns, ne, "dinf", s, e, &bs)) { R.err = "dinf ausente"; return R; } R.dinf = mv.substr(bs, e - bs);
-    u64 ss, se; if (!m.find(ns, ne, "stbl", ss, se)) { R.err = "stbl ausente"; return R; }
-    if (!m.find(ss, se, "stsd", s, e, &bs)) { R.err = "stsd ausente"; return R; } R.stsd = mv.substr(bs, e - bs);
+    if (!m.find(ms, me, "mdhd", s, e)) { R.err = "mdhd missing"; return R; }
+    { u8 ver = (u8)mv[s]; size_t to = ver ? 20 : 12, lo = ver ? 32 : 20; if (s + lo + 2 > e) { R.err = "invalid mdhd"; return R; } R.timescale = B32(U(mv) + s + to); R.lang = mv.substr(s + lo, 2); }
+    if (!m.find(ms, me, "hdlr", s, e, &bs)) { R.err = "hdlr missing"; return R; } R.hdlr = mv.substr(bs, e - bs);
+    if (!m.find(ms, me, "minf", ns, ne)) { R.err = "minf missing"; return R; }
+    if (!m.find(ns, ne, "vmhd", s, e, &bs)) { R.err = "vmhd missing"; return R; } R.vmhd = mv.substr(bs, e - bs);
+    if (!m.find(ns, ne, "dinf", s, e, &bs)) { R.err = "dinf missing"; return R; } R.dinf = mv.substr(bs, e - bs);
+    u64 ss, se; if (!m.find(ns, ne, "stbl", ss, se)) { R.err = "stbl missing"; return R; }
+    if (!m.find(ss, se, "stsd", s, e, &bs)) { R.err = "stsd missing"; return R; } R.stsd = mv.substr(bs, e - bs);
     { auto at = [&](const char* t) { return R.stsd.find(t); }; size_t p = at("avcC"); if (p != std::string::npos && p + 9 <= R.stsd.size()) { R.lenSize = ((u8)R.stsd[p + 4 + 4] & 3) + 1; }
-      else { p = at("hvcC"); if (p != std::string::npos && p + 4 + 22 <= R.stsd.size()) { R.hevc = true; R.lenSize = ((u8)R.stsd[p + 4 + 21] & 3) + 1; } else { R.err = "codec não suportado (só H.264 e H.265)"; return R; } } }
-    if (!m.find(ss, se, "stts", s, e) || e - s < 16 || B32(U(mv) + s + 4) < 1) { R.err = "stts ausente"; return R; }
+      else { p = at("hvcC"); if (p != std::string::npos && p + 4 + 22 <= R.stsd.size()) { R.hevc = true; R.lenSize = ((u8)R.stsd[p + 4 + 21] & 3) + 1; } else { R.err = "unsupported codec (only H.264 and H.265)"; return R; } } }
+    if (!m.find(ss, se, "stts", s, e) || e - s < 16 || B32(U(mv) + s + 4) < 1) { R.err = "stts missing"; return R; }
     { u32 cnt = B32(U(mv) + s + 4); u32 best = 0, bc = 0; for (u32 i = 0; i < cnt && s + 8 + 8 * (i + 1) <= e; i++) { u32 n = B32(U(mv) + s + 8 + 8 * i), d = B32(U(mv) + s + 12 + 8 * i); if (n > bc) { bc = n; best = d; } } R.delta = best; }
-    if (!R.delta || !R.timescale) { R.err = "temporização inválida na referência"; return R; }
+    if (!R.delta || !R.timescale) { R.err = "invalid timing in the reference"; return R; }
     R.ok = true; return R;
 }
 
@@ -100,7 +100,7 @@ static std::vector<Sample> find_samples(Rd& r, u64 ps, u64 pe, int ls, bool hevc
     auto close = [&](u64 end) { if (has && end > cstart) out.push_back({cstart, end - cstart, key}); has = false; key = false; };
     while (pos < pe && !ctl.cancel) {
         u64 len; NalInfo ni;
-        if (!nal_at(r, pos, pe, ls, hevc, len, ni)) {   // dados que não são vídeo (áudio, lixo, ou arquivo cortado): fecha e ressincroniza
+        if (!nal_at(r, pos, pe, ls, hevc, len, ni)) {   // data that is not video (audio, junk, or truncated file): close and resynchronize
             u64 gs = pend >= 0 ? (u64)pend : pos; close(gs); pend = -1; u64 q = pos + 1; bool found = false;
             for (; q + ls + 8 < pe; q++) { if (chain_ok(r, q, pe, ls, hevc)) { u64 l2; NalInfo n2; nal_at(r, q, pe, ls, hevc, l2, n2); if (n2.vcl ? n2.first : true) { found = true; break; } } if (((q - pos) & 0xFFFFF) == 0 && ctl.cancel) break; }
             if (!found) { skipped += pe - pos; if (gaps) gaps->push_back({gs, pe}); break; } skipped += q - pos; if (gaps) gaps->push_back({gs, q}); pos = q; continue;
@@ -110,7 +110,7 @@ static std::vector<Sample> find_samples(Rd& r, u64 ps, u64 pe, int ls, bool hevc
             if (!has) { cstart = pend >= 0 ? (u64)pend : pos; has = true; key = false; } pend = -1; if (ni.idr) key = true;
         } else if (!(ni.suffix && has)) { if (pend < 0) pend = (i64)pos; }
         pos += ls + len;
-        if ((++tick & 0xFFF) == 0) ctl.progress(pos - ps, pe - ps, "Procurando quadros de vídeo: " + std::to_string(out.size()));
+        if ((++tick & 0xFFF) == 0) ctl.progress(pos - ps, pe - ps, "Looking for video frames: " + std::to_string(out.size()));
     }
     close(pend >= 0 ? (u64)pend : pos); return out;
 }
@@ -135,28 +135,28 @@ static ARef read_audio_reference(const std::string& path) {
     if (!A.timescale || !m.find(ss, se, "stsz", s0, e0) || e0 - s0 < 12) return A;
     u32 fixedSz = B32(U(mv) + s0 + 4), nsamp = B32(U(mv) + s0 + 8); A.present = true;
     if (fixedSz) { A.constSize = fixedSz; return A; }                       // PCM / G.711 etc.: tamanho fixo
-    // aprende o "início de quadro" (bits que se repetem) nos primeiros quadros da referência
+    // learns the "frame start" (repeating bits) from the first frames of the reference
     std::vector<u32> sizes; for (u32 i = 0; i < nsamp && i < 400 && s0 + 12 + 4 * (i + 1) <= e0; i++) sizes.push_back(B32(U(mv) + s0 + 12 + 4 * i));
     std::vector<std::pair<u32, u32>> stsc; if (m.find(ss, se, "stsc", s0, e0)) { u32 n = B32(U(mv) + s0 + 4); for (u32 i = 0; i < n && s0 + 8 + 12 * (i + 1) <= e0; i++) stsc.push_back({B32(U(mv) + s0 + 8 + 12 * i), B32(U(mv) + s0 + 12 + 12 * i)}); }
     std::vector<u64> co; bool c64 = false; if (m.find(ss, se, "stco", s0, e0) || (c64 = m.find(ss, se, "co64", s0, e0))) { u32 n = B32(U(mv) + s0 + 4); for (u32 i = 0; i < n; i++) { size_t o = s0 + 8 + (c64 ? 8 : 4) * i; if (o + (c64 ? 8 : 4) > e0) break; co.push_back(c64 ? (((u64)B32(U(mv) + o) << 32) | B32(U(mv) + o + 4)) : B32(U(mv) + o)); } }
-    if (stsc.empty() || co.empty() || sizes.size() < 5) { A.err = "áudio da referência sem tabelas legíveis"; return A; }
+    if (stsc.empty() || co.empty() || sizes.size() < 5) { A.err = "reference audio has no readable tables"; return A; }
     u64 andAll = ~0ull, orAll = 0; size_t si = 0, got2 = 0; u32 mn = ~0u;
     for (size_t ch = 0; ch < co.size() && si < sizes.size(); ch++) { u32 spc = 0; for (auto& e : stsc) if (e.first <= ch + 1) spc = e.second; u64 off = co[ch];
         for (u32 k = 0; k < spc && si < sizes.size(); k++, si++) { u8 hb[6] = {0}; if (sizes[si] >= 6 && f.get(off, hb, 6)) { u64 v = 0; for (int i = 0; i < 6; i++) v = (v << 8) | hb[i]; andAll &= v; orAll |= v; got2++; mn = std::min(mn, sizes[si]); } off += sizes[si]; } }
-    if (got2 < 5) { A.err = "não consegui ler quadros de áudio da referência"; return A; }
-    u64 fixed = ~(andAll ^ orAll) & 0xFFFFFFFFFFFFull; if (__builtin_popcountll(fixed) < 14) { A.err = "o áudio da referência não tem um padrão de início de quadro que permita separar os quadros"; return A; }
+    if (got2 < 5) { A.err = "could not read audio frames from the reference"; return A; }
+    u64 fixed = ~(andAll ^ orAll) & 0xFFFFFFFFFFFFull; if (__builtin_popcountll(fixed) < 14) { A.err = "the reference audio has no frame-start pattern that allows splitting the frames"; return A; }
     A.mask = fixed; A.val = andAll & fixed; A.minSize = mn; A.splittable = true; return A;
 }
-// divide um trecho do mdat em quadros de áudio; devolve os tamanhos
+// splits a piece of mdat into audio frames; returns the sizes
 static std::vector<u32> split_audio(const Bytes& d, const ARef& A, bool truncatedEnd) {
     std::vector<u32> out; if (A.constSize) { size_t n = d.size() / A.constSize; for (size_t i = 0; i < n; i++) out.push_back(A.constSize); return out; }
     std::vector<size_t> cand; if (d.size() < 6) return out; u64 v = 0; for (int i = 0; i < 5; i++) v = (v << 8) | (u8)d[i];
     for (size_t i = 0; i + 6 <= d.size(); i++) { v = ((v << 8) | (u8)d[i + 5]) & 0xFFFFFFFFFFFFull; if ((v & A.mask) == A.val) cand.push_back(i); }
-    if (cand.empty() || cand[0] != 0) return out;   // o trecho tem de começar num quadro
+    if (cand.empty() || cand[0] != 0) return out;   // the piece has to start on a frame
     size_t minAccept = std::max<size_t>(8, A.minSize / 2), cur = 0; std::vector<size_t> starts{0};
     for (size_t c : cand) if (c >= cur + minAccept) { starts.push_back(c); cur = c; }
     for (size_t i = 0; i < starts.size(); i++) { size_t e = i + 1 < starts.size() ? starts[i + 1] : d.size(); out.push_back((u32)(e - starts[i])); }
-    if (truncatedEnd && !out.empty()) out.pop_back();   // o último quadro de um arquivo cortado pode estar incompleto
+    if (truncatedEnd && !out.empty()) out.pop_back();   // the last frame of a truncated file may be incomplete
     return out;
 }
 struct Summary { bool ok = false; u64 samples = 0, keyframes = 0, chunks = 0, firstOffset = 0, duration = 0; u32 timescale = 0; };
@@ -174,21 +174,21 @@ static Summary inspect(const std::string& path, int trakIndex = 0) {
 struct Result { bool ok = false; std::string err, note, audioNote; u64 samples = 0, keyframes = 0, skipped = 0, audioFrames = 0; double seconds = 0; };
 static Result repair(const std::string& broken, const std::string& reference, const std::string& outPath, Control& ctl, bool wantAudio = true) {
     Result R; Ref ref = read_reference(reference); if (!ref.ok) { R.err = ref.err; return R; }
-    Rd f; if (!f.open(broken)) { R.err = "não foi possível abrir o arquivo danificado"; return R; }
+    Rd f; if (!f.open(broken)) { R.err = "could not open the damaged file"; return R; }
     Box b, md{}; bool haveMdat = false, haveFtyp = false; u64 mdEnd = 0;
-    for (u64 pos = 0; next_box(f, pos, f.size, b); pos += b.size) { if (b.type == fcc("moov")) { R.err = "o arquivo já tem moov — não precisa deste reparo (tente outro player ou a referência trocada)"; return R; } if (b.type == fcc("ftyp")) haveFtyp = true; if (b.type == fcc("mdat") && !haveMdat) { md = b; haveMdat = true; } }
-    if (!haveMdat) { u8 h[8]; if (f.get(0, h, 8) && !memcmp(h + 4, "ftyp", 4)) { R.err = "não achei a caixa mdat (dados de vídeo)"; } else R.err = "não achei ftyp/mdat: não parece MP4/MOV"; return R; }
+    for (u64 pos = 0; next_box(f, pos, f.size, b); pos += b.size) { if (b.type == fcc("moov")) { R.err = "the file already has a moov — it does not need this repair (try another player)"; return R; } if (b.type == fcc("ftyp")) haveFtyp = true; if (b.type == fcc("mdat") && !haveMdat) { md = b; haveMdat = true; } }
+    if (!haveMdat) { u8 h[8]; if (f.get(0, h, 8) && !memcmp(h + 4, "ftyp", 4)) { R.err = "I could not find the mdat box (video data)"; } else R.err = "ftyp/mdat not found: it does not look like MP4/MOV"; return R; }
     (void)haveFtyp; u64 ps = md.off + md.hdr; mdEnd = std::min(f.size, md.off + md.size); if (md.size < md.hdr || md.off + md.size > f.size) mdEnd = f.size;
     u64 skipped = 0; std::vector<Gap> gaps; auto samples = find_samples(f, ps, mdEnd, ref.lenSize, ref.hevc, ctl, skipped, &gaps); if (ctl.cancel) { R.err = "cancelado"; return R; }
-    if (samples.size() < 2) { R.err = "não encontrei quadros de vídeo compatíveis com a referência (codec/formato diferente?)"; return R; }
-    u64 nk = 0; for (auto& s : samples) nk += s.key; if (!nk) samples[0].key = true, nk = 1;   // sem IDR visível: marca o primeiro para permitir a reprodução
-    // ---- áudio: separa os trechos que não são vídeo em quadros
+    if (samples.size() < 2) { R.err = "I found no video frames compatible with the reference (different codec/format?)"; return R; }
+    u64 nk = 0; for (auto& s : samples) nk += s.key; if (!nk) samples[0].key = true, nk = 1;   // no visible IDR: mark the first one so it can be played
+    // ---- audio: split the non-video pieces into frames
     struct AChunk { u64 off; std::vector<u32> sizes; }; std::vector<AChunk> achunks; u64 aTotal = 0; ARef ar;
     if (wantAudio) { ar = read_audio_reference(reference);
-        if (!ar.present) R.audioNote = "a referência não tem áudio: o vídeo ficou sem som";
-        else if (!ar.constSize && !ar.splittable) { R.audioNote = ar.err.empty() ? "não foi possível separar o áudio" : ar.err; ar.present = false; }
+        if (!ar.present) R.audioNote = "the reference has no audio: the video has no sound";
+        else if (!ar.constSize && !ar.splittable) { R.audioNote = ar.err.empty() ? "could not split the audio" : ar.err; ar.present = false; }
         else { for (auto& g : gaps) { if (g.end <= g.off + 6) continue; Bytes d = f.read(g.off, g.end - g.off); auto sz = split_audio(d, ar, g.end >= mdEnd && mdEnd == f.size); if (sz.empty()) continue; aTotal += sz.size(); achunks.push_back({g.off, std::move(sz)}); }
-            if (!aTotal) { R.audioNote = "não achei quadros de áudio compatíveis com o da referência"; ar.present = false; } } }
+            if (!aTotal) { R.audioNote = "I found no audio frames compatible with the reference"; ar.present = false; } } }
     bool haveAudio = ar.present && aTotal > 0;
     // ---- monta o moov
     u64 n = samples.size(), dur = n * (u64)ref.delta; u32 mvDur = (u32)std::min<u64>(0xFFFFFFFFull, dur * 1000 / ref.timescale); WB w; size_t moov = w.begin("moov");
@@ -215,12 +215,12 @@ static Result repair(const std::string& broken, const std::string& reference, co
         w.end(ast); w.end(ami); w.end(am); w.end(at); R.audioFrames = aTotal; R.audioNote = "";
     }
     w.end(moov);
-    // ---- grava: início do arquivo até o fim do mdat + moov
-    FILE* o = _wfopen(fsys::u8path(outPath).c_str(), L"wb"); if (!o) { R.err = "não foi possível criar o arquivo de saída"; return R; }
+    // ---- write: start of the file up to the end of mdat + moov
+    FILE* o = _wfopen(fsys::u8path(outPath).c_str(), L"wb"); if (!o) { R.err = "could not create the output file"; return R; }
     u64 total = mdEnd, done = 0; bool werr = false;
-    while (done < total && !ctl.cancel) { Bytes c = f.read(done, std::min<u64>(4 * MB, total - done)); if (c.empty()) break; if (fwrite(c.data(), 1, c.size(), o) != c.size()) { werr = true; break; } done += c.size(); ctl.progress(done, total, "Gravando " + fmt_size(done) + " / " + fmt_size(total)); }
+    while (done < total && !ctl.cancel) { Bytes c = f.read(done, std::min<u64>(4 * MB, total - done)); if (c.empty()) break; if (fwrite(c.data(), 1, c.size(), o) != c.size()) { werr = true; break; } done += c.size(); ctl.progress(done, total, "Writing " + fmt_size(done) + " / " + fmt_size(total)); }
     if (!werr && !ctl.cancel) werr = fwrite(w.b.data(), 1, w.b.size(), o) != w.b.size(); fclose(o);
-    if (ctl.cancel) { std::error_code ec; fsys::remove(fsys::u8path(outPath), ec); R.err = "cancelado"; return R; } if (werr) { R.err = "erro de gravação (disco cheio?)"; return R; }
+    if (ctl.cancel) { std::error_code ec; fsys::remove(fsys::u8path(outPath), ec); R.err = "cancelado"; return R; } if (werr) { R.err = "write error (disk full?)"; return R; }
     R.ok = true; R.samples = n; R.keyframes = nk; R.skipped = skipped; R.seconds = (double)dur / ref.timescale;
     R.note = ref.hevc ? "H.265" : "H.264"; return R;
 }

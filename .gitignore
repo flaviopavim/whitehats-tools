@@ -1,0 +1,9 @@
+/build/
+/dist/
+shield/dist/
+node_modules/
+# Local files that must never be committed
+.env
+*.log
+*.key
+*.pem

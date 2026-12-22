@@ -1,0 +1,80 @@
+# WhiteHats Tools
+
+Open source security and maintenance tools for Windows. Every tool lives in its own folder, and a single installer lets you pick the ones you want.
+
+> **Read this first.** Some of these tools write to disks, erase files for good or change the memory of running programs. Read the warnings of a tool before using it, keep backups, and only use them on computers and data that are yours or that you are authorized to work on.
+
+## The tools
+
+In the order the installer lists them:
+
+| Tool | Folder | What it does | Needs admin |
+|---|---|---|---|
+| [WhiteHats Shield](shield/README.md) | `shield/` | Antivirus helper (Microsoft Defender + heuristics), Windows audit, cleanup, performance, passwords | Only for some actions |
+| [WhiteHats File Manager](file-manager/README.md) | `file-manager/` | Temporary files cleanup, duplicates, similar photos/videos, empty folders, batch tools | Only for system folders |
+| [WhiteHats Backup](file-manager/README.md#whitehats-backup) | `file-manager/` | Scheduled backups from the system tray | No |
+| [WhiteHats Converter](converter/README.md) | `converter/` | Converts compressed files, video, audio and images | No |
+| [WhiteHats Crypt](crypt/README.md) | `crypt/` | Encrypts files and folders into a password protected `.wh` file | No |
+| [WhiteHats Shredder](shredder/README.md) | `shredder/` | Overwrites and erases files with no way back | No |
+| [WhiteHats Data Repair](data-repair/README.md) | `data-repair/` | Repairs corrupted files and videos | No |
+| [WhiteHats Disk Repair](disk-repair/README.md) | `disk-repair/` | Recovers deleted files and repairs disks, partitions, discs and USB drives | Yes, to access disks |
+| [WhiteHats Memory](memory/README.md) | `memory/` | Finds and changes values in the memory of a program (advanced) | Yes |
+
+## Install
+
+1. Get `WhiteHatsTools-Setup.exe` (build it yourself, see below).
+2. Run it and check the tools you want.
+3. To add or remove a tool later, run the installer again: checking adds, unchecking removes. Uninstalling never deletes your files, recoveries or backups.
+
+The programs are not code signed, so Windows SmartScreen may warn about them.
+
+Silent install options: `/S`, `/COMPONENTS=shield,files,backup,crypt,shredder,data,disk,memory`, `/LANG=en|pt|es|ja|zh`, `/nodesktop`, `/uninstall`, `/D=folder` (must be last).
+
+## Languages
+
+The C++ tools speak English, Português, Español, 日本語 and 中文. They start in the language of Windows and you can change it at the bottom of the side menu. Shield has its window in English and Portuguese.
+
+## Build from source
+
+Requirements:
+
+- Windows 10 or 11, 64-bit
+- [MSYS2](https://www.msys2.org/) with the ucrt64 compiler and zlib: `pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-zlib`
+- [Node.js](https://nodejs.org/) (only for Shield)
+
+Then run:
+
+```powershell
+.\build.bat
+```
+
+The script expects MSYS2 in `C:\msys64`. It compiles the programs into `build\`, runs the tests (C++ and Shield) and produces `dist\WhiteHatsTools-Setup.exe`.
+
+## Repository layout
+
+| Folder | Content |
+|---|---|
+| `shield/`, `file-manager/`, `crypt/`, `shredder/`, `data-repair/`, `disk-repair/`, `memory/` | One tool each |
+| `common/` | Shared code of the C++ tools: UI, translations, resources |
+| `installer/` | The single installer |
+| `tests/` | Tests of the C++ engines and their sample files |
+
+The C++ tools are plain C++17 and Win32, statically linked. Each one is a `src/gui.cpp` plus header-only engines, so an engine can be read and tested on its own. Shield is an Electron app.
+
+## Contributing
+
+Issues and pull requests are welcome.
+
+- Code and comments are written in English.
+- Engines have no UI code and are covered by `tests/selftest.cpp` (C++) or `shield/test/` (Shield). Add a test with your change and run `build.bat`.
+- User facing text is written in English in the source. That text is the translation key: add the translations to `common/lang/*.lang` (`English<TAB>translation`).
+- Test destructive features on disk images or scratch folders, never on data you care about.
+- Never commit personal files, keys, passwords or real user data.
+
+Planned: WhiteHats Devices, a controller for WhiteHats devices.
+
+## License
+
+[MIT](LICENSE). The software comes with no warranty: you are responsible for how you use it.
+
+See [who does what and what comes next](docs/ROADMAP.md).

@@ -1,0 +1,27 @@
+1 24 "memory/res/app.manifest"
+2 ICON "common/res/whitehats.ico"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904b0"
+    BEGIN
+      VALUE "CompanyName", "WhiteHats"
+      VALUE "FileDescription", "WhiteHats Memory"
+      VALUE "ProductName", "WhiteHats Memory"
+      VALUE "FileVersion", "1.0.0"
+      VALUE "ProductVersion", "1.0.0"
+      VALUE "OriginalFilename", "WhiteHatsMemory.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
+10 RCDATA "common/lang/pt.lang"
+11 RCDATA "common/lang/es.lang"
+12 RCDATA "common/lang/ja.lang"
+13 RCDATA "common/lang/zh.lang"
