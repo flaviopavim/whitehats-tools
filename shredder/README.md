@@ -1,4 +1,6 @@
-# WhiteHats Shredder
+# Shredder
+
+Part of [WhiteHats File Manager](../file-manager/README.md), under **Erase for good** in the side menu.
 
 Overwrites files with random data, renames them and deletes them. They do not go to the Recycle Bin.
 

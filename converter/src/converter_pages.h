@@ -1,20 +1,16 @@
-// WhiteHats Converter — archives, video, audio, images, disk images, documents and data.
+#pragma once
+// WhiteHats Converter pages (archives, video, audio, images, disk images, documents and data), part of
+// WhiteHats File Manager. Include after ui.h and files_ui.h; the program's page enum has PG_ARC..PG_DOCS in a row.
 #include "convert.h"
 #include "diskimage.h"
 #include "documents.h"
 #include "textdata.h"
 
-#define APP_NAME L"WhiteHats Converter"
-#define APP_SHORT L"Converter"
-#define APP_FOOTER L"The original is never changed."
-
-enum { PG_ARC, PG_VIDEO, PG_AUDIO, PG_IMAGE, PG_DISKIMG, PG_DOCS, NPG };
-#include "ui.h"
-#include "files_ui.h"
-
+namespace conv_ui {
 enum { V_ADD = 100, V_DIR, V_DEL, V_CLR, V_LIST, V_FMT, V_RUN, V_STOP, V_PROG, V_LOG };
 struct Kind { const wchar_t* title; const wchar_t* sub; const wchar_t* filter; std::vector<std::wstring> formats; };
-static Kind KINDS[NPG] = {
+static const int FIRST = PG_ARC, LAST = PG_DOCS;
+static Kind KINDS[LAST - FIRST + 1] = {
     {L"Compressed files", L"Turns ZIP, 7z, RAR, TAR and GZ into another format, extracts them, or compresses files and folders.", L"Compressed files\0*.zip;*.7z;*.rar;*.tar;*.gz;*.tgz;*.bz2;*.xz;*.cab;*.iso\0All files\0*.*\0", {L"zip", L"7z", L"tar.gz", L"tar.xz", L"tar.bz2", L"tar", L"gz", L"folder"}},
     {L"Video", L"Changes the video format. To get only the sound, use the Audio page.", L"Videos\0*.mp4;*.mkv;*.avi;*.mov;*.wmv;*.m4v;*.webm;*.3gp;*.ts;*.mpg;*.flv\0All files\0*.*\0", {L"mp4", L"wmv"}},
     {L"Audio", L"Converts audio and extracts the audio from videos.", L"Audio and video\0*.mp3;*.wav;*.m4a;*.wma;*.flac;*.aac;*.ogg;*.opus;*.mp4;*.mkv;*.avi;*.mov;*.wmv;*.webm\0All files\0*.*\0", {L"mp3", L"m4a", L"wav", L"flac", L"wma"}},
@@ -26,7 +22,7 @@ struct CPage { PathList files; HWND fmt, prog, status, log; };
 static CPage cp[NPG]; static bool vBusy = false, vClose = false; static Control vctl;
 
 static void busy(bool b) {
-    vBusy = b; for (int p = 0; p < NPG; p++) { for (int id : {V_ADD, V_DIR, V_DEL, V_CLR, V_RUN, V_FMT}) EnableWindow(ctl_(p, id), !b); EnableWindow(ctl_(p, V_STOP), b); }
+    vBusy = b; for (int p = FIRST; p <= LAST; p++) { for (int id : {V_ADD, V_DIR, V_DEL, V_CLR, V_RUN, V_FMT}) EnableWindow(ctl_(p, id), !b); EnableWindow(ctl_(p, V_STOP), b); }
     if (!b && vClose) PostMessage(hMain, WM_CLOSE, 0, 0);
 }
 static bool can_write(const cv::fsn::path& dir) {
@@ -35,7 +31,7 @@ static bool can_write(const cv::fsn::path& dir) {
 }
 static void run(int p) {
     CPage& c = cp[p]; if (vBusy) return; if (c.files.items.empty()) { warn("Add the files or folders."); return; }
-    auto paths = c.files.items; std::wstring format = KINDS[p].formats[std::max(0, cursel(c.fmt))];
+    auto paths = c.files.items; std::wstring format = KINDS[p - FIRST].formats[std::max(0, cursel(c.fmt))];
     std::wstring other;   // chosen only when a source folder refuses new files
     for (auto& s : paths) if (other.empty() && !can_write(cv::fsn::path(s).parent_path())) {
         warn("Windows does not allow creating files in " + cv::fsn::path(s).parent_path().u8string() + ". Choose another folder for the result.");
@@ -59,11 +55,11 @@ static void run(int p) {
     });
 }
 static void build(int p) {
-    building = p; pg[p].title = KINDS[p].title; pg[p].sub = KINDS[p].sub; CPage& c = cp[p];
+    building = p; pg[p].title = KINDS[p - FIRST].title; pg[p].sub = KINDS[p - FIRST].sub; CPage& c = cp[p];
     c.files.list = mkList(V_LIST); lvInit(c.files.list, {{L"Path", 620}, {L"Type", 100}});
     mkBtn(L"Add files…", V_ADD); mkBtn(L"Add folder…", V_DIR); mkBtn(L"Remove", V_DEL); mkBtn(L"Clear list", V_CLR);
     HWND l = mkLbl(L"Convert to:"); c.fmt = mkCombo(V_FMT);
-    std::vector<std::wstring>& f = KINDS[p].formats;
+    std::vector<std::wstring>& f = KINDS[p - FIRST].formats;
     if (p == PG_ARC && !cv::winrar().empty()) f.insert(f.end() - 1, L"rar");
     if (!cv::ffmpeg().empty()) { if (p == PG_VIDEO) for (auto x : {L"mkv", L"webm", L"avi", L"mov"}) f.push_back(x); if (p == PG_AUDIO) for (auto x : {L"ogg", L"opus"}) f.push_back(x); }
     for (auto& x : f) comboAdd(c.fmt, x == L"folder" ? "extract to a folder" : std::string(x.begin(), x.end())); SendMessage(c.fmt, CB_SETCURSEL, 0, 0);
@@ -82,14 +78,13 @@ static void build(int p) {
     };
     pg[p].cmd = [p](int id, int) {
         CPage& c = cp[p];
-        if (id == V_ADD) for (auto& f : pickFiles(KINDS[p].filter)) c.files.add(f);
+        if (id == V_ADD) for (auto& f : pickFiles(KINDS[p - FIRST].filter)) c.files.add(f);
         else if (id == V_DIR) { std::string d = pickFolder(L"Folder"); if (d.empty()) return;
             if (p == PG_ARC) c.files.add(W(d)); else { std::error_code ec; for (auto& e : cv::fsn::directory_iterator(W(d), ec)) if (e.is_regular_file(ec)) c.files.add(e.path().wstring()); } }
         else if (id == V_DEL) c.files.removeSelected(); else if (id == V_CLR) c.files.clear(); else if (id == V_RUN) run(p); else if (id == V_STOP) vctl.cancel = true;
     };
 }
 // --convert <item>: from the right-click menu; only adds to the matching list
-static void showPage(int i);
 static void takeArgs(const std::vector<std::wstring>& a) {
     for (size_t i = 0; i + 1 < a.size(); i++) if (a[i] == L"--convert" && !vBusy) {
         std::wstring path = a[++i], e = cv::ext_of(path); int p = PG_ARC;
@@ -102,16 +97,5 @@ static void takeArgs(const std::vector<std::wstring>& a) {
         cp[p].files.add(path); showPage(p);
     }
 }
-
-struct NavItem { const wchar_t* text; int page; };
-static const NavItem NAV[] = {{L"CONVERT", -1}, {L"Compressed files", PG_ARC}, {L"Video", PG_VIDEO}, {L"Audio", PG_AUDIO}, {L"Images", PG_IMAGE}, {L"Disk images", PG_DISKIMG}, {L"Documents and data", PG_DOCS}};
-static const wchar_t* PAGE_NAMES[] = {L"archives", L"video", L"audio", L"images", L"diskimages", L"documents"};
-static void appInit(HINSTANCE) {
-    singleStart(L"WhiteHatsConverter.single"); for (int p = 0; p < NPG; p++) build(p);
-    gOnArgs = takeArgs; gCanClose = [] { if (!vBusy) return true; vClose = true; vctl.cancel = true; return false; };
+static void buildAll() { for (int p = FIRST; p <= LAST; p++) build(p); }
 }
-static void appStart() { takeArgs(argvW()); }
-static void appPageShown(int) {}
-static void appTimer(WPARAM) {}
-static void appCancel() { vctl.cancel = true; }
-#include "ui_main.h"

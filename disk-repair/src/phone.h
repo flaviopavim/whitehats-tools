@@ -37,7 +37,7 @@ struct Session {
     Com<IPortableDevice> dev; Com<IPortableDeviceContent> content; Com<IPortableDeviceProperties> props;
     bool open(const std::wstring& id, std::wstring& err) {
         Com<IPortableDeviceValues> ci; if (FAILED(CoCreateInstance(CLSID_PortableDeviceValues, 0, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&ci)))) { err = L"WPD not available"; return false; }
-        ci->SetStringValue(WPD_CLIENT_NAME, L"WhiteHats Data Repair"); ci->SetUnsignedIntegerValue(WPD_CLIENT_MAJOR_VERSION, 1); ci->SetUnsignedIntegerValue(WPD_CLIENT_MINOR_VERSION, 0); ci->SetUnsignedIntegerValue(WPD_CLIENT_REVISION, 0);
+        ci->SetStringValue(WPD_CLIENT_NAME, L"WhiteHats Recovery"); ci->SetUnsignedIntegerValue(WPD_CLIENT_MAJOR_VERSION, 1); ci->SetUnsignedIntegerValue(WPD_CLIENT_MINOR_VERSION, 0); ci->SetUnsignedIntegerValue(WPD_CLIENT_REVISION, 0);
         ci->SetUnsignedIntegerValue(WPD_CLIENT_SECURITY_QUALITY_OF_SERVICE, SECURITY_IMPERSONATION); ci->SetUnsignedIntegerValue(WPD_CLIENT_DESIRED_ACCESS, GENERIC_READ);
         if (FAILED(CoCreateInstance(CLSID_PortableDeviceFTM, 0, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dev)))) { err = L"could not create the device"; return false; }
         HRESULT hr = dev->Open(id.c_str(), ci); if (FAILED(hr)) { err = hr == E_ACCESSDENIED ? L"access denied: unlock the phone and choose “File transfer” (MTP) in the USB notification" : L"could not open the device (unlock the phone and choose File transfer)"; return false; }

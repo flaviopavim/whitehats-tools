@@ -1,16 +1,10 @@
-// WhiteHats Shredder — erases files and folders for good.
+#pragma once
+// WhiteHats Shredder page, part of WhiteHats File Manager. Include after ui.h and files_ui.h; needs PG_SHRED.
 #include "shred.h"
 #include <fstream>
 #include <functional>
 
-#define APP_NAME L"WhiteHats Shredder"
-#define APP_SHORT L"Shredder"
-#define APP_FOOTER L"Shredded is gone."
-
-enum { PG_SHRED, NPG };
-#include "ui.h"
-#include "files_ui.h"
-
+namespace shred_ui {
 enum { T_ADD = 100, T_DIR, T_DEL, T_CLR, T_LIST, T_PASSES, T_RUN, T_STOP, T_PROG, T_LOG, T_BIN, T_FREE, T_SAVE };
 static PathList tFiles; static HWND tPasses, tProg, tStatus, tLog; static bool tBusy = false, tClose = false; static Control sctl;
 
@@ -83,16 +77,4 @@ static void build() {
 }
 // --shred <item>: only adds to the list; nothing is erased without confirmation
 static void takeArgs(const std::vector<std::wstring>& a) { for (size_t i = 0; i + 1 < a.size(); i++) if (a[i] == L"--shred" && !tBusy) tFiles.add(a[++i]); }
-
-struct NavItem { const wchar_t* text; int page; };
-static const NavItem NAV[] = {{L"ERASE FOR GOOD", -1}, {L"Shred files", PG_SHRED}};
-static const wchar_t* PAGE_NAMES[] = {L"shred"};
-static void appInit(HINSTANCE) {
-    singleStart(L"WhiteHatsShredder.single"); build();
-    gOnArgs = takeArgs; gCanClose = [] { if (!tBusy) return true; tClose = true; sctl.cancel = true; return false; };
 }
-static void appStart() { takeArgs(argvW()); }
-static void appPageShown(int) {}
-static void appTimer(WPARAM) {}
-static void appCancel() { sctl.cancel = true; }
-#include "ui_main.h"

@@ -4,21 +4,18 @@ One job per tool: if a feature fits two, it goes where the user would look for i
 
 | Tool | Owns | Does not do |
 |---|---|---|
-| Shield | Protecting and tuning the system: antivirus, temp/cache cleanup, startup, performance, network and password checks | Recovering lost data |
-| File Manager | Organising healthy files: duplicates, similar images, empty folders, renaming | Cleaning the system |
-| Backup | Scheduled copies of folders and drives | One-off disk imaging (Disk Repair) |
-| Converter | Changing the format of healthy files | Repairing damaged ones |
-| Crypt | Encrypting files (`.wh`) | |
-| Shredder | Destroying files for good | |
-| Data Repair | Fixing damaged *files* (documents, photos, videos) | Anything about disks |
-| Disk Repair | Physical *media*: HDD, SSD, USB, cards, optical, floppy, phones; partitions and recovery of lost files | Fixing the content of a damaged file |
+| Shield | Protecting and tuning the system: antivirus, temp/cache cleanup, startup, performance, ports, site blocking, network tools and password checks | Recovering lost data |
+| File Manager | Working with healthy files: duplicates, similar images, empty folders, renaming, converting, shredding | Cleaning the system, repairing damaged files |
+| Backup | Scheduled copies of folders and drives | One-off disk imaging (Recovery) |
+| Crypt | Encrypting files (`.wh`), steganography, signatures, hashes | |
+| Recovery | Physical *media* (HDD, SSD, USB, cards, optical, floppy, phones), partitions, lost files, and damaged files and videos | |
 | Memory | Reading and editing process memory (advanced users) | |
 
 ## Data recovery (current priority)
 
 - [x] RAW volumes: read through the spare boot sector, or rebuild it from the NTFS file table, without writing
 - [x] RAW volumes: write the spare boot sector back (with an undo copy)
-- [x] Floppy disks in Disk Repair
+- [x] Floppy disks in Recovery
 - [x] Camera RAW (CR2, NEF, ARW, DNG), TIFF, PSD, CAB, AIFF and MIDI in the deep scan
 - [ ] Save a scan and resume it later (large disks take hours)
 - [ ] Preview a file before recovering it (images, text)

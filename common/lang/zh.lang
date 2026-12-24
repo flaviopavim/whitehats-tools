@@ -1373,7 +1373,7 @@ Unreadable or missing parts: 	无法读取或缺失的部分:
  were written as zeros.	 已写为零。
 This tool is not installed. Run the WhiteHats Tools installer and select it.	未安装此工具。请运行 WhiteHats Tools 安装程序并勾选它。
 Could not open the drive. Check that a floppy disk is inserted and try as administrator.	无法打开驱动器。请确认已插入软盘，并以管理员身份重试。
-This drive is larger than a floppy. For USB drives and disks use WhiteHats Disk Repair.	此驱动器大于软盘。U 盘和磁盘请使用 WhiteHats Disk Repair。
+This drive is larger than a floppy. For USB drives and disks use WhiteHats Recovery.	此驱动器大于软盘。U 盘和磁盘请使用 WhiteHats Recovery。
 Reading the floppy… bad sectors: 	正在读取软盘… 坏扇区： 
 No sector could be read. The floppy is missing, unformatted or the drive failed.	无法读取任何扇区。软盘不存在、未格式化或驱动器故障。
 The size is not that of a floppy disk (up to 2.88 MB).	大小不符合软盘（最大 2.88 MB）。
@@ -1381,7 +1381,7 @@ Could not read the whole image.	无法读取整个映像。
 Image too small to be a floppy disk.	映像太小，不像软盘。
 Boot sector unreadable or invalid: rebuilt from the floppy size.	引导扇区无法读取或无效：已按软盘大小重建。
 FAT entries recovered from the second copy: 	从第二副本恢复的 FAT 项： 
-No files in the directory. For deleted files use WhiteHats Disk Repair recovery on the image.	目录中没有文件。已删除的文件请用 WhiteHats Disk Repair 对映像进行恢复。
+No files in the directory. For deleted files use WhiteHats Recovery recovery on the image.	目录中没有文件。已删除的文件请用 WhiteHats Recovery 对映像进行恢复。
 The original is never changed.	原文件绝不会被修改。
 REPAIR	修复
 Floppy disks	软盘
@@ -1559,7 +1559,7 @@ it is a main user or system folder	是用户或系统的主要文件夹
 : not found	：未找到
 Clear list	清空列表
 Disk Repair	Disk Repair
-WhiteHats Disk Repair	WhiteHats Disk Repair
+WhiteHats Recovery	WhiteHats Recovery
 Data Repair	Data Repair
 WhiteHats Data Repair	WhiteHats Data Repair
 File Manager	File Manager
@@ -1574,3 +1574,4 @@ WhiteHats Tools	WhiteHats Tools
 Scan files	扫描文件
 Convert	转换
 Updating the right-click menu	正在更新右键菜单
+You review before anything is deleted.	删除任何内容前都由您确认。

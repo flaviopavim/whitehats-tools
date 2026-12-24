@@ -6,6 +6,7 @@ const { execFile } = require('node:child_process');
 const { createCleaner } = require('./cleaner.cjs');
 const { createBlocker } = require('./blocker.cjs');
 const { createPorts } = require('./ports.cjs');
+const { createNetTools } = require('./nettools.cjs');
 const { createAv, createGuard } = require('./av.cjs');
 const { createDisk } = require('./disk.cjs');
 const { createStartup } = require('./startup.cjs');
@@ -52,6 +53,7 @@ function createToolkit({ app, settings, system, globalShortcut }) {
     const processes = perf.createProcesses();
     const cleaner = createCleaner({ isAdmin });
     const ports = createPorts({ isAdmin });
+    const lan = createNetTools();
     const blocker = createBlocker({ dir: app.getPath('userData'), isAdmin });
 
     const guard = createGuard({
@@ -92,7 +94,7 @@ function createToolkit({ app, settings, system, globalShortcut }) {
         });
         win.removeMenu();
         win.once('ready-to-show', () => win.show());
-        win.on('closed', () => { win = null; av.cancel(); disk.cancel(); backup.cancel(); });
+        win.on('closed', () => { win = null; av.cancel(); disk.cancel(); backup.cancel(); lan.stop(); });
         // The window never navigates away nor opens windows: external links only through the `tk:open-vt` handler.
         win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
         win.webContents.on('will-navigate', (e) => e.preventDefault());
@@ -270,6 +272,21 @@ function createToolkit({ app, settings, system, globalShortcut }) {
     handle('tk:block:list', () => blocker.list());
     handle('tk:block:add', (address) => blocker.add(String(address ?? '').slice(0, 2048)));
     handle('tk:block:remove', (key) => blocker.remove(key));
+
+    // ── Network tools ───────────────────────────────────────────────────────────────────────────
+    handle('tk:lan:start', (kind, target) => lan.start(kind, target));
+    handle('tk:lan:stop', () => lan.stop());
+    handle('tk:lan:read', () => lan.read());
+    handle('tk:lan:devices', () => lan.devices());
+    handle('tk:lan:ports', (host) => lan.openPorts(host));
+    handle('tk:lan:wake', (mac) => lan.wake(mac));
+    handle('tk:lan:inventory', () => lan.inventory());
+    handle('tk:lan:save', async (text) => {
+        const r = await dialog.showSaveDialog(win, { defaultPath: 'computer-inventory.txt', filters: [{ name: 'Text', extensions: ['txt'] }] });
+        if (r.canceled || !r.filePath) return false;
+        await fs.promises.writeFile(r.filePath, String(text ?? ''), 'utf8');
+        return true;
+    });
 
     // ── Senhas ──────────────────────────────────────────────────────────────────────────────────
     handle('tk:pw:gen', (opts) => passwords.generate(opts ?? {}));

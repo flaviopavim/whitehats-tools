@@ -7,6 +7,8 @@ Cleanup, duplicates, empty folders, file tools and scheduled backups.
 - **Duplicates**: by content (SHA-256), name and size, or name. **Similar photos and videos** by perceptual hash; the best quality one is kept by default and you can change the selection. You can also compare folders, keeping or deleting the copies in a chosen one. Removed duplicates go to the Recycle Bin.
 - **Empty folders**: finds folders without files, including those that only contain other empty folders. You review the list first.
 - **Tools**: large, old and empty files, heaviest folders, statistics by extension, organize by type or date, batch rename, CSV export.
+- **Convert**: [compressed files, video, audio, images, disk images and documents](../converter/README.md).
+- **Shred**: [erase files, the Recycle Bin and free space for good](../shredder/README.md).
 
 ## WhiteHats Backup
 

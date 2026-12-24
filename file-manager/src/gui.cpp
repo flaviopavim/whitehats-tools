@@ -1,26 +1,35 @@
-// WhiteHats File Manager — file management: duplicates, empty folders, organizing.
+// WhiteHats File Manager — duplicates, empty folders, organizing, converting (converter\) and shredding (shredder\).
 #include "fileman.h"
 #include "similar.h"
 
 #define APP_NAME L"WhiteHats File Manager"
 #define APP_SHORT L"File Manager"
-#define APP_FOOTER L"You review before deleting."
+#define APP_FOOTER L"You review before anything is deleted."
 
-enum { PG_DUPS, PG_EMPTY, PG_TOOLS, PG_MOVE, NPG };
+enum { PG_DUPS, PG_EMPTY, PG_TOOLS, PG_MOVE, PG_ARC, PG_VIDEO, PG_AUDIO, PG_IMAGE, PG_DISKIMG, PG_DOCS, PG_SHRED, NPG };
 #include "ui.h"
 
 static LRESULT CALLBACK prevProc(HWND h, UINT m, WPARAM w, LPARAM l);
 #include "gui_tools.h"
 #include "gui_empty.h"
 #include "gui_move.h"
+#include "files_ui.h"
+#include "converter_pages.h"
+#include "shredder_pages.h"
 
 struct NavItem { const wchar_t* text; int page; };
-static const NavItem NAV[] = {{L"FILE MANAGEMENT", -1}, {L"Duplicate files", PG_DUPS}, {L"Empty folders", PG_EMPTY}, {L"Move by type", PG_MOVE}, {L"Tools", PG_TOOLS}};
-static const wchar_t* PAGE_NAMES[] = {L"dups", L"empty", L"tools", L"move"};
+static const NavItem NAV[] = {{L"FILE MANAGEMENT", -1}, {L"Duplicate files", PG_DUPS}, {L"Empty folders", PG_EMPTY}, {L"Move by type", PG_MOVE}, {L"Tools", PG_TOOLS}, {L"CONVERT", -1}, {L"Compressed files", PG_ARC}, {L"Video", PG_VIDEO}, {L"Audio", PG_AUDIO}, {L"Images", PG_IMAGE}, {L"Disk images", PG_DISKIMG}, {L"Documents and data", PG_DOCS}, {L"ERASE FOR GOOD", -1}, {L"Shred files", PG_SHRED}};
+static const wchar_t* PAGE_NAMES[] = {L"dups", L"empty", L"tools", L"move", L"archives", L"video", L"audio", L"images", L"diskimages", L"documents", L"shred"};
+// --convert <item> / --shred <item>: from the right-click menu; only adds to the list, nothing runs without a click
+static void takeArgs(const std::vector<std::wstring>& a) { conv_ui::takeArgs(a); shred_ui::takeArgs(a); for (size_t i = 0; i + 1 < a.size(); i++) if (a[i] == L"--shred") showPage(PG_SHRED); }
 static void appInit(HINSTANCE hi) { WNDCLASSEXW wc{sizeof wc}; wc.hInstance = hi; wc.hCursor = LoadCursor(0, IDC_ARROW); wc.lpfnWndProc = prevProc; wc.lpszClassName = L"RcPrev"; RegisterClassExW(&wc);
-    buildDups(); buildEmpty(); buildTools(); buildMove(); tModeChanged(); }
-static void appStart() {}
+    singleStart(L"WhiteHatsFileManager.single");
+    buildDups(); buildEmpty(); buildTools(); buildMove(); tModeChanged(); conv_ui::buildAll(); shred_ui::build();
+    gOnArgs = takeArgs;
+    gCanClose = [] { if (!conv_ui::vBusy && !shred_ui::tBusy) return true; conv_ui::vClose = conv_ui::vBusy; shred_ui::tClose = shred_ui::tBusy; conv_ui::vctl.cancel = true; shred_ui::sctl.cancel = true; return false; };
+}
+static void appStart() { takeArgs(argvW()); }
 static void appPageShown(int) {}
 static void appTimer(WPARAM) {}
-static void appCancel() { uctl.cancel = true; tctl.cancel = true; ectl.cancel = true; mctl.cancel = true; }
+static void appCancel() { uctl.cancel = true; tctl.cancel = true; ectl.cancel = true; mctl.cancel = true; conv_ui::vctl.cancel = true; shred_ui::sctl.cancel = true; }
 #include "ui_main.h"

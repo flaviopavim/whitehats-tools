@@ -1,4 +1,6 @@
-# WhiteHats Converter
+# Converter
+
+Part of [WhiteHats File Manager](../file-manager/README.md), under **Convert** in the side menu.
 
 Converts files. The original is never changed and nothing is overwritten.
 

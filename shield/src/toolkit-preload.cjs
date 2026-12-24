@@ -26,6 +26,7 @@ contextBridge.exposeInMainWorld('shield', {
     audit: { run: call('tk:audit:run'), fix: call('tk:audit:fix'), last: call('tk:audit:last') },
     ports: { list: call('tk:ports:list'), block: call('tk:ports:block'), unblock: call('tk:ports:unblock') },
     ip: { list: call('tk:ip:list'), block: call('tk:ip:block'), unblock: call('tk:ip:unblock') },
+    lan: { start: call('tk:lan:start'), stop: call('tk:lan:stop'), read: call('tk:lan:read'), devices: call('tk:lan:devices'), ports: call('tk:lan:ports'), wake: call('tk:lan:wake'), inventory: call('tk:lan:inventory'), save: call('tk:lan:save') },
     block: { list: call('tk:block:list'), add: call('tk:block:add'), remove: call('tk:block:remove') },
     net: { snapshot: call('tk:net:snapshot'), flushDns: call('tk:net:flushdns') },
     pw: { gen: call('tk:pw:gen'), strength: call('tk:pw:strength'), pwned: call('tk:pw:pwned') },

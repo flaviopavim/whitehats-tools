@@ -7,7 +7,7 @@ const { execFile } = require('node:child_process');
  * Start Menu and Desktop shortcuts are created by the WhiteHats Tools installer.
  */
 
-const SECTIONS = new Set(['dash', 'av', 'audit', 'net', 'ports', 'block', 'startup', 'clean', 'perf', 'files', 'pw', 'more', 'repair']);
+const SECTIONS = new Set(['dash', 'av', 'audit', 'net', 'ports', 'block', 'lan', 'startup', 'clean', 'perf', 'files', 'pw', 'more', 'repair']);
 const RUNS = new Set(['quick-scan', 'full-audit']);
 const PROTOCOL = 'whitehats-shield';
 // The installer deletes these keys when removing Shield (installer/setup.cpp): keep the names in sync.

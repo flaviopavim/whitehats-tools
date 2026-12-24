@@ -1,4 +1,4 @@
-// WhiteHats Disk Repair — repair and recovery on physical media (HDD, SSD, USB stick, card, CD/DVD, phone).
+// WhiteHats Recovery — corrupted files and videos (data-repair\), and repair and recovery on physical media (HDD, SSD, USB stick, card, CD/DVD, phone).
 #include "engine.h"
 #include "partscan.h"
 #include "diskfix.h"
@@ -7,11 +7,11 @@
 #include "volumes.h"
 #include "clone.h"
 
-#define APP_NAME L"WhiteHats Disk Repair"
-#define APP_SHORT L"Disk Repair"
+#define APP_NAME L"WhiteHats Recovery"
+#define APP_SHORT L"Recovery"
 #define APP_FOOTER L"Reading never writes to the source."
 
-enum { PG_FILES, PG_OPTICAL, PG_DISKS, PG_LOST, PG_SECTOR, PG_BROWSE, PG_CLONE, PG_CONV, PG_PART, PG_LETTERS, PG_HEALTH, PG_RESCUE, PG_USB, PG_PHONE, PG_FLOPPY, NPG };
+enum { PG_FILES, PG_OPTICAL, PG_DISKS, PG_LOST, PG_SECTOR, PG_BROWSE, PG_CLONE, PG_CONV, PG_PART, PG_LETTERS, PG_HEALTH, PG_RESCUE, PG_USB, PG_PHONE, PG_FLOPPY, PG_FIXF, PG_VREPAIR, NPG };
 #include "ui.h"
 
 // ---- global disk state
@@ -356,20 +356,27 @@ static void buildSector() {
 static void openLetters(int disk, u64 off) { wWantDisk = disk; wWantOff = off; setText(wMsg, ""); showPage(PG_LETTERS); }
 #include "gui_optical.h"
 #include "gui_floppy.h"
+#include "filefix.h"
+#include "isofix.h"
+#include "mp4fix.h"
+namespace fix_ui {   // corrupted files and videos (data-repair\)
+#include "gui_files.h"
+#include "gui_video.h"
+}
 
 // ================================================================== programa
 struct NavItem { const wchar_t* text; int page; };
-static const NavItem NAV[] = {{L"RECOVERY", -1}, {L"File recovery", PG_FILES}, {L"CD, DVD and Blu-ray", PG_OPTICAL}, {L"Floppy disks", PG_FLOPPY}, {L"DISKS AND PARTITIONS", -1}, {L"Disks and partitions", PG_DISKS}, {L"Lost partitions", PG_LOST}, {L"Sector zero / tables", PG_SECTOR}, {L"Explore partitions", PG_BROWSE}, {L"Backup & mirror", PG_CLONE}, {L"Partition converter", PG_CONV}, {L"Partitioner", PG_PART}, {L"Drive letters", PG_LETTERS}, {L"STORAGE HEALTH & REPAIR", -1}, {L"Health & diagnostics", PG_HEALTH}, {L"Disk rescue", PG_RESCUE}, {L"USB drives & cards", PG_USB}, {L"Phones & tablets", PG_PHONE}};
-static const wchar_t* PAGE_NAMES[] = {L"files", L"optical", L"disks", L"lost", L"sector", L"browse", L"clone", L"conv", L"partitioner", L"letters", L"health", L"rescue", L"usb", L"phone", L"floppy"};
+static const NavItem NAV[] = {{L"RECOVERY", -1}, {L"File recovery", PG_FILES}, {L"CD, DVD and Blu-ray", PG_OPTICAL}, {L"Floppy disks", PG_FLOPPY}, {L"DISKS AND PARTITIONS", -1}, {L"Disks and partitions", PG_DISKS}, {L"Lost partitions", PG_LOST}, {L"Sector zero / tables", PG_SECTOR}, {L"Explore partitions", PG_BROWSE}, {L"Backup & mirror", PG_CLONE}, {L"Partition converter", PG_CONV}, {L"Partitioner", PG_PART}, {L"Drive letters", PG_LETTERS}, {L"STORAGE HEALTH & REPAIR", -1}, {L"Health & diagnostics", PG_HEALTH}, {L"Disk rescue", PG_RESCUE}, {L"USB drives & cards", PG_USB}, {L"Phones & tablets", PG_PHONE}, {L"REPAIR", -1}, {L"Repair files", PG_FIXF}, {L"Repair videos", PG_VREPAIR}};
+static const wchar_t* PAGE_NAMES[] = {L"files", L"optical", L"disks", L"lost", L"sector", L"browse", L"clone", L"conv", L"partitioner", L"letters", L"health", L"rescue", L"usb", L"phone", L"floppy", L"fixfiles", L"vrepair"};
 static void appInit(HINSTANCE hi);
 static void appStart() { refreshDisks(); }
 static void appPageShown(int i) { if (i == PG_LETTERS) lettersRefresh(); static bool phoneInit = false; if (i == PG_PHONE && !phoneInit) { phoneInit = true; phoneRefresh(); } }
 static void appTimer(WPARAM w) { if (w == 1) { KillTimer(hMain, 1); applyFilter(); } }
-static void appCancel() { if (busy) ctl.cancel = true; yctl.cancel = true; }
+static void appCancel() { if (busy) ctl.cancel = true; yctl.cancel = true; fix_ui::fxctl.cancel = true; fix_ui::vrctl.cancel = true; }
 static void onDisksChanged() {
     for (HWND c : diskCombos) fillDiskCombo(c); storageDisksChanged(); partsDisksChanged(); fillDisksList(); onSource(); loadPartitioner(); opticalRefresh();
     if (lvSel(dList) < 0 && ListView_GetItemCount(dList) > 0) ListView_SetItemState(dList, 0, LVIS_SELECTED | LVIS_FOCUSED, LVIS_SELECTED | LVIS_FOCUSED);
 }
 static void appInit(HINSTANCE hi) { pe::Model::trfn = [](const std::string& s) { return tr(s); }; WNDCLASSEXW wc{sizeof wc}; wc.hInstance = hi; wc.hCursor = LoadCursor(0, IDC_ARROW); wc.lpfnWndProc = barProc; wc.lpszClassName = L"RcBar"; RegisterClassExW(&wc); wc.lpfnWndProc = pmapProc; wc.lpszClassName = L"RcPmap"; RegisterClassExW(&wc); registerStorageClasses(hi);
-    buildFiles(); buildDisks(); buildLost(); buildSector(); buildBrowse(); buildClone(); buildConv(); buildOptical(); buildPart(); buildLetters(); buildHealth(); buildRescue(); buildUsb(); buildPhone(); buildFloppy(); refreshSources(); }
+    buildFiles(); buildDisks(); buildLost(); buildSector(); buildBrowse(); buildClone(); buildConv(); buildOptical(); buildPart(); buildLetters(); buildHealth(); buildRescue(); buildUsb(); buildPhone(); buildFloppy(); fix_ui::buildFixFiles(); fix_ui::buildVRepair(); refreshSources(); }
 #include "ui_main.h"

@@ -10,15 +10,11 @@ In the order the installer lists them:
 
 | Tool | Folder | What it does | Needs admin |
 |---|---|---|---|
-| [WhiteHats Shield](shield/README.md) | `shield/` | Antivirus helper (Microsoft Defender + heuristics), Windows audit, cleanup, performance, passwords | Only for some actions |
-| [WhiteHats Network](network/README.md) | `network/` | Network diagnostics, devices on the network, open ports, Wake on LAN, computer inventory | No |
-| [WhiteHats File Manager](file-manager/README.md) | `file-manager/` | Duplicates, similar photos/videos, empty folders, batch tools | Only for system folders |
+| [WhiteHats Shield](shield/README.md) | `shield/` | Antivirus helper (Microsoft Defender + heuristics), Windows audit, cleanup, performance, passwords, ports, site blocking and network tools | Only for some actions |
+| [WhiteHats File Manager](file-manager/README.md) | `file-manager/`, `converter/`, `shredder/` | Duplicates, similar photos/videos, empty folders, batch tools, [converting](converter/README.md) and [shredding](shredder/README.md) | Only for system folders |
 | [WhiteHats Backup](file-manager/README.md#whitehats-backup) | `file-manager/` | Scheduled backups from the system tray | No |
-| [WhiteHats Converter](converter/README.md) | `converter/` | Converts compressed files, video, audio and images | No |
-| [WhiteHats Crypt](crypt/README.md) | `crypt/` | Encrypts files and folders into a password protected `.wh` file | No |
-| [WhiteHats Shredder](shredder/README.md) | `shredder/` | Overwrites and erases files with no way back | No |
-| [WhiteHats Data Repair](data-repair/README.md) | `data-repair/` | Repairs corrupted files and videos | No |
-| [WhiteHats Disk Repair](disk-repair/README.md) | `disk-repair/` | Recovers deleted files and repairs disks, partitions, discs and USB drives | Yes, to access disks |
+| [WhiteHats Crypt](crypt/README.md) | `crypt/` | Encrypts files and folders into a password protected `.wh` file, steganography, signatures and hashes | No |
+| [WhiteHats Recovery](disk-repair/README.md) | `disk-repair/`, `data-repair/` | Recovers deleted files, repairs disks, partitions, discs and USB drives, and [repairs corrupted files and videos](data-repair/README.md) | Yes, to access disks |
 | [WhiteHats Memory](memory/README.md) | `memory/` | Finds and changes values in the memory of a program (advanced) | Yes |
 
 ## Install
@@ -29,7 +25,7 @@ In the order the installer lists them:
 
 The programs are not code signed, so Windows SmartScreen may warn about them.
 
-Silent install options: `/S`, `/COMPONENTS=shield,files,backup,crypt,shredder,data,disk,memory`, `/LANG=en|pt|es|ja|zh`, `/nodesktop`, `/uninstall`, `/D=folder` (must be last).
+Silent install options: `/S`, `/COMPONENTS=shield,files,backup,crypt,disk,memory`, `/LANG=en|pt|es|ja|zh`, `/nodesktop`, `/uninstall`, `/D=folder` (must be last).
 
 ## Languages
 
@@ -55,12 +51,13 @@ The script expects MSYS2 in `C:\msys64`. It compiles the programs into `build\`,
 
 | Folder | Content |
 |---|---|
-| `shield/`, `file-manager/`, `crypt/`, `shredder/`, `data-repair/`, `disk-repair/`, `memory/` | One tool each |
+| `shield/`, `file-manager/`, `crypt/`, `disk-repair/`, `memory/` | One program each |
+| `converter/`, `shredder/`, `data-repair/` | Engines and pages that are part of File Manager and Recovery |
 | `common/` | Shared code of the C++ tools: UI, translations, resources |
 | `installer/` | The single installer |
 | `tests/` | Tests of the C++ engines and their sample files |
 
-The C++ tools are plain C++17 and Win32, statically linked. Each one is a `src/gui.cpp` plus header-only engines, so an engine can be read and tested on its own. Shield is an Electron app.
+The C++ tools are plain C++17 and Win32, statically linked. Each program is a `src/gui.cpp` plus header-only engines and pages, so an engine can be read and tested on its own. Shield is an Electron app.
 
 ## Contributing
 

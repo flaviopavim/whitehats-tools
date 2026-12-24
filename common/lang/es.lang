@@ -1358,7 +1358,7 @@ Unreadable or missing parts: 	Partes ilegibles o ausentes:
  were written as zeros.	 se escribieron como ceros.
 This tool is not installed. Run the WhiteHats Tools installer and select it.	Esta herramienta no está instalada. Ejecute el instalador de WhiteHats Tools y márquela.
 Could not open the drive. Check that a floppy disk is inserted and try as administrator.	No se pudo abrir la unidad. Compruebe que haya un disquete e inténtelo como administrador.
-This drive is larger than a floppy. For USB drives and disks use WhiteHats Disk Repair.	Esta unidad es mayor que un disquete. Para memorias USB y discos use WhiteHats Disk Repair.
+This drive is larger than a floppy. For USB drives and disks use WhiteHats Recovery.	Esta unidad es mayor que un disquete. Para memorias USB y discos use WhiteHats Recovery.
 Reading the floppy… bad sectors: 	Leyendo el disquete… sectores dañados: 
 No sector could be read. The floppy is missing, unformatted or the drive failed.	No se pudo leer ningún sector. El disquete falta, no está formateado o la unidad falló.
 The size is not that of a floppy disk (up to 2.88 MB).	El tamaño no es de un disquete (hasta 2,88 MB).
@@ -1366,7 +1366,7 @@ Could not read the whole image.	No se pudo leer la imagen completa.
 Image too small to be a floppy disk.	Imagen demasiado pequeña para ser un disquete.
 Boot sector unreadable or invalid: rebuilt from the floppy size.	Sector de arranque ilegible o no válido: reconstruido según el tamaño.
 FAT entries recovered from the second copy: 	Entradas de la FAT recuperadas de la segunda copia: 
-No files in the directory. For deleted files use WhiteHats Disk Repair recovery on the image.	No hay archivos en el directorio. Para archivos borrados use la recuperación de WhiteHats Disk Repair sobre la imagen.
+No files in the directory. For deleted files use WhiteHats Recovery recovery on the image.	No hay archivos en el directorio. Para archivos borrados use la recuperación de WhiteHats Recovery sobre la imagen.
 The original is never changed.	El original nunca se modifica.
 REPAIR	REPARAR
 Floppy disks	Disquetes
@@ -1541,7 +1541,7 @@ it is a main user or system folder	es una carpeta principal del usuario o del si
 : not found	: no encontrado
 Clear list	Vaciar lista
 Disk Repair	Disk Repair
-WhiteHats Disk Repair	WhiteHats Disk Repair
+WhiteHats Recovery	WhiteHats Recovery
 Data Repair	Data Repair
 WhiteHats Data Repair	WhiteHats Data Repair
 File Manager	File Manager
@@ -1556,3 +1556,4 @@ WhiteHats Tools	WhiteHats Tools
 Scan files	Analizar archivos
 Convert	Convertir
 Updating the right-click menu	Actualizando el menú contextual
+You review before anything is deleted.	Usted revisa antes de borrar nada.

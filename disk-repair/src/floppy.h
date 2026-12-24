@@ -43,7 +43,7 @@ static bool read_drive(char letter, int retries, Image& img, Control& ctl, std::
     if (DeviceIoControl(h, IOCTL_DISK_GET_DRIVE_GEOMETRY, nullptr, 0, &dg, sizeof dg, &ret, nullptr) && dg.BytesPerSector == SEC) total = (u64)dg.Cylinders.QuadPart * dg.TracksPerCylinder * dg.SectorsPerTrack;
     u32 spt = total ? dg.SectorsPerTrack : 18;
     if (!total) total = 2880;
-    if (total > 5760) { CloseHandle(h); err = "This drive is larger than a floppy. For USB drives and disks use WhiteHats Disk Repair."; return false; }
+    if (total > 5760) { CloseHandle(h); err = "This drive is larger than a floppy. For USB drives and disks use WhiteHats Recovery."; return false; }
     img.data.assign((size_t)total * SEC, (char)0xF6); img.bad.clear();
     char* buf = (char*)VirtualAlloc(nullptr, 64 * SEC, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);   // aligned, required for unbuffered reads
     for (u32 s = 0; s < total && !ctl.cancel; s += spt) {
@@ -200,7 +200,7 @@ static Report analyze(const Image& img, Bytes* repaired = nullptr) {
     if (R.fatFixed) R.notes.push_back("FAT entries recovered from the second copy: " + std::to_string(R.fatFixed));
     Bytes root = img.data.substr(std::min(img.data.size(), (size_t)L.rootStart() * SEC), (size_t)L.rootSectors() * SEC);
     std::set<u32> visited; walk_dir(img, L, fat, root, "", 0, visited, R.files);
-    if (R.files.empty()) R.notes.push_back("No files in the directory. For deleted files use WhiteHats Disk Repair recovery on the image.");
+    if (R.files.empty()) R.notes.push_back("No files in the directory. For deleted files use WhiteHats Recovery recovery on the image.");
     if (repaired) {
         *repaired = img.data; repaired->resize((size_t)L.g.sectors * SEC, (char)0xF6);
         if (L.bootRebuilt) write_boot(*repaired, L);

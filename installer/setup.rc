@@ -3,15 +3,11 @@
 2 ICON "common/res/whitehats.ico"
 101 RCDATA "build/WhiteHatsDiskRepair.exe"
 102 RCDATA "build/recover.exe"
-103 RCDATA "build/WhiteHatsDataRepair.exe"
 104 RCDATA "build/WhiteHatsFileManager.exe"
 105 RCDATA "build/WhiteHatsBackup.exe"
 106 RCDATA "build/WhiteHatsMemory.exe"
 107 RCDATA "build/shield.zip"
 108 RCDATA "build/WhiteHatsCrypt.exe"
-110 RCDATA "build/WhiteHatsConverter.exe"
-109 RCDATA "build/WhiteHatsShredder.exe"
-111 RCDATA "build/WhiteHatsNetwork.exe"
 1 VERSIONINFO
 FILEVERSION 2,0,0,0
 PRODUCTVERSION 2,0,0,0

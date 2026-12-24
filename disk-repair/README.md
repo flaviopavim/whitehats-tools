@@ -1,10 +1,12 @@
-# WhiteHats Disk Repair
+# WhiteHats Recovery
 
 Recovery and repair of physical media: hard disks, SSDs, USB drives, memory cards, CD/DVD/Blu-ray and phones. Accessing disks requires administrator.
 
 > **Warning.** Features that write to a disk can destroy data. Back up first, double check which disk is selected, and never recover files to the same drive you are recovering from.
 
 ## Features
+
+**Corrupted files and videos** — see [file and video repair](../data-repair/README.md).
 
 **File recovery** — quick scan (NTFS `$MFT`, FAT32/exFAT, Recycle Bin) and deep scan by file signature (images, videos, documents, audio, archives, databases…), with filters by folder, type and chance. Sources: a drive, a disk image, a partition, or a **shadow copy (VSS)**, which helps on SSDs with TRIM. Results keep the folder tree when the file system still has it. On NTFS the deep scan also looks for old MFT records, and it can follow fragmented files across free space when the pieces are in order.
 

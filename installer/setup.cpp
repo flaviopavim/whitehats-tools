@@ -20,15 +20,11 @@ struct File { int res; const wchar_t* name; };
 struct Comp { const wchar_t* id; const wchar_t* title; const wchar_t* desc; const wchar_t* exe; std::vector<File> files; bool zip; };
 // in order of expected use
 static const Comp COMPS[] = {
-    {L"shield", L"WhiteHats Shield", L"Computer security, cleanup and performance", L"Shield\\WhiteHats Shield.exe", {{107, L"shield.zip"}}, true},
-    {L"files", L"WhiteHats File Manager", L"File manager: duplicates, empty folders, move by type", L"WhiteHatsFileManager.exe", {{104, L"WhiteHatsFileManager.exe"}}, false},
+    {L"shield", L"WhiteHats Shield", L"Computer security, cleanup, performance and network tools", L"Shield\\WhiteHats Shield.exe", {{107, L"shield.zip"}}, true},
+    {L"files", L"WhiteHats File Manager", L"Duplicates, empty folders, move by type, convert and shred files", L"WhiteHatsFileManager.exe", {{104, L"WhiteHatsFileManager.exe"}}, false},
     {L"backup", L"WhiteHats Backup", L"Scheduled backups, in the background", L"WhiteHatsBackup.exe", {{105, L"WhiteHatsBackup.exe"}}, false},
-    {L"converter", L"WhiteHats Converter", L"Converts compressed files, video, audio and images", L"WhiteHatsConverter.exe", {{110, L"WhiteHatsConverter.exe"}}, false},
     {L"crypt", L"WhiteHats Crypt", L"Encrypts files and folders with a password (.wh), from the right-click menu", L"WhiteHatsCrypt.exe", {{108, L"WhiteHatsCrypt.exe"}}, false},
-    {L"shredder", L"WhiteHats Shredder", L"Erases files for good, from the right-click menu", L"WhiteHatsShredder.exe", {{109, L"WhiteHatsShredder.exe"}}, false},
-    {L"data", L"WhiteHats Data Repair", L"Corrupted data repair: files and videos", L"WhiteHatsDataRepair.exe", {{103, L"WhiteHatsDataRepair.exe"}}, false},
-    {L"disk", L"WhiteHats Disk Repair", L"Physical media repair: disks, USB drives, CD/DVD, phones", L"WhiteHatsDiskRepair.exe", {{101, L"WhiteHatsDiskRepair.exe"}, {102, L"recover.exe"}}, false},
-    {L"network", L"WhiteHats Network", L"Network and IT tools: diagnostics, devices, ports, inventory", L"WhiteHatsNetwork.exe", {{111, L"WhiteHatsNetwork.exe"}}, false},
+    {L"disk", L"WhiteHats Recovery", L"Recovers lost data and repairs disks, discs, USB drives, files and videos", L"WhiteHatsDiskRepair.exe", {{101, L"WhiteHatsDiskRepair.exe"}, {102, L"recover.exe"}}, false},
     {L"memory", L"WhiteHats Memory", L"Find and change values in program memory (advanced)", L"WhiteHatsMemory.exe", {{106, L"WhiteHatsMemory.exe"}}, false},
 };
 static const int NC = (int)(sizeof COMPS / sizeof *COMPS);
@@ -39,7 +35,6 @@ static std::set<std::wstring> installed; static std::wstring installedDir;
 // ---- languages: English is the key; the other columns follow LCODE
 static const wchar_t* LCODE[] = {L"en", L"pt", L"es", L"ja", L"zh"}; static const wchar_t* LNAME[] = {L"English", L"Português", L"Español", L"日本語", L"中文"}; static int LG = 0;
 static const wchar_t* TT[][5] = {
- {L"WhiteHats Shredder", L"WhiteHats Triturador", L"WhiteHats Triturador", L"WhiteHats Shredder", L"WhiteHats Shredder"},
  {L"Security tools in one place", L"Ferramentas de segurança em um só lugar", L"Herramientas de seguridad en un solo lugar", L"セキュリティツールをひとつに", L"安全工具合集"},
  {L"Install to:", L"Instalar em:", L"Instalar en:", L"インストール先:", L"安装到："},
  {L"Browse…", L"Procurar…", L"Examinar…", L"参照…", L"浏览…"},
@@ -50,21 +45,17 @@ static const wchar_t* TT[][5] = {
  {L"Install", L"Instalar", L"Instalar", L"インストール", L"安装"},
  {L"Update", L"Atualizar", L"Actualizar", L"更新", L"更新"},
  {L" — Setup", L" — Instalação", L" — Instalación", L" — セットアップ", L" — 安装程序"},
- {L"Physical media repair: disks, USB drives, CD/DVD, phones", L"Reparo de mídias físicas: discos, pendrives, CD/DVD, celular", L"Reparación de medios físicos: discos, USB, CD/DVD, móviles", L"物理メディアの修復: ディスク、USB、CD/DVD、スマホ", L"物理介质修复：磁盘、U 盘、光盘、手机"},
- {L"Corrupted data repair: files and videos", L"Reparo de dados corrompidos: arquivos e vídeos", L"Reparación de datos dañados: archivos y vídeos", L"破損データの修復: ファイル、動画", L"损坏数据修复：文件、视频"},
- {L"File manager: duplicates, empty folders, move by type", L"Gerenciador de arquivos: duplicados, pastas vazias, mover por tipo", L"Gestor de archivos: duplicados, carpetas vacías, mover por tipo", L"ファイル管理: 重複、空フォルダー、種類別に移動", L"文件管理：重复文件、空文件夹、按类型移动"},
+ {L"Recovers lost data and repairs disks, discs, USB drives, files and videos", L"Recupera dados perdidos e repara discos, CD/DVD, pendrives, arquivos e vídeos", L"Recupera datos perdidos y repara discos, CD/DVD, USB, archivos y vídeos", L"失われたデータを復元し、ディスク、CD/DVD、USB、ファイル、動画を修復", L"恢复丢失的数据，修复磁盘、光盘、U 盘、文件和视频"},
+ {L"Duplicates, empty folders, move by type, convert and shred files", L"Duplicados, pastas vazias, mover por tipo, converter e triturar arquivos", L"Duplicados, carpetas vacías, mover por tipo, convertir y triturar archivos", L"重複、空フォルダー、種類別の移動、変換、完全消去", L"重复文件、空文件夹、按类型移动、转换和粉碎文件"},
  {L"Scheduled backups, in the background", L"Backups agendados, em segundo plano", L"Copias programadas, en segundo plano", L"バックグラウンドでの定期バックアップ", L"后台定时备份"},
  {L"Encrypts files and folders with a password (.wh), from the right-click menu", L"Criptografa arquivos e pastas com senha (.wh), pelo botão direito", L"Cifra archivos y carpetas con contraseña (.wh), con clic derecho", L"右クリックでファイルやフォルダーをパスワード暗号化 (.wh)", L"右键用密码加密文件和文件夹 (.wh)"},
- {L"Erases files for good, from the right-click menu", L"Apaga arquivos sem volta, pelo botão direito", L"Borra archivos sin retorno, con clic derecho", L"右クリックでファイルを完全消去", L"右键彻底删除文件"},
- {L"Converts compressed files, video, audio and images", L"Converte compactados, vídeos, áudios e imagens", L"Convierte comprimidos, vídeos, audios e imágenes", L"圧縮ファイル、動画、音声、画像を変換", L"转换压缩包、视频、音频和图片"},
  {L"Convert with WhiteHats", L"Converter com WhiteHats", L"Convertir con WhiteHats", L"WhiteHats で変換", L"用 WhiteHats 转换"},
  {L"Encrypt with WhiteHats (.wh)", L"Criptografar com WhiteHats (.wh)", L"Cifrar con WhiteHats (.wh)", L"WhiteHats で暗号化 (.wh)", L"用 WhiteHats 加密 (.wh)"},
  {L"Decrypt with WhiteHats", L"Descriptografar com WhiteHats", L"Descifrar con WhiteHats", L"WhiteHats で復号", L"用 WhiteHats 解密"},
  {L"WhiteHats encrypted file", L"Arquivo criptografado do WhiteHats", L"Archivo cifrado de WhiteHats", L"WhiteHats 暗号化ファイル", L"WhiteHats 加密文件"},
  {L"Shred with WhiteHats", L"Triturar com WhiteHats", L"Triturar con WhiteHats", L"WhiteHats で完全消去", L"用 WhiteHats 粉碎"},
  {L"Find and change values in program memory (advanced)", L"Busca e altera valores na memória de programas (avançado)", L"Busca y cambia valores en la memoria de programas (avanzado)", L"プログラムのメモリ値を検索・変更 (上級者向け)", L"查找并修改程序内存中的数值（高级）"},
- {L"Computer security, cleanup and performance", L"Segurança, limpeza e desempenho do computador", L"Seguridad, limpieza y rendimiento del equipo", L"PC のセキュリティ、掃除、性能", L"电脑安全、清理与性能"},
- {L"Network and IT tools: diagnostics, devices, ports, inventory", L"Ferramentas de rede e TI: diagnóstico, aparelhos, portas, inventário", L"Herramientas de red y TI: diagnóstico, dispositivos, puertos, inventario", L"ネットワークと IT: 診断、機器、ポート、一覧", L"网络与 IT 工具：诊断、设备、端口、清单"},
+ {L"Computer security, cleanup, performance and network tools", L"Segurança, limpeza, desempenho e ferramentas de rede", L"Seguridad, limpieza, rendimiento y herramientas de red", L"セキュリティ、掃除、性能、ネットワークツール", L"安全、清理、性能与网络工具"},
  {L"Select at least one tool (to remove everything, use Uninstall).", L"Marque pelo menos uma ferramenta (para tirar tudo, use Desinstalar).", L"Marque al menos una herramienta (para quitar todo, use Desinstalar).", L"ツールを 1 つ以上選んでください (すべて削除する場合はアンインストール)。", L"请至少选择一个工具（全部移除请使用卸载）。"},
  {L"Close the WhiteHats programs and try again. In use: ", L"Feche os programas do WhiteHats e tente de novo. Em uso: ", L"Cierre los programas de WhiteHats e inténtelo de nuevo. En uso: ", L"WhiteHats のプログラムを閉じて再試行してください。使用中: ", L"请关闭 WhiteHats 程序后重试。正在使用："},
  {L"Installation failed", L"Falha na instalação", L"Error de instalación", L"インストールに失敗しました", L"安装失败"},
@@ -122,8 +113,8 @@ struct MenuItem { const wchar_t* comp; const wchar_t* key; const wchar_t* label;
 static const MenuItem MENU[] = {
     {L"shield", L"1scan", L"Scan files", L"\"--scan=%1\""},
     {L"crypt", L"2encrypt", L"Encrypt", L"--encrypt \"%1\""},
-    {L"converter", L"3convert", L"Convert", L"--convert \"%1\""},
-    {L"shredder", L"4shred", L"Shred", L"--shred \"%1\""},
+    {L"files", L"3convert", L"Convert", L"--convert \"%1\""},
+    {L"files", L"4shred", L"Shred", L"--shred \"%1\""},
 };
 
 static void removeMenu() {
@@ -172,7 +163,6 @@ static void removeComp(const Comp& c, const fs::path& dir) {
     if (c.zip) { if (fs::exists(dir / c.exe, ec)) fs::remove_all(dir / L"Shield", ec); }
     else for (auto& f : c.files) fs::remove(dir / f.name, ec);
     fs::remove(menuDir() / (T(c.title) + L".lnk"), ec); fs::remove(deskLink(c), ec);
-    if (!wcscmp(c.id, L"shredder")) for (const wchar_t* n : {L"WhiteHats Triturador.lnk", L"WhiteHats Shredder.lnk"}) { fs::remove(menuDir() / n, ec); fs::remove(fs::path(folder(CSIDL_COMMON_DESKTOPDIRECTORY)) / n, ec); }
     removeMenus(c);
     if (!wcscmp(c.id, L"backup")) {
         HKEY k; if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, KEY_WRITE, &k) == ERROR_SUCCESS) { RegDeleteValueW(k, L"WhiteHatsBackup"); RegCloseKey(k); }
@@ -181,7 +171,29 @@ static void removeComp(const Comp& c, const fs::path& dir) {
         for (auto key : {L"Software\\Classes\\*\\shell\\WhiteHatsShield", L"Software\\Classes\\Directory\\shell\\WhiteHatsShield", L"Software\\Classes\\whitehats-shield"}) RegDeleteTreeW(HKEY_CURRENT_USER, key);
 }
 
+// Programs that are now part of another one: whoever had them gets the program that absorbed them.
+struct Merged { const wchar_t* id; const wchar_t* into; const wchar_t* exe; std::vector<const wchar_t*> links; };
+static const Merged MERGED[] = {
+    {L"converter", L"files", L"WhiteHatsConverter.exe", {L"WhiteHats Converter"}},
+    {L"shredder", L"files", L"WhiteHatsShredder.exe", {L"WhiteHats Shredder", L"WhiteHats Triturador"}},
+    {L"data", L"disk", L"WhiteHatsDataRepair.exe", {L"WhiteHats Data Repair"}},
+    {L"network", L"shield", L"WhiteHatsNetwork.exe", {L"WhiteHats Network"}},
+    {L"", L"disk", nullptr, {L"WhiteHats Disk Repair"}},   // renamed to WhiteHats Recovery
+};
+static std::set<std::wstring> migrate(std::set<std::wstring> ids) {
+    for (auto& m : MERGED) if (ids.erase(m.id)) ids.insert(m.into);
+    return ids;
+}
+static void removeMerged(const fs::path& dir) {
+    std::error_code ec;
+    for (auto& m : MERGED) {
+        if (m.exe) fs::remove(dir / m.exe, ec);
+        for (const wchar_t* n : m.links) for (const fs::path& where : {menuDir(), fs::path(folder(CSIDL_COMMON_DESKTOPDIRECTORY))}) fs::remove(where / (std::wstring(n) + L".lnk"), ec);
+    }
+}
+
 static std::wstring busyFile(const fs::path& dir) {
+    for (auto& m : MERGED) if (m.exe && inUse(dir / m.exe)) return m.exe;
     for (auto& c : COMPS) { if (c.zip) { if (inUse(dir / c.exe)) return c.title; } else for (auto& f : c.files) if (inUse(dir / f.name)) return f.name; }
     return L"";
 }
@@ -190,6 +202,7 @@ static bool install(const fs::path& dir, const std::set<std::wstring>& want, boo
     std::wstring busy = busyFile(dir); if (!busy.empty()) { err = T(L"Close the WhiteHats programs and try again. In use: ") + busy; return false; }
     std::error_code ec; fs::create_directories(dir, ec); if (ec) { err = T(L"could not write ") + dir.wstring(); return false; }
     fs::create_directories(menuDir(), ec);
+    removeMerged(dir);
     std::set<std::wstring> done = installed; int i = 0; ULONGLONG kb = 0;
     auto record = [&]() {   // records what is installed at each step, so a failure halfway does not lose track
         std::wstring list; for (auto& c : COMPS) if (done.count(c.id)) list += (list.empty() ? L"" : L",") + std::wstring(c.id);
@@ -230,7 +243,7 @@ static void uninstall(bool quiet) {
     if (!quiet && MessageBoxW(0, (T(L"Remove all WhiteHats Tools from") + L"\n" + dir.wstring() + L" ?\n\n" + T(L"Your files, recoveries and backups will not be deleted.")).c_str(), T(L"Uninstall").c_str(), MB_YESNO | MB_ICONQUESTION) != IDYES) return;
     std::wstring busy = busyFile(dir); if (!busy.empty()) { if (!quiet) MessageBoxW(0, (T(L"Close the WhiteHats programs and try again. In use: ") + busy).c_str(), APP, MB_ICONWARNING); return; }
     for (auto& c : COMPS) removeComp(c, dir);
-    removeMenu();
+    removeMenu(); removeMerged(dir);
     { std::error_code e; fs::remove_all(dir / L"shellext", e); }
     std::error_code ec; fs::remove_all(menuDir(), ec); RegDeleteKeyW(HKEY_LOCAL_MACHINE, REGKEY);
     std::wstring cmd = L"cmd.exe /c ping 127.0.0.1 -n 3 >nul & del /f /q \"" + std::wstring(self) + L"\" & rmdir \"" + dir.wstring() + L"\""; STARTUPINFOW si{sizeof si}; si.dwFlags = STARTF_USESHOWWINDOW; si.wShowWindow = SW_HIDE; PROCESS_INFORMATION pi{};
@@ -276,9 +289,9 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, LPWSTR cmd, int show) {
     wchar_t self[MAX_PATH]; GetModuleFileNameW(0, self, MAX_PATH);
     LG = detectLang(); std::wstring sv = regGet(HKEY_CURRENT_USER, APPKEY, L"Lang"), arg = value(L"/LANG="); for (int i = 0; i < 5; i++) { if (sv == LCODE[i]) LG = i; } for (int i = 0; i < 5; i++) { if (arg == LCODE[i]) LG = i; }
     if (has(L"/uninstall") || (fs::path(self).filename() == UNI && !has(L"/modify"))) { uninstall(silent); return 0; }
-    installed = splitList(regGet(HKEY_LOCAL_MACHINE, REGKEY, L"Components")); installedDir = regGet(HKEY_LOCAL_MACHINE, REGKEY, L"InstallLocation");
+    installed = migrate(splitList(regGet(HKEY_LOCAL_MACHINE, REGKEY, L"Components"))); installedDir = regGet(HKEY_LOCAL_MACHINE, REGKEY, L"InstallLocation");
     if (dir.empty()) dir = !installedDir.empty() ? installedDir : folder(CSIDL_PROGRAM_FILES) + L"\\" + APP;
-    std::set<std::wstring> preset = splitList(value(L"/COMPONENTS="));
+    std::set<std::wstring> preset = migrate(splitList(value(L"/COMPONENTS=")));
     if (silent) {
         std::set<std::wstring> want = !preset.empty() ? preset : installed; if (want.empty()) for (auto& k : COMPS) want.insert(k.id);
         std::wstring err; bool ok = install(dir, want, !has(L"/nodesktop"), true, err); if (!ok) { fwprintf(stderr, L"%ls\n", err.c_str()); return 1; } return 0;

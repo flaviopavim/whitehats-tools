@@ -1,6 +1,8 @@
-# WhiteHats Data Repair
+# File and video repair
 
-Repairs corrupted data: files and videos (floppy disks are in [Disk Repair](../disk-repair/README.md)). **The original is never modified**; the repaired version is saved as a copy.
+Part of [WhiteHats Recovery](../disk-repair/README.md), under **Repair** in the side menu.
+
+Repairs corrupted data: files and videos (floppy disks are in [Recovery](../disk-repair/README.md)). **The original is never modified**; the repaired version is saved as a copy.
 
 ## Features
 

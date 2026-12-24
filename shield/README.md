@@ -25,6 +25,10 @@ Optional right-click menu "Scan with WhiteHats Shield" (under "Show more options
 
 Paste an address to block it. Whole sites go to the Windows hosts file and to the Chrome, Edge and Firefox block lists; single pages only to the browser lists. Needs administrator.
 
+## Network tools
+
+Ping, trace route and DNS lookup, devices on the local network (IP, MAC and name), common service ports of a local device (public addresses are refused on purpose), Wake on LAN and a computer inventory that can be saved as text.
+
 ## Ports
 
 Lists every TCP and UDP port open on the PC with the program and Windows services using it, and blocks or unblocks incoming connections with Windows Firewall rules (needs administrator).

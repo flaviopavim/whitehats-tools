@@ -1373,7 +1373,7 @@ Unreadable or missing parts: 	読めない、または欠けた部分:
  were written as zeros.	 はゼロで書き込まれました。
 This tool is not installed. Run the WhiteHats Tools installer and select it.	このツールはインストールされていません。WhiteHats Tools のインストーラーで選択してください。
 Could not open the drive. Check that a floppy disk is inserted and try as administrator.	ドライブを開けません。フロッピーが入っていることを確認し、管理者として試してください。
-This drive is larger than a floppy. For USB drives and disks use WhiteHats Disk Repair.	このドライブはフロッピーより大きいです。USB やディスクには WhiteHats Disk Repair を使ってください。
+This drive is larger than a floppy. For USB drives and disks use WhiteHats Recovery.	このドライブはフロッピーより大きいです。USB やディスクには WhiteHats Recovery を使ってください。
 Reading the floppy… bad sectors: 	フロッピーを読み込み中… 不良セクタ: 
 No sector could be read. The floppy is missing, unformatted or the drive failed.	どのセクタも読めません。フロッピーがないか、未フォーマットか、ドライブの故障です。
 The size is not that of a floppy disk (up to 2.88 MB).	サイズがフロッピーのものではありません (最大 2.88 MB)。
@@ -1381,7 +1381,7 @@ Could not read the whole image.	イメージ全体を読み込めませんでし
 Image too small to be a floppy disk.	フロッピーとしてはイメージが小さすぎます。
 Boot sector unreadable or invalid: rebuilt from the floppy size.	ブートセクタが読めないか不正です: サイズから再構築しました。
 FAT entries recovered from the second copy: 	2 番目のコピーから復元した FAT エントリ: 
-No files in the directory. For deleted files use WhiteHats Disk Repair recovery on the image.	ディレクトリにファイルがありません。削除したファイルは WhiteHats Disk Repair でイメージから復元してください。
+No files in the directory. For deleted files use WhiteHats Recovery recovery on the image.	ディレクトリにファイルがありません。削除したファイルは WhiteHats Recovery でイメージから復元してください。
 The original is never changed.	元のファイルは変更されません。
 REPAIR	修復
 Floppy disks	フロッピー
@@ -1559,7 +1559,7 @@ it is a main user or system folder	ユーザーまたはシステムの主要フ
 : not found	: 見つかりません
 Clear list	一覧を消去
 Disk Repair	Disk Repair
-WhiteHats Disk Repair	WhiteHats Disk Repair
+WhiteHats Recovery	WhiteHats Recovery
 Data Repair	Data Repair
 WhiteHats Data Repair	WhiteHats Data Repair
 File Manager	File Manager
@@ -1574,3 +1574,4 @@ WhiteHats Tools	WhiteHats Tools
 Scan files	ファイルをスキャン
 Convert	変換
 Updating the right-click menu	右クリックメニューを更新中
+You review before anything is deleted.	削除の前に必ず確認できます。

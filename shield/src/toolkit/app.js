@@ -76,6 +76,7 @@
         audit: '<path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 13l2 2 4-4"/>',
         net: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
         ports: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9v3M12 9v3M16 9v3M7 19v-3h10v3"/>',
+        lan: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12M5 16.5V12h14v4.5"/>',
         block: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
         startup: '<path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>',
         clean: '<path d="M4 20l8-8M13 5l6 6-7 7-6-6z"/><path d="M16 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>',
@@ -86,7 +87,7 @@
         pw: '<rect x="5" y="11" width="14" height="9" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     };
     const sections = {};
-    const order = ['dash', 'av', 'audit', 'net', 'ports', 'block', 'startup', '-', 'clean', 'perf', 'files', 'more', 'pw', '-', 'repair'];
+    const order = ['dash', 'av', 'audit', 'net', 'ports', 'lan', 'block', 'startup', '-', 'clean', 'perf', 'files', 'more', 'pw', '-', 'repair'];
     let current = null;
     const timers = new Set();
     function show(id) {
@@ -533,6 +534,65 @@
             h('div', { class: 'card row', style: 'gap:10px' }, proto, number, blockBtn, filter),
             h('p', { class: 'dim small', text: T('ports.note') }), box);
         return { el, onShow() { load(); } };
+    }
+
+    // -- Network tools
+    function buildLan() {
+        const el = h('div');
+        const mono = 'white-space:pre-wrap;max-height:320px;overflow:auto;font:12px var(--mono);margin:12px 0 0';
+        const input = (key, value = '') => h('input', { type: 'text', class: 'grow', placeholder: T(key), value, maxlength: '253' });
+        const button = (key, onclick, cls = 'btn') => h('button', { class: cls, text: T(key), onclick });
+        const rows = (list, line) => (list.length ? list.map((x) => h('div', { class: 'item' }, h('div', { class: 'grow' }, ...line(x)))) : [h('div', { class: 'empty', text: T('lan.none') })]);
+
+        const target = input('lan.host', '1.1.1.1');
+        const out = h('pre', { style: mono });
+        let timer = 0;
+        async function poll() {
+            const r = await S.lan.read().catch(() => null);
+            if (!r) return;
+            out.textContent = r.text;
+            out.scrollTop = out.scrollHeight;
+            if (r.running) timer = setTimeout(poll, 400);
+        }
+        async function run(kind) {
+            clearTimeout(timer);
+            const r = await guard(() => S.lan.start(kind, target.value), null);
+            if (r?.error) toast(T('lan.err_target'));
+            else if (r) poll();
+        }
+
+        const devBox = h('div', { class: 'list' });
+        const devBtn = button('lan.search', () => busy(devBtn, async () => {
+            devBtn.textContent = T('lan.searching');
+            const list = await guard(() => S.lan.devices(), null);
+            if (list) devBox.replaceChildren(...rows(list, (d) => [h('div', { class: 't', text: `${d.ip}${d.name ? ` · ${d.name}` : ''}` }), h('div', { class: 'd', text: d.mac })]));
+        }), 'btn primary');
+
+        const host = input('lan.host', '127.0.0.1');
+        const portBox = h('div', { class: 'list' });
+        const portBtn = button('lan.check', () => busy(portBtn, async () => {
+            const r = await guard(() => S.lan.ports(host.value), null);
+            if (!r) return;
+            if (r.error) toast(T(`lan.err_${r.error}`));
+            else portBox.replaceChildren(...rows(r.ports, (p) => [h('div', { class: 't', text: `${p.port} · ${p.service}` })]));
+        }), 'btn primary');
+
+        const mac = input('lan.mac');
+        const wakeBtn = button('lan.wake', async () => toast(T((await guard(() => S.lan.wake(mac.value), false)) ? 'lan.sent' : 'lan.err_mac')), 'btn primary');
+
+        const inv = h('pre', { style: mono });
+        const invBtn = button('lan.collect', () => busy(invBtn, async () => { inv.textContent = (await guard(() => S.lan.inventory(), '')) ?? ''; saveBtn.disabled = !inv.textContent; }), 'btn primary');
+        const saveBtn = button('lan.save', async () => { if (await guard(() => S.lan.save(inv.textContent), false)) toast(T('lan.saved')); });
+        saveBtn.disabled = true;
+
+        const card = (...kids) => h('div', { class: 'card' }, ...kids);
+        el.append(head(T('lan.title'), T('lan.sub')),
+            h('h2', { text: T('lan.diag') }), card(h('div', { class: 'row gap wrap' }, target, button('lan.ping', () => run('ping'), 'btn primary'), button('lan.trace', () => run('trace')), button('lan.dns', () => run('dns')), button('lan.config', () => run('config')), button('lan.stop', () => S.lan.stop())), out),
+            h('h2', { text: T('lan.devices') }), card(h('div', { class: 'row gap' }, devBtn, h('span', { class: 'dim small', text: T('lan.devices_d') }))), devBox,
+            h('h2', { text: T('lan.ports') }), card(h('div', { class: 'row gap' }, host, portBtn)), portBox,
+            h('h2', { text: T('lan.wol') }), card(h('div', { class: 'row gap' }, mac, wakeBtn), h('p', { class: 'dim small', text: T('lan.wol_d') })),
+            h('h2', { text: T('lan.pc') }), card(h('div', { class: 'row gap' }, invBtn, saveBtn), inv));
+        return { el };
     }
 
     // -- Blocked sites
@@ -1079,6 +1139,7 @@
     sections.audit = buildAudit();
     sections.net = buildNet();
     sections.ports = buildPorts();
+    sections.lan = buildLan();
     sections.block = buildBlock();
     sections.startup = buildStartup();
     sections.clean = buildClean();

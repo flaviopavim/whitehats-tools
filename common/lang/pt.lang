@@ -1360,7 +1360,7 @@ Unreadable or missing parts: 	Partes ilegíveis ou ausentes:
  were written as zeros.	 foram gravadas como zeros.
 This tool is not installed. Run the WhiteHats Tools installer and select it.	Essa ferramenta não está instalada. Rode o instalador do WhiteHats Tools e marque-a.
 Could not open the drive. Check that a floppy disk is inserted and try as administrator.	Não foi possível abrir a unidade. Confira se há um disquete nela e tente como administrador.
-This drive is larger than a floppy. For USB drives and disks use WhiteHats Disk Repair.	Esta unidade é maior que um disquete. Para pendrives e discos use o WhiteHats Disk Repair.
+This drive is larger than a floppy. For USB drives and disks use WhiteHats Recovery.	Esta unidade é maior que um disquete. Para pendrives e discos use o WhiteHats Recovery.
 Reading the floppy… bad sectors: 	Lendo o disquete… setores ruins: 
 No sector could be read. The floppy is missing, unformatted or the drive failed.	Nenhum setor pôde ser lido. O disquete está ausente, sem formatação ou a unidade falhou.
 The size is not that of a floppy disk (up to 2.88 MB).	O tamanho não é de um disquete (até 2,88 MB).
@@ -1368,7 +1368,7 @@ Could not read the whole image.	Não foi possível ler a imagem inteira.
 Image too small to be a floppy disk.	Imagem pequena demais para ser de um disquete.
 Boot sector unreadable or invalid: rebuilt from the floppy size.	Setor de boot ilegível ou inválido: reconstruído pelo tamanho do disquete.
 FAT entries recovered from the second copy: 	Entradas da FAT recuperadas da segunda cópia: 
-No files in the directory. For deleted files use WhiteHats Disk Repair recovery on the image.	Nenhum arquivo no diretório. Para arquivos apagados use a recuperação do WhiteHats Disk Repair sobre a imagem.
+No files in the directory. For deleted files use WhiteHats Recovery recovery on the image.	Nenhum arquivo no diretório. Para arquivos apagados use a recuperação do WhiteHats Recovery sobre a imagem.
 The original is never changed.	O original nunca é alterado.
 REPAIR	REPARAR
 Floppy disks	Disquetes
@@ -1906,7 +1906,7 @@ Create	Criar
 Data	Dados
  — probably overwritten	 — provável sobrescrita
 Disk Repair	Disk Repair
-WhiteHats Disk Repair	WhiteHats Disk Repair
+WhiteHats Recovery	WhiteHats Recovery
 Data Repair	Data Repair
 WhiteHats Data Repair	WhiteHats Data Repair
 File Manager	File Manager
@@ -2140,3 +2140,4 @@ INVALID: the file is not the one that was signed.	INVÁLIDA: o arquivo não é o
 VALID: signed by the public key you chose.	VÁLIDA: assinado pela chave pública que você escolheu.
 The file is intact, but it was signed by ANOTHER key.	O arquivo está íntegro, mas foi assinado por OUTRA chave.
 The file is intact. Check that this fingerprint really belongs to the sender:	O arquivo está íntegro. Confirme que esta impressão digital é mesmo de quem enviou:
+You review before anything is deleted.	Nada é apagado sem conferir.

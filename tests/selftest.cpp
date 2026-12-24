@@ -23,7 +23,6 @@
 #include "shred.h"
 #include "stego.h"
 #include "sign.h"
-#include "net.h"
 #include "volumes.h"
 #include "convert.h"
 #include "diskimage.h"
@@ -496,13 +495,6 @@ int selftest() {
         auto w = shd::wipe_free_space(d.wstring(), c, 6u << 20); CHECK(w.bytes == (6u << 20) && w.errors.empty());
         for (auto& e : sfs::directory_iterator(d)) CHECK(e.path().filename().wstring().rfind(L"whitehats-wipe-", 0) != 0);
         sfs::remove_all(d, ec);
-    }
-    { // network helpers (no traffic leaves this machine)
-        u32 ip = 0; CHECK(net::resolve("127.0.0.1", ip) && net::is_local(ip)); CHECK(!net::is_local(inet_addr("8.8.8.8")) && net::is_local(inet_addr("172.31.0.1")) && !net::is_local(inet_addr("172.32.0.1")));
-        CHECK(net::valid_target("example.com") && !net::valid_target("-t") && !net::valid_target("a & calc") && !net::valid_target(""));
-        std::vector<u8> pk; CHECK(net::magic_packet("AA-BB-CC-DD-EE-FF", pk) && pk.size() == 102 && pk[0] == 0xFF && pk[6] == 0xAA && pk[101] == 0xFF); CHECK(!net::magic_packet("AA:BB", pk));
-        Control c; c.quiet = true; THROWS(net::open_ports(inet_addr("8.8.8.8"), c));
-        std::string out; net::run_command(L"ipconfig.exe", L"", c, [&](const std::string& s) { out += s; }); CHECK(out.find("IP") != std::string::npos);
     }
     { // hashes, codes, ciphers and signatures
         namespace sfs = std::filesystem; std::error_code ec;
