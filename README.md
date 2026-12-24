@@ -20,7 +20,7 @@ In the order the installer lists them:
 
 ## Install
 
-1. Get `WhiteHatsTools-Setup.exe` (build it yourself, see below).
+1. Get `WhiteHatsTools-Setup.exe` from the [releases](https://github.com/flaviopavim/whitehats-tools/releases), or build it yourself (see below).
 2. Run it and check the tools you want.
 3. To add or remove a tool later, run the installer again: checking adds, unchecking removes. Uninstalling never deletes your files, recoveries or backups.
 
@@ -49,6 +49,16 @@ Then run:
 ```
 
 The script expects MSYS2 in `C:\msys64`. It compiles the programs into `build\`, runs the tests (C++ and Shield) and produces `dist\WhiteHatsTools-Setup.exe`.
+
+## Automatic builds
+
+[![Build](https://github.com/flaviopavim/whitehats-tools/actions/workflows/build.yml/badge.svg)](https://github.com/flaviopavim/whitehats-tools/actions/workflows/build.yml)
+
+GitHub builds and tests every change on a clean Windows machine ([workflow](.github/workflows/build.yml)). A tag such as `v2.0.0` publishes a release with the installer and its SHA-256, plus a [provenance attestation](https://docs.github.com/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds) that you can check with the GitHub CLI:
+
+```powershell
+gh attestation verify WhiteHatsTools-Setup.exe --repo flaviopavim/whitehats-tools
+```
 
 ## Repository layout
 

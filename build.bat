@@ -25,6 +25,8 @@ g++ %GUI% -o build\WhiteHatsBackup.exe file-manager\src\backup_gui.cpp build\obj
 rem ---- WhiteHats Shield (Electron): packaged and zipped into build\shield.zip. Needs Node.js.
 pushd shield
 if not exist node_modules call npm install || exit /b 1
+rem Electron no longer downloads itself during npm install
+if not exist node_modules\electron\dist\electron.exe call node node_modules\electron\install.js || exit /b 1
 call npm test || exit /b 1
 call npm run pack || exit /b 1
 popd
