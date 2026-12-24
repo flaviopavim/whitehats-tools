@@ -29,6 +29,7 @@
 #include "moveby.h"
 #include "documents.h"
 #include "textdata.h"
+#include "api.h"
 
 static int g_fail = 0, g_n = 0;
 #define CHECK(c) do { g_n++; if (!(c)) { g_fail++; printf("  FAILED: %s (line %d)\n", #c, __LINE__); } } while (0)
@@ -523,6 +524,30 @@ int selftest() {
             std::ofstream(d / L"doc.txt", std::ios::app) << "!"; CHECK(!sig::verify(d / L"doc.txt", sf).intact);
             THROWS(sig::sign(d / L"doc.txt", d / L"me.whkey", L"wrongpassword")); sfs::remove_all(d, ec);
         } catch (std::exception& e) { printf("codes: %s\n", e.what()); CHECK(false); }
+    }
+    {   // WhiteHats Devices: API answers, commands and the files of a board
+        try {
+            auto j = dv::parse(R"({"data":[{"uid":"01a","online":true,"reported":{"relay1":false,"temp":24.5},"name":"Port\u00e3o \ud83d\ude00"}],"interval":5})");
+            CHECK(j["data"].arr.size() == 1 && j["data"].arr[0]["online"].b && j["interval"].str() == "5");
+            CHECK(j["data"].arr[0]["reported"]["temp"].str() == "24.5" && j["data"].arr[0]["name"].str() == "Port\xC3\xA3o \xF0\x9F\x98\x80");
+            CHECK(dv::parse(dv::quote("a\"b\\c\n\x01")).str() == "a\"b\\c\n\x01");
+            THROWS(dv::parse("{\"a\":")); THROWS(dv::parse("<html>")); THROWS(dv::parse(std::string(500, '[')));
+            CHECK(dv::parseServer("https://whitehats.com.br/").port == 443 && dv::parseServer("whitehats.com.br/x").https);
+            CHECK(dv::parseServer("http://localhost:8000").port == 8000);
+            THROWS(dv::parseServer("http://example.com")); THROWS(dv::parseServer("https://a b")); THROWS(dv::parseServer("https://user@host"));
+            CHECK(dv::outputCommand("light01", "on") == "light 01 on" && dv::outputCommand("relay2", "off") == "relay 2 off");
+            CHECK(dv::outputCommand("door", "on") == "door open" && dv::outputCommand("fan", "toggle") == "fan toggle" && dv::outputCommand("relay", "on") == "relay on");
+            auto o = dv::parseOutputs("fan 5 low\r\n\r\nLED 2 pwm\r\n"); CHECK(o.size() == 2 && o[0].activeLow && !o[0].pwm && o[1].name == "led" && o[1].pwm);
+            THROWS(dv::parseOutputs("fan")); THROWS(dv::parseOutputs("fan x")); THROWS(dv::parseOutputs("a 1\nb 1")); THROWS(dv::parseOutputs("status 4")); THROWS(dv::parseOutputs(""));
+            dv::Board b{"net \"x\"", "p\\w", "https://whitehats.com.br", "Garage", "whk_abc", "-----BEGIN CERTIFICATE-----\r\nAAAA\r\n-----END CERTIFICATE-----\r\n", o};
+            auto h = dv::secretsHeader(b);
+            CHECK(h.find("#define WIFI_SSID \"net \\\"x\\\"\"") != std::string::npos && h.find("{\"fan\", 5, true, false, false},") != std::string::npos && h.find('\r') == std::string::npos);
+            b.apiKey = "password"; THROWS(dv::secretsHeader(b)); b.apiKey = "whk_abc"; b.server = "http://localhost"; THROWS(dv::secretsHeader(b));
+            std::filesystem::path f = std::filesystem::u8path(tmpdir() + "\\devices.dat"); dv::Session s{"https://x.test", "token123", "Me"}, r;
+            CHECK(dv::saveSession(f, s) && dv::loadSession(f, r) && r.server == s.server && r.token == s.token && r.who == s.who);
+            { std::ifstream in(f, std::ios::binary); std::string raw((std::istreambuf_iterator<char>(in)), {}); CHECK(raw.find("token123") == std::string::npos); }
+            std::filesystem::remove(f);
+        } catch (std::exception& e) { printf("devices: %s\n", e.what()); CHECK(false); }
     }
     printf(g_fail ? "%d of %d checks FAILED\n" : "OK: %d checks\n", g_fail ? g_fail : g_n, g_n); return g_fail ? 1 : 0;
 }

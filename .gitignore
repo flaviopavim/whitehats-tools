@@ -9,3 +9,4 @@ node_modules/
 *.pem
 *.pfx
 pass.txt
+secrets.h

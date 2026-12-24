@@ -1557,3 +1557,110 @@ Scan files	Analizar archivos
 Convert	Convertir
 Updating the right-click menu	Actualizando el menú contextual
 You review before anything is deleted.	Usted revisa antes de borrar nada.
+DEVICES	DISPOSITIVOS
+SETTINGS	AJUSTES
+My devices	Mis dispositivos
+New board	Nueva placa
+Account	Cuenta
+Devices	Dispositivos
+Only control what is yours.	Controle solo lo suyo.
+Boards and computers connected to your WhiteHats account. Commands travel through the WhiteHats server, so it works from anywhere.	Placas y equipos conectados a su cuenta WhiteHats. Los comandos pasan por el servidor de WhiteHats, así funciona desde cualquier lugar.
+Control	Control
+History	Historial
+State	Estado
+Last seen	Visto por última vez
+Room	Habitación
+Firmware	Firmware
+refresh every 5 seconds	actualizar cada 5 segundos
+Remove device…	Quitar dispositivo…
+Remove device	Quitar dispositivo
+REMOVE	QUITAR
+The device "	El dispositivo "
+" and its history will be removed from your account.\r\nIf it is still on, it appears again when it connects.	" y su historial se quitarán de su cuenta.\r\nSi sigue encendido, vuelve a aparecer al conectarse.
+Output	Salida
+on	encendido
+off	apagado
+online	en línea
+offline	sin conexión
+Turn on	Encender
+Turn off	Apagar
+Toggle	Alternar
+Pulse	Pulso
+Command:	Comando:
+Command	Comando
+Send	Enviar
+Ask status	Pedir estado
+Restart	Reiniciar
+Restart the selected device?	¿Reiniciar el dispositivo seleccionado?
+Sent	Enviado
+Answer	Respuesta
+By	Por
+pending	en cola
+delivered	entregado
+done	hecho
+failed	falló
+Sending…	Enviando…
+Sent. The device runs it on its next check.	Enviado. El dispositivo lo ejecuta en su próxima consulta.
+Choose an output in the list.	Elija una salida de la lista.
+The pulse goes from 1 to 10000 ms.	El pulso va de 1 a 10000 ms.
+No device yet. A board appears here the first time it connects: see "New board".	Aún no hay dispositivos. La placa aparece aquí al conectarse por primera vez: vea "Nueva placa".
+The session expired. Sign in again.	La sesión expiró. Inicie sesión de nuevo.
+Writes the program of an ESP32 or ESP8266, already set up for your account. Upload it with the Arduino IDE.	Genera el programa de un ESP32 o ESP8266 ya configurado para su cuenta. Grábelo con el Arduino IDE.
+The board	La placa
+Access	Acceso
+Sketch	Sketch
+Device name:	Nombre del dispositivo:
+Wi-Fi network:	Red Wi-Fi:
+Wi-Fi password:	Contraseña del Wi-Fi:
+Outputs, one per line: name pin [low] [pwm]. "low" is for relays that switch on with a low level.	Salidas, una por línea: nombre pin [low] [pwm]. "low" es para relés que se activan con nivel bajo.
+API key of the device:	Clave de API del aparato:
+Create a key	Crear clave
+Root certificate of the server:	Certificado raíz del servidor:
+Get from the server	Obtener del servidor
+Save sketch…	Guardar sketch…
+In the Arduino IDE: install the "esp32" or "esp8266" board package and the ArduinoJson 7 library, open the sketch and upload it.	En el Arduino IDE: instale el paquete de placas "esp32" o "esp8266" y la biblioteca ArduinoJson 7, abra el sketch y grábelo.
+Type the name of the device first.	Escriba primero el nombre del dispositivo.
+Creating keys needs a sign in with e-mail and password. Or paste a key made on the site.	Para crear claves inicie sesión con correo y contraseña, o pegue una clave hecha en el sitio.
+Creating the key…	Creando la clave…
+Key created. It works only for this device; you can revoke it on the site.	Clave creada. Solo sirve para este dispositivo; puede revocarla en el sitio.
+Reading the certificate…	Leyendo el certificado…
+Root certificate ready.	Certificado raíz listo.
+Where to save the sketch	Dónde guardar el sketch
+This folder already has a sketch. Replace it?	Esta carpeta ya tiene un sketch. ¿Reemplazarlo?
+Sketch saved. Open WhiteHatsDevice.ino in the Arduino IDE and upload it.	Sketch guardado. Abra WhiteHatsDevice.ino en el Arduino IDE y grábelo.
+Could not write the files.	No se pudieron escribir los archivos.
+Your WhiteHats account. The password is never stored: only the session, encrypted by Windows.	Su cuenta WhiteHats. La contraseña nunca se guarda: solo la sesión, cifrada por Windows.
+Sign in	Iniciar sesión
+Or use an API key created on the site (Devices → API keys)	O use una clave de API creada en el sitio (Dispositivos → Claves de API)
+Server:	Servidor:
+E-mail:	Correo:
+Code from the e-mail:	Código del correo:
+Confirm code	Confirmar código
+API key (whk_…):	Clave de API (whk_…):
+Use this key	Usar esta clave
+Sign out	Cerrar sesión
+Signed out.	Sesión cerrada.
+Connected as 	Conectado como 
+Type the code sent to 	Escriba el código enviado a 
+The server did not return a session.	El servidor no devolvió una sesión.
+Could not save the session; you will have to sign in again next time.	No se pudo guardar la sesión; tendrá que iniciar sesión de nuevo.
+Type the e-mail and the password.	Escriba el correo y la contraseña.
+Signing in…	Iniciando sesión…
+API keys start with whk_.	Las claves de API empiezan con whk_.
+Checking the key…	Comprobando la clave…
+Could not reach 	No se pudo acceder a 
+. Check the address and your connection (error 	. Revise la dirección y su conexión (error 
+Type the address of the server, for example https://whitehats.com.br	Escriba la dirección del servidor, por ejemplo https://whitehats.com.br
+Only https:// addresses are accepted.	Solo se aceptan direcciones https://.
+The server answered something that is not valid JSON.	El servidor respondió algo que no es JSON válido.
+The answer of the server is too big.	La respuesta del servidor es demasiado grande.
+The server refused the request (HTTP 	El servidor rechazó la solicitud (HTTP 
+Invalid output line: 	Línea de salida no válida: 
+Two outputs use the same name or pin.	Dos salidas usan el mismo nombre o pin.
+List from 1 to 24 outputs.	Indique de 1 a 24 salidas.
+The board needs an https:// server.	La placa necesita un servidor https://.
+Type the name of the Wi-Fi network.	Escriba el nombre de la red Wi-Fi.
+The name of the device needs 2 to 60 characters.	El nombre del dispositivo necesita de 2 a 60 caracteres.
+Create or paste the API key of this device.	Cree o pegue la clave de API de este aparato.
+Get the root certificate of the server.	Obtenga el certificado raíz del servidor.
+Could not read the root certificate of the server.	No se pudo leer el certificado raíz del servidor.

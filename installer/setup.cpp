@@ -1,6 +1,7 @@
 // Single installer of WhiteHats Tools (C++ / Win32). Each tool is a component: you choose which ones to install,
 // and running it again, checking adds and unchecking removes.
-// Options: /S (silent)  /COMPONENTS=shield,files,backup,converter,crypt,shredder,data,disk,memory  /D=folder (last)  /LANG=en|pt|es|ja|zh  /uninstall  /nodesktop
+// Options: /S (silent)  /COMPONENTS=shield,files,backup,crypt,disk,devices,memory  /CLASSICMENU  /D=folder (last)
+//          /LANG=en|pt|es|ja|zh  /uninstall  /nodesktop
 #include <windows.h>
 #include <shlobj.h>
 #include <commctrl.h>
@@ -25,11 +26,12 @@ static const Comp COMPS[] = {
     {L"backup", L"WhiteHats Backup", L"Scheduled backups, in the background", L"WhiteHatsBackup.exe", {{105, L"WhiteHatsBackup.exe"}}, false},
     {L"crypt", L"WhiteHats Crypt", L"Encrypts files and folders with a password (.wh), from the right-click menu", L"WhiteHatsCrypt.exe", {{108, L"WhiteHatsCrypt.exe"}}, false},
     {L"disk", L"WhiteHats Recovery", L"Recovers lost data and repairs disks, discs, USB drives, files and videos", L"WhiteHatsDiskRepair.exe", {{101, L"WhiteHatsDiskRepair.exe"}, {102, L"recover.exe"}}, false},
+    {L"devices", L"WhiteHats Devices", L"Control ESP32 boards and other devices over the internet", L"WhiteHatsDevices.exe", {{112, L"WhiteHatsDevices.exe"}}, false},
     {L"memory", L"WhiteHats Memory", L"Find and change values in program memory (advanced)", L"WhiteHatsMemory.exe", {{106, L"WhiteHatsMemory.exe"}}, false},
 };
 static const int NC = (int)(sizeof COMPS / sizeof *COMPS);
 
-static HINSTANCE hInst; static HWND hWnd, eDir, cDesk, cMenu, bInst, bBrowse, pProg, sStat, lInst, cLang, cComp[NC], lComp[NC], lHead; static HFONT fN, fB, fT;
+static HINSTANCE hInst; static HWND hWnd, eDir, cDesk, cMenu, cClassic, bInst, bBrowse, pProg, sStat, lInst, cLang, cComp[NC], lComp[NC], lHead; static HFONT fN, fB, fT;
 static std::set<std::wstring> installed; static std::wstring installedDir;
 
 // ---- languages: English is the key; the other columns follow LCODE
@@ -39,6 +41,9 @@ static const wchar_t* TT[][5] = {
  {L"Install to:", L"Instalar em:", L"Instalar en:", L"インストール先:", L"安装到："},
  {L"Browse…", L"Procurar…", L"Examinar…", L"参照…", L"浏览…"},
  {L"Create desktop shortcuts", L"Criar atalhos na Área de Trabalho", L"Crear accesos directos en el escritorio", L"デスクトップにショートカットを作成", L"创建桌面快捷方式"},
+ {L"Classic right-click menu: shows WhiteHats on the first menu of Windows 11", L"Menu clássico no botão direito: mostra o WhiteHats no primeiro menu do Windows 11", L"Menú clásico del clic derecho: muestra WhiteHats en el primer menú de Windows 11", L"従来の右クリックメニュー: Windows 11 の最初のメニューに WhiteHats を表示", L"经典右键菜单：在 Windows 11 的第一层菜单显示 WhiteHats"},
+ {L"Sign out of Windows and in again to apply the right-click menu.", L"Saia da conta do Windows e entre de novo para aplicar o menu do botão direito.", L"Cierre la sesión de Windows y vuelva a entrar para aplicar el menú.", L"右クリックメニューを反映するには、サインアウトしてから再度サインインしてください。", L"请注销并重新登录 Windows 以应用右键菜单。"},
+ {L"Control ESP32 boards and other devices over the internet", L"Controla placas ESP32 e outros dispositivos pela internet", L"Controla placas ESP32 y otros dispositivos por internet", L"ESP32 などのデバイスをインターネット経由で操作", L"通过互联网控制 ESP32 开发板和其他设备"},
  {L"Add to the Start Menu", L"Adicionar ao Menu Iniciar", L"Añadir al menú Inicio", L"スタートメニューに追加", L"添加到开始菜单"},
  {L"Choose the tools:", L"Escolha as ferramentas:", L"Elija las herramientas:", L"ツールを選択:", L"选择工具："},
  {L"Check to install, uncheck to remove:", L"Marque para instalar, desmarque para remover:", L"Marque para instalar, desmarque para quitar:", L"チェックで追加、外すと削除:", L"勾选安装，取消勾选移除："},
@@ -49,6 +54,10 @@ static const wchar_t* TT[][5] = {
  {L"Duplicates, empty folders, move by type, convert and shred files", L"Duplicados, pastas vazias, mover por tipo, converter e triturar arquivos", L"Duplicados, carpetas vacías, mover por tipo, convertir y triturar archivos", L"重複、空フォルダー、種類別の移動、変換、完全消去", L"重复文件、空文件夹、按类型移动、转换和粉碎文件"},
  {L"Scheduled backups, in the background", L"Backups agendados, em segundo plano", L"Copias programadas, en segundo plano", L"バックグラウンドでの定期バックアップ", L"后台定时备份"},
  {L"Encrypts files and folders with a password (.wh), from the right-click menu", L"Criptografa arquivos e pastas com senha (.wh), pelo botão direito", L"Cifra archivos y carpetas con contraseña (.wh), con clic derecho", L"右クリックでファイルやフォルダーをパスワード暗号化 (.wh)", L"右键用密码加密文件和文件夹 (.wh)"},
+ {L"Scan files", L"Verificar arquivos", L"Analizar archivos", L"ファイルを検査", L"扫描文件"},
+ {L"Encrypt", L"Criptografar", L"Cifrar", L"暗号化", L"加密"},
+ {L"Convert", L"Converter", L"Convertir", L"変換", L"转换"},
+ {L"Shred", L"Triturar", L"Triturar", L"完全消去", L"粉碎"},
  {L"Convert with WhiteHats", L"Converter com WhiteHats", L"Convertir con WhiteHats", L"WhiteHats で変換", L"用 WhiteHats 转换"},
  {L"Encrypt with WhiteHats (.wh)", L"Criptografar com WhiteHats (.wh)", L"Cifrar con WhiteHats (.wh)", L"WhiteHats で暗号化 (.wh)", L"用 WhiteHats 加密 (.wh)"},
  {L"Decrypt with WhiteHats", L"Descriptografar com WhiteHats", L"Descifrar con WhiteHats", L"WhiteHats で復号", L"用 WhiteHats 解密"},
@@ -157,6 +166,24 @@ static void removeMenus(const Comp& c) {
     if (regGet(HKEY_LOCAL_MACHINE, L"Software\\Classes\\.wh", nullptr) == L"WhiteHats.wh") RegDeleteTreeW(HKEY_LOCAL_MACHINE, L"Software\\Classes\\.wh");
 }
 
+// ---- Windows 11: bring back the classic right-click menu, where the WhiteHats submenu is on the first level.
+// It is a setting of the whole menu of the user, so it is off unless asked for, and only undone if we turned it on
+// (or the user unchecks it).
+#define CLASSIC L"Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}"
+static bool signOutNeeded = false;
+static bool windows11() { return _wtoi(regGet(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion", L"CurrentBuildNumber").c_str()) >= 22000; }
+static bool classicOn() { HKEY k; if (RegOpenKeyExW(HKEY_CURRENT_USER, CLASSIC L"\\InprocServer32", 0, KEY_READ, &k) != ERROR_SUCCESS) return false; RegCloseKey(k); return true; }
+static void setClassic(bool on) {
+    if (on == classicOn()) return;
+    HKEY k;
+    if (on) {
+        if (RegCreateKeyExW(HKEY_CURRENT_USER, CLASSIC L"\\InprocServer32", 0, 0, 0, KEY_WRITE, 0, &k, 0) != ERROR_SUCCESS) return;
+        regStr(k, nullptr, L""); RegCloseKey(k);
+    } else RegDeleteTreeW(HKEY_CURRENT_USER, CLASSIC);
+    if (RegOpenKeyExW(HKEY_LOCAL_MACHINE, REGKEY, 0, KEY_WRITE, &k) == ERROR_SUCCESS) { if (on) regStr(k, L"ClassicMenu", L"1"); else RegDeleteValueW(k, L"ClassicMenu"); RegCloseKey(k); }
+    signOutNeeded = true;
+}
+
 // removes only what the installer itself put there
 static void removeComp(const Comp& c, const fs::path& dir) {
     std::error_code ec;
@@ -198,7 +225,7 @@ static std::wstring busyFile(const fs::path& dir) {
     return L"";
 }
 
-static bool install(const fs::path& dir, const std::set<std::wstring>& want, bool desktop, bool menu, std::wstring& err) {
+static bool install(const fs::path& dir, const std::set<std::wstring>& want, bool desktop, bool menu, int classic, std::wstring& err) {   // classic: 1 on, 0 off, -1 leave
     std::wstring busy = busyFile(dir); if (!busy.empty()) { err = T(L"Close the WhiteHats programs and try again. In use: ") + busy; return false; }
     std::error_code ec; fs::create_directories(dir, ec); if (ec) { err = T(L"could not write ") + dir.wstring(); return false; }
     fs::create_directories(menuDir(), ec);
@@ -234,6 +261,7 @@ static bool install(const fs::path& dir, const std::set<std::wstring>& want, boo
         done.insert(c.id); record();
     }
     status(T(L"Updating the right-click menu"), 96); updateMenu(done, dir);
+    if (classic >= 0) setClassic(classic == 1);
     if (menu) makeLink(menuDir() / (T(L"Uninstall") + L".lnk"), dir / UNI, APP);
     SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
     saveLang(); installed = done; installedDir = dir.wstring(); status(T(L"Done."), 100); return true;
@@ -245,6 +273,7 @@ static void uninstall(bool quiet) {
     for (auto& c : COMPS) removeComp(c, dir);
     removeMenu(); removeMerged(dir);
     { std::error_code e; fs::remove_all(dir / L"shellext", e); }
+    if (regGet(HKEY_LOCAL_MACHINE, REGKEY, L"ClassicMenu") == L"1") setClassic(false);
     std::error_code ec; fs::remove_all(menuDir(), ec); RegDeleteKeyW(HKEY_LOCAL_MACHINE, REGKEY);
     std::wstring cmd = L"cmd.exe /c ping 127.0.0.1 -n 3 >nul & del /f /q \"" + std::wstring(self) + L"\" & rmdir \"" + dir.wstring() + L"\""; STARTUPINFOW si{sizeof si}; si.dwFlags = STARTF_USESHOWWINDOW; si.wShowWindow = SW_HIDE; PROCESS_INFORMATION pi{};
     if (CreateProcessW(0, cmd.data(), 0, 0, FALSE, CREATE_NO_WINDOW, 0, 0, &si, &pi)) { CloseHandle(pi.hThread); CloseHandle(pi.hProcess); }
@@ -255,6 +284,7 @@ static std::wstring head() { return T(installed.empty() ? L"Choose the tools:" :
 static std::wstring action() { return T(installed.empty() ? L"Install" : L"Update"); }
 static void relabel() {
     SetWindowTextW(lInst, T(L"Install to:").c_str()); SetWindowTextW(bBrowse, T(L"Browse…").c_str()); SetWindowTextW(cDesk, T(L"Create desktop shortcuts").c_str()); SetWindowTextW(cMenu, T(L"Add to the Start Menu").c_str());
+    if (cClassic) SetWindowTextW(cClassic, T(L"Classic right-click menu: shows WhiteHats on the first menu of Windows 11").c_str());
     SetWindowTextW(lHead, head().c_str()); for (int i = 0; i < NC; i++) SetWindowTextW(lComp[i], T(COMPS[i].desc).c_str()); SetWindowTextW(bInst, action().c_str()); SetWindowTextW(hWnd, (std::wstring(APP) + T(L" — Setup")).c_str()); InvalidateRect(hWnd, 0, TRUE);
 }
 static std::wstring text(HWND h) { wchar_t b[1024] = {}; GetWindowTextW(h, b, 1023); return b; }
@@ -270,9 +300,9 @@ static LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
         if (LOWORD(w) == 10) {
             std::set<std::wstring> want; for (int i = 0; i < NC; i++) if (SendMessage(cComp[i], BM_GETCHECK, 0, 0) == BST_CHECKED) want.insert(COMPS[i].id);
             if (want.empty()) { MessageBoxW(h, T(L"Select at least one tool (to remove everything, use Uninstall).").c_str(), APP, MB_ICONINFORMATION); return 0; }
-            EnableWindow(bInst, FALSE); std::wstring err; bool ok = install(text(eDir), want, SendMessage(cDesk, BM_GETCHECK, 0, 0) == BST_CHECKED, SendMessage(cMenu, BM_GETCHECK, 0, 0) == BST_CHECKED, err);
+            EnableWindow(bInst, FALSE); std::wstring err; bool ok = install(text(eDir), want, SendMessage(cDesk, BM_GETCHECK, 0, 0) == BST_CHECKED, SendMessage(cMenu, BM_GETCHECK, 0, 0) == BST_CHECKED, cClassic ? SendMessage(cClassic, BM_GETCHECK, 0, 0) == BST_CHECKED : -1, err);
             if (!ok) { MessageBoxW(h, err.c_str(), T(L"Installation failed").c_str(), MB_ICONERROR); EnableWindow(bInst, TRUE); status(L"", 0); }
-            else { MessageBoxW(h, T(L"Done.").c_str(), APP, MB_ICONINFORMATION); DestroyWindow(h); } }
+            else { MessageBoxW(h, (T(L"Done.") + (signOutNeeded ? L"\n\n" + T(L"Sign out of Windows and in again to apply the right-click menu.") : L"")).c_str(), APP, MB_ICONINFORMATION); DestroyWindow(h); } }
         return 0;
     case WM_DESTROY: PostQuitMessage(0); return 0;
     }
@@ -294,7 +324,7 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, LPWSTR cmd, int show) {
     std::set<std::wstring> preset = migrate(splitList(value(L"/COMPONENTS=")));
     if (silent) {
         std::set<std::wstring> want = !preset.empty() ? preset : installed; if (want.empty()) for (auto& k : COMPS) want.insert(k.id);
-        std::wstring err; bool ok = install(dir, want, !has(L"/nodesktop"), true, err); if (!ok) { fwprintf(stderr, L"%ls\n", err.c_str()); return 1; } return 0;
+        std::wstring err; bool ok = install(dir, want, !has(L"/nodesktop"), true, has(L"/CLASSICMENU") ? 1 : -1, err); if (!ok) { fwprintf(stderr, L"%ls\n", err.c_str()); return 1; } return 0;
     }
     fN = CreateFontW(-15, 0, 0, 0, FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI"); fB = CreateFontW(-15, 0, 0, 0, FW_BOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI"); fT = CreateFontW(-26, 0, 0, 0, FW_BOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI");
     WNDCLASSEXW wc{sizeof wc}; wc.lpfnWndProc = proc; wc.hInstance = hi; wc.hCursor = LoadCursor(0, IDC_ARROW); wc.hbrBackground = (HBRUSH)GetStockObject(WHITE_BRUSH); wc.lpszClassName = L"WhtSetup"; wc.hIcon = (HICON)LoadImageW(hi, MAKEINTRESOURCEW(2), IMAGE_ICON, 32, 32, 0); RegisterClassExW(&wc);
@@ -309,6 +339,7 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, LPWSTR cmd, int show) {
     lInst = mk(L"STATIC", T(L"Install to:"), 0, 24, y, 300, 20, 0); eDir = mk(L"EDIT", dir, ES_AUTOHSCROLL | WS_TABSTOP, 24, y + 22, 452, 26, 12, WS_EX_CLIENTEDGE); bBrowse = mk(L"BUTTON", T(L"Browse…"), WS_TABSTOP, 486, y + 21, 90, 28, 11);
     if (!installed.empty()) { EnableWindow(eDir, FALSE); EnableWindow(bBrowse, FALSE); }
     cDesk = mk(L"BUTTON", T(L"Create desktop shortcuts"), BS_AUTOCHECKBOX | WS_TABSTOP, 24, y + 60, 500, 22, 13); SendMessage(cDesk, BM_SETCHECK, BST_CHECKED, 0); cMenu = mk(L"BUTTON", T(L"Add to the Start Menu"), BS_AUTOCHECKBOX | WS_TABSTOP, 24, y + 86, 500, 22, 14); SendMessage(cMenu, BM_SETCHECK, BST_CHECKED, 0);
+    if (windows11()) { cClassic = mk(L"BUTTON", T(L"Classic right-click menu: shows WhiteHats on the first menu of Windows 11"), BS_AUTOCHECKBOX | BS_MULTILINE | WS_TABSTOP, 24, y + 112, 552, 40, 16); SendMessage(cClassic, BM_SETCHECK, classicOn() ? BST_CHECKED : BST_UNCHECKED, 0); y += 44; }
     cLang = mk(L"COMBOBOX", L"", CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP, 464, 12, 112, 200, 15); for (auto n : LNAME) SendMessageW(cLang, CB_ADDSTRING, 0, (LPARAM)n); SendMessage(cLang, CB_SETCURSEL, LG, 0);
     pProg = mk(PROGRESS_CLASSW, L"", 0, 24, y + 124, 552, 12, 0); sStat = mk(L"STATIC", L"", 0, 24, y + 146, 440, 20, 0); bInst = mk(L"BUTTON", action(), BS_DEFPUSHBUTTON | WS_TABSTOP, 486, y + 142, 90, 32, 10); SendMessage(bInst, WM_SETFONT, (WPARAM)fB, TRUE);
     SetWindowPos(hWnd, 0, 0, 0, r.right - r.left, y + 190 + (r.bottom - r.top) - 600, SWP_NOMOVE | SWP_NOZORDER);

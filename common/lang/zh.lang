@@ -1575,3 +1575,110 @@ Scan files	扫描文件
 Convert	转换
 Updating the right-click menu	正在更新右键菜单
 You review before anything is deleted.	删除任何内容前都由您确认。
+DEVICES	设备
+SETTINGS	设置
+My devices	我的设备
+New board	新开发板
+Account	账户
+Devices	设备
+Only control what is yours.	只控制你自己的设备。
+Boards and computers connected to your WhiteHats account. Commands travel through the WhiteHats server, so it works from anywhere.	连接到你的 WhiteHats 账户的开发板和电脑。命令经由 WhiteHats 服务器，随处可用。
+Control	控制
+History	历史
+State	状态
+Last seen	最后在线
+Room	房间
+Firmware	固件
+refresh every 5 seconds	每 5 秒刷新
+Remove device…	删除设备…
+Remove device	删除设备
+REMOVE	删除
+The device "	设备 "
+" and its history will be removed from your account.\r\nIf it is still on, it appears again when it connects.	" 及其历史将从你的账户中删除。\r\n如果它仍在运行，连接时会再次出现。
+Output	输出
+on	开
+off	关
+online	在线
+offline	离线
+Turn on	打开
+Turn off	关闭
+Toggle	切换
+Pulse	脉冲
+Command:	命令：
+Command	命令
+Send	发送
+Ask status	查询状态
+Restart	重启
+Restart the selected device?	重启所选设备？
+Sent	发送时间
+Answer	回复
+By	发送者
+pending	排队中
+delivered	已送达
+done	完成
+failed	失败
+Sending…	发送中…
+Sent. The device runs it on its next check.	已发送。设备下次查询时执行。
+Choose an output in the list.	请在列表中选择一个输出。
+The pulse goes from 1 to 10000 ms.	脉冲范围为 1 到 10000 毫秒。
+No device yet. A board appears here the first time it connects: see "New board".	还没有设备。开发板首次连接时会出现在这里：见“新开发板”。
+The session expired. Sign in again.	会话已过期，请重新登录。
+Writes the program of an ESP32 or ESP8266, already set up for your account. Upload it with the Arduino IDE.	生成已为你的账户配置好的 ESP32 或 ESP8266 程序。用 Arduino IDE 烧录。
+The board	开发板
+Access	访问
+Sketch	草图
+Device name:	设备名称：
+Wi-Fi network:	Wi-Fi 网络：
+Wi-Fi password:	Wi-Fi 密码：
+Outputs, one per line: name pin [low] [pwm]. "low" is for relays that switch on with a low level.	输出，每行一个：名称 引脚 [low] [pwm]。“low” 用于低电平触发的继电器。
+API key of the device:	设备的 API 密钥：
+Create a key	创建密钥
+Root certificate of the server:	服务器根证书：
+Get from the server	从服务器获取
+Save sketch…	保存草图…
+In the Arduino IDE: install the "esp32" or "esp8266" board package and the ArduinoJson 7 library, open the sketch and upload it.	在 Arduino IDE 中安装 “esp32” 或 “esp8266” 开发板包和 ArduinoJson 7 库，打开草图并烧录。
+Type the name of the device first.	请先输入设备名称。
+Creating keys needs a sign in with e-mail and password. Or paste a key made on the site.	创建密钥需要用邮箱和密码登录，也可以粘贴在网站上创建的密钥。
+Creating the key…	正在创建密钥…
+Key created. It works only for this device; you can revoke it on the site.	密钥已创建，仅用于此设备，可在网站上吊销。
+Reading the certificate…	正在读取证书…
+Root certificate ready.	根证书已就绪。
+Where to save the sketch	草图保存位置
+This folder already has a sketch. Replace it?	此文件夹已有草图，是否替换？
+Sketch saved. Open WhiteHatsDevice.ino in the Arduino IDE and upload it.	草图已保存。用 Arduino IDE 打开 WhiteHatsDevice.ino 并烧录。
+Could not write the files.	无法写入文件。
+Your WhiteHats account. The password is never stored: only the session, encrypted by Windows.	你的 WhiteHats 账户。从不保存密码，只保存由 Windows 加密的会话。
+Sign in	登录
+Or use an API key created on the site (Devices → API keys)	或使用在网站上创建的 API 密钥（设备 → API 密钥）
+Server:	服务器：
+E-mail:	邮箱：
+Code from the e-mail:	邮件验证码：
+Confirm code	确认验证码
+API key (whk_…):	API 密钥 (whk_…)：
+Use this key	使用此密钥
+Sign out	退出登录
+Signed out.	已退出。
+Connected as 	已登录：
+Type the code sent to 	请输入发送到以下邮箱的验证码：
+The server did not return a session.	服务器未返回会话。
+Could not save the session; you will have to sign in again next time.	无法保存会话，下次需要重新登录。
+Type the e-mail and the password.	请输入邮箱和密码。
+Signing in…	正在登录…
+API keys start with whk_.	API 密钥以 whk_ 开头。
+Checking the key…	正在检查密钥…
+Could not reach 	无法连接 
+. Check the address and your connection (error 	。请检查地址和网络连接（错误 
+Type the address of the server, for example https://whitehats.com.br	请输入服务器地址，例如 https://whitehats.com.br
+Only https:// addresses are accepted.	只接受 https:// 地址。
+The server answered something that is not valid JSON.	服务器返回的不是有效的 JSON。
+The answer of the server is too big.	服务器响应过大。
+The server refused the request (HTTP 	服务器拒绝了请求（HTTP 
+Invalid output line: 	无效的输出行：
+Two outputs use the same name or pin.	有两个输出使用了相同的名称或引脚。
+List from 1 to 24 outputs.	请列出 1 到 24 个输出。
+The board needs an https:// server.	开发板需要 https:// 服务器。
+Type the name of the Wi-Fi network.	请输入 Wi-Fi 网络名称。
+The name of the device needs 2 to 60 characters.	设备名称需为 2 到 60 个字符。
+Create or paste the API key of this device.	请创建或粘贴此设备的 API 密钥。
+Get the root certificate of the server.	请获取服务器根证书。
+Could not read the root certificate of the server.	无法读取服务器根证书。

@@ -1575,3 +1575,110 @@ Scan files	ファイルをスキャン
 Convert	変換
 Updating the right-click menu	右クリックメニューを更新中
 You review before anything is deleted.	削除の前に必ず確認できます。
+DEVICES	デバイス
+SETTINGS	設定
+My devices	マイデバイス
+New board	新しいボード
+Account	アカウント
+Devices	デバイス
+Only control what is yours.	自分の機器だけを操作。
+Boards and computers connected to your WhiteHats account. Commands travel through the WhiteHats server, so it works from anywhere.	WhiteHats アカウントに接続されたボードとコンピューター。コマンドはサーバー経由なので、どこからでも使えます。
+Control	操作
+History	履歴
+State	状態
+Last seen	最終接続
+Room	部屋
+Firmware	ファームウェア
+refresh every 5 seconds	5 秒ごとに更新
+Remove device…	デバイスを削除…
+Remove device	デバイスを削除
+REMOVE	削除
+The device "	デバイス "
+" and its history will be removed from your account.\r\nIf it is still on, it appears again when it connects.	" とその履歴はアカウントから削除されます。\r\n電源が入っていれば、接続時に再び表示されます。
+Output	出力
+on	オン
+off	オフ
+online	オンライン
+offline	オフライン
+Turn on	オン
+Turn off	オフ
+Toggle	切り替え
+Pulse	パルス
+Command:	コマンド:
+Command	コマンド
+Send	送信
+Ask status	状態を取得
+Restart	再起動
+Restart the selected device?	選択したデバイスを再起動しますか?
+Sent	送信日時
+Answer	応答
+By	送信者
+pending	待機中
+delivered	配信済み
+done	完了
+failed	失敗
+Sending…	送信中…
+Sent. The device runs it on its next check.	送信しました。次回の確認時に実行されます。
+Choose an output in the list.	一覧から出力を選んでください。
+The pulse goes from 1 to 10000 ms.	パルスは 1～10000 ms です。
+No device yet. A board appears here the first time it connects: see "New board".	デバイスはまだありません。ボードは初回接続時に表示されます (「新しいボード」参照)。
+The session expired. Sign in again.	セッションが切れました。再度サインインしてください。
+Writes the program of an ESP32 or ESP8266, already set up for your account. Upload it with the Arduino IDE.	アカウント設定済みの ESP32 / ESP8266 プログラムを作成します。Arduino IDE で書き込んでください。
+The board	ボード
+Access	アクセス
+Sketch	スケッチ
+Device name:	デバイス名:
+Wi-Fi network:	Wi-Fi ネットワーク:
+Wi-Fi password:	Wi-Fi パスワード:
+Outputs, one per line: name pin [low] [pwm]. "low" is for relays that switch on with a low level.	出力は 1 行に 1 つ: 名前 ピン [low] [pwm]。"low" は Low レベルで動作するリレー用。
+API key of the device:	デバイスの API キー:
+Create a key	キーを作成
+Root certificate of the server:	サーバーのルート証明書:
+Get from the server	サーバーから取得
+Save sketch…	スケッチを保存…
+In the Arduino IDE: install the "esp32" or "esp8266" board package and the ArduinoJson 7 library, open the sketch and upload it.	Arduino IDE で "esp32" または "esp8266" ボードパッケージと ArduinoJson 7 を入れ、スケッチを開いて書き込みます。
+Type the name of the device first.	先にデバイス名を入力してください。
+Creating keys needs a sign in with e-mail and password. Or paste a key made on the site.	キーの作成にはメールとパスワードでのサインインが必要です。サイトで作ったキーも貼り付けられます。
+Creating the key…	キーを作成中…
+Key created. It works only for this device; you can revoke it on the site.	キーを作成しました。このデバイス専用で、サイトで無効化できます。
+Reading the certificate…	証明書を読み込み中…
+Root certificate ready.	ルート証明書を取得しました。
+Where to save the sketch	スケッチの保存先
+This folder already has a sketch. Replace it?	このフォルダーにはスケッチがあります。置き換えますか?
+Sketch saved. Open WhiteHatsDevice.ino in the Arduino IDE and upload it.	保存しました。Arduino IDE で WhiteHatsDevice.ino を開いて書き込んでください。
+Could not write the files.	ファイルを書き込めませんでした。
+Your WhiteHats account. The password is never stored: only the session, encrypted by Windows.	WhiteHats アカウント。パスワードは保存せず、Windows で暗号化したセッションだけを保存します。
+Sign in	サインイン
+Or use an API key created on the site (Devices → API keys)	またはサイトで作成した API キーを使う (デバイス → API キー)
+Server:	サーバー:
+E-mail:	メール:
+Code from the e-mail:	メールのコード:
+Confirm code	コードを確認
+API key (whk_…):	API キー (whk_…):
+Use this key	このキーを使う
+Sign out	サインアウト
+Signed out.	サインアウトしました。
+Connected as 	接続中: 
+Type the code sent to 	送信されたコードを入力: 
+The server did not return a session.	サーバーがセッションを返しませんでした。
+Could not save the session; you will have to sign in again next time.	セッションを保存できません。次回は再度サインインしてください。
+Type the e-mail and the password.	メールとパスワードを入力してください。
+Signing in…	サインイン中…
+API keys start with whk_.	API キーは whk_ で始まります。
+Checking the key…	キーを確認中…
+Could not reach 	接続できません: 
+. Check the address and your connection (error 	。アドレスと接続を確認してください (エラー 
+Type the address of the server, for example https://whitehats.com.br	サーバーのアドレスを入力してください (例: https://whitehats.com.br)
+Only https:// addresses are accepted.	https:// のアドレスのみ使用できます。
+The server answered something that is not valid JSON.	サーバーの応答が正しい JSON ではありません。
+The answer of the server is too big.	サーバーの応答が大きすぎます。
+The server refused the request (HTTP 	サーバーがリクエストを拒否しました (HTTP 
+Invalid output line: 	無効な出力行: 
+Two outputs use the same name or pin.	同じ名前またはピンの出力があります。
+List from 1 to 24 outputs.	出力は 1～24 個指定してください。
+The board needs an https:// server.	ボードには https:// のサーバーが必要です。
+Type the name of the Wi-Fi network.	Wi-Fi ネットワーク名を入力してください。
+The name of the device needs 2 to 60 characters.	デバイス名は 2～60 文字です。
+Create or paste the API key of this device.	このデバイスの API キーを作成または貼り付けてください。
+Get the root certificate of the server.	サーバーのルート証明書を取得してください。
+Could not read the root certificate of the server.	サーバーのルート証明書を読み取れませんでした。

@@ -15,6 +15,7 @@ In the order the installer lists them:
 | [WhiteHats Backup](file-manager/README.md#whitehats-backup) | `file-manager/` | Scheduled backups from the system tray | No |
 | [WhiteHats Crypt](crypt/README.md) | `crypt/` | Encrypts files and folders into a password protected `.wh` file, steganography, signatures and hashes | No |
 | [WhiteHats Recovery](disk-repair/README.md) | `disk-repair/`, `data-repair/` | Recovers deleted files, repairs disks, partitions, discs and USB drives, and [repairs corrupted files and videos](data-repair/README.md) | Yes, to access disks |
+| [WhiteHats Devices](devices/README.md) | `devices/` | Controls ESP32/ESP8266 boards and other devices over the internet, with a WhiteHats account | No |
 | [WhiteHats Memory](memory/README.md) | `memory/` | Finds and changes values in the memory of a program (advanced) | Yes |
 
 ## Install
@@ -23,9 +24,11 @@ In the order the installer lists them:
 2. Run it and check the tools you want.
 3. To add or remove a tool later, run the installer again: checking adds, unchecking removes. Uninstalling never deletes your files, recoveries or backups.
 
+On Windows 11 the **WhiteHats** right-click menu is under "Show more options". The installer has an optional checkbox (off by default) that brings back the classic right-click menu for your user, which shows it on the first level. It takes effect after signing out; uninstalling undoes it.
+
 The programs are not code signed, so Windows SmartScreen may warn about them.
 
-Silent install options: `/S`, `/COMPONENTS=shield,files,backup,crypt,disk,memory`, `/LANG=en|pt|es|ja|zh`, `/nodesktop`, `/uninstall`, `/D=folder` (must be last).
+Silent install options: `/S`, `/COMPONENTS=shield,files,backup,crypt,disk,devices,memory`, `/CLASSICMENU`, `/LANG=en|pt|es|ja|zh`, `/nodesktop`, `/uninstall`, `/D=folder` (must be last).
 
 ## Languages
 
@@ -51,7 +54,7 @@ The script expects MSYS2 in `C:\msys64`. It compiles the programs into `build\`,
 
 | Folder | Content |
 |---|---|
-| `shield/`, `file-manager/`, `crypt/`, `disk-repair/`, `memory/` | One program each |
+| `shield/`, `file-manager/`, `crypt/`, `disk-repair/`, `devices/`, `memory/` | One program each |
 | `converter/`, `shredder/`, `data-repair/` | Engines and pages that are part of File Manager and Recovery |
 | `common/` | Shared code of the C++ tools: UI, translations, resources |
 | `installer/` | The single installer |
