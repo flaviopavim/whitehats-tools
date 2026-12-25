@@ -1682,3 +1682,83 @@ The name of the device needs 2 to 60 characters.	デバイス名は 2～60 文�
 Create or paste the API key of this device.	このデバイスの API キーを作成または貼り付けてください。
 Get the root certificate of the server.	サーバーのルート証明書を取得してください。
 Could not read the root certificate of the server.	サーバーのルート証明書を読み取れませんでした。
+Windows runs from this disk.	このディスクから Windows が実行されています。
+This drive is write protected.	このドライブは書き込み禁止です。
+Only USB, SD and removable drives can be used.	USB、SD、リムーバブルドライブのみ使用できます。
+No media in the drive.	ドライブにメディアがありません。
+Cancelled. The drive is incomplete and will not boot.	中止しました。ドライブは未完成のため起動できません。
+Writing to the drive failed	ドライブへの書き込みに失敗しました
+Reading the image failed	イメージの読み込みに失敗しました
+Writing	書き込み中
+Writing the image:	イメージを書き込み中:
+Reading the drive back failed	ドライブの読み戻しに失敗しました
+Verification FAILED at byte 	検証に失敗しました。バイト 
+: the drive did not keep what was written. It may be defective or fake.	: 書き込んだ内容が保持されていません。不良品または偽造品の可能性があります。
+Verifying	検証中
+The drive is in use. Close the programs and windows that are using it and try again.	ドライブは使用中です。使用しているプログラムやウィンドウを閉じて、もう一度お試しください。
+The drive changed or was removed. Refresh the list and pick it again.	ドライブが変わったか取り外されました。一覧を更新して選び直してください。
+Could not open the drive for writing	書き込み用にドライブを開けませんでした
+. Open the program as administrator.	。管理者としてプログラムを開いてください。
+The image is stored on the drive that would be erased.	イメージは消去対象のドライブに保存されています。
+Could not open the image	イメージを開けませんでした
+The image is empty.	イメージが空です。
+The image (	イメージ (
+) does not fit on the drive (	) はドライブに収まりません (
+Windows could not open the ISO (error 	Windows が ISO を開けませんでした (エラー 
+Windows could not mount the ISO (error 	Windows が ISO をマウントできませんでした (エラー 
+). If it is already mounted, eject it first.	)。すでにマウントされている場合は、先に取り出してください。
+Could not find the mounted ISO.	マウントした ISO が見つかりません。
+Windows gave the mounted ISO no drive letter.	マウントした ISO にドライブ文字が割り当てられませんでした。
+Folders nested too deeply.	フォルダーの階層が深すぎます。
+Could not read the image	イメージを読み取れませんでした
+The image has a file over 4 GB (	イメージに 4 GB を超えるファイルがあります (
+) that FAT32 cannot hold.	) は FAT32 に保存できません。
+Could not reopen 	再度開けませんでした: 
+ to verify it	 (検証用)
+Verification FAILED: 	検証失敗: 
+ has the wrong size.	 のサイズが一致しません。
+ differs from the image.	 はイメージと異なります。
+Could not create a folder on the drive	ドライブにフォルダーを作成できません
+Could not copy 	コピーできません: 
+Copying	コピー中
+Could not start DISM	DISM を起動できません
+Splitting install.wim	install.wim を分割中
+DISM could not split install.wim (error 	DISM が install.wim を分割できませんでした (エラー 
+Formatting	フォーマット中
+Windows did not recognize the new partition. Remove the drive, insert it again and retry.	Windows が新しいパーティションを認識しませんでした。ドライブを抜き差しして再試行してください。
+There is no free drive letter.	空きドライブ文字がありません。
+This ISO has no UEFI boot files and no partition table, so it cannot be made bootable.	この ISO には UEFI ブートファイルもパーティションテーブルもないため、起動可能にできません。
+The files (	ファイル (
+) do not fit on the drive (	) はドライブに収まりません (
+ usable).	 使用可能)。
+Choose an ISO or IMG file: Linux, rescue disks or the Windows installer.	ISO または IMG ファイルを選択してください: Linux、レスキューディスク、Windows インストーラー。
+Method: the image is written sector by sector and then compared byte by byte.	方式: イメージをセクター単位で書き込み、バイト単位で照合します。
+Method: the drive is formatted as FAT32 and the files are copied (Windows installer). Boots in UEFI mode.	方式: ドライブを FAT32 でフォーマットしてファイルをコピーします (Windows インストーラー)。UEFI モードで起動します。
+Choose the ISO or IMG file first.	先に ISO または IMG ファイルを選択してください。
+Bootable USB drive	起動用 USB ドライブ
+Select the pen drive that will be erased.	消去する USB ドライブを選択してください。
+EVERYTHING on this drive will be ERASED:	このドライブの内容はすべて消去されます:
+Image: 	イメージ: 
+Attention: this is a large drive, check that it is not your backup or data disk.	注意: 大容量ドライブです。バックアップ用やデータ用のディスクでないことを確認してください。
+Write bootable drive	起動ドライブを作成
+Erase and write	消去して書き込む
+Done: the drive was read back and is identical to the image.	完了: ドライブを読み戻し、イメージと一致することを確認しました。
+Done: the files were copied and verified.	完了: ファイルをコピーして検証しました。
+install.wim was larger than 4 GB and was split into install.swm parts (checked by DISM).	install.wim が 4 GB を超えていたため、install.swm に分割しました (DISM で確認済み)。
+You can now remove the drive and boot the computer from it (boot menu, usually F12, F11, F8 or Esc).	ドライブを取り外して、そこから起動できます (ブートメニューは通常 F12、F11、F8、Esc)。
+The bootable drive is ready.	起動ドライブができました。
+A drive is being written. Stop and close? The drive will not boot.	ドライブに書き込み中です。中止して閉じますか? ドライブは起動できなくなります。
+Turns a pen drive into an installer or rescue disk from an ISO or IMG file. Everything on the pen drive is erased.	ISO や IMG ファイルから USB メモリをインストーラーやレスキューディスクにします。USB メモリの内容はすべて消去されます。
+Only USB, SD and removable drives are listed. The Windows disk never appears here.	USB、SD、リムーバブルドライブのみ表示します。Windows のディスクは表示されません。
+Automatic (recommended)	自動 (推奨)
+Sector by sector (IMG and Linux ISOs)	セクター単位 (IMG、Linux の ISO)
+Copy files (Windows installer)	ファイルをコピー (Windows インストーラー)
+Image file	イメージファイル
+Pen drive (will be erased)	USB ドライブ (消去されます)
+Still running here for your scheduled backups. To quit: right-click this icon › Exit.	定期バックアップのため常駐しています。終了するにはアイコンを右クリック › 終了。
+Open WhiteHats File Manager	WhiteHats File Manager を開く
+Scheduled backups	定期バックアップ
+Each backup goes into a new dated folder. While there are tasks, the program stays in the system tray and runs them on time.	バックアップは日付付きの新しいフォルダーに保存されます。タスクがある間はトレイに常駐して時刻どおりに実行します。
+ENCRYPT AND SIGN	暗号化と署名
+Hashes	ハッシュ
+Options	オプション

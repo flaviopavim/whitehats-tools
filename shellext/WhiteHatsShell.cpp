@@ -26,7 +26,7 @@ static std::wstring ModuleDir() {
 struct Verb { const wchar_t* exe; const wchar_t* flag; const wchar_t* pt; const wchar_t* es; const wchar_t* ja; const wchar_t* zh; const wchar_t* en; };
 static const Verb VERBS[] = {
     {L"Shield\\WhiteHats Shield.exe", L"--scan=", L"Verificar arquivos", L"Analizar archivos", L"\u30d5\u30a1\u30a4\u30eb\u3092\u30b9\u30ad\u30e3\u30f3", L"\u626b\u63cf\u6587\u4ef6", L"Scan files"},
-    {L"WhiteHatsCrypt.exe", L"--encrypt", L"Criptografar", L"Cifrar", L"\u6697\u53f7\u5316", L"\u52a0\u5bc6", L"Encrypt"},
+    {L"WhiteHatsFileManager.exe", L"--encrypt", L"Criptografar", L"Cifrar", L"\u6697\u53f7\u5316", L"\u52a0\u5bc6", L"Encrypt"},
     {L"WhiteHatsFileManager.exe", L"--convert", L"Converter", L"Convertir", L"\u5909\u63db", L"\u8f6c\u6362", L"Convert"},
     {L"WhiteHatsFileManager.exe", L"--shred", L"Triturar", L"Triturar", L"\u5b8c\u5168\u524a\u9664", L"\u7c89\u788e", L"Shred"},
 };

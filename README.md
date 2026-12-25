@@ -11,12 +11,10 @@ In the order the installer lists them:
 | Tool | Folder | What it does | Needs admin |
 |---|---|---|---|
 | [WhiteHats Shield](shield/README.md) | `shield/` | Antivirus helper (Microsoft Defender + heuristics), Windows audit, cleanup, performance, passwords, ports, site blocking and network tools | Only for some actions |
-| [WhiteHats File Manager](file-manager/README.md) | `file-manager/`, `converter/`, `shredder/` | Duplicates, similar photos/videos, empty folders, batch tools, [converting](converter/README.md) and [shredding](shredder/README.md) | Only for system folders |
-| [WhiteHats Backup](file-manager/README.md#whitehats-backup) | `file-manager/` | Scheduled backups from the system tray | No |
-| [WhiteHats Crypt](crypt/README.md) | `crypt/` | Encrypts files and folders into a password protected `.wh` file, steganography, signatures and hashes | No |
-| [WhiteHats Recovery](disk-repair/README.md) | `disk-repair/`, `data-repair/` | Recovers deleted files, repairs disks, partitions, discs and USB drives, and [repairs corrupted files and videos](data-repair/README.md) | Yes, to access disks |
+| [WhiteHats File Manager](file-manager/README.md) | `file-manager/`, `crypt/`, `converter/`, `shredder/` | Duplicates, empty folders, batch tools, [scheduled backups](file-manager/README.md#scheduled-backups), [encryption and signatures](crypt/README.md), [converting](converter/README.md) and [shredding](shredder/README.md) | No (run as administrator for system folders) |
+| [WhiteHats Recovery](disk-repair/README.md) | `disk-repair/`, `data-repair/` | Recovers deleted files, repairs disks, partitions, discs and USB drives, writes [bootable pen drives](disk-repair/README.md#bootable-usb-drive), and [repairs corrupted files and videos](data-repair/README.md) | Yes, to access disks |
 | [WhiteHats Devices](devices/README.md) | `devices/` | Controls ESP32/ESP8266 boards and other devices over the internet, with a WhiteHats account | No |
-| [WhiteHats Memory](memory/README.md) | `memory/` | Finds and changes values in the memory of a program (advanced) | Yes |
+| [WhiteHats Memory](memory/README.md) | `memory/` | Finds and changes values in the memory of a program (advanced; not checked by default) | Yes |
 
 ## Install
 
@@ -24,11 +22,13 @@ In the order the installer lists them:
 2. Run it and check the tools you want.
 3. To add or remove a tool later, run the installer again: checking adds, unchecking removes. Uninstalling never deletes your files, recoveries or backups.
 
+WhiteHats Backup and WhiteHats Crypt are now part of File Manager: updating an older installation replaces them and keeps the backup tasks, the `.wh` files and the right-click menu. If you have backup tasks, quit File Manager from the tray icon before updating.
+
 On Windows 11 the **WhiteHats** right-click menu is under "Show more options". The installer has an optional checkbox (off by default) that brings back the classic right-click menu for your user, which shows it on the first level. It takes effect after signing out; uninstalling undoes it.
 
 The programs are not code signed, so Windows SmartScreen may warn about them.
 
-Silent install options: `/S`, `/COMPONENTS=shield,files,backup,crypt,disk,devices,memory`, `/CLASSICMENU`, `/LANG=en|pt|es|ja|zh`, `/nodesktop`, `/uninstall`, `/D=folder` (must be last).
+Silent install options: `/S`, `/COMPONENTS=shield,files,disk,devices,memory`, `/CLASSICMENU`, `/LANG=en|pt|es|ja|zh`, `/nodesktop`, `/uninstall`, `/D=folder` (must be last).
 
 ## Languages
 
@@ -64,8 +64,8 @@ gh attestation verify WhiteHatsTools-Setup.exe --repo flaviopavim/whitehats-tool
 
 | Folder | Content |
 |---|---|
-| `shield/`, `file-manager/`, `crypt/`, `disk-repair/`, `devices/`, `memory/` | One program each |
-| `converter/`, `shredder/`, `data-repair/` | Engines and pages that are part of File Manager and Recovery |
+| `shield/`, `file-manager/`, `disk-repair/`, `devices/`, `memory/` | One program each |
+| `crypt/`, `converter/`, `shredder/`, `data-repair/` | Engines and pages that are part of File Manager and Recovery |
 | `common/` | Shared code of the C++ tools: UI, translations, resources |
 | `installer/` | The single installer |
 | `tests/` | Tests of the C++ engines and their sample files |

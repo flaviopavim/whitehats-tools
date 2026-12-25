@@ -1,21 +1,19 @@
-// WhiteHats Crypt — encrypts and opens .wh files.
+#pragma once
+// WhiteHats Crypt pages (.wh files, steganography, signatures, hashes and codes), part of WhiteHats File Manager.
+// Include after ui.h and files_ui.h; the program's page enum has PG_ENC, PG_DEC, PG_HIDE, PG_REVEAL, PG_SIGN,
+// PG_HASH and PG_CODES.
 #include "whcrypt.h"
+#include "stego.h"
+#include "sign.h"
 
-#define APP_NAME L"WhiteHats Crypt"
-#define APP_SHORT L"Crypt"
-#define APP_FOOTER L"No password, no recovery."
-
-enum { PG_ENC, PG_DEC, PG_HIDE, PG_REVEAL, PG_SIGN, PG_HASH, PG_CODES, NPG };
-#include "ui.h"
-#include "files_ui.h"
-
+namespace crypt_ui {
 enum { X_ADD = 100, X_DIR, X_DEL, X_CLR, X_LIST, X_P1, X_P2, X_SHOW, X_GZ, X_TRASH, X_RUN, X_STOP, X_PROG };
 struct CryptPage { PathList files; HWND p1, p2, show, gz, trash, prog, status; };
-static CryptPage cp[2]; static bool cBusy = false, cClose = false; static Control cctl;
+static CryptPage cp[NPG]; static bool cBusy = false, cClose = false; static Control cctl;
 
 static void busy(bool b) {
     cBusy = b;
-    for (int p = 0; p < 2; p++) { for (int id : {X_ADD, X_DIR, X_DEL, X_CLR, X_RUN, X_P1, X_P2}) if (ctl_(p, id)) EnableWindow(ctl_(p, id), !b); EnableWindow(ctl_(p, X_STOP), b); }
+    for (int p : {(int)PG_ENC, (int)PG_DEC}) { for (int id : {X_ADD, X_DIR, X_DEL, X_CLR, X_RUN, X_P1, X_P2}) if (ctl_(p, id)) EnableWindow(ctl_(p, id), !b); EnableWindow(ctl_(p, X_STOP), b); }
     if (!b && cClose) PostMessage(hMain, WM_CLOSE, 0, 0);
 }
 static std::wstring take(HWND edit) { int n = GetWindowTextLengthW(edit); std::wstring w(n + 1, 0); GetWindowTextW(edit, w.data(), n + 1); w.resize(n); return w; }
@@ -141,15 +139,6 @@ static void takeArgs(const std::vector<std::wstring>& a) {
     if (page >= 0) { showPage(page); SetFocus(cp[page].p1); }
 }
 
-struct NavItem { const wchar_t* text; int page; };
-static const NavItem NAV[] = {{L".WH FILES", -1}, {L"Encrypt", PG_ENC}, {L"Decrypt", PG_DEC}, {L"STEGANOGRAPHY", -1}, {L"Hide in a file", PG_HIDE}, {L"Reveal", PG_REVEAL}, {L"SIGNATURES AND CODES", -1}, {L"Signatures", PG_SIGN}, {L"Hashes", PG_HASH}, {L"Codes and ciphers", PG_CODES}};
-static const wchar_t* PAGE_NAMES[] = {L"encrypt", L"decrypt", L"hide", L"reveal", L"sign", L"hash", L"codes"};
-static void appInit(HINSTANCE) {
-    singleStart(L"WhiteHatsCrypt.single"); buildPage(PG_ENC); buildPage(PG_DEC); buildHide(); buildReveal(); buildSign(); buildHashes(); buildCodes();
-    gOnArgs = takeArgs; gCanClose = [] { if (!cBusy) return true; cClose = true; cctl.cancel = true; return false; };
-}
-static void appStart() { takeArgs(argvW()); }
-static void appPageShown(int) {}
-static void appTimer(WPARAM) {}
-static void appCancel() { cctl.cancel = true; }
-#include "ui_main.h"
+static void build() { buildPage(PG_ENC); buildPage(PG_DEC); buildHide(); buildReveal(); buildSign(); buildHashes(); buildCodes(); }
+
+}  // namespace crypt_ui

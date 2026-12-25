@@ -18,7 +18,9 @@ static LRESULT CALLBACK toolProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         auto* c = (COPYDATASTRUCT*)l; if (c->dwData != WH_ARGS) return FALSE;
         std::wstring all((const wchar_t*)c->lpData, c->cbData / sizeof(wchar_t)); std::vector<std::wstring> v; size_t p = 0, e;
         while ((e = all.find(L'\n', p)) != std::wstring::npos) { v.push_back(all.substr(p, e - p)); p = e + 1; }
-        postFn([v] { if (gOnArgs) gOnArgs(v); if (IsIconic(hMain)) ShowWindow(hMain, SW_RESTORE); SetForegroundWindow(hMain); });
+        postFn([v] {
+            for (auto& a : v) if (a == L"/tray") return;      // a second start at logon: stay as we are
+            if (gOnArgs) gOnArgs(v); ShowWindow(hMain, IsIconic(hMain) ? SW_RESTORE : SW_SHOW); SetForegroundWindow(hMain); });
         return TRUE;
     }
     if (m == WM_CLOSE && gCanClose && !gCanClose()) return 0;

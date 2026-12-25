@@ -16,7 +16,7 @@
 // ================================================================== tema e utilitários
 static const COLORREF cBG = RGB(244, 246, 250), cCARD = RGB(255, 255, 255), cBORDER = RGB(225, 230, 238), cINK = RGB(17, 24, 39), cMUTED = RGB(107, 114, 128), cACCENT = RGB(37, 99, 235),
     cDANGER = RGB(220, 38, 38), cWARN = RGB(180, 83, 9), cSIDE = RGB(15, 23, 42), cSIDEHOV = RGB(30, 41, 59), cSIDETXT = RGB(203, 213, 225), cSIDEMUT = RGB(100, 116, 139);
-static bool gAdmin = false; static bool shotMode = false;
+static bool gAdmin = false; static bool shotMode = false, gStartHidden = false;
 static bool isAdmin() { return IsUserAnAdmin() != 0; }
 static HINSTANCE hInst; static HWND hMain; static double K = 1.0; static HFONT fN, fB, fT, fS, fH; static HBRUSH brBG, brCard; static HICON hIcon;
 static int S(int v) { return (int)(v * K + 0.5); }

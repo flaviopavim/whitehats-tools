@@ -24,6 +24,7 @@
 #include "stego.h"
 #include "sign.h"
 #include "volumes.h"
+#include "usbwriter.h"
 #include "convert.h"
 #include "diskimage.h"
 #include "moveby.h"
@@ -548,6 +549,36 @@ int selftest() {
             { std::ifstream in(f, std::ios::binary); std::string raw((std::istreambuf_iterator<char>(in)), {}); CHECK(raw.find("token123") == std::string::npos); }
             std::filesystem::remove(f);
         } catch (std::exception& e) { printf("devices: %s\n", e.what()); CHECK(false); }
+    }
+    {   // Bootable USB writer: target rules, image kind, raw copy + verification and the file copy
+        try {
+            DiskInfo d; d.number = 2; d.size = 16ull << 30; d.bus = "USB"; CHECK(usbw::target_problem(d).empty());
+            d.boot = true; CHECK(!usbw::target_problem(d).empty()); d.boot = false;
+            d.readonly = true; CHECK(!usbw::target_problem(d).empty()); d.readonly = false;
+            d.bus = "SATA"; CHECK(!usbw::target_problem(d).empty()); d.removable = true; CHECK(usbw::target_problem(d).empty());
+            d.size = 0; CHECK(!usbw::target_problem(d).empty());
+
+            Bytes sec(512, 0); CHECK(!usbw::has_partition_table(sec) && !usbw::prefers_raw(L"x\\win.ISO", sec) && usbw::prefers_raw(L"x\\disk.img", sec));
+            sec[510] = 0x55; sec[511] = (char)0xAA; CHECK(!usbw::has_partition_table(sec));
+            sec[446] = (char)0x80; sec[450] = 0x17; sec[458] = 1; CHECK(usbw::has_partition_table(sec) && usbw::prefers_raw(L"linux.iso", sec));
+
+            std::wstring a = wide(tmpdir() + "\\usb_src.img"), b = wide(tmpdir() + "\\usb_dst.img"); const u64 size = 2 * usbw::CHUNK + 777;
+            { std::ofstream f(std::filesystem::path(a), std::ios::binary); for (u64 i = 0; i < size; i++) f.put((char)(i * 7 + i / 4096)); }
+            auto open = [](const std::wstring& p, DWORD disp) { return usbw::File(CreateFileW(p.c_str(), GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ, 0, disp, 0, 0)); };
+            { usbw::File in = open(a, OPEN_EXISTING), out = open(b, CREATE_ALWAYS); Control c; c.quiet = true;
+              usbw::raw_write(in.h, out.h, size, 512, c); usbw::raw_verify(in.h, out.h, size, 512, c);
+              CHECK(usbw::file_size(out.h) == (size + 511) / 512 * 512);
+              u8 bad = 0x5A; usbw::write_exact(out.h, usbw::CHUNK + 9, &bad, 1); THROWS(usbw::raw_verify(in.h, out.h, size, 512, c));
+              c.cancel = true; THROWS(usbw::raw_write(in.h, out.h, size, 512, c)); }
+
+            auto root = std::filesystem::u8path(tmpdir() + "\\usb_tree"); std::error_code ec; std::filesystem::remove_all(root, ec);
+            std::filesystem::create_directories(root / L"src" / L"EFI" / L"BOOT"); std::filesystem::create_directories(root / L"src" / L"sources"); std::filesystem::create_directories(root / L"dst");
+            std::ofstream(root / L"src" / L"EFI" / L"BOOT" / L"BOOTX64.EFI") << "boot"; std::ofstream(root / L"src" / L"sources" / L"install.wim") << "wim"; std::ofstream(root / L"src" / L"empty.txt");
+            std::wstring from = (root / L"src").wstring() + L"\\", to = (root / L"dst").wstring() + L"\\";
+            auto k = usbw::inspect(from); CHECK(k.windows && k.uefi && k.split.empty() && k.files.size() == 3 && k.total == 7);
+            Control c; c.quiet = true; usbw::copy_tree(from, to, k, c); CHECK(usbw::inspect(to).total == 7);
+            std::filesystem::remove_all(root, ec); std::filesystem::remove(a, ec); std::filesystem::remove(b, ec);
+        } catch (std::exception& e) { printf("usb writer: %s\n", e.what()); CHECK(false); }
     }
     printf(g_fail ? "%d of %d checks FAILED\n" : "OK: %d checks\n", g_fail ? g_fail : g_n, g_n); return g_fail ? 1 : 0;
 }

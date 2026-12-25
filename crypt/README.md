@@ -1,6 +1,6 @@
-# WhiteHats Crypt
+# Encryption and signatures
 
-Puts files and folders into a single password protected `.wh` file.
+Pages of [WhiteHats File Manager](../file-manager/README.md). They put files and folders into a single password protected `.wh` file, hide data inside other files, sign files and compute hashes.
 
 - Right-click a file or folder › **Encrypt with WhiteHats (.wh)**. Double-click a `.wh` file to open it. On Windows 11 the menu entry is under "Show more options".
 - Opening always extracts into a new folder; nothing is overwritten.

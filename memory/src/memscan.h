@@ -102,7 +102,12 @@ public:
         pid = id; return true;
     }
     bool alive() const { DWORD c = 0; return h && GetExitCodeProcess(h, &c) && c == STILL_ACTIVE; }
-    size_t read(u64 addr, void* buf, size_t n) const { SIZE_T got = 0; ReadProcessMemory(h, (LPCVOID)(uintptr_t)addr, buf, n, &got); return got; }
+    // Memory can be freed while we scan: a whole-block read then fails, so read page by page up to the first gap.
+    size_t read(u64 addr, void* buf, size_t n) const {
+        SIZE_T got = 0; if (ReadProcessMemory(h, (LPCVOID)(uintptr_t)addr, buf, n, &got)) return got;
+        size_t done = 0; while (done < n) { size_t part = std::min<size_t>(n - done, 4096 - (size_t)((addr + done) & 4095)); if (!ReadProcessMemory(h, (LPCVOID)(uintptr_t)(addr + done), (u8*)buf + done, part, &got) || got != part) break; done += part; }
+        return done;
+    }
 
     // first search. C_EXACT uses needle; C_UNKNOWN keeps every aligned value
     bool first(Type t, Cmp mode, const Bytes& needle, bool aligned, Control& ctl) {
@@ -125,11 +130,14 @@ public:
             for (u64 off = 0; off < r.RegionSize; off += CHUNK) {
                 if (ctl.cancel) { scanned = true; return false; }
                 size_t want = (size_t)std::min<u64>(CHUNK + len - 1, r.RegionSize - off); buf.resize(want);
-                size_t got = read(base + off, buf.data(), want);
-                for (size_t i = 0; i < CHUNK && i + len <= got; i += step) {
-                    if (mode == C_EXACT && memcmp(&buf[i], needle.data(), len)) continue;
-                    if (hits.size() >= MAX_HITS) { truncated = true; scanned = true; return true; }
-                    Hit x{base + off + i, 0}; memcpy(&x.value, &buf[i], std::min<size_t>(len, 8)); hits.push_back(x);
+                for (size_t from = 0; from < want;) {            // a page freed meanwhile is skipped, not the rest of the block
+                    size_t got = read(base + off + from, buf.data() + from, want - from);
+                    for (size_t i = from; i < CHUNK && i + len <= from + got; i += step) {
+                        if (mode == C_EXACT && memcmp(&buf[i], needle.data(), len)) continue;
+                        if (hits.size() >= MAX_HITS) { truncated = true; scanned = true; return true; }
+                        Hit x{base + off + i, 0}; memcpy(&x.value, &buf[i], std::min<size_t>(len, 8)); hits.push_back(x);
+                    }
+                    if ((from += got) < want) from = (size_t)(((base + off + from) | 4095) + 1 - (base + off));
                 }
                 done += std::min<u64>(CHUNK, r.RegionSize - off);
                 if (ctl.hook) ctl.hook(done, total, "Scanning memory…");

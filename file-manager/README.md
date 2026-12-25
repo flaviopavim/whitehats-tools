@@ -1,6 +1,6 @@
 # WhiteHats File Manager
 
-Cleanup, duplicates, empty folders, file tools and scheduled backups.
+Duplicates, empty folders, file tools, scheduled backups, encryption, conversion and secure erasing in one program. It runs without administrator rights; use "Run as administrator" to work inside protected folders.
 
 ## Features
 
@@ -10,17 +10,20 @@ Cleanup, duplicates, empty folders, file tools and scheduled backups.
 - **Convert**: [compressed files, video, audio, images, disk images and documents](../converter/README.md).
 - **Shred**: [erase files, the Recycle Bin and free space for good](../shredder/README.md).
 
-## WhiteHats Backup
+- **Encrypt and sign**: [password protected `.wh` files, steganography, signatures, hashes and codes](../crypt/README.md).
+- **Move by type**: moves only the chosen extensions from one folder to another, keeping folders and subfolders or putting everything in the root (repeated names get a number in front). Shows the list before moving and never overwrites.
 
-`WhiteHatsBackup.exe` stays in the system tray, can start with Windows and runs **several backup tasks**, each with a source, a destination and a frequency (every N minutes/hours/days, or daily at a given time).
+## Scheduled backups
 
-Each run creates a new folder `source name - YYYY-MM-DD-HH-MM-SS` in the destination, copied as `.partial` and renamed only when complete. Per task you can keep only the N most recent backups and skip runs when nothing changed. Missed runs happen as soon as the program opens. Settings and log are in `%APPDATA%\WhiteHatsBackup`. Closing the window keeps it in the tray; quit from the tray icon.
+Run **several backup tasks**, each with a source, a destination and a frequency (every N minutes/hours/days, or daily at a given time).
+
+Each run creates a new folder `source name - YYYY-MM-DD-HH-MM-SS` in the destination, copied as `.partial` and renamed only when complete. Per task you can keep only the N most recent backups and skip runs when nothing changed. Missed runs happen as soon as the program opens. Settings and log are in `%APPDATA%\WhiteHatsBackup`.
+
+While there is at least one task, closing the window keeps File Manager in the system tray (quit from the tray icon) and, unless you turn it off, Windows starts it there at logon.
 
 ## Limits
 
 - Each backup is a full copy (no incremental mode or compression). Files locked by Windows may fail and are listed in the log.
 - Similar photo/video search uses Windows thumbnails: formats without an installed codec are skipped, and the app tells you how many.
-
-**Move by type** — moves only the chosen extensions from one folder to another, keeping folders and subfolders or putting everything in the root (repeated names get a number in front). Shows the list before moving and never overwrites.
 
 Temporary files and cache cleanup lives in [WhiteHats Shield](../shield/README.md).

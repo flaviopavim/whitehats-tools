@@ -151,7 +151,7 @@ static std::string hexdump(const Bytes& b, u64 base = 0, size_t limit = 512) {
 // ================================================================== physical disks (Windows API, no PowerShell)
 struct DLetter { char letter; u64 offset, size; };
 struct DiskInfo {
-    int number = 0; std::string name, serial, bus, media = "?", style = "RAW"; u64 size = 0; u32 sector = 512; bool boot = false, system = false, readonly = false;
+    int number = 0; std::string name, serial, bus, media = "?", style = "RAW"; u64 size = 0; u32 sector = 512; bool boot = false, system = false, readonly = false, removable = false;
     std::vector<DLetter> letters;
     std::string path() const { return "\\\\.\\PhysicalDrive" + std::to_string(number); }
     bool is_ssd() const { return media == "SSD" || bus == "NVMe"; }
@@ -186,7 +186,7 @@ static std::vector<DiskInfo> list_disks() {
         q.PropertyId = StorageDeviceProperty;
         if (DeviceIoControl(h, IOCTL_STORAGE_QUERY_PROPERTY, &q, sizeof q, buf, sizeof buf, &r, 0)) {
             auto* dd = (STORAGE_DEVICE_DESCRIPTOR*)buf; auto str = [&](DWORD o) { return o && o < sizeof buf ? trim_s((const char*)buf + o) : std::string(); };
-            d.name = trim_s(str(dd->VendorIdOffset) + " " + str(dd->ProductIdOffset)); d.serial = str(dd->SerialNumberOffset); d.bus = bus_name((int)dd->BusType); }
+            d.name = trim_s(str(dd->VendorIdOffset) + " " + str(dd->ProductIdOffset)); d.serial = str(dd->SerialNumberOffset); d.bus = bus_name((int)dd->BusType); d.removable = dd->RemovableMedia != 0; }
         q.PropertyId = StorageDeviceSeekPenaltyProperty;
         if (DeviceIoControl(h, IOCTL_STORAGE_QUERY_PROPERTY, &q, sizeof q, buf, sizeof buf, &r, 0)) d.media = ((DEVICE_SEEK_PENALTY_DESCRIPTOR*)buf)->IncursSeekPenalty ? "HDD" : "SSD";
         q.PropertyId = StorageAccessAlignmentProperty;

@@ -1,6 +1,6 @@
 // Single installer of WhiteHats Tools (C++ / Win32). Each tool is a component: you choose which ones to install,
 // and running it again, checking adds and unchecking removes.
-// Options: /S (silent)  /COMPONENTS=shield,files,backup,crypt,disk,devices,memory  /CLASSICMENU  /D=folder (last)
+// Options: /S (silent)  /COMPONENTS=shield,files,disk,devices,memory  /CLASSICMENU  /D=folder (last)
 //          /LANG=en|pt|es|ja|zh  /uninstall  /nodesktop
 #include <windows.h>
 #include <shlobj.h>
@@ -12,7 +12,7 @@
 namespace fs = std::filesystem;
 
 #define APP L"WhiteHats Tools"
-#define VER L"2.0.0"
+#define VER L"2.1.0"
 #define UNI L"uninstall.exe"
 #define REGKEY L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\WhiteHatsTools"
 #define APPKEY L"Software\\WhiteHatsTools"
@@ -22,14 +22,14 @@ struct Comp { const wchar_t* id; const wchar_t* title; const wchar_t* desc; cons
 // in order of expected use
 static const Comp COMPS[] = {
     {L"shield", L"WhiteHats Shield", L"Computer security, cleanup, performance and network tools", L"Shield\\WhiteHats Shield.exe", {{107, L"shield.zip"}}, true},
-    {L"files", L"WhiteHats File Manager", L"Duplicates, empty folders, move by type, convert and shred files", L"WhiteHatsFileManager.exe", {{104, L"WhiteHatsFileManager.exe"}}, false},
-    {L"backup", L"WhiteHats Backup", L"Scheduled backups, in the background", L"WhiteHatsBackup.exe", {{105, L"WhiteHatsBackup.exe"}}, false},
-    {L"crypt", L"WhiteHats Crypt", L"Encrypts files and folders with a password (.wh), from the right-click menu", L"WhiteHatsCrypt.exe", {{108, L"WhiteHatsCrypt.exe"}}, false},
+    {L"files", L"WhiteHats File Manager", L"Organize, back up, encrypt, convert and shred files", L"WhiteHatsFileManager.exe", {{104, L"WhiteHatsFileManager.exe"}}, false},
     {L"disk", L"WhiteHats Recovery", L"Recovers lost data and repairs disks, discs, USB drives, files and videos", L"WhiteHatsDiskRepair.exe", {{101, L"WhiteHatsDiskRepair.exe"}, {102, L"recover.exe"}}, false},
     {L"devices", L"WhiteHats Devices", L"Control ESP32 boards and other devices over the internet", L"WhiteHatsDevices.exe", {{112, L"WhiteHatsDevices.exe"}}, false},
     {L"memory", L"WhiteHats Memory", L"Find and change values in program memory (advanced)", L"WhiteHatsMemory.exe", {{106, L"WhiteHatsMemory.exe"}}, false},
 };
 static const int NC = (int)(sizeof COMPS / sizeof *COMPS);
+// Memory changes other programs' memory: only for those who ask for it
+static bool onByDefault(const wchar_t* id) { return wcscmp(id, L"memory") != 0; }
 
 static HINSTANCE hInst; static HWND hWnd, eDir, cDesk, cMenu, cClassic, bInst, bBrowse, pProg, sStat, lInst, cLang, cComp[NC], lComp[NC], lHead; static HFONT fN, fB, fT;
 static std::set<std::wstring> installed; static std::wstring installedDir;
@@ -51,9 +51,7 @@ static const wchar_t* TT[][5] = {
  {L"Update", L"Atualizar", L"Actualizar", L"更新", L"更新"},
  {L" — Setup", L" — Instalação", L" — Instalación", L" — セットアップ", L" — 安装程序"},
  {L"Recovers lost data and repairs disks, discs, USB drives, files and videos", L"Recupera dados perdidos e repara discos, CD/DVD, pendrives, arquivos e vídeos", L"Recupera datos perdidos y repara discos, CD/DVD, USB, archivos y vídeos", L"失われたデータを復元し、ディスク、CD/DVD、USB、ファイル、動画を修復", L"恢复丢失的数据，修复磁盘、光盘、U 盘、文件和视频"},
- {L"Duplicates, empty folders, move by type, convert and shred files", L"Duplicados, pastas vazias, mover por tipo, converter e triturar arquivos", L"Duplicados, carpetas vacías, mover por tipo, convertir y triturar archivos", L"重複、空フォルダー、種類別の移動、変換、完全消去", L"重复文件、空文件夹、按类型移动、转换和粉碎文件"},
- {L"Scheduled backups, in the background", L"Backups agendados, em segundo plano", L"Copias programadas, en segundo plano", L"バックグラウンドでの定期バックアップ", L"后台定时备份"},
- {L"Encrypts files and folders with a password (.wh), from the right-click menu", L"Criptografa arquivos e pastas com senha (.wh), pelo botão direito", L"Cifra archivos y carpetas con contraseña (.wh), con clic derecho", L"右クリックでファイルやフォルダーをパスワード暗号化 (.wh)", L"右键用密码加密文件和文件夹 (.wh)"},
+ {L"Organize, back up, encrypt, convert and shred files", L"Organizar, fazer backup, criptografar, converter e triturar arquivos", L"Organizar, copiar, cifrar, convertir y triturar archivos", L"ファイルの整理、バックアップ、暗号化、変換、完全消去", L"整理、备份、加密、转换和粉碎文件"},
  {L"Scan files", L"Verificar arquivos", L"Analizar archivos", L"ファイルを検査", L"扫描文件"},
  {L"Encrypt", L"Criptografar", L"Cifrar", L"暗号化", L"加密"},
  {L"Convert", L"Converter", L"Convertir", L"変換", L"转换"},
@@ -121,7 +119,7 @@ static void regKey(const std::wstring& path, const wchar_t* name, const std::wst
 struct MenuItem { const wchar_t* comp; const wchar_t* key; const wchar_t* label; const wchar_t* flag; };
 static const MenuItem MENU[] = {
     {L"shield", L"1scan", L"Scan files", L"\"--scan=%1\""},
-    {L"crypt", L"2encrypt", L"Encrypt", L"--encrypt \"%1\""},
+    {L"files", L"2encrypt", L"Encrypt", L"--encrypt \"%1\""},
     {L"files", L"3convert", L"Convert", L"--convert \"%1\""},
     {L"files", L"4shred", L"Shred", L"--shred \"%1\""},
 };
@@ -141,7 +139,7 @@ static void classicMenu(const std::set<std::wstring>& done, const fs::path& dir)
             std::wstring exe = L"\"" + (dir / c->exe).wstring() + L"\"", key = top + L"\\shell\\" + m.key;
             regKey(top, L"MUIVerb", L"WhiteHats"); regKey(top, L"SubCommands", L""); regKey(top, L"Icon", exe);
             regKey(key, L"MUIVerb", T(m.label)); regKey(key, L"Icon", exe); regKey(key, L"MultiSelectModel", L"Player");
-            if (!wcscmp(m.comp, L"crypt") && root == L"*") regKey(key, L"AppliesTo", L"NOT System.FileExtension:=\".wh\"");
+            if (!wcscmp(m.key, L"2encrypt") && root == L"*") regKey(key, L"AppliesTo", L"NOT System.FileExtension:=\".wh\"");
             regKey(key + L"\\command", nullptr, exe + L" " + m.flag);
         }
     }
@@ -153,7 +151,7 @@ static void updateMenu(const std::set<std::wstring>& done, const fs::path& dir) 
 }
 
 static void registerMenus(const Comp& c, const fs::path& dir) {
-    if (wcscmp(c.id, L"crypt")) return;
+    if (wcscmp(c.id, L"files")) return;
     fs::path exe = dir / c.exe;
     regKey(L".wh", nullptr, L"WhiteHats.wh"); regKey(L"WhiteHats.wh", nullptr, T(L"WhiteHats encrypted file"));
     regKey(L"WhiteHats.wh\\DefaultIcon", nullptr, L"\"" + exe.wstring() + L"\",0");
@@ -161,7 +159,7 @@ static void registerMenus(const Comp& c, const fs::path& dir) {
     regKey(L"WhiteHats.wh\\shell\\open\\command", nullptr, L"\"" + exe.wstring() + L"\" --decrypt \"%1\"");
 }
 static void removeMenus(const Comp& c) {
-    if (wcscmp(c.id, L"crypt")) return;
+    if (wcscmp(c.id, L"files")) return;
     RegDeleteTreeW(HKEY_LOCAL_MACHINE, L"Software\\Classes\\WhiteHats.wh");
     if (regGet(HKEY_LOCAL_MACHINE, L"Software\\Classes\\.wh", nullptr) == L"WhiteHats.wh") RegDeleteTreeW(HKEY_LOCAL_MACHINE, L"Software\\Classes\\.wh");
 }
@@ -191,7 +189,7 @@ static void removeComp(const Comp& c, const fs::path& dir) {
     else for (auto& f : c.files) fs::remove(dir / f.name, ec);
     fs::remove(menuDir() / (T(c.title) + L".lnk"), ec); fs::remove(deskLink(c), ec);
     removeMenus(c);
-    if (!wcscmp(c.id, L"backup")) {
+    if (!wcscmp(c.id, L"files")) {     // the scheduled backups that start with Windows
         HKEY k; if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, KEY_WRITE, &k) == ERROR_SUCCESS) { RegDeleteValueW(k, L"WhiteHatsBackup"); RegCloseKey(k); }
     }
     if (!wcscmp(c.id, L"shield"))
@@ -205,6 +203,8 @@ static const Merged MERGED[] = {
     {L"shredder", L"files", L"WhiteHatsShredder.exe", {L"WhiteHats Shredder", L"WhiteHats Triturador"}},
     {L"data", L"disk", L"WhiteHatsDataRepair.exe", {L"WhiteHats Data Repair"}},
     {L"network", L"shield", L"WhiteHatsNetwork.exe", {L"WhiteHats Network"}},
+    {L"crypt", L"files", L"WhiteHatsCrypt.exe", {L"WhiteHats Crypt"}},
+    {L"backup", L"files", L"WhiteHatsBackup.exe", {L"WhiteHats Backup"}},
     {L"", L"disk", nullptr, {L"WhiteHats Disk Repair"}},   // renamed to WhiteHats Recovery
 };
 static std::set<std::wstring> migrate(std::set<std::wstring> ids) {
@@ -217,6 +217,13 @@ static void removeMerged(const fs::path& dir) {
         if (m.exe) fs::remove(dir / m.exe, ec);
         for (const wchar_t* n : m.links) for (const fs::path& where : {menuDir(), fs::path(folder(CSIDL_COMMON_DESKTOPDIRECTORY))}) fs::remove(where / (std::wstring(n) + L".lnk"), ec);
     }
+}
+
+// WhiteHats Backup is now part of File Manager: a "start with Windows" entry of the old program moves to the new one.
+static void moveBackupStartup(const fs::path& dir) {
+    const wchar_t* run = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
+    if (regGet(HKEY_CURRENT_USER, run, L"WhiteHatsBackup").find(L"WhiteHatsBackup.exe") == std::wstring::npos) return;
+    HKEY k; if (RegOpenKeyExW(HKEY_CURRENT_USER, run, 0, KEY_WRITE, &k) == ERROR_SUCCESS) { regStr(k, L"WhiteHatsBackup", L"\"" + (dir / L"WhiteHatsFileManager.exe").wstring() + L"\" /tray"); RegCloseKey(k); }
 }
 
 static std::wstring busyFile(const fs::path& dir) {
@@ -262,6 +269,7 @@ static bool install(const fs::path& dir, const std::set<std::wstring>& want, boo
     }
     status(T(L"Updating the right-click menu"), 96); updateMenu(done, dir);
     if (classic >= 0) setClassic(classic == 1);
+    if (done.count(L"files")) moveBackupStartup(dir);
     if (menu) makeLink(menuDir() / (T(L"Uninstall") + L".lnk"), dir / UNI, APP);
     SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
     saveLang(); installed = done; installedDir = dir.wstring(); status(T(L"Done."), 100); return true;
@@ -323,7 +331,7 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, LPWSTR cmd, int show) {
     if (dir.empty()) dir = !installedDir.empty() ? installedDir : folder(CSIDL_PROGRAM_FILES) + L"\\" + APP;
     std::set<std::wstring> preset = migrate(splitList(value(L"/COMPONENTS=")));
     if (silent) {
-        std::set<std::wstring> want = !preset.empty() ? preset : installed; if (want.empty()) for (auto& k : COMPS) want.insert(k.id);
+        std::set<std::wstring> want = !preset.empty() ? preset : installed; if (want.empty()) for (auto& k : COMPS) if (onByDefault(k.id)) want.insert(k.id);
         std::wstring err; bool ok = install(dir, want, !has(L"/nodesktop"), true, has(L"/CLASSICMENU") ? 1 : -1, err); if (!ok) { fwprintf(stderr, L"%ls\n", err.c_str()); return 1; } return 0;
     }
     fN = CreateFontW(-15, 0, 0, 0, FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI"); fB = CreateFontW(-15, 0, 0, 0, FW_BOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI"); fT = CreateFontW(-26, 0, 0, 0, FW_BOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI");
@@ -333,7 +341,7 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, LPWSTR cmd, int show) {
     for (int i = 0; i < NC; i++) {
         int y = 134 + i * 44; cComp[i] = mk(L"BUTTON", T(COMPS[i].title).c_str(), BS_AUTOCHECKBOX | WS_TABSTOP, 24, y, 552, 22, 100 + i); SendMessage(cComp[i], WM_SETFONT, (WPARAM)fB, TRUE);
         lComp[i] = mk(L"STATIC", T(COMPS[i].desc), 0, 44, y + 21, 532, 20, 0);
-        bool on = !preset.empty() ? preset.count(COMPS[i].id) > 0 : installed.empty() ? true : installed.count(COMPS[i].id) > 0; SendMessage(cComp[i], BM_SETCHECK, on ? BST_CHECKED : BST_UNCHECKED, 0);
+        bool on = !preset.empty() ? preset.count(COMPS[i].id) > 0 : installed.empty() ? onByDefault(COMPS[i].id) : installed.count(COMPS[i].id) > 0; SendMessage(cComp[i], BM_SETCHECK, on ? BST_CHECKED : BST_UNCHECKED, 0);
     }
     int y = 134 + NC * 44 + 8;
     lInst = mk(L"STATIC", T(L"Install to:"), 0, 24, y, 300, 20, 0); eDir = mk(L"EDIT", dir, ES_AUTOHSCROLL | WS_TABSTOP, 24, y + 22, 452, 26, 12, WS_EX_CLIENTEDGE); bBrowse = mk(L"BUTTON", T(L"Browse…"), WS_TABSTOP, 486, y + 21, 90, 28, 11);

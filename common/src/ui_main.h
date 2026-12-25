@@ -4,7 +4,12 @@
 
 static const size_t NNAV = sizeof NAV / sizeof *NAV;
 static int hoverNav = -1; static const int SIDEW = 250;
-static RECT navRect(size_t i) { int y = 110; for (size_t k = 0; k < i; k++) y += NAV[k].page < 0 ? 24 : 28; if (NAV[i].page < 0 && i) y += 6; return {S(10), S(y), S(SIDEW - 10), S(y + (NAV[i].page < 0 ? 20 : 26))}; }
+// A long menu (more than 22 lines) uses shorter rows so that it still fits above the language box.
+static RECT navRect(size_t i) {
+    const bool tight = sizeof NAV / sizeof *NAV > 22; const int row = tight ? 24 : 28, head = tight ? 20 : 24;
+    int y = tight ? 100 : 110; for (size_t k = 0; k < i; k++) y += NAV[k].page < 0 ? head : row; if (NAV[i].page < 0 && i) y += tight ? 4 : 6;
+    return {S(10), S(y), S(SIDEW - 10), S(y + (NAV[i].page < 0 ? head - 4 : row - 2))};
+}
 static void layoutAll() { RECT rc; GetClientRect(hMain, &rc); int w = (int)((rc.right - S(SIDEW)) / K), h = (int)(rc.bottom / K); for (int i = 0; i < NPG; i++) { SetWindowPos(pg[i].hw, 0, S(SIDEW), 0, rc.right - S(SIDEW), rc.bottom, SWP_NOZORDER); if (pg[i].layout) pg[i].layout(w, h); InvalidateRect(pg[i].hw, 0, TRUE); } }
 static void showPage(int i) { curPage = i; for (int k = 0; k < NPG; k++) ShowWindow(pg[k].hw, k == i ? SW_SHOW : SW_HIDE); appPageShown(i); InvalidateRect(hMain, 0, TRUE); }
 static void paintPage(HWND h, int p) {
@@ -77,8 +82,9 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, LPWSTR cmdline, int show) {
     wc.lpfnWndProc = pageProc; wc.lpszClassName = L"RcPage"; wc.hIcon = 0; wc.hIconSm = 0; RegisterClassExW(&wc);
     hMain = CreateWindowExW(0, L"RcMain", W(tr(U8(APP_NAME))).c_str(), WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN, CW_USEDEFAULT, CW_USEDEFAULT, S(1320), S(920), 0, 0, hi, 0);
     for (int i = 0; i < NPG; i++) { pg[i].hw = CreateWindowExW(0, L"RcPage", L"", WS_CHILD | WS_CLIPCHILDREN, 0, 0, 100, 100, hMain, 0, hi, 0); SetWindowLongPtrW(pg[i].hw, GWLP_USERDATA, i); }
+    gStartHidden = !shotMode && cl.find(L"/tray") != std::wstring::npos;
     appInit(hi); layoutAll(); showPage(0); appStart();
     { size_t q = cl.find(L"--page "); if (q != std::wstring::npos) { std::wstring n = cl.substr(q + 7); n = n.substr(0, n.find(L' ')); for (int i = 0; i < NPG; i++) if (n == PAGE_NAMES[i]) showPage(i); } }
-    ShowWindow(hMain, shotMode ? SW_SHOWNORMAL : show); UpdateWindow(hMain); if (shotMode) SetTimer(hMain, 2, 1500, 0);
+    ShowWindow(hMain, shotMode ? SW_SHOWNORMAL : gStartHidden ? SW_HIDE : show); UpdateWindow(hMain); if (shotMode) SetTimer(hMain, 2, 1500, 0);
     MSG msg; while (GetMessage(&msg, 0, 0, 0)) { if (!IsDialogMessage(hMain, &msg)) { TranslateMessage(&msg); DispatchMessage(&msg); } } return 0;
 }

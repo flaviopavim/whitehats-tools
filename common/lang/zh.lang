@@ -1682,3 +1682,83 @@ The name of the device needs 2 to 60 characters.	设备名称需为 2 到 60 个
 Create or paste the API key of this device.	请创建或粘贴此设备的 API 密钥。
 Get the root certificate of the server.	请获取服务器根证书。
 Could not read the root certificate of the server.	无法读取服务器根证书。
+Windows runs from this disk.	Windows 正在此磁盘上运行。
+This drive is write protected.	此驱动器处于写保护状态。
+Only USB, SD and removable drives can be used.	只能使用 USB、SD 和可移动驱动器。
+No media in the drive.	驱动器中没有介质。
+Cancelled. The drive is incomplete and will not boot.	已取消。驱动器未写完，无法启动。
+Writing to the drive failed	写入驱动器失败
+Reading the image failed	读取映像失败
+Writing	正在写入
+Writing the image:	正在写入映像：
+Reading the drive back failed	回读驱动器失败
+Verification FAILED at byte 	校验失败，位置字节 
+: the drive did not keep what was written. It may be defective or fake.	：驱动器没有保存写入的内容，可能已损坏或是假冒产品。
+Verifying	正在校验
+The drive is in use. Close the programs and windows that are using it and try again.	驱动器正在使用中。请关闭使用它的程序和窗口后重试。
+The drive changed or was removed. Refresh the list and pick it again.	驱动器已更换或被移除。请刷新列表后重新选择。
+Could not open the drive for writing	无法以写入方式打开驱动器
+. Open the program as administrator.	。请以管理员身份打开程序。
+The image is stored on the drive that would be erased.	映像文件就在将被擦除的驱动器上。
+Could not open the image	无法打开映像
+The image is empty.	映像为空。
+The image (	映像 (
+) does not fit on the drive (	) 放不进驱动器 (
+Windows could not open the ISO (error 	Windows 无法打开 ISO（错误 
+Windows could not mount the ISO (error 	Windows 无法装载 ISO（错误 
+). If it is already mounted, eject it first.	）。如果已装载，请先弹出。
+Could not find the mounted ISO.	找不到已装载的 ISO。
+Windows gave the mounted ISO no drive letter.	Windows 没有为装载的 ISO 分配盘符。
+Folders nested too deeply.	文件夹嵌套过深。
+Could not read the image	无法读取映像
+The image has a file over 4 GB (	映像中有超过 4 GB 的文件 (
+) that FAT32 cannot hold.	)，FAT32 无法存放。
+Could not reopen 	无法重新打开 
+ to verify it	以进行校验
+Verification FAILED: 	校验失败：
+ has the wrong size.	大小不符。
+ differs from the image.	与映像不一致。
+Could not create a folder on the drive	无法在驱动器上创建文件夹
+Could not copy 	无法复制 
+Copying	正在复制
+Could not start DISM	无法启动 DISM
+Splitting install.wim	正在拆分 install.wim
+DISM could not split install.wim (error 	DISM 无法拆分 install.wim（错误 
+Formatting	正在格式化
+Windows did not recognize the new partition. Remove the drive, insert it again and retry.	Windows 未识别新分区。请拔出驱动器重新插入后重试。
+There is no free drive letter.	没有可用的盘符。
+This ISO has no UEFI boot files and no partition table, so it cannot be made bootable.	此 ISO 没有 UEFI 启动文件，也没有分区表，无法制作启动盘。
+The files (	文件 (
+) do not fit on the drive (	) 放不进驱动器 (
+ usable).	 可用)。
+Choose an ISO or IMG file: Linux, rescue disks or the Windows installer.	请选择 ISO 或 IMG 文件：Linux、急救盘或 Windows 安装程序。
+Method: the image is written sector by sector and then compared byte by byte.	方式：按扇区写入映像，然后逐字节比对。
+Method: the drive is formatted as FAT32 and the files are copied (Windows installer). Boots in UEFI mode.	方式：将驱动器格式化为 FAT32 并复制文件（Windows 安装程序）。以 UEFI 模式启动。
+Choose the ISO or IMG file first.	请先选择 ISO 或 IMG 文件。
+Bootable USB drive	启动 U 盘
+Select the pen drive that will be erased.	请选择要擦除的 U 盘。
+EVERYTHING on this drive will be ERASED:	此驱动器上的所有内容都将被删除：
+Image: 	映像：
+Attention: this is a large drive, check that it is not your backup or data disk.	注意：这是大容量驱动器，请确认它不是您的备份盘或数据盘。
+Write bootable drive	制作启动盘
+Erase and write	擦除并写入
+Done: the drive was read back and is identical to the image.	完成：已回读驱动器，内容与映像完全一致。
+Done: the files were copied and verified.	完成：文件已复制并校验。
+install.wim was larger than 4 GB and was split into install.swm parts (checked by DISM).	install.wim 超过 4 GB，已拆分为 install.swm 分卷（经 DISM 检查）。
+You can now remove the drive and boot the computer from it (boot menu, usually F12, F11, F8 or Esc).	现在可以拔出驱动器，并用它启动电脑（启动菜单通常为 F12、F11、F8 或 Esc）。
+The bootable drive is ready.	启动盘已制作完成。
+A drive is being written. Stop and close? The drive will not boot.	正在写入驱动器。要停止并关闭吗？该驱动器将无法启动。
+Turns a pen drive into an installer or rescue disk from an ISO or IMG file. Everything on the pen drive is erased.	用 ISO 或 IMG 文件把 U 盘做成安装盘或急救盘。U 盘上的所有内容都会被删除。
+Only USB, SD and removable drives are listed. The Windows disk never appears here.	仅列出 USB、SD 和可移动驱动器。Windows 所在磁盘永远不会出现在这里。
+Automatic (recommended)	自动（推荐）
+Sector by sector (IMG and Linux ISOs)	按扇区（IMG 和 Linux ISO）
+Copy files (Windows installer)	复制文件（Windows 安装程序）
+Image file	映像文件
+Pen drive (will be erased)	U 盘（将被擦除）
+Still running here for your scheduled backups. To quit: right-click this icon › Exit.	我仍在此运行定时备份。要退出：右键此图标 › 退出。
+Open WhiteHats File Manager	打开 WhiteHats File Manager
+Scheduled backups	定时备份
+Each backup goes into a new dated folder. While there are tasks, the program stays in the system tray and runs them on time.	每次备份都存入一个带日期的新文件夹。只要有任务，程序就留在系统托盘按时执行。
+ENCRYPT AND SIGN	加密与签名
+Hashes	哈希
+Options	选项
