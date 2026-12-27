@@ -1,3 +1,5 @@
 {
-  "tray.quit": "Thoát"
+  "tray.quit": "Thoát",
+  "tk.trust": "Tin cậy",
+  "tk.trust_warn": "Tin cậy tệp này? Shield sẽ không báo cáo nó khi nội dung chưa thay đổi."
 }

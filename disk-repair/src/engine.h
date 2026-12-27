@@ -58,7 +58,8 @@ static void filter_items(std::vector<Item>& v, const std::string& folder, const 
 }
 
 // ---- varreduras
-static void quick_scan(FS& fs, Control& ctl, const std::string& folder, const std::set<std::string>& exts, bool sub, std::vector<Item>& out) {
+static void quick_scan(FS& fs, Control& ctl, const std::string& folder, const std::set<std::string>& exts, bool sub, std::vector<Item>& out, bool existing = false) {
+    fs.list_existing = existing;
     std::vector<Item> v; scan_recycle(fs.vol.letter, v); fs.scan(ctl, v);
     if (!folder.empty() || !exts.empty()) filter_items(v, folder, exts, sub);
     for (auto& i : v) out.push_back(std::move(i));
@@ -67,7 +68,7 @@ static void quick_scan(FS& fs, Control& ctl, const std::string& folder, const st
 static void deep_scan(FS& fs, Control& ctl, const std::vector<Item>& known, bool whole, const std::set<std::string>& exts, std::vector<Item>& out) {
     std::unordered_set<u64> skip; for (auto& it : known) if (!it.ext.empty() && it.ext[0].off >= 0) skip.insert(it.ext[0].off);
     // 1) NTFS: old MFT records (give the original name and folder even after formatting)
-    if (auto* nt = dynamic_cast<NTFS*>(&fs)) { std::vector<Item> old; nt->scan_old_records(ctl, skip, whole, old); if (!exts.empty()) filter_items(old, "", exts, true); for (auto& i : old) out.push_back(std::move(i)); }
+    if (auto* nt = dynamic_cast<NTFS*>(&fs)) { std::vector<Item> old; bool keep = fs.list_existing; fs.list_existing = false; nt->scan_old_records(ctl, skip, whole, old); fs.list_existing = keep; if (!exts.empty()) filter_items(old, "", exts, true); for (auto& i : old) out.push_back(std::move(i)); }
     // 2) content signature
     size_t c0 = out.size(); if (!ctl.cancel) carve(fs, ctl, whole, skip, carve_types(exts), out);
     if (auto* nt = dynamic_cast<NTFS*>(&fs)) nt->name_carved(out, c0);

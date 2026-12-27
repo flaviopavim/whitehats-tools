@@ -19,5 +19,7 @@
   "system.task_clean": "Clean temporary files",
   "system.task_clean_d": "Free disk space",
   "system.task_audit": "Security check-up",
-  "system.task_audit_d": "Audit Windows security settings"
+  "system.task_audit_d": "Audit Windows security settings",
+  "tk.trust": "Trust",
+  "tk.trust_warn": "Trust this file? Shield will stop reporting it while its content stays the same."
 }

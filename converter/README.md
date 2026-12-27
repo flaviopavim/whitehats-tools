@@ -15,6 +15,17 @@ Converts files. The original is never changed and nothing is overwritten.
 | Documents and data (no extra software) | CSV ↔ JSON ↔ XLSX, and to HTML; TXT/Markdown/HTML to DOCX, TXT or HTML; DOCX to TXT or HTML (text only); SRT ↔ VTT |
 | Documents with layout | PDF, DOC, DOCX, ODT, RTF among themselves — needs LibreOffice or Microsoft Word |
 
+### Whole folders (Video and Audio)
+
+**Add folder…** takes a folder with all its subfolders; **Save in** is the destination, where the same folder structure is rebuilt (with several sources, each gets its own subfolder). Files already in the destination are skipped, so an interrupted batch can simply be run again.
+
+| Page | Optional settings |
+|---|---|
+| Video | maximum resolution (2160p to 360p, never enlarges, portrait videos included), quality, maximum FPS, audio bitrate, remove audio, H.265\*, include subfolders |
+| Audio | bitrate, sample rate, mono or stereo, normalize volume\*, include subfolders |
+
+\* needs FFmpeg. The Windows codecs pick the closest bitrate they support.
+
 It uses what Windows already has (`tar.exe`, Media Foundation, WIC), so nothing else has to be installed.
 
 - **RAR**: reading works out of the box; *creating* RAR needs WinRAR installed (proprietary format).

@@ -7,11 +7,14 @@ const { locale, catalogs } = require('../i18n.cjs');
 const { Transform } = require('node:stream');
 const { pipeline } = require('node:stream/promises');
 const { analyze, analyzeName, SCANNABLE_EXT } = require('./av-rules.cjs');
+const { analyzeArchive, ARCHIVE_EXT } = require('./archive.cjs');
+const { isSystemPath } = require('./syscheck.cjs');
 const { psJson, ps, q } = require('./ps.cjs');
 const { jsonStore } = require('../store.cjs');
 
 const HEAD_BYTES = 6 * 1024 * 1024;
 const MAX_SCAN_SIZE = 512 * 1024 * 1024;
+const MAX_ARCHIVE_SIZE = 8 * 1024 * 1024 * 1024; // only the parts needed are read
 const SKIP_DIRS = new Set(['node_modules', '.git', '$recycle.bin', 'system volume information', 'windowsapps', 'winsxs', '.vs']);
 const QUAR_KEY = 0x5a;
 const verdictOf = (score) => (score >= 70 ? 'malicious' : score >= 30 ? 'suspicious' : 'clean');
@@ -107,6 +110,10 @@ function createAv({ dir, getVtKey, onEvent }) {
     let lastResults = new Map(); // id → item (the UI only sends ids back, never paths)
     let seq = 0;
     const saveQuar = () => quarStore.save(quarantine);
+    // Files the user marked as trusted, by content (SHA-256): a changed file is analyzed and reported again.
+    const trustStore = jsonStore(path.join(dir, 'trusted.json'));
+    let trusted = trustStore.load() ?? [];
+    const isTrusted = (sha) => Boolean(sha) && trusted.some((t) => t.sha256 === sha);
 
     async function inspect(file) {
         let st;
@@ -116,6 +123,17 @@ function createAv({ dir, getVtKey, onEvent }) {
             return null;
         }
         const ext = path.extname(file).toLowerCase();
+        if (ARCHIVE_EXT.has(ext) && ext !== '.jar') {
+            if (st.size === 0 || st.size > MAX_ARCHIVE_SIZE) return null;
+            try {
+                const r = await analyzeArchive(file, st.size);
+                const named = analyzeName(file).findings;
+                const score = Math.min(100, r.score + named.reduce((s, f) => s + f.score, 0));
+                return { ...r, findings: [...named, ...r.findings], score, verdict: verdictOf(score), size: st.size, mtime: st.mtimeMs };
+            } catch {
+                return null; // unreadable or damaged archive
+            }
+        }
         const worth = SCANNABLE_EXT.has(ext) || st.size <= 256 || analyzeName(file).findings.length > 0;
         if (!worth || st.size > MAX_SCAN_SIZE || st.size === 0) return null;
         let buf;
@@ -147,7 +165,12 @@ function createAv({ dir, getVtKey, onEvent }) {
         }
     }
 
-    const publicItem = (id, it) => ({ id, name: path.basename(it.file), dir: path.dirname(it.file), score: it.score, verdict: it.verdict, kind: it.kind, size: it.size, findings: it.findings.map((f) => ({ ...f, text: (locale() === 'pt' && catalogs.pt[`finding.${f.id}`]) || f.text })), signature: it.signature ?? null, sha256: it.sha256 ?? null });
+    const findingText = (f) => {
+        let text = (locale() === 'pt' && catalogs.pt[`finding.${f.id}`]) || f.text;
+        if (locale() === 'pt' && f.detail) text += `: ${f.detail}`;
+        return f.in ? `${f.in} — ${text}` : text;
+    };
+    const publicItem = (id, it) => ({ id, name: path.basename(it.file), dir: path.dirname(it.file), score: it.score, verdict: it.verdict, kind: it.kind, size: it.size, locked: Boolean(it.locked), findings: it.findings.map((f) => ({ ...f, text: findingText(f) })), signature: it.signature ?? null, sha256: it.sha256 ?? null });
 
     async function scan({ targets, files }) {
         if (current) throw new Error('already_running');
@@ -177,14 +200,14 @@ function createAv({ dir, getVtKey, onEvent }) {
             emit({ current: '', phase: 'verify' }, true);
             await refine(found);
             for (const f of found) f.sha256 = await sha256File(f.file).catch(() => null);
-            const threats = found.filter((f) => f.score >= 30).sort((a, b) => b.score - a.score);
+            const threats = found.filter((f) => f.score >= 30 && !isTrusted(f.sha256)).sort((a, b) => b.score - a.score);
             lastResults = new Map();
             const out = threats.map((it) => {
                 const id = `t${++seq}`;
                 lastResults.set(id, it);
                 return publicItem(id, it);
             });
-            return { cancelled: state.cancelled, scanned, ms: Date.now() - started, threats: out };
+            return { cancelled: state.cancelled, scanned, ms: Date.now() - started, threats: out, trusted: found.filter((f) => isTrusted(f.sha256)).length };
         } finally {
             current = null;
         }
@@ -238,6 +261,7 @@ function createAv({ dir, getVtKey, onEvent }) {
             const it = { file, ...r };
             await refine([it]);
             it.sha256 = await sha256File(file).catch(() => null);
+            if (isTrusted(it.sha256)) return null;
             const id = `t${++seq}`;
             lastResults.set(id, it);
             return publicItem(id, it);
@@ -249,6 +273,7 @@ function createAv({ dir, getVtKey, onEvent }) {
             for (const id of ids) {
                 const it = lastResults.get(id);
                 if (!it) { failed.push({ id, error: 'unknown' }); continue; }
+                if (it.locked) { failed.push({ id, error: 'system_file' }); continue; }
                 try {
                     await quarantineFile(it);
                     lastResults.delete(id);
@@ -260,6 +285,37 @@ function createAv({ dir, getVtKey, onEvent }) {
             return { done, failed };
         },
         itemById: (id) => lastResults.get(id) ?? null,
+        /** Records what the system check found, so the same buttons (by id) work on it. Trusted files are left out. */
+        async register(found) {
+            const out = [];
+            for (const f of found) {
+                const st = await fs.promises.stat(f.path).catch(() => null);
+                const sha = st ? await sha256File(f.path).catch(() => null) : null;
+                if (isTrusted(sha)) continue;
+                const system = isSystemPath(f.path);
+                // Windows' own programs (PowerShell running a bad script) are shown, but never quarantined or trusted
+                const it = { file: f.path, score: f.score, verdict: 'suspicious', kind: 'process', size: st?.size ?? 0, sha256: sha, locked: system || !st, findings: f.findings };
+                const id = `t${++seq}`;
+                lastResults.set(id, it);
+                out.push({ ...publicItem(id, it), running: f.running });
+            }
+            return out;
+        },
+        async trust(id) {
+            const it = lastResults.get(id);
+            if (!it || it.locked) return false;
+            const sha = it.sha256 ?? await sha256File(it.file).catch(() => null);
+            if (!sha) return false;
+            if (!isTrusted(sha)) { trusted.push({ sha256: sha, path: it.file, at: Date.now() }); trustStore.save(trusted); }
+            return true;
+        },
+        trustedList: () => trusted.map((t) => ({ ...t })),
+        untrust(sha) {
+            const before = trusted.length;
+            trusted = trusted.filter((t) => t.sha256 !== sha);
+            if (trusted.length !== before) trustStore.save(trusted);
+            return trusted.length !== before;
+        },
         quarantineList: () => quarantine.map(({ id, original, size, reason, at, sha256 }) => ({ id, original, size, reason, at, sha256 })),
         async restore(id) {
             const e = quarantine.find((x) => x.id === id);

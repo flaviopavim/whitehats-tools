@@ -1,3 +1,5 @@
 {
-  "tray.quit": "退出"
+  "tray.quit": "退出",
+  "tk.trust": "信任",
+  "tk.trust_warn": "要信任此文件吗？只要内容不变，Shield 就不再提示。"
 }

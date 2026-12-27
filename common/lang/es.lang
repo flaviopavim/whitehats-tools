@@ -1744,3 +1744,110 @@ Scheduled backups	Copias programadas
 Each backup goes into a new dated folder. While there are tasks, the program stays in the system tray and runs them on time.	Cada copia va a una carpeta nueva con fecha. Mientras haya tareas, el programa queda en la bandeja y las ejecuta a su hora.
 ENCRYPT AND SIGN	CIFRAR Y FIRMAR
 Options	Opciones
+also files not deleted	también los no borrados
+Preview	Vista previa
+Save scan…	Guardar análisis…
+Open scan…	Abrir análisis…
+Save scan	Guardar análisis
+Open scan	Abrir análisis
+Not deleted	No borrado
+Status: not deleted, still on the volume	Estado: no borrado, sigue en el volumen
+Only the beginning of the file is shown.	Solo se muestra el principio del archivo.
+The image is damaged or in a format that cannot be shown.	La imagen está dañada o en un formato que no se puede mostrar.
+No preview: 	Sin vista previa: 
+The content could not be read.	No se pudo leer el contenido.
+The file is empty.	El archivo está vacío.
+The content is all zeros: erased (TRIM), overwritten or unreadable.	El contenido son solo ceros: borrado (TRIM), sobrescrito o ilegible.
+Select a file in the list.	Seleccione un archivo de la lista.
+Reading the file for the preview…	Leyendo el archivo para la vista previa…
+Scan a drive first.	Primero analice una unidad.
+Save the scan on ANOTHER drive: writing to the source may destroy the data you want to recover.	Guarde el análisis en OTRA unidad: escribir en el origen puede destruir los datos que quiere recuperar.
+The scan could not be saved (disk full?).	No se pudo guardar el análisis (¿disco lleno?).
+Scan saved: 	Análisis guardado: 
+Opening the saved scan…	Abriendo el análisis guardado…
+The source of this scan was not found (other disk, or its content changed). Connect the same drive, select it in “Drive” and open the scan again.	No se encontró el origen de este análisis (otro disco, o su contenido cambió). Conecte la misma unidad, selecciónela en “Unidad” y abra el análisis de nuevo.
+ items loaded from the saved scan	 elementos cargados del análisis guardado
+This is not a saved scan of this program.	Este archivo no es un análisis guardado de este programa.
+The saved scan is incomplete or damaged.	El análisis guardado está incompleto o dañado.
+unreadable sectors were filled with zeros	los sectores ilegibles se rellenaron con ceros
+ files found	 archivos encontrados
+Save in:	Guardar en:
+Choose…	Elegir…
+Empty: next to each original (folders need a destination)	Vacío: junto a cada original (las carpetas necesitan destino)
+Include subfolders	Incluir subcarpetas
+Max resolution:	Resolución máxima:
+Quality:	Calidad:
+Max FPS:	FPS máximo:
+Audio bitrate:	Bitrate de audio:
+Remove audio	Quitar el audio
+H.265 (smaller, slower)	H.265 (más pequeño, más lento)
+Bitrate:	Bitrate:
+Sample rate:	Muestreo:
+Channels:	Canales:
+Normalize volume	Normalizar el volumen
+Original	Original
+Automatic	Automático
+High	Alta
+Medium	Media
+Small file	Archivo pequeño
+Mono	Mono
+Stereo	Estéreo
+The destination cannot be inside a source folder.	El destino no puede estar dentro de una carpeta de origen.
+Could not create the destination folder.	No se pudo crear la carpeta de destino.
+That option needs FFmpeg (put ffmpeg.exe next to the program).	Esa opción necesita FFmpeg (ponga ffmpeg.exe junto al programa).
+No files of this kind were found.	No se encontraron archivos de este tipo.
+Converted: 	Convertidos: 
+Already there: 	Ya existían: 
+Total: 	Total: 
+Rename in bulk	Renombrar en lote
+Renames many files at once. See every new name before applying; nothing is overwritten and the last renaming can be undone.	Renombra muchos archivos a la vez. Revise cada nombre nuevo antes de aplicar; nada se sobrescribe y el último cambio se puede deshacer.
+Which files	Qué archivos
+New name	Nombre nuevo
+Regular expression	Expresión regular
+Size (KB):	Tamaño (KB):
+Modified:	Modificado:
+Find:	Buscar:
+Replace with:	Reemplazar por:
+Prefix:	Prefijo:
+Suffix:	Sufijo:
+Letters:	Letras:
+lowercase	minúsculas
+UPPERCASE	MAYÚSCULAS
+Title Case	Primera Mayúscula
+Spaces:	Espacios:
+Replace with _	Cambiar por _
+Replace with -	Cambiar por -
+Remove extra spaces	Quitar espacios extra
+File date:	Fecha del archivo:
+Numbering:	Numeración:
+Do not add	No añadir
+Before the name	Antes del nombre
+After the name	Después del nombre
+Start at:	Empezar en:
+Digits:	Dígitos:
+Remove accents	Quitar acentos
+Lowercase extension	Extensión en minúsculas
+Rename	Renombrar
+Undo last renaming	Deshacer el último cambio
+Current name	Nombre actual
+Problem	Problema
+all (e.g. jpg, png)	todas (p. ej. jpg, png)
+from	desde
+from YYYY-MM-DD	desde AAAA-MM-DD
+to YYYY-MM-DD	hasta AAAA-MM-DD
+To rename: 	Para renombrar: 
+Skipped: 	Omitidos: 
+Renamed: 	Renombrados: 
+Old names restored: 	Nombres antiguos restaurados: 
+Renaming…	Renombrando…
+Give the files of the last renaming their old names back?	¿Devolver los nombres anteriores a los archivos del último cambio?
+Rename the files as shown in the list?	¿Renombrar los archivos como muestra la lista?
+Invalid name	Nombre no válido
+Two files would get the same name	Dos archivos quedarían con el mismo nombre
+A file with this name already exists	Ya existe un archivo con ese nombre
+Invalid regular expression.	Expresión regular no válida.
+Choose a folder.	Elija una carpeta.
+Renaming inside Windows or Program Files is not allowed.	No se permite renombrar dentro de Windows o Archivos de programa.
+Write dates as YYYY-MM-DD.	Escriba las fechas como AAAA-MM-DD.
+Could not write the undo journal, so nothing was renamed.	No se pudo guardar el registro para deshacer, así que no se renombró nada.
+There is nothing to undo.	No hay nada que deshacer.

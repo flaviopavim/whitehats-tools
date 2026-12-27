@@ -10,6 +10,12 @@ Recovery and repair of physical media: hard disks, SSDs, USB drives, memory card
 
 **File recovery** — quick scan (NTFS `$MFT`, FAT32/exFAT, Recycle Bin) and deep scan by file signature (images, videos, documents, audio, archives, databases…), with filters by folder, type and chance. Sources: a drive, a disk image, a partition, or a **shadow copy (VSS)**, which helps on SSDs with TRIM. Results keep the folder tree when the file system still has it. On NTFS the deep scan also looks for old MFT records, and it can follow fragmented files across free space when the pieces are in order.
 
+**Browse and copy** — tick “also files not deleted” (on by itself for RAW volumes) to list the whole tree of an NTFS, FAT32 or exFAT volume, not only the deleted files, and copy what you need without writing to the source. NTFS compressed and encrypted (EFS) files are listed but cannot be copied yet.
+
+**Preview** — images, plain text and the text of Office/OpenDocument files are shown before recovering (the first 32 MB); anything else is shown as bytes. PDF pages and videos are not rendered.
+
+**Saved scans** — “Save scan…” keeps the result in a `.whscan` file on another drive, and “Open scan…” brings it back without reading the disk again. It holds the list and where the data is, not the data: the same source must be connected.
+
 **Disks and partitions** — disk map including hidden/EFI partitions, search for lost partitions, sector zero (MBR/GPT) backup, restore and repair, disk images with SHA-256 (`.img`/`.vhd`), and an interactive partitioner where changes are planned first and written only when you click Apply. Every write makes a backup, asks for typed confirmation and verifies afterwards.
 
 **Floppy disks** — retries bad sectors, rebuilds the boot sector, merges the two FAT12 copies, extracts the files and saves a repaired image. The floppy is only read. Tested with images, not with a real floppy drive.

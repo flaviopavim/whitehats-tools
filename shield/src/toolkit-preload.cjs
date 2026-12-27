@@ -19,6 +19,7 @@ contextBridge.exposeInMainWorld('shield', {
     av: {
         scan: call('tk:av:scan'), cancel: call('tk:av:cancel'), quarantine: call('tk:av:quarantine'), qlist: call('tk:av:qlist'), restore: call('tk:av:restore'), qdelete: call('tk:av:qdelete'),
         reveal: call('tk:av:reveal'), vt: call('tk:av:vt'), vtOpen: call('tk:vt:open'), vtState: call('tk:vt:state'), vtSet: call('tk:vt:set'),
+        system: call('tk:av:system'), trust: call('tk:av:trust'), tlist: call('tk:av:tlist'), untrust: call('tk:av:untrust'),
         defStatus: call('tk:def:status'), defUpdate: call('tk:def:update'), defScan: call('tk:def:scan'), defHistory: call('tk:def:history'),
         guardGet: call('tk:guard:get'), guardSet: call('tk:guard:set'),
         onEvent: on('tk:av:event'), onGuardThreat: on('tk:guard:threat'),

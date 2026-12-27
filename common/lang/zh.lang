@@ -1762,3 +1762,110 @@ Each backup goes into a new dated folder. While there are tasks, the program sta
 ENCRYPT AND SIGN	加密与签名
 Hashes	哈希
 Options	选项
+also files not deleted	包括未删除的文件
+Preview	预览
+Save scan…	保存扫描…
+Open scan…	打开扫描…
+Save scan	保存扫描
+Open scan	打开扫描
+Not deleted	未删除
+Status: not deleted, still on the volume	状态：未删除，仍在卷上
+Only the beginning of the file is shown.	仅显示文件开头部分。
+The image is damaged or in a format that cannot be shown.	图像已损坏或格式无法显示。
+No preview: 	无预览：
+The content could not be read.	无法读取内容。
+The file is empty.	文件为空。
+The content is all zeros: erased (TRIM), overwritten or unreadable.	内容全为零：已擦除（TRIM）、被覆盖或无法读取。
+Select a file in the list.	请在列表中选择一个文件。
+Reading the file for the preview…	正在读取文件以供预览…
+Scan a drive first.	请先扫描驱动器。
+Save the scan on ANOTHER drive: writing to the source may destroy the data you want to recover.	请将扫描保存到其他驱动器：写入源盘可能破坏要恢复的数据。
+The scan could not be saved (disk full?).	无法保存扫描（磁盘已满？）。
+Scan saved: 	扫描已保存：
+Opening the saved scan…	正在打开已保存的扫描…
+The source of this scan was not found (other disk, or its content changed). Connect the same drive, select it in “Drive” and open the scan again.	找不到此扫描的源盘（磁盘不同或内容已更改）。请连接同一驱动器，在“驱动器”中选择它，然后重新打开扫描。
+ items loaded from the saved scan	 项已从保存的扫描中载入
+This is not a saved scan of this program.	这不是本程序保存的扫描。
+The saved scan is incomplete or damaged.	保存的扫描不完整或已损坏。
+unreadable sectors were filled with zeros	无法读取的扇区已用零填充
+ files found	 个文件已找到
+Save in:	保存到：
+Choose…	选择…
+Empty: next to each original (folders need a destination)	留空：与原文件放在一起（文件夹需指定目标）
+Include subfolders	包含子文件夹
+Max resolution:	最大分辨率：
+Quality:	质量：
+Max FPS:	最大帧率：
+Audio bitrate:	音频码率：
+Remove audio	去除音频
+H.265 (smaller, slower)	H.265（更小但更慢）
+Bitrate:	码率：
+Sample rate:	采样率：
+Channels:	声道：
+Normalize volume	音量标准化
+Original	原始
+Automatic	自动
+High	高
+Medium	中
+Small file	小文件
+Mono	单声道
+Stereo	立体声
+The destination cannot be inside a source folder.	目标不能位于源文件夹内。
+Could not create the destination folder.	无法创建目标文件夹。
+That option needs FFmpeg (put ffmpeg.exe next to the program).	该选项需要 FFmpeg（请将 ffmpeg.exe 放在程序旁边）。
+No files of this kind were found.	未找到此类文件。
+Converted: 	已转换：
+Already there: 	已存在：
+Total: 	总计：
+Rename in bulk	批量重命名
+Renames many files at once. See every new name before applying; nothing is overwritten and the last renaming can be undone.	一次重命名多个文件。应用前可查看每个新名称；不会覆盖任何文件，最后一次重命名可撤销。
+Which files	哪些文件
+New name	新名称
+Regular expression	正则表达式
+Size (KB):	大小 (KB)：
+Modified:	修改日期：
+Find:	查找：
+Replace with:	替换为：
+Prefix:	前缀：
+Suffix:	后缀：
+Letters:	大小写：
+lowercase	小写
+UPPERCASE	大写
+Title Case	首字母大写
+Spaces:	空格：
+Replace with _	替换为 _
+Replace with -	替换为 -
+Remove extra spaces	删除多余空格
+File date:	文件日期：
+Numbering:	编号：
+Do not add	不添加
+Before the name	名称之前
+After the name	名称之后
+Start at:	起始：
+Digits:	位数：
+Remove accents	去除重音符号
+Lowercase extension	扩展名小写
+Rename	重命名
+Undo last renaming	撤销上次重命名
+Current name	当前名称
+Problem	问题
+all (e.g. jpg, png)	全部（如 jpg, png）
+from	从
+from YYYY-MM-DD	从 YYYY-MM-DD
+to YYYY-MM-DD	到 YYYY-MM-DD
+To rename: 	待重命名：
+Skipped: 	跳过：
+Renamed: 	已重命名：
+Old names restored: 	已恢复原名称：
+Renaming…	正在重命名…
+Give the files of the last renaming their old names back?	要把上次重命名的文件恢复为原名称吗？
+Rename the files as shown in the list?	按列表所示重命名文件吗？
+Invalid name	名称无效
+Two files would get the same name	两个文件会重名
+A file with this name already exists	已存在同名文件
+Invalid regular expression.	正则表达式无效。
+Choose a folder.	请选择文件夹。
+Renaming inside Windows or Program Files is not allowed.	不允许在 Windows 或 Program Files 中重命名。
+Write dates as YYYY-MM-DD.	请按 YYYY-MM-DD 填写日期。
+Could not write the undo journal, so nothing was renamed.	无法写入撤销记录，因此未重命名任何文件。
+There is nothing to undo.	没有可撤销的操作。

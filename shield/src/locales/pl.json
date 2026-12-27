@@ -1,3 +1,5 @@
 {
-  "tray.quit": "Zakończ"
+  "tray.quit": "Zakończ",
+  "tk.trust": "Zaufaj",
+  "tk.trust_warn": "Zaufać temu plikowi? Shield nie będzie go zgłaszać, dopóki jego zawartość się nie zmieni."
 }

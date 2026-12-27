@@ -1,3 +1,5 @@
 {
-  "tray.quit": "Afsluiten"
+  "tray.quit": "Afsluiten",
+  "tk.trust": "Vertrouwen",
+  "tk.trust_warn": "Dit bestand vertrouwen? Shield meldt het niet meer zolang de inhoud niet verandert."
 }

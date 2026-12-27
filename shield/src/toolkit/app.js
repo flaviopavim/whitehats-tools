@@ -329,11 +329,15 @@
                 if (r?.done.length) { toast(T('av.quarantined')); card.remove(); onGone?.(); renderQuarantine(); }
                 else if (r) toast(T('av.quarantine_fail'));
             }));
+            const trustBtn = h('button', { class: 'btn sm', text: T('av.trust') });
+            trustBtn.addEventListener('click', () => busy(trustBtn, async () => {
+                if (await guard(() => S.av.trust(t.id), false)) { toast(T('av.trusted')); card.remove(); onGone?.(); renderTrusted(); }
+            }));
             card.append(h('div', { class: 'grow', style: 'min-width:0' },
                 h('div', { class: 'row gap wrap' }, verdict, h('span', { class: 't ell', text: t.name }), h('span', { class: 'dim small mono', text: T('av.score', { n: t.score }) })),
                 h('div', { class: 'd ell', text: t.dir }),
                 h('ul', {}, t.findings.map((f) => h('li', { text: f.text }))), vt),
-            h('div', { class: 'row gap', style: 'flex:none' }, vtBtn, h('button', { class: 'btn sm', text: T('common.reveal'), onclick: () => S.av.reveal(t.id) }), qBtn));
+            h('div', { class: 'row gap', style: 'flex:none' }, vtBtn, h('button', { class: 'btn sm', text: T('common.reveal'), onclick: () => S.av.reveal(t.id) }), t.locked ? null : trustBtn, t.locked ? null : qBtn));
             return card;
         }
 
@@ -412,6 +416,30 @@
                     h('button', { class: 'btn sm danger', text: T('av.delete'), onclick: async () => { if (await guard(() => S.av.qdelete(e.id), false)) { toast(T('av.deleted')); renderQuarantine(); } } })))));
         }
 
+        const sysBox = h('div', { style: 'margin-top:12px' });
+        const sysBtn = h('button', { class: 'btn primary', text: T('av.sys_run') });
+        sysBtn.addEventListener('click', () => busy(sysBtn, async () => {
+            sysBtn.textContent = T('av.sys_running');
+            sysBox.replaceChildren();
+            const r = await guard(() => S.av.system(), null);
+            if (!r) return;
+            const note = T('av.sys_done', { p: r.processes, s: r.startup });
+            sysBox.replaceChildren(
+                r.threats.length
+                    ? [h('div', { class: 'notice warn', text: `${T('av.sys_found', { n: r.threats.length })} ${note}` }), h('div', { class: 'small dim', style: 'margin:10px 2px', text: T('av.sys_hint') }), h('div', { class: 'list' }, r.threats.map((t) => threatCard(t)))]
+                    : h('div', { class: 'notice', style: 'border-color:#1f5a3c;background:#0d1f16;color:#8fe5b6', text: `${T('av.sys_clean')} ${note}` }),
+                r.hidden && !r.admin ? h('div', { class: 'small dim', style: 'margin:8px 2px', text: T('av.sys_admin', { n: r.hidden }) }) : null);
+        }));
+
+        const trustBox = h('div', { class: 'list' });
+        async function renderTrusted() {
+            const list = await S.av.tlist().catch(() => []);
+            if (!list.length) { trustBox.replaceChildren(h('div', { class: 'empty', text: T('av.tempty') })); return; }
+            trustBox.replaceChildren(...list.sort((a, b) => b.at - a.at).map((e) => h('div', { class: 'item' },
+                h('div', { class: 'grow', style: 'min-width:0' }, h('div', { class: 't ell', text: e.path.split('\\').pop() }), h('div', { class: 'd ell', text: `${e.path} · ${fmtDate(e.at)}` })),
+                h('button', { class: 'btn sm', text: T('av.untrust'), onclick: async () => { await guard(() => S.av.untrust(e.sha256), false); renderTrusted(); } }))));
+        }
+
         async function renderHistory() {
             const list = await S.av.defHistory().catch(() => []);
             histBox.replaceChildren(...(list.length ? list.map((e) => h('div', { class: 'item' }, h('div', { class: 'grow', style: 'min-width:0' }, h('div', { class: 't ell', text: e.name }), h('div', { class: 'd ell', text: `${fmtDate(e.at)} · ${e.resources.join(', ')}` })))) : [h('div', { class: 'empty', text: T('av.history_empty') })]));
@@ -444,14 +472,16 @@
             h('h2', { text: T('av.scan') }), scanBtns,
             h('label', { class: 'row gap', style: 'margin-top:12px;cursor:pointer' }, useDef, h('span', { text: T('av.use_def') })),
             prog, results,
+            h('h2', { text: T('av.sys') }), h('div', { class: 'card row' }, h('div', { class: 'grow dim small', text: T('av.sys_d') }), sysBtn), sysBox,
             h('h2', { text: T('av.qtitle') }), h('p', { class: 'dim small', style: 'margin:-4px 0 10px', text: T('av.qdesc') }), qBox,
+            h('h2', { text: T('av.ttitle') }), h('p', { class: 'dim small', style: 'margin:-4px 0 10px', text: T('av.tdesc') }), trustBox,
             h('h2', { text: T('av.guard') }), h('div', { class: 'card row' }, h('div', { class: 'grow dim small', text: T('av.guard_d') }), guardSw),
             h('h2', { text: 'VirusTotal' }), vtBox,
             h('h2', { text: T('av.history') }), histBox);
         return {
             el, scanNow,
             async onShow() {
-                refreshDefender(); renderQuarantine(); renderHistory(); renderVt();
+                refreshDefender(); renderQuarantine(); renderTrusted(); renderHistory(); renderVt();
                 guardSw.classList.toggle('on', await S.av.guardGet().catch(() => false));
             },
         };

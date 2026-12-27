@@ -1,3 +1,5 @@
 {
-  "tray.quit": "Salir"
+  "tray.quit": "Salir",
+  "tk.trust": "Confiar",
+  "tk.trust_warn": "¿Confiar en este archivo? Shield dejará de avisar mientras su contenido no cambie."
 }

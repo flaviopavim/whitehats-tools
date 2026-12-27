@@ -121,19 +121,56 @@ struct Com { Com() { CoInitializeEx(0, COINIT_MULTITHREADED); MFStartup(MF_VERSI
 static bool audio_only(const std::wstring& f) { return f == L"mp3" || f == L"m4a" || f == L"wav" || f == L"wma" || f == L"flac" || f == L"ogg" || f == L"opus"; }
 static bool needs_ffmpeg(const std::wstring& f) { return !(f == L"mp4" || f == L"wmv" || f == L"mp3" || f == L"m4a" || f == L"wav" || f == L"wma" || f == L"flac"); }
 
-// encoder output type closest to the source rate and channels
-static void pick_audio(const GUID& sub, u32 rate, u32 ch, IMFMediaType** out) {
+// Optional settings; zero/false means "keep what the source has" (or the automatic choice).
+struct MediaOpts {
+    u32 maxSide = 0;      // limit of the shorter side: 1080 = "1080p", also for portrait videos; never enlarges
+    int quality = 0;      // video: 0 automatic, 1 high, 2 medium, 3 small file
+    u32 maxFps = 0, audioKbps = 0, sampleRate = 0, channels = 0;
+    bool noAudio = false, h265 = false, normalize = false;   // h265 and normalize need FFmpeg
+};
+static bool lossless(const std::wstring& f) { return f == L"wav" || f == L"flac"; }
+
+// FFmpeg arguments for the settings, placed between the input and the output
+static std::vector<std::wstring> media_args(const std::wstring& format, const MediaOpts& o) {
+    std::vector<std::wstring> a;
+    auto add = [&](const std::wstring& k, const std::wstring& v) { a.push_back(k); a.push_back(v); };
+    bool audio = audio_only(format), h264 = format == L"mp4" || format == L"mkv" || format == L"mov", h265 = h264 && o.h265;
+    if (audio) a.push_back(L"-vn");
+    else {
+        if (h264) { add(L"-c:v", h265 ? L"libx265" : L"libx264"); add(L"-pix_fmt", L"yuv420p"); if (h265 && format != L"mkv") add(L"-tag:v", L"hvc1"); }
+        std::wstring side = o.maxSide ? std::to_wstring(o.maxSide) : L"100000";
+        add(L"-vf", L"scale=w='if(gt(iw,ih),-2,trunc(min(" + side + L",iw)/2)*2)':h='if(gt(iw,ih),trunc(min(" + side + L",ih)/2)*2,-2)'");
+        if (o.maxFps) add(L"-fpsmax", std::to_wstring(o.maxFps));
+        if (o.quality) {
+            int i = o.quality - 1;
+            if (h264) add(L"-crf", std::to_wstring((h265 ? std::vector<int>{23, 28, 32} : std::vector<int>{19, 24, 29})[i]));
+            else if (format == L"webm") { add(L"-crf", std::to_wstring(std::vector<int>{24, 33, 40}[i])); add(L"-b:v", L"0"); }
+            else add(L"-q:v", std::to_wstring(std::vector<int>{3, 6, 10}[i]));
+        }
+        if (o.noAudio) a.push_back(L"-an");
+    }
+    if (audio || !o.noAudio) {
+        if (o.audioKbps && !lossless(format)) add(L"-b:a", std::to_wstring(o.audioKbps) + L"k");
+        if (format == L"opus") add(L"-ar", L"48000"); else if (o.sampleRate) add(L"-ar", std::to_wstring(o.sampleRate));
+        if (o.channels) add(L"-ac", std::to_wstring(o.channels));
+        if (o.normalize) { add(L"-af", L"loudnorm"); if (!o.sampleRate && format != L"opus") add(L"-ar", L"48000"); }   // loudnorm raises the rate to 192 kHz
+    }
+    return a;
+}
+
+// encoder output type closest to the wanted rate, channels and bitrate
+static void pick_audio(const GUID& sub, u32 rate, u32 ch, IMFMediaType** out, u32 kbps = 0) {
     Ref<IMFCollection> all; mf(MFTranscodeGetAudioOutputAvailableTypes(sub, MFT_ENUM_FLAG_ALL, 0, &all), "This Windows has no encoder for that format."); DWORD n = 0; all->GetElementCount(&n); long long best = -1;
     for (DWORD i = 0; i < n; i++) {
         Ref<IUnknown> u; all->GetElement(i, &u); Ref<IMFMediaType> t; if (FAILED(u->QueryInterface(IID_IMFMediaType, (void**)&t))) continue;
         u32 r = MFGetAttributeUINT32(t, MF_MT_AUDIO_SAMPLES_PER_SECOND, 0), c = MFGetAttributeUINT32(t, MF_MT_AUDIO_NUM_CHANNELS, 0), bytes = MFGetAttributeUINT32(t, MF_MT_AUDIO_AVG_BYTES_PER_SECOND, 0), bits = MFGetAttributeUINT32(t, MF_MT_AUDIO_BITS_PER_SAMPLE, 16);
         if (bits != 16 || MFGetAttributeUINT32(t, MF_MT_AAC_PAYLOAD_TYPE, 0)) continue;
-        long long score = (r == rate ? 2000000000ll : r == 44100 ? 1000000000ll : 0) + (c == ch ? 500000000ll : 0) + (bytes <= 24000 ? bytes : 0);
+        long long score = (r == rate ? 2000000000ll : r == 44100 ? 1000000000ll : 0) + (c == ch ? 500000000ll : 0) + (kbps ? std::max<long long>(0, 1000000 - std::llabs((long long)bytes - kbps * 125ll)) : bytes <= 24000 ? bytes : 0);
         if (score > best) { best = score; if (*out) (*out)->Release(); *out = t.p; t.p->AddRef(); }
     }
     check(*out, "This Windows has no encoder for that format.");
 }
-static void media_native(const fsn::path& src, const fsn::path& out, const std::wstring& format, Control& ctl) {
+static void media_native(const fsn::path& src, const fsn::path& out, const std::wstring& format, Control& ctl, const MediaOpts& o = {}) {
     Ref<IMFAttributes> at; mf(MFCreateAttributes(&at, 2), "Media Foundation is not available."); at->SetUINT32(MF_SOURCE_READER_ENABLE_ADVANCED_VIDEO_PROCESSING, TRUE); at->SetUINT32(MF_READWRITE_ENABLE_HARDWARE_TRANSFORMS, TRUE);
     Ref<IMFSourceReader> rd; mf(MFCreateSourceReaderFromURL(src.c_str(), at, &rd), "Windows cannot read this file (install FFmpeg for more formats).");
     rd->SetStreamSelection((DWORD)MF_SOURCE_READER_ALL_STREAMS, FALSE);
@@ -141,12 +178,18 @@ static void media_native(const fsn::path& src, const fsn::path& out, const std::
     for (DWORD i = 0; i < 32; i++) { Ref<IMFMediaType> t; if (FAILED(rd->GetNativeMediaType(i, 0, &t))) continue; GUID m{}; t->GetGUID(MF_MT_MAJOR_TYPE, &m);
         if (m == MFMediaType_Audio && ai < 0) ai = (int)i; else if (m == MFMediaType_Video && vi < 0 && !audio_only(format)) vi = (int)i; }
     check(audio_only(format) ? ai >= 0 : vi >= 0, audio_only(format) ? "This file has no audio." : "This file has no video.");
+    if (o.noAudio && !audio_only(format)) ai = -1;
+    LONGLONG frameStep = 0, nextFrame = 0;
     Ref<IMFSinkWriter> wr; mf(MFCreateSinkWriterFromURL(out.c_str(), 0, at, &wr), "Could not create the output file.");
     DWORD wa = 0, wv = 0;
     if (vi >= 0) {
         rd->SetStreamSelection(vi, TRUE); Ref<IMFMediaType> nat; mf(rd->GetNativeMediaType(vi, 0, &nat), "Could not read the video.");
-        u32 w = 0, h = 0, fn = 30, fd = 1; mf(MFGetAttributeSize(nat, MF_MT_FRAME_SIZE, &w, &h), "Could not read the video."); MFGetAttributeRatio(nat, MF_MT_FRAME_RATE, &fn, &fd); if (!fn || !fd) { fn = 30; fd = 1; } w &= ~1u; h &= ~1u;
+        u32 w = 0, h = 0, fn = 30, fd = 1; mf(MFGetAttributeSize(nat, MF_MT_FRAME_SIZE, &w, &h), "Could not read the video."); MFGetAttributeRatio(nat, MF_MT_FRAME_RATE, &fn, &fd); if (!fn || !fd) { fn = 30; fd = 1; }
+        if (o.maxSide && std::min(w, h) > o.maxSide) { u32 m = std::min(w, h); w = (u32)(((u64)w * o.maxSide + m / 2) / m); h = (u32)(((u64)h * o.maxSide + m / 2) / m); }
+        w &= ~1u; h &= ~1u;
+        if (o.maxFps && fn > (u64)o.maxFps * fd) { fn = o.maxFps; fd = 1; frameStep = 10000000 / o.maxFps; }
         u32 rate = (u32)std::min<u64>(40000000, std::max<u64>(500000, (u64)w * h * fn / fd / 8));
+        if (o.quality) rate = (u32)((u64)rate * (o.quality == 1 ? 150 : o.quality == 2 ? 75 : 45) / 100);
         auto make = [&](const GUID& sub, IMFMediaType** t) { MFCreateMediaType(t); (*t)->SetGUID(MF_MT_MAJOR_TYPE, MFMediaType_Video); (*t)->SetGUID(MF_MT_SUBTYPE, sub); MFSetAttributeSize(*t, MF_MT_FRAME_SIZE, w, h); MFSetAttributeRatio(*t, MF_MT_FRAME_RATE, fn, fd); MFSetAttributeRatio(*t, MF_MT_PIXEL_ASPECT_RATIO, 1, 1); (*t)->SetUINT32(MF_MT_INTERLACE_MODE, MFVideoInterlace_Progressive); };
         Ref<IMFMediaType> ot; make(format == L"wmv" ? MFVideoFormat_WMV3 : MFVideoFormat_H264, &ot); ot->SetUINT32(MF_MT_AVG_BITRATE, rate); u32 rot = MFGetAttributeUINT32(nat, MF_MT_VIDEO_ROTATION, 0); if (rot) ot->SetUINT32(MF_MT_VIDEO_ROTATION, rot);
         mf(wr->AddStream(ot, &wv), "This Windows cannot encode that video.");
@@ -156,8 +199,9 @@ static void media_native(const fsn::path& src, const fsn::path& out, const std::
     if (ai >= 0) {
         rd->SetStreamSelection(ai, TRUE); Ref<IMFMediaType> nat; mf(rd->GetNativeMediaType(ai, 0, &nat), "Could not read the audio.");
         u32 rate = MFGetAttributeUINT32(nat, MF_MT_AUDIO_SAMPLES_PER_SECOND, 44100), ch = MFGetAttributeUINT32(nat, MF_MT_AUDIO_NUM_CHANNELS, 2); ch = ch > 1 ? 2 : 1;
+        if (o.sampleRate) rate = o.sampleRate; if (o.channels) ch = o.channels;
         bool pcm = format == L"wav"; Ref<IMFMediaType> ot;
-        if (!pcm) { if (rate != 48000) rate = 44100; GUID sub = format == L"mp3" ? MFAudioFormat_MP3 : format == L"wma" || format == L"wmv" ? MFAudioFormat_WMAudioV8 : format == L"flac" ? MFAudioFormat_FLAC : MFAudioFormat_AAC; pick_audio(sub, rate, ch, &ot); rate = MFGetAttributeUINT32(ot, MF_MT_AUDIO_SAMPLES_PER_SECOND, rate); ch = MFGetAttributeUINT32(ot, MF_MT_AUDIO_NUM_CHANNELS, ch); }
+        if (!pcm) { if (rate != 48000) rate = 44100; GUID sub = format == L"mp3" ? MFAudioFormat_MP3 : format == L"wma" || format == L"wmv" ? MFAudioFormat_WMAudioV8 : format == L"flac" ? MFAudioFormat_FLAC : MFAudioFormat_AAC; pick_audio(sub, rate, ch, &ot, o.audioKbps); rate = MFGetAttributeUINT32(ot, MF_MT_AUDIO_SAMPLES_PER_SECOND, rate); ch = MFGetAttributeUINT32(ot, MF_MT_AUDIO_NUM_CHANNELS, ch); }
         Ref<IMFMediaType> it; MFCreateMediaType(&it); it->SetGUID(MF_MT_MAJOR_TYPE, MFMediaType_Audio); it->SetGUID(MF_MT_SUBTYPE, MFAudioFormat_PCM); it->SetUINT32(MF_MT_AUDIO_BITS_PER_SAMPLE, 16); it->SetUINT32(MF_MT_AUDIO_SAMPLES_PER_SECOND, rate); it->SetUINT32(MF_MT_AUDIO_NUM_CHANNELS, ch); it->SetUINT32(MF_MT_AUDIO_BLOCK_ALIGNMENT, ch * 2); it->SetUINT32(MF_MT_AUDIO_AVG_BYTES_PER_SECOND, rate * ch * 2);
         mf(rd->SetCurrentMediaType(ai, 0, it), "Windows cannot decode this audio."); Ref<IMFMediaType> cur; mf(rd->GetCurrentMediaType(ai, &cur), "Could not read the audio.");
         mf(wr->AddStream(pcm ? cur.p : ot.p, &wa), "This Windows cannot encode that audio."); mf(wr->SetInputMediaType(wa, cur, 0), "This Windows cannot encode that audio.");
@@ -169,21 +213,23 @@ static void media_native(const fsn::path& src, const fsn::path& out, const std::
         check(!ctl.cancel, "Cancelled."); DWORD idx = 0, flags = 0; LONGLONG ts = 0; Ref<IMFSample> s;
         mf(rd->ReadSample((DWORD)MF_SOURCE_READER_ANY_STREAM, 0, &idx, &flags, &ts, &s), "The conversion failed (damaged file?).");
         check(!(flags & MF_SOURCE_READERF_ERROR), "The conversion failed (damaged file?).");
+        if (s && frameStep && (int)idx == vi) { if (ts + frameStep / 4 < nextFrame) s->Release(), s.p = nullptr; else { nextFrame = std::max(nextFrame + frameStep, ts + frameStep / 2); s->SetSampleDuration(frameStep); } }   // drop frames above the FPS limit
         if (s) mf(wr->WriteSample((int)idx == vi ? wv : wa, s), "The conversion failed (damaged file or disk full?).");
         if (flags & MF_SOURCE_READERF_ENDOFSTREAM) { rd->SetStreamSelection(idx, FALSE); wr->NotifyEndOfSegment((int)idx == vi ? wv : wa); open--; }
         if (++count % 64 == 0) ctl.progress(ts, total, "Converting…");
     }
     mf(wr->Finalize(), "The conversion failed (damaged file or disk full?).");
 }
-static fsn::path convert_media(const fsn::path& src, const std::wstring& format, const fsn::path& outDir, Control& ctl) {
+static fsn::path convert_media(const fsn::path& src, const std::wstring& format, const fsn::path& outDir, Control& ctl, const MediaOpts& o = {}, const std::wstring& stem = L"") {
     std::error_code ec; check(fsn::is_regular_file(src, ec), "File not found.");
     std::wstring ff = ffmpeg(); check(!needs_ffmpeg(format) || !ff.empty(), "That format needs FFmpeg (put ffmpeg.exe next to the program).");
-    fsn::path out = free_name(outDir, src.stem().wstring(), format);
+    check(!ff.empty() || (!o.h265 && !o.normalize), "That option needs FFmpeg (put ffmpeg.exe next to the program).");
+    fsn::path out = free_name(outDir, stem.empty() ? src.stem().wstring() : stem, format);
     try {
         if (!ff.empty()) {
-            std::vector<std::wstring> a = {L"-nostdin", L"-n", L"-loglevel", L"error", L"-i", src.wstring()}; if (audio_only(format)) a.push_back(L"-vn"); a.push_back(out.wstring());
+            std::vector<std::wstring> a = {L"-nostdin", L"-n", L"-loglevel", L"error", L"-i", src.wstring()}; for (auto& x : media_args(format, o)) a.push_back(x); a.push_back(out.wstring());
             ctl.progress(0, 0, "Converting…"); check(run(ff, a, ctl) == 0, "The conversion failed (damaged file or unsupported format).");
-        } else { Com com; media_native(src, out, format, ctl); }
+        } else { Com com; media_native(src, out, format, ctl, o); }
     } catch (...) { fsn::remove(out, ec); throw; }
     return out;
 }

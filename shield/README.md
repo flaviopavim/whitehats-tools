@@ -13,6 +13,13 @@ npm test
 npm run pack
 ```
 
+## Antivirus
+
+- **Scans:** quick, full, one file or one folder, plus the Microsoft Defender engine. Suspicious files can go to an encrypted, reversible quarantine.
+- **Inside archives:** ZIP, JAR and ISO 9660 disc images are read in memory (nothing is extracted), including a zip inside a zip. Limits on entries and bytes protect against "zip bombs". RAR, 7z, UDF-only images and the content of password protected entries are **not** read; a password protected archive carrying a program or script is reported for that reason.
+- **System check:** crosses running processes and startup items with digital signature, folder and network connections. A single signal (unsigned, in AppData, online) is normal; only the combination is listed. It only reads. Run as administrator to see system processes.
+- **Trusted files:** "Trust" stores the SHA-256 of a file so it is no longer reported. If the file changes, it is analyzed again.
+
 ## Privacy
 
 Everything runs locally. Two features contact external services, only when you use them: the password leak check sends the first 5 characters of the password hash to Have I Been Pwned, and the VirusTotal lookup sends a file hash using your own API key.

@@ -50,5 +50,18 @@
   "finding.office_macro_auto": "Documento do Office com macro de execução automática",
   "finding.sig_tampered": "Assinatura digital inválida: o arquivo foi alterado depois de assinado",
   "finding.signed": "Assinatura digital válida",
-  "finding.double_ext": "Dupla extensão disfarçando um executável"
+  "finding.double_ext": "Dupla extensão disfarçando um executável",
+  "tk.trust": "Confiar",
+  "tk.trust_warn": "Confiar neste arquivo? O Shield deixa de avisar enquanto o conteúdo não mudar.",
+  "finding.arc_encrypted": "Compactado com senha contendo programa ou script (esconde do antivírus)",
+  "finding.iso_launcher": "Imagem de disco com atalho ou script (forma comum de entregar malware)",
+  "finding.sys_disguise": "Usa o nome de um processo do Windows mas não está na pasta do Windows",
+  "finding.sys_hidden_script": "Executa um script oculto ou codificado",
+  "finding.sys_unsigned": "Sem assinatura digital",
+  "finding.sys_missing": "O arquivo do programa não existe mais no disco",
+  "finding.sys_bad_signature": "Assinatura digital inválida ou não confiável",
+  "finding.sys_location": "Roda de uma pasta onde qualquer programa pode gravar (AppData, Temp, ProgramData…)",
+  "finding.sys_autostart": "Inicia sozinho",
+  "finding.sys_online": "Está conectado a um endereço na internet",
+  "finding.sys_listening": "Aceita conexões da rede"
 }

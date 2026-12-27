@@ -1,3 +1,5 @@
 {
-  "tray.quit": "Quitter"
+  "tray.quit": "Quitter",
+  "tk.trust": "Faire confiance",
+  "tk.trust_warn": "Faire confiance à ce fichier ? Shield ne le signalera plus tant que son contenu ne change pas."
 }

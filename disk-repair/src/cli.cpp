@@ -6,7 +6,7 @@
 
 static bool wild(const char* p, const char* s) { if (!*p) return !*s; if (*p == '*') return wild(p + 1, s) || (*s && wild(p, s + 1)); return *s && (*p == '?' || *p == *s) && wild(p + 1, s + 1); }
 struct Opts {
-    std::string cmd, volume, out, folder; bool deep = false, deep_only = false, whole = false, keep_paths = false, keep_over = false, same = false, verbose = false, full = false, nosub = false;
+    std::string cmd, volume, out, folder; bool deep = false, deep_only = false, whole = false, keep_paths = false, keep_over = false, same = false, verbose = false, full = false, nosub = false, existing = false;
     std::vector<std::string> pat; std::set<std::string> exts; int min_chance = 0; u64 min_size = 1; size_t limit = 200;
 };
 static bool select_item(const Item& it, const Opts& o) {
@@ -20,7 +20,7 @@ static void usage() {
          "  recover disks                       physical disks (HDD/SSD/NVMe/USB), TRIM\n"
          "  recover layout <n|image>            MBR/GPT of a disk (read only)\n"
          "  recover findparts <n|image> [--full]    search for lost partitions (read only)\n"
-         "  recover scan <D:|image> [--deep|--deep-only] [--whole-volume] [--folder \\Folder] [--no-subfolders]\n"
+         "  recover scan <D:|image> [--deep|--deep-only] [--whole-volume] [--folder \\Folder] [--no-subfolders] [--existing]\n"
          "                          [--type images|videos|documents|audio|archives] [--ext jpg,png] [-p pattern] [--min-chance N] [--min-size N] [--limit N] [-v]\n"
          "  recover recover <D:|image> -o <folder on ANOTHER drive> [same filters] [--keep-paths] [--keep-overwritten] [--allow-same-drive]\n"
          "  recover selftest                    self-test with synthetic images (see tests/)");
@@ -66,7 +66,7 @@ int main(int argc, char** argv) {
     for (int i = 2; i < argc; i++) { std::string a = argv[i]; auto nx = [&]() -> std::string { return i + 1 < argc ? argv[++i] : ""; };
         if (a == "--deep") o.deep = true; else if (a == "--deep-only") o.deep_only = true; else if (a == "--whole-volume") o.whole = true; else if (a == "--keep-paths") o.keep_paths = true;
         else if (a == "--keep-overwritten") o.keep_over = true; else if (a == "--allow-same-drive") o.same = true; else if (a == "-v" || a == "--verbose") o.verbose = true; else if (a == "--full") o.full = true;
-        else if (a == "--no-subfolders") o.nosub = true; else if (a == "--folder") o.folder = nx();
+        else if (a == "--no-subfolders") o.nosub = true; else if (a == "--existing") o.existing = true; else if (a == "--folder") o.folder = nx();
         else if (a == "--type") { auto g = group_exts(nx()); if (g.empty()) { fprintf(stderr, "unknown type (use images, videos, documents, audio, archives)\n"); return 1; } o.exts.insert(g.begin(), g.end()); }
         else if (a == "-p" || a == "--pattern") o.pat.push_back(lower(nx())); else if (a == "-o" || a == "--out") o.out = nx(); else if (a == "--min-chance") o.min_chance = atoi(nx().c_str());
         else if (a == "--min-size") o.min_size = _strtoui64(nx().c_str(), 0, 10); else if (a == "--limit") o.limit = atoi(nx().c_str());
@@ -82,7 +82,7 @@ int main(int argc, char** argv) {
     if (!o.folder.empty() && o.deep_only) fprintf(stderr, "Warning: --folder does not apply to the deep scan (no folder names).\n");
     std::vector<Item> items;
     try {
-        if (!o.deep_only) { quick_scan(*fs, ctl, o.folder, o.exts, !o.nosub, items); fprintf(stderr, "\n"); }
+        if (!o.deep_only) { quick_scan(*fs, ctl, o.folder, o.exts, !o.nosub, items, o.existing || !vol.boot_note.empty()); fprintf(stderr, "\n"); }
         if (o.deep || o.deep_only) { std::vector<Item> found; deep_scan(*fs, ctl, items, o.whole, o.exts, found); for (auto& f : found) items.push_back(std::move(f)); fprintf(stderr, "\n"); }
     } catch (std::exception& e) { fprintf(stderr, "ERROR: %s\n", e.what()); return 3; }
     std::vector<const Item*> sel; for (auto& it : items) if (select_item(it, o)) sel.push_back(&it);

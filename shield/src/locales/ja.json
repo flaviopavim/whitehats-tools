@@ -1,3 +1,5 @@
 {
-  "tray.quit": "終了"
+  "tray.quit": "終了",
+  "tk.trust": "信頼する",
+  "tk.trust_warn": "このファイルを信頼しますか？内容が変わらない限り、Shield は通知しません。"
 }

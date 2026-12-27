@@ -1,3 +1,5 @@
 {
-  "tray.quit": "Esci"
+  "tray.quit": "Esci",
+  "tk.trust": "Considera attendibile",
+  "tk.trust_warn": "Considerare attendibile questo file? Shield non lo segnalerà finché il contenuto non cambia."
 }

@@ -26,7 +26,7 @@ static void iter_item(FS& fs, const Item& it, bool zero, u64 limit, const std::f
     u64 remaining = want;
     for (auto& e : it.ext) { u64 take = std::min(e.len, remaining);
         for (u64 pos = 0; pos < take;) { u64 n = std::min<u64>(CHUNK, take - pos); Bytes d;
-            if (e.off < 0) d.assign(n, 0); else { d = fs.vol.read(e.off + pos, n); d.resize(n, 0); if (zero && !it.raw && fs.has_bitmap && fs.alloc_count(e.off + pos, n)) mask_realloc(fs, e.off + pos, d); }
+            if (e.off < 0) d.assign(n, 0); else { d = fs.vol.read(e.off + pos, n); d.resize(n, 0); if (zero && !it.raw && !it.live && fs.has_bitmap && fs.alloc_count(e.off + pos, n)) mask_realloc(fs, e.off + pos, d); }
             if (!sink(d)) return; pos += n; }
         remaining -= take; if (!remaining) break; }
 }
@@ -49,11 +49,13 @@ static Result recover_item(FS& fs, const Item& it, const fsys::path& dest, bool 
     std::error_code ec; fsys::create_directories(folder, ec); fsys::path target = unique_path(folder / fsys::u8path(safe_name(it.name))); res.dest = target.u8string();
     if (!it.src_path.empty()) { fsys::copy(fsys::u8path(it.src_path), target, fsys::copy_options::recursive, ec); res.ok = !ec; if (ec) res.warn.push_back(ec.message()); return res; }
     FILE* f = _wfopen(target.c_str(), L"wb"); if (!f) { res.warn.push_back("could not create the file"); return res; }
-    Bytes head; u64 written = 0; bool werr = false;
+    Bytes head; u64 written = 0; bool werr = false; u64 bad_before = fs.vol.bad;
     iter_item(fs, it, zero, ~0ull, [&](const Bytes& b) { if (head.empty()) head = b.substr(0, 64); if (fwrite(b.data(), 1, b.size(), f) != b.size()) { werr = true; return false; } written += b.size(); return true; });
     fclose(f); if (werr) { res.warn.push_back("write error (disk full?)"); return res; }
     res.ok = true;
     if (it.mtime > 0) { HANDLE h = CreateFileW(target.c_str(), FILE_WRITE_ATTRIBUTES, 0, 0, OPEN_EXISTING, 0, 0); if (h != INVALID_HANDLE_VALUE) { u64 ft = (u64)(it.mtime * 1e7 + 116444736000000000.0); FILETIME t{(DWORD)ft, (DWORD)(ft >> 32)}; SetFileTime(h, &t, 0, &t); CloseHandle(h); } }
+    if (fs.vol.bad > bad_before) res.warn.push_back("unreadable sectors were filled with zeros");
+    if (it.live) { if (it.chance < 50) res.warn.push_back(it.note); return res; }
     if (written && head.find_first_not_of('\0') == std::string::npos) res.warn.push_back("the start of the file is zeroed (erased/TRIM or overwritten)");
     else if (!magic_ok(it.extn(), head)) res.warn.push_back("the content does not look like ." + it.extn() + " — probably overwritten");
     if (it.chance < 50) res.warn.push_back("low chance: some clusters were reused");

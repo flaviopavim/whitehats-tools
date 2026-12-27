@@ -1,6 +1,8 @@
 // Self-tests (recover.exe selftest): synthetic MBR/GPT images, lost partitions, filters, image/SHA-256, partitioner. No administrator needed.
 #include <winsock2.h>
 #include "engine.h"
+#include "preview.h"
+#include "scanfile.h"
 #include "partscan.h"
 #include "diskfix.h"
 #include "imaging.h"
@@ -25,7 +27,8 @@
 #include "sign.h"
 #include "volumes.h"
 #include "usbwriter.h"
-#include "convert.h"
+#include "batch.h"
+#include "rename.h"
 #include "diskimage.h"
 #include "moveby.h"
 #include "documents.h"
@@ -409,6 +412,57 @@ int selftest() {
         { Device d; std::string e; CHECK(d.open(spare, 512, true, e)); Plan pl = rawfix::plan_repair_boot(d, 0, SZ); apply_plan(d, pl, tmpdir() + "\\raw.frbk"); CHECK(d.read(0, 512) == Bytes((char*)bs, 512)); THROWS(rawfix::plan_repair_boot(d, 0, SZ)); }
         { Device d; std::string e; CHECK(d.open(lost, 512, false, e)); THROWS(rawfix::plan_repair_boot(d, 0, SZ)); }
     }
+    {   // files that were never deleted: listed on request, copied exactly, previewed, saved and opened again (FAT32)
+        const u64 CS = 512; Bytes img(128 * CS, 0); u8* b = (u8*)img.data(); u16 bps = 512, res = 2; u32 total = 128, fatsz = 1, root = 2;
+        memcpy(b + 11, &bps, 2); b[13] = 1; memcpy(b + 14, &res, 2); b[16] = 1; memcpy(b + 32, &total, 4); memcpy(b + 36, &fatsz, 4); memcpy(b + 44, &root, 4); memcpy(b + 0x52, "FAT32   ", 8); b[510] = 0x55; b[511] = 0xAA;
+        auto fat = [&](u32 c, u32 v) { memcpy(b + 2 * CS + c * 4, &v, 4); }; auto cl = [&](u32 c) { return b + (3 + c - 2) * CS; };
+        fat(2, 0x0FFFFFFF); fat(5, 9); fat(9, 0x0FFFFFFF);                       // the file is in clusters 5 and 9 (fragmented)
+        auto entry = [&](int i, const char* name, u8 first, u32 start, u32 size) { u8* e = cl(2) + i * 32; memcpy(e, name, 11); if (first) e[0] = first; e[11] = 0x20; u16 lo = (u16)start; memcpy(e + 26, &lo, 2); memcpy(e + 28, &size, 4); };
+        entry(0, "LIVE    TXT", 0, 5, 700); entry(1, "GONE    TXT", 0xE5, 12, 10);
+        std::string text(700, 'a'); for (int i = 0; i < 700; i++) text[i] = i % 50 == 49 ? '\n' : (char)('a' + i % 26);
+        memcpy(cl(5), text.data(), 512); memcpy(cl(9), text.data() + 512, 188); memcpy(cl(12), "gone gone!", 10);
+        std::string p = tmpdir() + "\\live.img"; { std::ofstream f(p, std::ios::binary); f.write(img.data(), (std::streamsize)img.size()); }
+        Volume v; std::string e; CHECK(v.open(p, e)); auto fs = detect(v); CHECK(fs->name == "FAT32"); Control c; c.quiet = true;
+        std::vector<Item> only; quick_scan(*fs, c, "", {}, true, only); CHECK(only.size() == 1 && !only[0].live);
+        std::vector<Item> all; quick_scan(*fs, c, "", {}, true, all, true); CHECK(all.size() == 2);
+        const Item* live = nullptr; for (auto& it : all) if (it.live) live = &it; CHECK(live && live->ext.size() == 2 && live->chance == 100);
+        if (live) {
+            auto dest = fsys::u8path(tmpdir() + "\\live_out"); std::error_code ec; fsys::remove_all(dest, ec);
+            Result r = recover_item(*fs, *live, dest, true, true); CHECK(r.ok && r.warn.empty());       // its clusters are in use and must not be blanked
+            std::ifstream in(fsys::u8path(r.dest), std::ios::binary); std::string got((std::istreambuf_iterator<char>(in)), {}); CHECK(got == text);
+            auto pr = pv::make(*fs, *live); CHECK(pr.kind == "text" && pr.text.find("abcdefg") == 0 && !pr.partial);
+            sf::Scan s; s.spec = p; s.label = "x"; s.id = sf::identify(v); s.items = all; std::wstring sp = wide(tmpdir() + "\\one.whscan"); CHECK(sf::save(sp, s));
+            sf::Scan back; CHECK(sf::load(sp, back).empty()); CHECK(back.id == s.id && back.items.size() == 2);
+            if (back.items.size() == 2) for (size_t i = 0; i < 2; i++) { CHECK(back.items[i].name == all[i].name && back.items[i].live == all[i].live && back.items[i].size == all[i].size && back.items[i].ext.size() == all[i].ext.size()); }
+            fsys::resize_file(fsys::path(sp), fsys::file_size(fsys::path(sp)) - 3, ec); CHECK(!sf::load(sp, back).empty());
+            Item bad = *live; bad.src_path = "C:\\Windows\\win.ini"; s.items = {bad}; CHECK(sf::save(sp, s) && sf::load(sp, back).empty() && back.items[0].src_path.empty() && back.items[0].unsupported);
+        }
+        Item img1; img1.has_inline = true; img1.inl = std::string("\x89PNG\r\n\x1a\n....", 12); img1.size = img1.inl.size(); CHECK(pv::make(*fs, img1).kind == "image");
+        Item bin; bin.has_inline = true; bin.inl = std::string("MZ\0\0\1\2", 6); bin.size = 6; CHECK(pv::make(*fs, bin).kind == "hex");
+        std::string xml = "<w:document><w:p><w:t>Ol&amp;a</w:t></w:p></w:document>"; CHECK(pv::xml_text(xml) == "Ol&a\r\n");
+    }
+    {   // NTFS: files that exist are listed with their folders and copied exactly, even though their clusters are in use
+        const u64 CS = 4096; Bytes img(64 * CS, 0); u8* b = (u8*)img.data();
+        memcpy(b + 3, "NTFS    ", 8); u16 bps = 512; memcpy(b + 11, &bps, 2); b[13] = 8; u64 tot = 64 * CS / 512 - 1, mft = 4; memcpy(b + 0x28, &tot, 8); memcpy(b + 0x30, &mft, 8); b[0x40] = 0xF6; b[510] = 0x55; b[511] = 0xAA;
+        auto attr = [](u8* r, size_t& pos, u32 type, const Bytes& value) { u32 len = (u32)((24 + value.size() + 7) & ~7ull), cl = (u32)value.size(); u16 co = 24; memcpy(r + pos, &type, 4); memcpy(r + pos + 4, &len, 4); memcpy(r + pos + 16, &cl, 4); memcpy(r + pos + 20, &co, 2); memcpy(r + pos + 24, value.data(), value.size()); pos += len; };
+        auto data = [](u8* r, size_t& pos, u8 clusters, u8 lcn, u64 real) { u32 t = 0x80, l = 0x48; memcpy(r + pos, &t, 4); memcpy(r + pos + 4, &l, 4); r[pos + 8] = 1; u16 ro = 0x40; memcpy(r + pos + 32, &ro, 2); memcpy(r + pos + 48, &real, 8); u8 runs[] = {0x11, clusters, lcn, 0}; memcpy(r + pos + 0x40, runs, 4); pos += l; };
+        auto fname = [](u64 parent, const char* nm) { size_t n = strlen(nm); Bytes v(66 + n * 2, 0); u64 ref = parent | (1ull << 48); memcpy(&v[0], &ref, 8); v[64] = (char)n; v[65] = 1; for (size_t i = 0; i < n; i++) v[66 + 2 * i] = nm[i]; return v; };
+        auto record = [&](u32 no, u16 flags, const std::function<void(u8*, size_t&)>& fill) { u8* r = b + mft * CS + no * 1024; memcpy(r, "FILE", 4); u16 uo = 0x30, uc = 3, seq = 1, fo = 0x38; memcpy(r + 4, &uo, 2); memcpy(r + 6, &uc, 2); memcpy(r + 0x10, &seq, 2); memcpy(r + 0x14, &fo, 2); memcpy(r + 0x16, &flags, 2); u32 al = 1024; memcpy(r + 0x1C, &al, 4); memcpy(r + 0x2C, &no, 4);
+            u16 usn = 0x7777; memcpy(r + uo, &usn, 2); memcpy(r + 510, &usn, 2); memcpy(r + 1022, &usn, 2); size_t pos = fo; fill(r, pos); u32 end = 0xFFFFFFFF; memcpy(r + pos, &end, 4); pos += 8; memcpy(r + 0x18, &pos, 4); };
+        record(0, 1, [&](u8* r, size_t& pos) { data(r, pos, 8, 4, 32 * 1024); });
+        record(6, 1, [&](u8* r, size_t& pos) { data(r, pos, 1, 40, 8); }); memset(b + 40 * CS, 0xFF, 8);      // $Bitmap: everything in use
+        record(29, 3, [&](u8* r, size_t& pos) { attr(r, pos, 0x30, fname(5, "Docs")); });
+        record(30, 1, [&](u8* r, size_t& pos) { attr(r, pos, 0x30, fname(29, "small.txt")); attr(r, pos, 0x80, Bytes("hello")); });
+        record(31, 1, [&](u8* r, size_t& pos) { attr(r, pos, 0x30, fname(29, "big.bin")); data(r, pos, 2, 20, 6000); });
+        for (int i = 0; i < 6000; i++) img[20 * CS + i] = (char)(i * 13 + 1);
+        std::string p = tmpdir() + "\\live_ntfs.img"; { std::ofstream f(p, std::ios::binary); f.write(img.data(), (std::streamsize)img.size()); }
+        Volume v; std::string e; CHECK(v.open(p, e)); auto fs = detect(v); CHECK(fs->name == "NTFS" && fs->has_bitmap); Control c; c.quiet = true;
+        std::vector<Item> only; quick_scan(*fs, c, "", {}, true, only); CHECK(only.empty());
+        std::vector<Item> all; quick_scan(*fs, c, "", {}, true, all, true); CHECK(all.size() == 2);
+        auto dest = fsys::u8path(tmpdir() + "\\live_ntfs_out"); std::error_code ec; fsys::remove_all(dest, ec);
+        for (auto& it : all) { CHECK(it.live && it.chance == 100 && it.path == "\\Docs"); Result r = recover_item(*fs, it, dest, true, true); CHECK(r.ok && r.warn.empty());
+            std::ifstream in(fsys::u8path(r.dest), std::ios::binary); std::string got((std::istreambuf_iterator<char>(in)), {}); CHECK(got == (it.name == "big.bin" ? img.substr(20 * CS, 6000) : Bytes("hello"))); }
+    }
     {   // deep scan sizers: TIFF, PSD, AIFF, MIDI end exactly where the file ends
         auto run = [](const Bytes& file, const std::string& ext) { std::string p = tmpdir() + "\\sig.bin"; { std::ofstream f(p, std::ios::binary); Bytes all = file + Bytes(8192, 'z'); f.write(all.data(), (std::streamsize)all.size()); }
             Volume v; std::string e; if (!v.open(p, e)) return false; Reader r(v, 512); for (auto& s : sigs()) if (s.sizer && s.match(U(file) + s.lead, file.size() - s.lead)) { auto z = s.sizer(r, 0, s.lim); return z && z->size == file.size() && z->ext == ext; } return false; };
@@ -440,6 +494,46 @@ int selftest() {
             Bytes bmp = "BM"; auto lb = [&](u32 v, int n) { for (int i = 0; i < n; i++) bmp += (char)(v >> (8 * i)); }; lb(54 + 16, 4); lb(0, 4); lb(54, 4); lb(40, 4); lb(2, 4); lb(2, 4); lb(1, 2); lb(24, 2); lb(0, 4); lb(16, 4); lb(0, 4); lb(0, 4); lb(0, 4); lb(0, 4); bmp += Bytes(16, (char)200); spit(d / L"p.bmp", bmp);
             auto png = cv::convert_image(d / L"p.bmp", L"png", d); CHECK(slurp(png).substr(1, 3) == "PNG"); auto jpg = cv::convert_image(png, L"jpg", d); CHECK((u8)slurp(jpg)[0] == 0xFF);
         } catch (std::exception& e) { printf("converter: %s\n", e.what()); CHECK(false); }
+        // bulk rename: rules, filters, conflicts, shifted numbering and undo
+        try {
+            auto r = d / L"ren"; fsn::create_directories(r / L"sub");
+            spit(d / L"ren\\F\u00e9rias  na Praia.JPG", "1"); spit(d / L"ren\\sub\\outra foto.jpg", "22"); spit(d / L"ren\\nota.txt", "3");
+            rn::Filter f; f.exts = L"jpg"; rn::Rules ru; ru.noAccents = true; ru.spaces = 1; ru.casing = 1; ru.lowerExt = true; ru.number = 2;
+            auto plan = rn::plan(r, f, ru, c); for (auto& it : plan) { for (wchar_t ch : it.from.filename().wstring() + L" -> " + it.to) printf(ch < 128 ? "%c" : "<%04X>", ch); printf("\n"); } CHECK(plan.size() == 2 && plan[0].to == L"ferias_na_praia - 001.jpg" && plan[1].to == L"outra_foto - 001.jpg");
+            auto journal = d / L"undo.txt"; CHECK(rn::apply(plan, journal, c) == 2 && fsn::exists(r / L"sub" / L"outra_foto - 001.jpg"));
+            CHECK(rn::undo(journal, c) == 2 && fsn::exists(r / L"sub" / L"outra foto.jpg") && !fsn::exists(journal)); THROWS(rn::undo(journal, c));
+            // "1.txt" -> "2.txt" while "2.txt" -> "3.txt"
+            auto n = d / L"shift"; fsn::create_directories(n); spit(d / L"shift\\1.txt", "one"); spit(d / L"shift\\2.txt", "two");
+            rn::Rules sh; sh.regex = true; sh.find = L"^.*$"; sh.replace = L""; sh.number = 1; sh.start = 2; sh.digits = 1;
+            CHECK(rn::apply(rn::plan(n, {}, sh, c), journal, c) == 2 && slurp(n / L"2.txt") == "one" && slurp(n / L"3.txt") == "two");
+            // nothing is overwritten, and two files cannot get one name
+            rn::Filter only; only.contains = L"2"; rn::Rules to3; to3.find = L"2"; to3.replace = L"3";
+            auto blocked = rn::plan(n, only, to3, c); CHECK(blocked.size() == 1 && blocked[0].problem && rn::apply(blocked, journal, c) == 0);
+            rn::Rules same; same.regex = true; same.find = L"\\d"; same.replace = L"x"; auto two = rn::plan(n, {}, same, c); CHECK(two.size() == 2 && !two[0].problem && two[1].problem);
+            rn::Rules bad; bad.prefix = L"a:"; CHECK(rn::plan(n, {}, bad, c)[0].problem);
+            rn::Filter big; big.minKb = 1; CHECK(rn::plan(n, big, ru, c).empty()); rn::Filter old; old.to = L"2000-01-01"; CHECK(rn::plan(n, old, ru, c).empty());
+            rn::Rules broken; broken.regex = true; broken.find = L"("; THROWS(rn::plan(n, {}, broken, c)); THROWS(rn::plan(L"C:\\Windows\\System32", {}, ru, c));
+        } catch (std::exception& e) { printf("rename: %s\n", e.what()); CHECK(false); }
+        // mass conversion: the source tree is rebuilt in the destination and a second run converts nothing
+        try {
+            auto src = d / L"lote", out = d / L"saida"; fsn::create_directories(src / L"a" / L"b"); fsn::copy_file(d / L"tone.wav", src / L"um.wav"); fsn::copy_file(d / L"tone.wav", src / L"a" / L"b" / L"dois.wav"); fsn::copy_file(d / L"tone.wav", src / L"a" / L"b" / L"dois.flac");
+            spit(d / L"lote\\a\\notes.txt", "x");
+            cv::MediaOpts o; o.audioKbps = 128; o.channels = 1;
+            auto jobs = cv::plan_media({src.wstring()}, out, L"mp3", false, true, c); CHECK(jobs.size() == 3);
+            for (auto& j : jobs) CHECK(!cv::run_job(j, L"mp3", o, c).empty());
+            CHECK(fsn::exists(out / L"um.mp3") && fsn::exists(out / L"a" / L"b" / L"dois.mp3") && fsn::exists(out / L"a" / L"b" / L"dois (2).mp3") && !fsn::exists(out / L"a" / L"notes.mp3"));
+            for (auto& j : cv::plan_media({src.wstring()}, out, L"mp3", false, true, c)) CHECK(cv::run_job(j, L"mp3", o, c).empty());
+            CHECK(cv::plan_media({src.wstring()}, out, L"mp3", false, false, c).size() == 1);
+            THROWS(cv::plan_media({src.wstring()}, {}, L"mp3", false, true, c)); THROWS(cv::plan_media({src.wstring()}, src / L"x", L"mp3", false, true, c));
+            { cv::Com com; o.sampleRate = 48000; cv::media_native(d / L"tone.wav", d / L"native.wav", L"wav", c, o); cv::media_native(d / L"tone.wav", d / L"native.mp3", L"mp3", c, o); CHECK(fsn::file_size(d / L"native.mp3") > 1000); }
+            if (!cv::ffmpeg().empty()) {
+                std::wstring ff = cv::ffmpeg(); CHECK(cv::run(ff, {L"-nostdin", L"-loglevel", L"error", L"-f", L"lavfi", L"-i", L"testsrc=size=1280x720:rate=60:duration=1", L"-pix_fmt", L"yuv420p", (d / L"clip.mp4").wstring()}, c) == 0);
+                auto size = [&](const fsn::path& f) { std::string s; cv::run(ff, {L"-nostdin", L"-hide_banner", L"-i", f.wstring()}, c, &s); return s; };
+                cv::MediaOpts v; v.maxSide = 360; v.maxFps = 30; v.quality = 3;
+                auto a = size(cv::convert_media(d / L"clip.mp4", L"mp4", d, c, v)); CHECK(a.find("640x360") != std::string::npos && a.find("30 fps") != std::string::npos);
+                { cv::Com com; cv::media_native(d / L"clip.mp4", d / L"native.mp4", L"mp4", c, v); } auto b = size(d / L"native.mp4"); CHECK(b.find("640x360") != std::string::npos && b.find("30 fps") != std::string::npos);
+            }
+        } catch (std::exception& e) { printf("batch: %s\n", e.what()); CHECK(false); }
         THROWS(cv::convert_media(d / L"p.bmp", L"mp3", d, c)); THROWS(cv::convert_archive(d / L"p.bmp", L"folder", d, c));
     }
     {   // Converter: disk images go to VHD, VHDX and VMDK and come back identical

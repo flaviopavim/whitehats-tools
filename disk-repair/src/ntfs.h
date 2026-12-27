@@ -134,12 +134,13 @@ struct NTFS : FS {
                 u64 no = first + k; Bytes rb(rp, rs); auto r = parse_record(rb, no); if (!r || r->base) continue;
                 const NName* nm = best_name(r->names); if (!nm) continue;
                 if (!(fl & 2)) index_rec(*r, nm);
-                if ((fl & 1) && !(fl & 2)) continue;
+                bool live = fl & 1;
+                if (live && !(fl & 2) && !list_existing) continue;
                 if (fl & 2) { dirs[no] = {nm->parent, nm->pseq, nm->name, r->seq, (bool)(fl & 1)}; continue; }
-                if (no < 24 || (fl & 1)) continue;
-                Item it; if (!make_item(*r, nm->name, no, it)) continue; pend.push_back({std::move(it), nm->parent, nm->pseq}); found++;
+                if (no < 24) continue;
+                Item it; if (!make_item(*r, nm->name, no, it, live)) continue; pend.push_back({std::move(it), nm->parent, nm->pseq}); found++;
             }
-            ctl.progress(first + cnt, mft_records, "MFT: " + std::to_string(found) + " deleted found");
+            ctl.progress(first + cnt, mft_records, "MFT: " + std::to_string(found) + (list_existing ? " files found" : " deleted found"));
         }
         finish(pend, out);
     }
@@ -220,14 +221,14 @@ struct NTFS : FS {
             out.push_back(std::move(it));
         }
     }
-    bool make_item(Rec& r, const std::string& name, u64 no, Item& item) {
+    bool make_item(Rec& r, const std::string& name, u64 no, Item& item, bool live = false) {
         auto fd = full_data(r); if (!fd) return false;
-        item.source = "mft"; item.name = name; item.mtime = r.mtime; item.ref = no;
+        item.source = "mft"; item.name = name; item.mtime = r.mtime; item.ref = no; item.live = live;
         if (fd->base.res) {
-            if (fd->base.data.empty() && name.rfind("$I", 0) != 0) return false;
+            if (fd->base.data.empty() && !live && name.rfind("$I", 0) != 0) return false;
             item.size = fd->base.real; item.has_inline = true; item.inl = fd->base.data; item.chance = 100; item.note = "data inside the MFT record itself"; return true;
         }
-        u64 size = fd->base.real; if (!size) return false; item.size = size;
+        u64 size = fd->base.real; if (!size && !live) return false; item.size = size;
         if (fd->base.flags & 0x4001) { item.unsupported = true; item.note = (fd->base.flags & 1) ? "compressed file" : "encrypted file (EFS)"; item.chance = 0; }
         u64 tot = 0, alloc = 0, covered = 0;
         for (auto& r2 : fd->runs) {
@@ -235,10 +236,11 @@ struct NTFS : FS {
             if (r2.lcn < 0) { item.ext.push_back({-1, r2.n * cs}); continue; }
             if ((u64)r2.lcn + r2.n > nclusters + 1) return false;
             item.ext.push_back({(i64)(r2.lcn * cs), r2.n * cs}); tot += r2.n;
-            if (has_bitmap) alloc += count_set(bitmap, r2.lcn, std::min<u64>(r2.lcn + r2.n, nclusters));
+            if (has_bitmap && !live) alloc += count_set(bitmap, r2.lcn, std::min<u64>(r2.lcn + r2.n, nclusters));
         }
-        if (item.ext.empty()) return false;
-        if (!tot) item.chance = item.unsupported ? 0 : 100;
+        if (item.ext.empty() && size) return false;
+        if (live) item.chance = 100;          // its own clusters are of course in use
+        else if (!tot) item.chance = item.unsupported ? 0 : 100;
         else if (!has_bitmap) { item.chance = 50; item.note = "no $Bitmap: chance unknown"; }
         else { item.chance = (int)((100 * (tot - alloc) + tot / 2) / tot); if (alloc) item.note = std::to_string(alloc * 100 / tot) + "% of clusters already reused"; }
         if (covered * cs + cs < size || fd->incomplete) { item.chance = std::min(item.chance, 25); item.note += (item.note.empty() ? "" : "; ") + std::string("missing fragments"); }

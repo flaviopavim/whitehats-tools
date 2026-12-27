@@ -2328,3 +2328,108 @@ Scheduled backups	Backups agendados
 Each backup goes into a new dated folder. While there are tasks, the program stays in the system tray and runs them on time.	Cada backup vai para uma pasta nova com data. Enquanto houver tarefas, o programa fica na bandeja e as executa na hora.
 ENCRYPT AND SIGN	CRIPTOGRAFAR E ASSINAR
 Options	Opções
+also files not deleted	também os não apagados
+Preview	Pré-visualizar
+Save scan…	Salvar varredura…
+Open scan…	Abrir varredura…
+Save scan	Salvar varredura
+Open scan	Abrir varredura
+Not deleted	Não apagado
+Status: not deleted, still on the volume	Situação: não apagado, continua no volume
+Only the beginning of the file is shown.	Só o começo do arquivo é mostrado.
+The image is damaged or in a format that cannot be shown.	A imagem está danificada ou em um formato que não pode ser mostrado.
+No preview: 	Sem pré-visualização: 
+The content could not be read.	Não foi possível ler o conteúdo.
+The content is all zeros: erased (TRIM), overwritten or unreadable.	O conteúdo é só zeros: apagado (TRIM), sobrescrito ou ilegível.
+Select a file in the list.	Selecione um arquivo na lista.
+Reading the file for the preview…	Lendo o arquivo para a pré-visualização…
+Scan a drive first.	Faça uma varredura primeiro.
+Save the scan on ANOTHER drive: writing to the source may destroy the data you want to recover.	Salve a varredura em OUTRA unidade: gravar na origem pode destruir os dados que você quer recuperar.
+The scan could not be saved (disk full?).	Não foi possível salvar a varredura (disco cheio?).
+Scan saved: 	Varredura salva: 
+Opening the saved scan…	Abrindo a varredura salva…
+The source of this scan was not found (other disk, or its content changed). Connect the same drive, select it in “Drive” and open the scan again.	A origem desta varredura não foi encontrada (outro disco, ou o conteúdo mudou). Conecte a mesma unidade, selecione-a em “Unidade” e abra a varredura de novo.
+ items loaded from the saved scan	 itens carregados da varredura salva
+This is not a saved scan of this program.	Este arquivo não é uma varredura salva deste programa.
+The saved scan is incomplete or damaged.	A varredura salva está incompleta ou danificada.
+unreadable sectors were filled with zeros	setores ilegíveis foram preenchidos com zeros
+ files found	 arquivos encontrados
+Save in:	Salvar em:
+Empty: next to each original (folders need a destination)	Vazio: ao lado de cada original (pastas precisam de destino)
+Include subfolders	Incluir subpastas
+Max resolution:	Resolução máxima:
+Quality:	Qualidade:
+Max FPS:	FPS máximo:
+Audio bitrate:	Bitrate do áudio:
+Remove audio	Remover o áudio
+H.265 (smaller, slower)	H.265 (menor, mais lento)
+Bitrate:	Bitrate:
+Sample rate:	Amostragem:
+Channels:	Canais:
+Normalize volume	Normalizar o volume
+Original	Original
+Automatic	Automático
+High	Alta
+Medium	Média
+Small file	Arquivo pequeno
+Mono	Mono
+Stereo	Estéreo
+The destination cannot be inside a source folder.	O destino não pode ficar dentro de uma pasta de origem.
+Could not create the destination folder.	Não foi possível criar a pasta de destino.
+That option needs FFmpeg (put ffmpeg.exe next to the program).	Essa opção precisa do FFmpeg (coloque o ffmpeg.exe ao lado do programa).
+No files of this kind were found.	Nenhum arquivo desse tipo foi encontrado.
+Converted: 	Convertidos: 
+Already there: 	Já existiam: 
+Total: 	Total: 
+Rename in bulk	Renomear em massa
+Renames many files at once. See every new name before applying; nothing is overwritten and the last renaming can be undone.	Renomeia muitos arquivos de uma vez. Veja cada nome novo antes de aplicar; nada é sobrescrito e a última renomeação pode ser desfeita.
+Which files	Quais arquivos
+New name	Nome novo
+Regular expression	Expressão regular
+Size (KB):	Tamanho (KB):
+Modified:	Modificado:
+Find:	Procurar:
+Replace with:	Trocar por:
+Prefix:	Prefixo:
+Suffix:	Sufixo:
+Letters:	Letras:
+lowercase	minúsculas
+UPPERCASE	MAIÚSCULAS
+Title Case	Primeira Maiúscula
+Spaces:	Espaços:
+Replace with _	Trocar por _
+Replace with -	Trocar por -
+Remove extra spaces	Tirar espaços extras
+File date:	Data do arquivo:
+Numbering:	Numeração:
+Do not add	Não colocar
+Before the name	Antes do nome
+After the name	Depois do nome
+Start at:	Começar em:
+Digits:	Dígitos:
+Remove accents	Tirar acentos
+Lowercase extension	Extensão em minúsculas
+Rename	Renomear
+Undo last renaming	Desfazer última renomeação
+Current name	Nome atual
+Problem	Problema
+all (e.g. jpg, png)	todas (ex.: jpg, png)
+from	de
+from YYYY-MM-DD	de AAAA-MM-DD
+to YYYY-MM-DD	até AAAA-MM-DD
+To rename: 	A renomear: 
+Skipped: 	Ignorados: 
+Renamed: 	Renomeados: 
+Old names restored: 	Nomes antigos de volta: 
+Renaming…	Renomeando…
+Give the files of the last renaming their old names back?	Devolver os nomes antigos aos arquivos da última renomeação?
+Rename the files as shown in the list?	Renomear os arquivos como mostra a lista?
+Invalid name	Nome inválido
+Two files would get the same name	Dois arquivos ficariam com o mesmo nome
+A file with this name already exists	Já existe um arquivo com esse nome
+Invalid regular expression.	Expressão regular inválida.
+Choose a folder.	Escolha uma pasta.
+Renaming inside Windows or Program Files is not allowed.	Não é permitido renomear dentro do Windows ou de Arquivos de Programas.
+Write dates as YYYY-MM-DD.	Escreva as datas como AAAA-MM-DD.
+Could not write the undo journal, so nothing was renamed.	Não foi possível gravar o registro para desfazer, então nada foi renomeado.
+There is nothing to undo.	Não há o que desfazer.

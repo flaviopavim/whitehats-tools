@@ -1,3 +1,5 @@
 {
-  "tray.quit": "종료"
+  "tray.quit": "종료",
+  "tk.trust": "신뢰",
+  "tk.trust_warn": "이 파일을 신뢰할까요? 내용이 바뀌지 않는 한 Shield가 알리지 않습니다."
 }

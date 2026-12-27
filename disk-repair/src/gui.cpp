@@ -37,16 +37,18 @@ static void writeFlow(const DiskInfo& dk, std::function<Plan(Device&)> build, co
 }
 
 // ================================================================== page: file recovery
-enum { F_DRIVE = 100, F_REFRESH, F_IMAGE, F_FOLDER, F_PICKF, F_SUB, F_ALL, F_G0, F_G1, F_G2, F_G3, F_G4, F_EXTRA = 120, F_QUICK, F_DEEP, F_STOP, F_WHOLE, F_PROG, F_SEARCH, F_CAT, F_CHANCE, F_NOISE, F_LIST, F_INFO, F_DEST, F_PICK, F_KEEP, F_RECSEL, F_RECALL, F_TREE, F_SIZE, F_SRC, F_CLEAR };
-static HWND fDrive, fFolder, fSub, fHint, fAll, fG[5], fExtra, fQuick, fDeep, fStop, fWhole, fProg, fSearch, fCat, fChance, fNoise, fList, fInfo, fDest, fKeep, fRecSel, fRecAll, fStatus, fTree, fSize, fSrc, fClear, fLbl[3];
+enum { F_DRIVE = 100, F_REFRESH, F_IMAGE, F_FOLDER, F_PICKF, F_SUB, F_ALL, F_G0, F_G1, F_G2, F_G3, F_G4, F_EXTRA = 120, F_QUICK, F_DEEP, F_STOP, F_WHOLE, F_PROG, F_SEARCH, F_CAT, F_CHANCE, F_NOISE, F_LIST, F_INFO, F_DEST, F_PICK, F_KEEP, F_RECSEL, F_RECALL, F_TREE, F_SIZE, F_SRC, F_CLEAR, F_LIVE, F_PREVIEW, F_SAVE, F_OPEN };
+static HWND fDrive, fFolder, fSub, fHint, fAll, fG[5], fExtra, fQuick, fDeep, fStop, fWhole, fProg, fSearch, fCat, fChance, fNoise, fList, fInfo, fDest, fKeep, fRecSel, fRecAll, fStatus, fTree, fSize, fSrc, fClear, fLbl[3], fLive, fPreview, fSave, fOpen;
 static std::string treeSel; static std::vector<std::string> treePaths; static bool treeBusy = false; static std::set<std::string> treeChecked; static std::vector<const Item*> gBase;
 static std::vector<std::string> fSpecs; static std::unique_ptr<Volume> gvol; static std::unique_ptr<FS> gfs; static std::string gspec;
 static std::vector<Item> items; static std::vector<const Item*> view; static Control ctl; static bool busy = false; static int sortCol = 5; static bool sortAsc = false;
 static const char* CATS[] = {"All", "Images", "Documents", "Videos", "Audio", "Archives", "Programs", "Databases", "Other"};
 static const char* CATEXT[] = {"", "jpg jpeg png gif bmp webp heic heif tif tiff ico psd raw cr2 nef arw dng svg ", "doc docx xls xlsx ppt pptx pdf txt rtf odt ods odp csv md msg epub ", "mp4 mov avi mkv wmv flv webm 3gp m4v mpg mpeg ts mts m2ts ", "mp3 wav flac ogg m4a aac wma opus mid ", "zip rar 7z gz tar bz2 xz iso jar apk ", "exe dll sys msi bat ps1 py js ", "sqlite db mdb accdb sql "};
 static int category_of(const Item& it) { std::string e = " " + it.extn() + " "; if (e == "  ") return 8; for (int i = 1; i < 8; i++) if ((" " + std::string(CATEXT[i])).find(e) != std::string::npos) return i; return 8; }
+#include "gui_preview.h"
+#include "scanfile.h"
 static void setStatus(const std::string& s) { setText(fStatus, s); }
-static void setBusy(bool b) { busy = b; for (HWND h : {fQuick, fDeep, fRecSel, fRecAll}) EnableWindow(h, !b); EnableWindow(fStop, b); InvalidateRect(fQuick, 0, 1); InvalidateRect(fRecSel, 0, 1); }
+static void setBusy(bool b) { busy = b; for (HWND h : {fQuick, fDeep, fRecSel, fRecAll, fPreview, fSave, fOpen}) EnableWindow(h, !b); EnableWindow(fStop, b); InvalidateRect(fQuick, 0, 1); InvalidateRect(fRecSel, 0, 1); }
 static bool noisy(const Item& it) {
     if (it.source != "mft") return false; std::string p = lower(it.path) + "\\";
     for (auto n : {"\\windows\\", "\\programdata\\", "\\appdata\\local\\temp", "\\appdata\\local\\microsoft", "\\appdata\\local\\packages", "\\$", "\\system volume information"}) if (p.find(n) != std::string::npos) return true;
@@ -74,7 +76,7 @@ static void applyFilter(bool rebuild = true) {
     std::string q = lower(text(fSearch)); int cat = cursel(fCat), mc = cursel(fChance) * 25; bool hide = checked(fNoise) && trim_s(text(fFolder)).empty(); view.clear(); std::vector<const Item*> base;
     static const u64 SZ[] = {0, 100 * 1024ull, MB, 10 * MB, 100 * MB, 1024 * MB}; u64 minSz = SZ[std::max(0, std::min(5, cursel(fSize)))]; int srcSel = std::max(0, cursel(fSrc));
     for (auto& it : items) { if (it.chance < mc || (cat > 0 && category_of(it) != cat) || (hide && noisy(it)) || it.size < minSz) continue;
-        if (srcSel == 1 && it.source != "mft" && it.source != "fat" && it.source != "exfat") continue; if (srcSel == 2 && it.source != "carve") continue; if (srcSel == 3 && it.source != "recycle") continue; if (!q.empty() && lower(it.name).find(q) == std::string::npos && lower(it.path).find(q) == std::string::npos) continue; base.push_back(&it); }
+        if (srcSel == 1 && it.source != "mft" && it.source != "fat" && it.source != "exfat") continue; if (srcSel == 2 && it.source != "carve") continue; if (srcSel == 3 && it.source != "recycle") continue; if (srcSel == 4 && !it.live) continue; if (!q.empty() && lower(it.name).find(q) == std::string::npos && lower(it.path).find(q) == std::string::npos) continue; base.push_back(&it); }
     gBase = base; if (rebuild) rebuildTree(base);
     std::string sel = lower(treeSel); for (auto it : base) { if (!sel.empty()) { std::string k = lower(treeKey(*it)); if (k != sel && k.compare(0, sel.size() + 1, sel + "\\") != 0) continue; } view.push_back(it); }
     sortView(); ListView_SetItemCountEx(fList, view.size(), LVSICF_NOINVALIDATEALL); InvalidateRect(fList, 0, TRUE); if (!items.empty()) setStatus(std::to_string(view.size()) + " of " + std::to_string(items.size()) + " itens");
@@ -82,7 +84,7 @@ static void applyFilter(bool rebuild = true) {
 static void showInfo() {
     int i = ListView_GetNextItem(fList, -1, LVNI_FOCUSED); if (i < 0 || i >= (int)view.size()) { setText(fInfo, ""); return; } const Item& it = *view[i];
     std::string t = "Name: " + it.name + "\r\nFolder: " + (it.path.empty() ? "(unknown)" : it.path) + "\r\nSize: " + fmt_size(it.size) + "   Modified: " + fmt_time(it.mtime) + "   Chance: " + std::to_string(it.chance) + "%";
-    if (!it.note.empty()) t += "\r\nNotes: " + it.note; setText(fInfo, t);
+    if (it.live) t += "\r\nStatus: not deleted, still on the volume"; if (!it.note.empty()) t += "\r\nNotes: " + it.note; setText(fInfo, t);
 }
 static std::set<std::string> selectedExts() {
     if (checked(fAll)) return {}; std::set<std::string> ex; for (size_t i = 0; i < NGROUPS; i++) if (checked(fG[i])) { auto g = split_exts(GROUPS[i].exts); ex.insert(g.begin(), g.end()); }
@@ -103,10 +105,10 @@ static void refreshSources() {
     size_t nd = fSpecs.size(); if (gAdmin) for (auto& sh : shadow_sources()) { comboAdd(fDrive, std::string("[shadow copy #") + std::to_string(sh.n) + "] " + (sh.letter ? std::string(1, sh.letter) + ": " : "") + "· old snapshot · " + fmt_size(sh.size)); fSpecs.push_back(sh.spec()); }
     if (!fSpecs.empty()) SendMessage(fDrive, CB_SETCURSEL, 0, 0); (void)nd; onSource();
 }
-struct ScanArgs { std::string spec, folder; bool deep, whole, sub; std::set<std::string> exts; };
+struct ScanArgs { std::string spec, folder; bool deep, whole, sub; std::set<std::string> exts; bool existing; };
 static void startScan(bool deep) {
     if (busy) return; int sel = cursel(fDrive); if (sel < 0) { info("Select a drive.", "Drive"); return; }
-    auto a = std::make_shared<ScanArgs>(ScanArgs{fSpecs[sel], trim_s(text(fFolder)), deep, checked(fWhole), checked(fSub), selectedExts()});
+    auto a = std::make_shared<ScanArgs>(ScanArgs{fSpecs[sel], trim_s(text(fFolder)), deep, checked(fWhole), checked(fSub), selectedExts(), checked(fLive)});
     if (deep && !a->folder.empty()) info("Deep scan finds files by content and cannot know which folder they were in — the folder filter will be ignored (the type filter still applies).", "Deep scan");
     ctl = Control(); ctl.hook = [](u64 d, u64 t, const std::string& m) { postFn([=] { SendMessage(fProg, PBM_SETPOS, t ? (WPARAM)(100 * d / t) : 0, 0); setStatus(m); }); };
     if (!deep) { treeSel.clear(); treeChecked.clear(); items.clear(); view.clear(); ListView_SetItemCountEx(fList, 0, 0); }
@@ -115,7 +117,9 @@ static void startScan(bool deep) {
         try {
             if (!gfs || gspec != a->spec) { gfs.reset(); gvol = std::make_unique<Volume>(); std::string err; if (!gvol->open(a->spec, err)) { gvol.reset(); postFn([err] { setBusy(false); setStatus("Error."); warn(err, "Error"); }); return; } gfs = detect(*gvol, &ctl); gspec = a->spec; }
             std::vector<Item> found; std::string head = gfs->describe() + (gfs->error.empty() ? "" : " — " + gfs->error) + (gvol->boot_note.empty() ? "" : " — " + tr(gvol->boot_note));
-            if (!a->deep) quick_scan(*gfs, ctl, a->folder, a->exts, a->sub, found); else deep_scan(*gfs, ctl, items, a->whole, a->exts, found);
+            bool existing = a->existing || !gvol->boot_note.empty();      // RAW volume: the files that were never deleted are the point
+            if (existing && !a->existing && !a->deep) postFn([] { setCheck(fLive, true); });
+            if (!a->deep) quick_scan(*gfs, ctl, a->folder, a->exts, a->sub, found, existing); else deep_scan(*gfs, ctl, items, a->whole, a->exts, found);
             bool cancelled = ctl.cancel;
             postFn([=]() mutable { if (a->deep) for (auto& f : found) items.push_back(std::move(f)); else items = std::move(found); setBusy(false); SendMessage(fProg, PBM_SETPOS, 0, 0); applyFilter(); setStatus(std::to_string(items.size()) + " items found · " + head + (cancelled ? " — cancelled" : "")); });
         } catch (std::exception& e) { std::string m = e.what(); postFn([m] { setBusy(false); setStatus("Error."); warn(m, "Error"); }); }
@@ -141,6 +145,53 @@ static void startRecover(bool onlySel) {
         postFn([=] { setBusy(false); SendMessage(fProg, PBM_SETPOS, 0, 0); setStatus("Recovery complete."); info(s, "Recovery complete"); ShellExecuteW(0, L"open", dest.c_str(), 0, 0, SW_SHOWNORMAL); });
     });
 }
+static void openPreview() {
+    int i = ListView_GetNextItem(fList, -1, LVNI_FOCUSED); if (busy) return; if (!gfs || i < 0 || i >= (int)view.size()) { info("Select a file in the list.", "Preview"); return; }
+    const Item* it = view[i]; setBusy(true); setStatus("Reading the file for the preview…");
+    std::string name = it->name, note = it->fullpath() + " · " + fmt_size(it->size);
+    int mw = GetSystemMetrics(SM_CXSCREEN), mh = GetSystemMetrics(SM_CYSCREEN);
+    thread([it, name, note, mw, mh] {
+        auto p = std::make_shared<pv::Preview>(); HBITMAP bmp = nullptr; int w = 0, h = 0;
+        try { *p = pv::make(*gfs, *it); if (p->kind == "image") bmp = pvDecode(p->data, mw, mh, w, h); }
+        catch (std::exception& e) { p->kind = "text"; p->text = e.what(); }
+        postFn([=] { setBusy(false); setStatus(""); pvShow(name, note, *p, bmp, w, h); });
+    });
+}
+static const wchar_t SCAN_FILTER[] = L"WhiteHats scan\0*.whscan\0All\0*.*\0";
+static void saveScan() {
+    if (busy) return; if (!gvol || items.empty()) { info("Scan a drive first.", "Save scan"); return; }
+    std::string f = pickFile(true, SCAN_FILTER, L"whscan"); if (f.empty()) return;
+    std::string drv = fsys::absolute(fsys::u8path(f)).root_name().string(); char dl = drv.empty() ? 0 : (char)toupper((u8)drv[0]);
+    if (gvol->same_disk_letter(dl)) { warn("Save the scan on ANOTHER drive: writing to the source may destroy the data you want to recover.", "Save scan"); return; }
+    sf::Scan s; s.spec = gspec; int sel = cursel(fDrive); s.label = sel >= 0 ? fSpecs[sel] : gspec; s.id = sf::identify(*gvol); s.items = items;
+    if (!sf::save(wide(f), s)) { warn("The scan could not be saved (disk full?).", "Save scan"); return; }
+    setStatus("Scan saved: " + f);
+}
+static void openScan() {
+    if (busy) return; std::string f = pickFile(false, SCAN_FILTER); if (f.empty()) return;
+    int sel = cursel(fDrive); std::string chosen = sel >= 0 ? fSpecs[sel] : "";
+    ctl = Control(); ctl.hook = [](u64 d, u64 t, const std::string& m) { postFn([=] { SendMessage(fProg, PBM_SETPOS, t ? (WPARAM)(100 * d / t) : 0, 0); setStatus(m); }); };
+    setBusy(true); setStatus("Opening the saved scan…");
+    thread([f, chosen] {
+        auto s = std::make_shared<sf::Scan>(); std::string err = sf::load(wide(f), *s);
+        std::unique_ptr<Volume> v; std::string used;
+        // the drive letter or disk number may have changed since it was saved: the source selected now is also tried
+        if (err.empty()) for (const std::string& spec : {s->spec, chosen}) {
+            if (spec.empty()) continue; auto c = std::make_unique<Volume>(); std::string e;
+            if (c->open(spec, e) && sf::identify(*c) == s->id) { v = std::move(c); used = spec; break; }
+        }
+        if (err.empty() && !v) err = "The source of this scan was not found (other disk, or its content changed). Connect the same drive, select it in “Drive” and open the scan again.";
+        std::unique_ptr<FS> fs; if (err.empty()) try { fs = detect(*v, &ctl); } catch (std::exception& e) { err = e.what(); }
+        if (!err.empty()) { postFn([err] { setBusy(false); SendMessage(fProg, PBM_SETPOS, 0, 0); setStatus("Error."); warn(err, "Open scan"); }); return; }
+        auto pv_ = std::make_shared<std::unique_ptr<Volume>>(std::move(v)); auto pf = std::make_shared<std::unique_ptr<FS>>(std::move(fs));
+        postFn([s, used, pv_, pf] {
+            gfs.reset(); gvol = std::move(*pv_); gfs = std::move(*pf); gspec = used;
+            auto at = std::find(fSpecs.begin(), fSpecs.end(), used); if (at == fSpecs.end()) addSource("[saved] " + used, used); else SendMessage(fDrive, CB_SETCURSEL, at - fSpecs.begin(), 0);
+            treeSel.clear(); treeChecked.clear(); view.clear(); ListView_SetItemCountEx(fList, 0, 0); items = std::move(s->items); setBusy(false); SendMessage(fProg, PBM_SETPOS, 0, 0); onSource(); applyFilter();
+            setStatus(std::to_string(items.size()) + " items loaded from the saved scan");
+        });
+    });
+}
 static void buildFiles() {
     int p = PG_FILES; building = p; pg[p].title = L"File recovery"; pg[p].sub = L"Choose where and what to search for. Scanning only reads the disk — nothing is written to the source.";
     mkLbl(L"Drive:"); fDrive = mkCombo(F_DRIVE); mkBtn(L"↻", F_REFRESH); mkBtn(L"Open image…", F_IMAGE); mkLbl(L"Folder:"); fFolder = mkEdit(F_FOLDER); mkBtn(L"Browse…", F_PICKF); fSub = mkCheck(L"subfolders", F_SUB, true);
@@ -157,8 +208,9 @@ static void buildFiles() {
     fRecSel = mkBtn(L"Recover selected", F_RECSEL, 1); fRecAll = mkBtn(L"Recover everything in list", F_RECALL); fStatus = mkLbl(L"Pick a drive and click “Quick scan”.", cMUTED, SS_ENDELLIPSIS);
     fTree = mk(WC_TREEVIEWW, L"", TVS_HASLINES | TVS_LINESATROOT | TVS_HASBUTTONS | TVS_CHECKBOXES | TVS_SHOWSELALWAYS | WS_TABSTOP | WS_BORDER, F_TREE);
     fSize = mkCombo(F_SIZE); for (auto c : {"Any size", "larger than 100 KB", "larger than 1 MB", "larger than 10 MB", "larger than 100 MB", "larger than 1 GB"}) comboAdd(fSize, c); SendMessage(fSize, CB_SETCURSEL, 0, 0);
-    fSrc = mkCombo(F_SRC); for (auto c : {"All sources", "File system (name and folder)", "Signature (deep scan)", "Recycle Bin"}) comboAdd(fSrc, c); SendMessage(fSrc, CB_SETCURSEL, 0, 0);
+    fSrc = mkCombo(F_SRC); for (auto c : {"All sources", "File system (name and folder)", "Signature (deep scan)", "Recycle Bin", "Not deleted"}) comboAdd(fSrc, c); SendMessage(fSrc, CB_SETCURSEL, 0, 0);
     fClear = mkBtn(L"Clear filters", F_CLEAR); fLbl[0] = mkLbl(L"Type", cMUTED); fLbl[1] = mkLbl(L"Size", cMUTED); fLbl[2] = mkLbl(L"Source", cMUTED);
+    fLive = mkCheck(L"also files not deleted", F_LIVE); fPreview = mkBtn(L"Preview", F_PREVIEW); fSave = mkBtn(L"Save scan…", F_SAVE); fOpen = mkBtn(L"Open scan…", F_OPEN);
     wchar_t home[MAX_PATH]; if (SUCCEEDED(SHGetFolderPathW(0, CSIDL_PROFILE, 0, 0, home))) SetWindowTextW(fDest, (std::wstring(home) + L"\\Recuperados").c_str());
     pg[p].layout = [](int w, int h) {
         const int P = PG_FILES; pg[P].cards.clear(); int lw = (int)((w - 48) * 0.62) - 5, rx = 24 + lw + 10, rw = w - 24 - rx;
@@ -169,7 +221,8 @@ static void buildFiles() {
         at(fHint, x, y + 70, lw - 28, 40);
         int ry = 78 + 36, cw = (rw - 28) / 2; at(fAll, rx + 14, ry, cw, 20); for (size_t i = 0; i < NGROUPS; i++) at(fG[i], rx + 14 + ((int)(i + 1) % 2) * cw, ry + (int)((i + 1) / 2) * 24, cw, 20);
         at(k[15], rx + 14, ry + 82, 56, 20); at(fExtra, rx + 14 + 56, ry + 79, rw - 28 - 56, 22);
-        int by = 236 + 36; at(fQuick, 24 + 14, by, 150, 30); at(fDeep, 24 + 14 + 158, by, 150, 30); at(fStop, 24 + 14 + 316, by, 70, 30); at(fWhole, 24 + 14 + 396, by + 4, 200, 22); at(fProg, w - 24 - 14 - 260, by + 6, 260, 16); at(k[22], 24 + 14, by + 40, w - 48 - 28, 34);
+        int by = 236 + 36; at(fQuick, 24 + 14, by, 150, 30); at(fDeep, 24 + 14 + 158, by, 150, 30); at(fStop, 24 + 14 + 316, by, 70, 30); at(fWhole, 24 + 14 + 396, by - 4, 210, 20); at(fLive, 24 + 14 + 396, by + 17, 210, 20); at(fProg, w - 24 - 14 - 260, by + 6, 260, 16); at(k[22], 24 + 14, by + 40, w - 48 - 28, 34);
+        at(fOpen, w - 24 - 14 - 130, 357, 130, 26); at(fSave, w - 24 - 14 - 266, 357, 130, 26); at(fPreview, w - 24 - 14 - 402, 357, 130, 26);
         int ry2 = 352 + 36; { int fx = 24 + 14, fy = ry2 - 2, fw = w - 48 - 28; setText(k[23], "Search"); setText(k[26], "Minimum chance"); int sw = std::max(160, fw - 150 - 100 - 130 - 190 - 120 - 5 * 8); int x = fx;
             at(k[23], x, fy, sw, 16); at(fSearch, x, fy + 18, sw, 24); x += sw + 8; at(fLbl[0], x, fy, 150, 16); atc(fCat, x, fy + 18, 150); x += 158; at(k[26], x, fy, 100, 16); atc(fChance, x, fy + 18, 100); x += 108;
             at(fLbl[1], x, fy, 130, 16); atc(fSize, x, fy + 18, 130); x += 138; at(fLbl[2], x, fy, 190, 16); atc(fSrc, x, fy + 18, 190); x += 198; at(fClear, x, fy + 17, std::max(90, fx + fw - x), 26);
@@ -184,12 +237,13 @@ static void buildFiles() {
         switch (id) {
         case F_QUICK: startScan(false); break; case F_DEEP: startScan(true); break; case F_STOP: ctl.cancel = true; setStatus("Cancelling…"); break;
         case F_RECSEL: startRecover(true); break; case F_RECALL: startRecover(false); break; case F_REFRESH: refreshSources(); refreshDisks(); break;
+        case F_PREVIEW: openPreview(); break; case F_SAVE: saveScan(); break; case F_OPEN: openScan(); break;
         case F_SEARCH: if (ev == EN_CHANGE) SetTimer(hMain, 1, 250, 0); break; case F_CAT: case F_CHANCE: case F_SIZE: case F_SRC: if (ev == CBN_SELCHANGE) applyFilter(); break;
         case F_CLEAR: setText(fSearch, ""); for (HWND c : {fCat, fChance, fSize, fSrc}) SendMessage(c, CB_SETCURSEL, 0, 0); setCheck(fNoise, true); treeSel.clear(); applyFilter(); break; case F_NOISE: applyFilter(); break; case F_DRIVE: if (ev == CBN_SELCHANGE) onSource(); break;
         case F_ALL: if (checked(fAll)) { for (auto g : fG) setCheck(g, false); setText(fExtra, ""); } else { bool any = false; for (auto g : fG) any |= checked(g); if (!any && trim_s(text(fExtra)).empty()) setCheck(fAll, true); } break;
         case F_G0: case F_G1: case F_G2: case F_G3: case F_G4: { bool any = false; for (auto g : fG) any |= checked(g); setCheck(fAll, !any && trim_s(text(fExtra)).empty()); break; }
         case F_EXTRA: if (ev == EN_CHANGE && !trim_s(text(fExtra)).empty()) setCheck(fAll, false); break;
-        case F_IMAGE: { std::string f = pickFile(false, L"Disk images\0*.img;*.dd;*.raw;*.bin\0All\0*.*\0"); if (!f.empty()) addSource("[image] " + f, f); break; }
+        case F_IMAGE: { std::string f = pickFile(false, L"Disk images\0*.img;*.dd;*.raw;*.bin\0All\0*.*\0"); if (!f.empty()) { addSource("[image] " + f, f); onSource(); } break; }
         case F_PICK: { std::string d = pickFolder(L"Destination folder (on ANOTHER drive)"); if (!d.empty()) setText(fDest, d); break; }
         case F_PICKF: { std::string d = pickFolder(L"Folder where the files were"); if (d.empty()) break; int s = cursel(fDrive); std::string spec = s >= 0 ? fSpecs[s] : "";
             if (spec.size() == 1 && toupper(d[0]) != toupper(spec[0])) { warn(std::string("That folder is on ") + d[0] + ":, but the selected drive is " + spec + ":."); break; } setText(fFolder, d.size() > 3 ? d.substr(2) : ""); break; }
@@ -202,10 +256,11 @@ static void buildFiles() {
         if (n->idFrom != F_LIST) return 0;
         if (n->code == LVN_GETDISPINFOW) { auto* d = (NMLVDISPINFOW*)n; if (!(d->item.mask & LVIF_TEXT) || d->item.iItem >= (int)view.size()) return 0; const Item& it = *view[d->item.iItem]; static std::wstring buf[8]; static int bi = 0; std::string s;
             switch (d->item.iSubItem) { case 0: s = it.name; break; case 1: s = it.path; break; case 2: s = fmt_size(it.size); break; case 3: s = fmt_time(it.mtime); break; case 4: s = tr(CATS[category_of(it)]); break; case 5: s = std::to_string(it.chance) + "%"; break;
-                default: s = it.source == "mft" ? "NTFS" : it.source == "fat" ? "FAT32" : it.source == "exfat" ? "exFAT" : it.source == "carve" ? "Signature" : "Recycle Bin"; s = tr(s); }
+                default: s = it.source == "mft" ? "NTFS" : it.source == "fat" ? "FAT32" : it.source == "exfat" ? "exFAT" : it.source == "carve" ? "Signature" : "Recycle Bin"; s = it.live ? tr("Not deleted") : tr(s); }
             bi = (bi + 1) & 7; buf[bi] = W(s); d->item.pszText = buf[bi].data(); return 0; }
         if (n->code == LVN_COLUMNCLICK) { int c = ((NMLISTVIEW*)n)->iSubItem; sortAsc = c == sortCol ? !sortAsc : (c == 0 || c == 1 || c == 6); sortCol = c; sortView(); InvalidateRect(fList, 0, TRUE); return 0; }
         if (n->code == LVN_ITEMCHANGED) { showInfo(); return 0; }
+        if (n->code == NM_DBLCLK) { openPreview(); return 0; }
         if (n->code == NM_CUSTOMDRAW) { auto* cd = (NMLVCUSTOMDRAW*)n; if (cd->nmcd.dwDrawStage == CDDS_PREPAINT) return CDRF_NOTIFYITEMDRAW;
             if (cd->nmcd.dwDrawStage == CDDS_ITEMPREPAINT && cd->nmcd.dwItemSpec < view.size()) { int c = view[cd->nmcd.dwItemSpec]->chance; cd->clrText = c >= 80 ? RGB(10, 122, 47) : c >= 40 ? RGB(154, 103, 0) : RGB(179, 38, 30); return CDRF_NEWFONT; } }
         return 0; };

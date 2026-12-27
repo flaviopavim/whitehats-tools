@@ -12,6 +12,18 @@ static bool mk_fat_item(FS& fs, const char* src, const std::string& name, const 
     if (ncl > 1) { it.note += (it.note.empty() ? "" : "; ") + std::string("assumes a contiguous file"); it.chance = std::min(it.chance, 90); }
     return true;
 }
+// A file that was not deleted: follow its real cluster list instead of assuming it is contiguous.
+static bool mk_live_item(FS& fs, const char* src, const std::string& name, const std::string& path, u64 size, const std::vector<u32>& clusters, double mt, Item& it) {
+    it.source = src; it.name = name; it.path = path; it.size = size; it.mtime = mt; it.live = true; it.chance = 100;
+    u64 covered = 0;
+    for (u32 c : clusters) {
+        if (c < 2 || c - 2 >= fs.nclusters || covered >= size) break;
+        i64 off = (i64)(fs.data_start + (u64)(c - 2) * fs.cs); covered += fs.cs;
+        if (!it.ext.empty() && it.ext.back().off + (i64)it.ext.back().len == off) it.ext.back().len += fs.cs; else it.ext.push_back({off, fs.cs});
+    }
+    if (covered < size) { it.chance = 25; it.note = "missing fragments"; }
+    return !it.ext.empty() || !size;
+}
 static u8 lfn_ck(const u8* s) { u8 c = 0; for (int i = 0; i < 11; i++) c = (u8)((((c & 1) << 7) + (c >> 1) + s[i]) & 0xFF); return c; }
 
 struct FAT32 : FS {
@@ -50,10 +62,14 @@ struct FAT32 : FS {
                 if (nm.empty()) continue;
                 u32 cl = ((u32)R16(e + 20) << 16) | R16(e + 26), size = R32(e + 28);
                 if (attr & 0x10) { if (cl >= 2) st.push_back({cl, (s.path.back() == '\\' ? s.path : s.path + "\\") + nm, s.del || isdel}); continue; }
-                if (!(isdel || s.del) || !size) continue;
+                if (!(isdel || s.del)) {
+                    Item it; if (list_existing && mk_live_item(*this, "fat", nm, s.path, size, size ? chain(cl) : std::vector<u32>(), dos_epoch(R16(e + 24), R16(e + 22)), it)) { out.push_back(std::move(it)); n++; }
+                    continue;
+                }
+                if (!size) continue;
                 Item it; if (mk_fat_item(*this, "fat", nm, s.path, size, cl, dos_epoch(R16(e + 24), R16(e + 22)), it)) { out.push_back(std::move(it)); n++; }
             }
-            ctl.progress(vis.size(), vis.size() + st.size(), "Folders: " + std::to_string(n) + " deleted found");
+            ctl.progress(vis.size(), vis.size() + st.size(), "Folders: " + std::to_string(n) + (list_existing ? " files found" : " deleted found"));
         }
     }
 };
@@ -91,12 +107,17 @@ struct ExFAT : FS {
                     std::u16string w; for (int i = 2; i <= sec; i++) if ((e[32 * i] & 0x7F) == 0x41) for (int k = 0; k < 15; k++) w += (char16_t)R16(e + 32 * i + 2 + 2 * k);
                     w.resize(std::min<size_t>(w.size(), nlen)); std::string nm = utf8(w.data(), w.size()); bool inuse = t & 0x80;
                     if (attrs & 0x10) { if (first >= 2) st.push_back({first, (s.path.back() == '\\' ? s.path : s.path + "\\") + nm, s.del || !inuse, dlen, (bool)(flags & 2)}); }
-                    else if ((!inuse || s.del) && dlen) { Item it; if (mk_fat_item(*this, "exfat", nm, s.path, dlen, first, xt(R32(e + 12)), it)) { out.push_back(std::move(it)); n++; } }
+                    else if (inuse && !s.del) {
+                        u64 ncl = (dlen + cs - 1) / cs; std::vector<u32> cl;
+                        if (list_existing && ncl <= nclusters) { if (flags & 2) for (u64 i = 0; i < ncl; i++) cl.push_back(first + (u32)i); else if (ncl) cl = chain(first, ncl);
+                            Item it; if (mk_live_item(*this, "exfat", nm, s.path, dlen, cl, xt(R32(e + 12)), it)) { out.push_back(std::move(it)); n++; } }
+                    }
+                    else if (dlen) { Item it; if (mk_fat_item(*this, "exfat", nm, s.path, dlen, first, xt(R32(e + 12)), it)) { out.push_back(std::move(it)); n++; } }
                     o += need; continue;
                 }
                 o += 32;
             }
-            ctl.progress(vis.size(), vis.size() + st.size(), "Folders: " + std::to_string(n) + " deleted found");
+            ctl.progress(vis.size(), vis.size() + st.size(), "Folders: " + std::to_string(n) + (list_existing ? " files found" : " deleted found"));
         }
     }
 };

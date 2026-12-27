@@ -1,3 +1,5 @@
 {
-  "tray.quit": "Çık"
+  "tray.quit": "Çık",
+  "tk.trust": "Güven",
+  "tk.trust_warn": "Bu dosyaya güvenilsin mi? İçeriği değişmediği sürece Shield uyarmaz."
 }

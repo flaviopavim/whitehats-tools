@@ -1762,3 +1762,110 @@ Each backup goes into a new dated folder. While there are tasks, the program sta
 ENCRYPT AND SIGN	暗号化と署名
 Hashes	ハッシュ
 Options	オプション
+also files not deleted	削除していないファイルも
+Preview	プレビュー
+Save scan…	スキャンを保存…
+Open scan…	スキャンを開く…
+Save scan	スキャンを保存
+Open scan	スキャンを開く
+Not deleted	未削除
+Status: not deleted, still on the volume	状態: 削除されておらず、ボリュームに残っています
+Only the beginning of the file is shown.	ファイルの先頭部分のみ表示しています。
+The image is damaged or in a format that cannot be shown.	画像が破損しているか、表示できない形式です。
+No preview: 	プレビューなし: 
+The content could not be read.	内容を読み取れませんでした。
+The file is empty.	ファイルは空です。
+The content is all zeros: erased (TRIM), overwritten or unreadable.	内容はすべてゼロです: 消去 (TRIM)、上書き、または読み取り不能。
+Select a file in the list.	一覧からファイルを選んでください。
+Reading the file for the preview…	プレビュー用にファイルを読み込み中…
+Scan a drive first.	先にドライブをスキャンしてください。
+Save the scan on ANOTHER drive: writing to the source may destroy the data you want to recover.	スキャンは別のドライブに保存してください。元のドライブに書き込むと、復元したいデータが壊れる可能性があります。
+The scan could not be saved (disk full?).	スキャンを保存できませんでした (ディスクの空き容量不足?)。
+Scan saved: 	スキャンを保存しました: 
+Opening the saved scan…	保存したスキャンを開いています…
+The source of this scan was not found (other disk, or its content changed). Connect the same drive, select it in “Drive” and open the scan again.	このスキャンの元が見つかりません (別のディスクか、内容が変化しています)。同じドライブを接続し、「ドライブ」で選んでからもう一度開いてください。
+ items loaded from the saved scan	 件を保存したスキャンから読み込みました
+This is not a saved scan of this program.	このプログラムで保存したスキャンではありません。
+The saved scan is incomplete or damaged.	保存したスキャンが不完全か破損しています。
+unreadable sectors were filled with zeros	読み取れないセクタはゼロで埋めました
+ files found	 件のファイルが見つかりました
+Save in:	保存先:
+Choose…	選択…
+Empty: next to each original (folders need a destination)	空欄: 元ファイルの隣（フォルダーは保存先が必要）
+Include subfolders	サブフォルダーを含める
+Max resolution:	最大解像度:
+Quality:	品質:
+Max FPS:	最大FPS:
+Audio bitrate:	音声ビットレート:
+Remove audio	音声を削除
+H.265 (smaller, slower)	H.265（小さいが遅い）
+Bitrate:	ビットレート:
+Sample rate:	サンプルレート:
+Channels:	チャンネル:
+Normalize volume	音量を正規化
+Original	元のまま
+Automatic	自動
+High	高
+Medium	中
+Small file	小さいファイル
+Mono	モノラル
+Stereo	ステレオ
+The destination cannot be inside a source folder.	保存先は元のフォルダー内にできません。
+Could not create the destination folder.	保存先フォルダーを作成できませんでした。
+That option needs FFmpeg (put ffmpeg.exe next to the program).	このオプションには FFmpeg が必要です（ffmpeg.exe をプログラムの隣に置いてください）。
+No files of this kind were found.	この種類のファイルは見つかりませんでした。
+Converted: 	変換済み: 
+Already there: 	既存: 
+Total: 	合計: 
+Rename in bulk	一括リネーム
+Renames many files at once. See every new name before applying; nothing is overwritten and the last renaming can be undone.	多数のファイル名を一度に変更します。適用前に新しい名前を確認でき、上書きはせず、直前の変更は元に戻せます。
+Which files	対象ファイル
+New name	新しい名前
+Regular expression	正規表現
+Size (KB):	サイズ (KB):
+Modified:	更新日:
+Find:	検索:
+Replace with:	置換後:
+Prefix:	接頭辞:
+Suffix:	接尾辞:
+Letters:	大文字小文字:
+lowercase	小文字
+UPPERCASE	大文字
+Title Case	単語の先頭を大文字
+Spaces:	空白:
+Replace with _	_ に置換
+Replace with -	- に置換
+Remove extra spaces	余分な空白を削除
+File date:	ファイル日付:
+Numbering:	連番:
+Do not add	追加しない
+Before the name	名前の前
+After the name	名前の後
+Start at:	開始:
+Digits:	桁数:
+Remove accents	アクセント記号を削除
+Lowercase extension	拡張子を小文字に
+Rename	名前を変更
+Undo last renaming	直前の変更を元に戻す
+Current name	現在の名前
+Problem	問題
+all (e.g. jpg, png)	すべて（例: jpg, png）
+from	最小
+from YYYY-MM-DD	YYYY-MM-DD から
+to YYYY-MM-DD	YYYY-MM-DD まで
+To rename: 	変更対象: 
+Skipped: 	スキップ: 
+Renamed: 	変更済み: 
+Old names restored: 	元の名前に復元: 
+Renaming…	名前を変更中…
+Give the files of the last renaming their old names back?	直前に変更したファイルを元の名前に戻しますか？
+Rename the files as shown in the list?	一覧のとおりに名前を変更しますか？
+Invalid name	無効な名前
+Two files would get the same name	2つのファイルが同じ名前になります
+A file with this name already exists	同じ名前のファイルがあります
+Invalid regular expression.	正規表現が正しくありません。
+Choose a folder.	フォルダーを選んでください。
+Renaming inside Windows or Program Files is not allowed.	Windows や Program Files 内の名前は変更できません。
+Write dates as YYYY-MM-DD.	日付は YYYY-MM-DD の形式で入力してください。
+Could not write the undo journal, so nothing was renamed.	取り消し用の記録を書き込めないため、何も変更していません。
+There is nothing to undo.	元に戻すものはありません。

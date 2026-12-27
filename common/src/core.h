@@ -94,6 +94,7 @@ struct Item {
     std::string source, name, path, note; u64 size = 0, ref = 0; double mtime = 0;
     std::vector<Extent> ext; bool has_inline = false; Bytes inl; std::string src_path;
     int chance = 100; bool raw = false, unsupported = false;
+    bool live = false;          // the file was not deleted: it is still on the volume
     std::string fullpath() const { return path.empty() ? name : (path.back() == '\\' ? path : path + "\\") + name; }
     std::string extn() const { auto p = name.rfind('.'); return p == std::string::npos ? "" : lower(name.substr(p + 1)); }
 };
@@ -179,6 +180,7 @@ static std::vector<std::pair<u64, u64>> free_runs(const Bytes& bm, u64 nbits) {
 // ------------------------------------------------------------------ base FS
 struct FS {
     Volume& vol; std::string name = "?", error; u64 cs = 4096, data_start = 0, nclusters = 0; Bytes bitmap; bool has_bitmap = false;
+    bool list_existing = false; // the quick scan also lists files that were not deleted (browse a RAW or damaged volume)
     explicit FS(Volume& v) : vol(v) {}
     virtual ~FS() {}
     virtual void scan(Control&, std::vector<Item>&) {}

@@ -10,6 +10,7 @@ const { createNetTools } = require('./nettools.cjs');
 const { createAv, createGuard } = require('./av.cjs');
 const { createDisk } = require('./disk.cjs');
 const { createStartup } = require('./startup.cjs');
+const syscheck = require('./syscheck.cjs');
 const audit = require('./audit.cjs');
 const network = require('./network.cjs');
 const perf = require('./perf.cjs');
@@ -220,6 +221,18 @@ function createToolkit({ app, settings, system, globalShortcut }) {
     handle('tk:av:cancel', () => av.cancel());
     handle('tk:av:quarantine', (ids) => av.quarantineIds(Array.isArray(ids) ? ids.map(String) : []));
     handle('tk:av:qlist', () => av.quarantineList());
+    handle('tk:av:system', async () => {
+        const r = await syscheck.collect(startup);
+        return { threats: await av.register(r.found), processes: r.processes, hidden: r.hidden, startup: r.startup, admin: await isAdmin() };
+    });
+    handle('tk:av:trust', async (id) => {
+        const it = av.itemById(String(id));
+        if (!it) return false;
+        const c = await dialog.showMessageBox(win, { type: 'warning', buttons: [i18n.t('tk.trust'), i18n.t('tk.cancel')], defaultId: 1, cancelId: 1, message: i18n.t('tk.trust_warn'), detail: it.file });
+        return c.response === 0 ? av.trust(String(id)) : false;
+    });
+    handle('tk:av:tlist', () => av.trustedList());
+    handle('tk:av:untrust', (sha) => av.untrust(String(sha)));
     handle('tk:av:restore', async (id) => {
         const entry = av.quarantineList().find((e) => e.id === String(id));
         if (!entry) return { error: 'unknown' };

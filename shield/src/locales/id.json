@@ -1,3 +1,5 @@
 {
-  "tray.quit": "Keluar"
+  "tray.quit": "Keluar",
+  "tk.trust": "Percayai",
+  "tk.trust_warn": "Percayai file ini? Shield tidak akan melaporkannya selama isinya tidak berubah."
 }
