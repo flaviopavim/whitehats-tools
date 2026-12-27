@@ -13,6 +13,7 @@ or the person installing or operating it. The features that use the network, and
 | Shield: Defender update and scan | Whatever Microsoft Defender itself sends | [Microsoft](https://privacy.microsoft.com/privacystatement) |
 | Shield: network tools (ping, DNS, port check, device search, Wake on LAN) | Network packets | The address you type, or your local network |
 | Recovery: Windows image repair (DISM) | What Windows sends to download repair files | [Microsoft](https://privacy.microsoft.com/privacystatement) |
+| File Manager: "Install FFmpeg" button | What winget sends to download the package | [Microsoft](https://privacy.microsoft.com/privacystatement), [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) |
 | Devices | Your account login and the commands for your devices | [whitehats.com.br](https://whitehats.com.br), or the server you type |
 
 Settings, scan results, quarantine, backups and recovery files stay on your computer.

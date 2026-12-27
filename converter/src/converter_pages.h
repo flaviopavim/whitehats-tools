@@ -8,7 +8,7 @@
 
 namespace conv_ui {
 enum { V_ADD = 100, V_DIR, V_DEL, V_CLR, V_LIST, V_FMT, V_RUN, V_STOP, V_PROG, V_LOG,
-       V_DEST, V_DESTBTN, V_SUB, V_O1, V_O2, V_O3, V_A, V_NOAUDIO, V_H265, V_NORM, V_TRACKS, V_PICKT };   // the last ones: video and audio pages
+       V_DEST, V_DESTBTN, V_SUB, V_O1, V_O2, V_O3, V_A, V_NOAUDIO, V_H265, V_NORM, V_TRACKS, V_PICKT, V_GETFF };   // the last ones: video and audio pages
 static const int RES[] = {0, 2160, 1440, 1080, 720, 480, 360}, FPS[] = {0, 60, 30, 24}, KBPS[] = {0, 96, 128, 192, 256, 320}, HZ[] = {0, 44100, 48000};
 static bool is_media(int p) { return p == PG_VIDEO || p == PG_AUDIO; }
 struct Kind { const wchar_t* title; const wchar_t* sub; const wchar_t* filter; std::vector<std::wstring> formats; };
@@ -87,11 +87,11 @@ static const std::map<std::wstring, const wchar_t*> ABOUT = {
     {L"srt", L"SRT: video subtitles."},
     {L"vtt", L"VTT: subtitles for web videos."},
 };
-struct CPage { PathList files; HWND fmt, prog, status, log, dest, destBtn, destLbl, sub, o1, o2, o3, a, noAudio, h265, norm, l1, l2, l3, la, about, help, trLbl, tracks, pickt, trSum; std::vector<std::string> chosen; };
+struct CPage { PathList files; HWND fmt, prog, status, log, dest, destBtn, destLbl, sub, o1, o2, o3, a, noAudio, h265, norm, l1, l2, l3, la, about, help, trLbl, tracks, pickt, trSum, note, getff; bool more; std::vector<std::string> chosen; };
 static CPage cp[NPG]; static bool vBusy = false, vClose = false; static Control vctl;
 
 static void busy(bool b) {
-    vBusy = b; for (int p = FIRST; p <= LAST; p++) { for (int id : {V_ADD, V_DIR, V_DEL, V_CLR, V_RUN, V_FMT, V_DEST, V_DESTBTN, V_SUB, V_O1, V_O2, V_O3, V_A, V_NOAUDIO, V_H265, V_NORM, V_TRACKS, V_PICKT}) EnableWindow(ctl_(p, id), !b); EnableWindow(ctl_(p, V_STOP), b); }
+    vBusy = b; for (int p = FIRST; p <= LAST; p++) { for (int id : {V_ADD, V_DIR, V_DEL, V_CLR, V_RUN, V_FMT, V_DEST, V_DESTBTN, V_SUB, V_O1, V_O2, V_O3, V_A, V_NOAUDIO, V_H265, V_NORM, V_TRACKS, V_PICKT, V_GETFF}) EnableWindow(ctl_(p, id), !b); EnableWindow(ctl_(p, V_STOP), b); }
     if (!b && cv::ffmpeg().empty()) EnableWindow(cp[PG_VIDEO].tracks, FALSE);
     if (!b) EnableWindow(cp[PG_VIDEO].pickt, cursel(cp[PG_VIDEO].tracks) == 2);
     if (!b && vClose) PostMessage(hMain, WM_CLOSE, 0, 0);
@@ -230,6 +230,52 @@ static void showAbout(int p) {
     int i = std::max(0, cursel(cp[p].fmt)); auto it = ABOUT.find(KINDS[p - FIRST].formats[i]);
     SetWindowTextW(cp[p].about, it == ABOUT.end() ? L"" : tr(it->second).c_str());
 }
+static const char* NEEDS_FF = "More formats, audio track choice and other options need FFmpeg, a free program that is not included.";
+// turns on everything that depends on FFmpeg: called when the page is built and again after installing it
+static void useFfmpeg(int p) {
+    CPage& c = cp[p]; bool have = !cv::ffmpeg().empty(), used = p == PG_VIDEO || p == PG_AUDIO || p == PG_IMAGE || p == PG_DOCS;
+    if (!used) return;
+    std::vector<std::wstring>& f = KINDS[p - FIRST].formats;
+    if (have && !c.more) {
+        c.more = true; std::vector<std::wstring> add;
+        if (p == PG_VIDEO) add = {L"mkv", L"webm", L"avi", L"mov", L"m4v", L"mpg", L"ts", L"flv", L"3gp", L"gif"};
+        if (p == PG_AUDIO) add = {L"ogg", L"opus", L"aac", L"m4b", L"aiff", L"ac3", L"mp2"};
+        if (p == PG_IMAGE) add = {L"webp", L"tga"};
+        for (auto& x : add) { f.push_back(x); comboAdd(c.fmt, std::string(x.begin(), x.end())); }   // at the end: the choice made so far stays
+    }
+    ShowWindow(c.getff, have ? SW_HIDE : SW_SHOW);
+    if (p == PG_VIDEO) {
+        ShowWindow(c.h265, have ? SW_SHOW : SW_HIDE); EnableWindow(c.tracks, have);
+        if (have) showTracks(); else { EnableWindow(c.pickt, FALSE); SetWindowTextW(c.trSum, tr(L"Choosing audio tracks needs FFmpeg.").c_str()); }
+    }
+    if (p == PG_AUDIO) ShowWindow(c.norm, have ? SW_SHOW : SW_HIDE);
+    if (p == PG_VIDEO || p == PG_AUDIO) SetWindowTextW(c.note, have ? L"" : W(tr(std::string(NEEDS_FF))).c_str());
+}
+// installs FFmpeg with winget, the package installer of Windows, in its own window so everything it does is visible
+static void installFfmpeg(int p) {
+    if (vBusy) return;
+    wchar_t local[MAX_PATH] = {}; GetEnvironmentVariableW(L"LOCALAPPDATA", local, MAX_PATH);
+    std::wstring winget = std::wstring(local) + L"\\Microsoft\\WindowsApps\\winget.exe";
+    if (GetFileAttributesW(winget.c_str()) == INVALID_FILE_ATTRIBUTES) {
+        if (ask("This Windows has no winget to install it for you. Open the FFmpeg download page?")) ShellExecuteW(0, L"open", L"https://www.gyan.dev/ffmpeg/builds/", 0, 0, SW_SHOWNORMAL);
+        return;
+    }
+    if (!ask("FFmpeg is a free program (GPL license), made by another project. Windows will download it from the internet with winget (package Gyan.FFmpeg, more than 100 MB), in a window of its own that may ask you to accept the terms. Install it?")) return;
+    std::wstring cmd = L"\"" + winget + L"\" install --id Gyan.FFmpeg -e --source winget";
+    STARTUPINFOW si{sizeof si}; PROCESS_INFORMATION pi{};
+    if (!CreateProcessW(winget.c_str(), cmd.data(), 0, 0, FALSE, CREATE_NEW_CONSOLE, 0, 0, &si, &pi)) { warn("Could not start winget."); return; }
+    CloseHandle(pi.hThread); busy(true); EnableWindow(ctl_(p, V_STOP), FALSE); vctl = Control(); setText(cp[p].status, "Installing FFmpeg…");
+    HANDLE process = pi.hProcess;
+    thread([p, process] {
+        while (WaitForSingleObject(process, 200) == WAIT_TIMEOUT && !vctl.cancel) {}   // closing the program leaves winget running
+        CloseHandle(process);
+        postFn([p] {
+            SetWindowTextW(cp[p].status, L""); busy(false); if (vClose) return;
+            cv::refresh_path(); for (int q = FIRST; q <= LAST; q++) useFfmpeg(q); PostMessage(hMain, WM_SIZE, 0, 0);
+            if (cv::ffmpeg().empty()) warn("FFmpeg was not installed. You can try again, or download it and put ffmpeg.exe next to this program."); else info("FFmpeg is installed. The new formats and options are already available.");
+        });
+    });
+}
 static void build(int p) {
     building = p; pg[p].title = KINDS[p - FIRST].title; pg[p].sub = KINDS[p - FIRST].sub; CPage& c = cp[p];
     c.files.list = mkList(V_LIST); lvInit(c.files.list, {{L"Path", 620}, {L"Type", 100}});
@@ -237,13 +283,12 @@ static void build(int p) {
     HWND l = mkLbl(L"Convert to:"); c.fmt = mkCombo(V_FMT);
     std::vector<std::wstring>& f = KINDS[p - FIRST].formats;
     if (p == PG_ARC && !cv::winrar().empty()) f.insert(f.end() - 1, L"rar");
-    if (!cv::ffmpeg().empty()) { if (p == PG_VIDEO) for (auto x : {L"mkv", L"webm", L"avi", L"mov", L"m4v", L"mpg", L"ts", L"flv", L"3gp", L"gif"}) f.push_back(x); if (p == PG_AUDIO) for (auto x : {L"ogg", L"opus", L"aac", L"m4b", L"aiff", L"ac3", L"mp2"}) f.push_back(x);
-        if (p == PG_IMAGE) for (auto x : {L"webp", L"tga"}) f.insert(f.end() - 1, x); }
     for (auto& x : f) comboAdd(c.fmt, x == L"folder" ? "extract to a folder" : std::string(x.begin(), x.end())); SendMessage(c.fmt, CB_SETCURSEL, 0, 0);
     c.about = mkLbl(L"", cACCENT, SS_NOPREFIX); showAbout(p);
     std::string hint = p == PG_ARC ? (cv::winrar().empty() ? "Creating RAR files needs WinRAR installed (RAR is a proprietary format)." : "")
-        : p == PG_DOCS ? (cv::soffice().empty() && !cv::has_word() ? "PDF, DOC, ODT and RTF conversions with layout need LibreOffice (free) or Microsoft Word. Pictures to PDF and the other formats work without them." : "") : p == PG_DISKIMG ? "Changing the format does not make an ISO bootable from a USB drive, so ISO is not offered as an output." : (p == PG_VIDEO || p == PG_AUDIO) && cv::ffmpeg().empty() ? "Using the Windows codecs. Put ffmpeg.exe next to the program for more formats (MKV, WebM, OGG…)." : "";
-    HWND note = mkLbl(W(hint).c_str(), cMUTED);
+        : p == PG_DOCS ? (cv::soffice().empty() && !cv::has_word() ? "PDF, DOC, ODT and RTF conversions with layout need LibreOffice (free) or Microsoft Word. Pictures to PDF and the other formats work without them." : "") : p == PG_DISKIMG ? "Changing the format does not make an ISO bootable from a USB drive, so ISO is not offered as an output." : "";
+    c.note = mkLbl(W(hint).c_str(), cMUTED); c.more = false;
+    c.getff = mkBtn(L"Install FFmpeg (free)…", V_GETFF); ShowWindow(c.getff, SW_HIDE);
     if (is_media(p)) {
         auto combo = [](int id, std::initializer_list<const char*> items) { HWND h = mkCombo(id); for (auto x : items) comboAdd(h, x); SendMessage(h, CB_SETCURSEL, 0, 0); return h; };
         c.destLbl = mkLbl(L"Save in:"); c.dest = mkEdit(V_DEST); c.destBtn = mkBtn(L"Choose…", V_DESTBTN);
@@ -257,21 +302,21 @@ static void build(int p) {
             c.noAudio = mkCheck(L"Remove audio", V_NOAUDIO);
             c.trLbl = mkLbl(L"Audio tracks:"); c.tracks = combo(V_TRACKS, {"Main one only", "All of them", "Choose by language"});
             c.pickt = mkBtn(L"Choose…", V_PICKT); c.trSum = mkLbl(L"", cMUTED, SS_ENDELLIPSIS | SS_NOPREFIX);
-            if (cv::ffmpeg().empty()) { EnableWindow(c.tracks, FALSE); SetWindowTextW(c.trSum, tr(L"Choosing audio tracks needs FFmpeg.").c_str()); } else showTracks();
             c.help = mkLbl(L"Resolution and frames per second only go down: a small video is never enlarged. 1080p is the height; a vertical video stays vertical.", cMUTED);
-            if (!cv::ffmpeg().empty()) c.h265 = mkCheck(L"H.265 (smaller, slower, newer devices)", V_H265);
+            c.h265 = mkCheck(L"H.265 (smaller, slower, newer devices)", V_H265);
         } else {
             c.l1 = mkLbl(L"Quality (bitrate):"); c.o1 = combo(V_O1, {"Automatic (recommended)", "96 kbps (voice)", "128 kbps (good)", "192 kbps (very good)", "256 kbps (excellent)", "320 kbps (best, bigger file)"});
             c.l2 = mkLbl(L"Sample rate:"); c.o2 = combo(V_O2, {"Original", "44100 Hz (CD, music)", "48000 Hz (video)"});
             c.l3 = mkLbl(L"Channels:"); c.o3 = combo(V_O3, {"Original", "Mono (same sound on both sides)", "Stereo (left and right)"});
             c.help = mkLbl(L"The bitrate is how much data each second uses: higher sounds better and makes a bigger file. A better setting cannot restore what the original lost.", cMUTED);
-            if (!cv::ffmpeg().empty()) c.norm = mkCheck(L"Same loudness in all files", V_NORM);
+            c.norm = mkCheck(L"Same loudness in all files", V_NORM);
         }
     }
     mkBtn(L"Convert", V_RUN, 1); mkBtn(L"Stop", V_STOP); EnableWindow(ctl_(p, V_STOP), FALSE);
     c.prog = mk(PROGRESS_CLASSW, L"", 0, V_PROG); c.status = mkLbl(L"", cMUTED, SS_PATHELLIPSIS | SS_NOPREFIX); c.log = mkInfo(V_LOG);
-    pg[p].layout = [p, l, note, hinted = !hint.empty()](int w, int h) {
-        pg[p].cards.clear(); CPage& c = cp[p]; int bottom = !is_media(p) ? 290 : (p == PG_VIDEO ? 448 : 380) + (hinted ? 0 : -30), top = h - bottom - 12;
+    useFfmpeg(p);
+    pg[p].layout = [p, l](int w, int h) {
+        pg[p].cards.clear(); CPage& c = cp[p]; HWND note = c.note; bool hinted = GetWindowTextLengthW(note) > 0, offer = (GetWindowLongW(c.getff, GWL_STYLE) & WS_VISIBLE) != 0; int bottom = !is_media(p) ? 290 : (p == PG_VIDEO ? 448 : 380) + (hinted ? 0 : -30), top = h - bottom - 12;
         card(p, 24, 82, w - 48, top - 90, L"Files to convert", L"1"); card(p, 24, top, w - 48, bottom, L"Convert", L"2");
         at(c.files.list, 38, 120, w - 76, std::max(80, top - 176)); int by = top - 46;
         at(ctl_(p, V_ADD), 38, by, 160, 28); at(ctl_(p, V_DIR), 206, by, 150, 28); at(ctl_(p, V_DEL), 364, by, 100, 28); at(ctl_(p, V_CLR), 472, by, 90, 28);
@@ -287,13 +332,14 @@ static void build(int p) {
             at(c.help, 38, y, w - 76, 20); y += 24;
         } else { at(c.about, 386, y + 3, w - 424, 20); y += 34; }
         at(note, 38, y, w - 76, 36); y += hinted || !is_media(p) ? 38 : 8;
-        at(ctl_(p, V_RUN), 38, y, 200, 34); at(ctl_(p, V_STOP), 246, y, 80, 34); at(c.prog, 340, y + 9, w - 378, 16); y += 42; at(c.status, 38, y, w - 76, 20); at(c.log, 38, y + 24, w - 76, std::max(40, h - y - 50));
+        at(ctl_(p, V_RUN), 38, y, 200, 34); at(ctl_(p, V_STOP), 246, y, 80, 34); at(c.getff, 340, y, 240, 34); at(c.prog, offer ? 594 : 340, y + 9, offer ? w - 632 : w - 378, 16); y += 42; at(c.status, 38, y, w - 76, 20); at(c.log, 38, y + 24, w - 76, std::max(40, h - y - 50));
     };
     pg[p].cmd = [p](int id, int ev) {
         CPage& c = cp[p];
         if (id == V_FMT && ev == CBN_SELCHANGE) showAbout(p);
         else if (id == V_TRACKS) { if (ev == CBN_SELCHANGE) { showTracks(); if (cursel(c.tracks) == 2 && c.chosen.empty() && !c.files.items.empty()) chooseTracks(); } }
         else if (id == V_PICKT) chooseTracks();
+        else if (id == V_GETFF) installFfmpeg(p);
         else if (id == V_ADD) for (auto& f : pickFiles(KINDS[p - FIRST].filter)) c.files.add(f);
         else if (id == V_DIR) { std::string d = pickFolder(L"Folder"); if (d.empty()) return;
             if (p == PG_ARC || is_media(p)) c.files.add(W(d)); else { std::error_code ec; for (auto& e : cv::fsn::directory_iterator(W(d), ec)) if (e.is_regular_file(ec)) c.files.add(e.path().wstring()); } }

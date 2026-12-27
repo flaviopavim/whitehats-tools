@@ -2017,3 +2017,12 @@ ASS: subtitles with style and position.	ASS：带样式和位置的字幕。
 GIF: only 256 colors. A video becomes a short silent animation.	GIF：仅 256 色。视频会变成无声短动画。
 HMAC key:	HMAC 密钥:
 advanced, optional	高级，可选
+Install FFmpeg (free)…	安装 FFmpeg（免费）…
+More formats, audio track choice and other options need FFmpeg, a free program that is not included.	更多格式、音轨选择等功能需要 FFmpeg（免费软件，未随附）。
+This Windows has no winget to install it for you. Open the FFmpeg download page?	此 Windows 没有 winget。打开 FFmpeg 下载页面吗？
+FFmpeg is a free program (GPL license), made by another project. Windows will download it from the internet with winget (package Gyan.FFmpeg, more than 100 MB), in a window of its own that may ask you to accept the terms. Install it?	FFmpeg 是另一个项目开发的免费软件（GPL 许可）。Windows 将用 winget 从网络下载（软件包 Gyan.FFmpeg，超过 100 MB），在独立窗口中进行，可能要求您接受条款。要安装吗？
+Could not start winget.	无法启动 winget。
+Installing FFmpeg…	正在安装 FFmpeg…
+FFmpeg was not installed. You can try again, or download it and put ffmpeg.exe next to this program.	FFmpeg 未安装。可以重试，或下载后将 ffmpeg.exe 放到本程序旁边。
+FFmpeg is installed. The new formats and options are already available.	FFmpeg 已安装。新的格式和选项现在即可使用。
+Created by Flávio Pavim and Hasan	作者：Flávio Pavim 和 Hasan

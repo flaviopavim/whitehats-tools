@@ -1999,3 +1999,12 @@ ASS: subtitles with style and position.	ASS: subtítulos con estilo y posición.
 GIF: only 256 colors. A video becomes a short silent animation.	GIF: solo 256 colores. Un vídeo se convierte en una animación corta sin sonido.
 HMAC key:	Clave HMAC:
 advanced, optional	avanzado, opcional
+Install FFmpeg (free)…	Instalar FFmpeg (gratis)…
+More formats, audio track choice and other options need FFmpeg, a free program that is not included.	Más formatos, la elección de pistas de audio y otras opciones necesitan FFmpeg, un programa gratuito que no viene incluido.
+This Windows has no winget to install it for you. Open the FFmpeg download page?	Este Windows no tiene winget para instalarlo. ¿Abrir la página de descarga de FFmpeg?
+FFmpeg is a free program (GPL license), made by another project. Windows will download it from the internet with winget (package Gyan.FFmpeg, more than 100 MB), in a window of its own that may ask you to accept the terms. Install it?	FFmpeg es un programa gratuito (licencia GPL) de otro proyecto. Windows lo descargará de internet con winget (paquete Gyan.FFmpeg, más de 100 MB), en una ventana propia que puede pedirle aceptar los términos. ¿Instalar?
+Could not start winget.	No se pudo iniciar winget.
+Installing FFmpeg…	Instalando FFmpeg…
+FFmpeg was not installed. You can try again, or download it and put ffmpeg.exe next to this program.	FFmpeg no se instaló. Puede intentarlo de nuevo o descargarlo y poner ffmpeg.exe junto a este programa.
+FFmpeg is installed. The new formats and options are already available.	FFmpeg está instalado. Los nuevos formatos y opciones ya están disponibles.
+Created by Flávio Pavim and Hasan	Creado por Flávio Pavim y Hasan

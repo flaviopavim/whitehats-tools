@@ -1346,6 +1346,7 @@
     sections.pw = buildPw();
     sections.repair = buildRepair();
 
+    $('.side-foot').append(h('small', { class: 'credit', text: T('side.credit') }));
     const nav = $('#nav');
     for (const id of order) {
         if (id === '-') { nav.append(h('div', { class: 'sep' })); continue; }

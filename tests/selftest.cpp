@@ -529,6 +529,11 @@ int selftest() {
                 m.tracks = {"jpn"}; CHECK(cv::map_args(L"mp4", m, t).empty());
                 m.allTracks = true; CHECK(!cv::map_args(L"mkv", m, t).empty());
             }
+            {   // after installing a program, PATH is read again: what was there stays, and the winget folder is added
+                wchar_t before[32768] = {}; GetEnvironmentVariableW(L"PATH", before, 32768); cv::refresh_path();
+                wchar_t after[32768] = {}; GetEnvironmentVariableW(L"PATH", after, 32768); std::wstring a = after;
+                CHECK(a.rfind(before, 0) == 0 && a.find(L"\\Microsoft\\WinGet\\Links") != std::wstring::npos); SetEnvironmentVariableW(L"PATH", before);
+            }
             cv::MediaOpts o; o.audioKbps = 128; o.channels = 1;
             auto jobs = cv::plan_media({src.wstring()}, out, L"mp3", false, true, c); CHECK(jobs.size() == 3);
             for (auto& j : jobs) CHECK(!cv::run_job(j, L"mp3", o, c).empty());

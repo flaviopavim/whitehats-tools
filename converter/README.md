@@ -29,5 +29,5 @@ Converts files. The original is never changed and nothing is overwritten.
 It uses what Windows already has (`tar.exe`, Media Foundation, WIC), so nothing else has to be installed.
 
 - **RAR**: reading works out of the box; *creating* RAR needs WinRAR installed (proprietary format).
-- **More formats and audio track choice**: put `ffmpeg.exe` next to the program or on the PATH.
+- **More formats and audio track choice** need [FFmpeg](https://ffmpeg.org/), which is not included. The **Install FFmpeg** button installs the `Gyan.FFmpeg` package with winget (after asking), or put `ffmpeg.exe` next to the program or on the PATH.
 - Password-protected archives are not supported.

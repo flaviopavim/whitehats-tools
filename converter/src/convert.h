@@ -60,6 +60,15 @@ static std::wstring ffmpeg() {   // full path only: never picked up from the cur
     return L"";
 }
 
+// A program installed while this one is running changes PATH in the registry, not here: read it again.
+static void refresh_path() {
+    std::wstring all(32768, 0); all.resize(GetEnvironmentVariableW(L"PATH", all.data(), 32768));
+    auto more = [&](HKEY root, const wchar_t* key) { wchar_t b[32768]; DWORD n = sizeof b; if (RegGetValueW(root, key, L"Path", RRF_RT_REG_SZ, 0, b, &n) == ERROR_SUCCESS) all += std::wstring(L";") + b; };
+    more(HKEY_LOCAL_MACHINE, L"SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment"); more(HKEY_CURRENT_USER, L"Environment");
+    wchar_t local[MAX_PATH]; if (GetEnvironmentVariableW(L"LOCALAPPDATA", local, MAX_PATH)) all += std::wstring(L";") + local + L"\\Microsoft\\WinGet\\Links";
+    SetEnvironmentVariableW(L"PATH", all.c_str());
+}
+
 // ---------------------------------------------------------------- archives
 static bool is_archive(const fsn::path& p) {
     std::wstring e = ext_of(p); for (const wchar_t* k : {L"zip", L"7z", L"rar", L"tar", L"gz", L"tgz", L"bz2", L"tbz2", L"xz", L"txz", L"zst", L"cab", L"iso"}) if (e == k) return true;
