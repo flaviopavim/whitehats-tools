@@ -12,7 +12,7 @@
 namespace fs = std::filesystem;
 
 #define APP L"WhiteHats Tools"
-#define VER L"2.4.1"
+#define VER L"2.4.2"
 #define UNI L"uninstall.exe"
 #define REGKEY L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\WhiteHatsTools"
 #define APPKEY L"Software\\WhiteHatsTools"

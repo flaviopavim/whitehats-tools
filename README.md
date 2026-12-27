@@ -84,6 +84,10 @@ Issues and pull requests are welcome.
 
 Planned: WhiteHats Devices, a controller for WhiteHats devices.
 
+## Code signing policy
+
+See the [code signing policy](docs/CODE_SIGNING.md) and the [privacy statement](docs/PRIVACY.md). The releases are not signed yet.
+
 ## License
 
 [MIT](LICENSE). The software comes with no warranty: you are responsible for how you use it.

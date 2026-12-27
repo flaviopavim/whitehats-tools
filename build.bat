@@ -11,7 +11,8 @@ if not exist build mkdir build
 if not exist build\obj mkdir build\obj
 if not exist dist mkdir dist
 
-g++ -std=c++17 -O2 -static -s %W% %INC% -o build\recover.exe disk-repair\src\cli.cpp tests\selftest.cpp %LIBS% || exit /b 1
+windres -I. disk-repair\res\cli.rc -O coff -o build\obj\cli.res.o || exit /b 1
+g++ -std=c++17 -O2 -static -s %W% %INC% -o build\recover.exe disk-repair\src\cli.cpp tests\selftest.cpp build\obj\cli.res.o %LIBS% || exit /b 1
 build\recover.exe selftest || exit /b 1
 
 for %%T in (disk-repair file-manager memory devices) do windres -I. %%T\res\app.rc -O coff -o build\obj\%%T.res.o || exit /b 1
