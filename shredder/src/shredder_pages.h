@@ -56,7 +56,7 @@ static void build() {
     int p = PG_SHRED; building = p; pg[p].title = L"Shred files"; pg[p].sub = L"Overwrites with random data, renames and deletes. For when nobody must recover the content.";
     tFiles.list = mkList(T_LIST); lvInit(tFiles.list, {{L"Path", 620}, {L"Type", 100}});
     mkBtn(L"Add files…", T_ADD); mkBtn(L"Add folder…", T_DIR); mkBtn(L"Remove", T_DEL); mkBtn(L"Clear list", T_CLR);
-    HWND l = mkLbl(L"Passes:"); tPasses = mkCombo(T_PASSES); comboAdd(tPasses, "1 pass (fast)"); comboAdd(tPasses, "3 passes (slow)"); comboAdd(tPasses, "7 passes (very slow)"); SendMessage(tPasses, CB_SETCURSEL, 0, 0);
+    HWND l = mkLbl(L"Passes:"); tPasses = mkCombo(T_PASSES); comboAdd(tPasses, "1 pass (fast, enough in most cases)"); comboAdd(tPasses, "3 passes (slow)"); comboAdd(tPasses, "7 passes (very slow)"); SendMessage(tPasses, CB_SETCURSEL, 0, 0);
     HWND note = mkLbl(L"On SSDs, USB drives and cards, overwriting does not guarantee every trace is gone. Cloud copies, backups and previous versions are not erased.", cWARN);
     mkBtn(L"Shred", T_RUN, 2); mkBtn(L"Stop", T_STOP); EnableWindow(ctl_(p, T_STOP), FALSE);
     mkBtn(L"Empty Recycle Bin for good…", T_BIN); mkBtn(L"Wipe free space…", T_FREE); mkBtn(L"Save report…", T_SAVE);
@@ -66,7 +66,7 @@ static void build() {
         card(P, 24, 82, w - 48, top - 90, L"What to shred", L"1"); card(P, 24, top, w - 48, bottom, L"Shred", L"2");
         at(tFiles.list, 38, 120, w - 76, std::max(80, top - 176)); int by = top - 46;
         at(ctl_(P, T_ADD), 38, by, 160, 28); at(ctl_(P, T_DIR), 206, by, 150, 28); at(ctl_(P, T_DEL), 364, by, 100, 28); at(ctl_(P, T_CLR), 472, by, 90, 28);
-        int y = top + 44; at(l, 38, y + 3, 80, 20); atc(tPasses, 126, y, 220); at(ctl_(P, T_BIN), 362, y - 2, 240, 28); at(ctl_(P, T_FREE), 610, y - 2, 170, 28); y += 34; at(note, 38, y, w - 76, 36); y += 42;
+        int y = top + 44; at(l, 38, y + 3, 80, 20); atc(tPasses, 126, y, 320); at(ctl_(P, T_BIN), 462, y - 2, 240, 28); at(ctl_(P, T_FREE), 710, y - 2, 170, 28); y += 34; at(note, 38, y, w - 76, 36); y += 42;
         at(ctl_(P, T_RUN), 38, y, 200, 34); at(ctl_(P, T_STOP), 246, y, 80, 34); at(tProg, 340, y + 9, w - 378, 16); y += 44; at(tStatus, 38, y, w - 226, 20); at(ctl_(P, T_SAVE), w - 178, y - 6, 140, 26); at(tLog, 38, y + 26, w - 76, std::max(40, h - y - 52));
     };
     pg[p].cmd = [](int id, int) {

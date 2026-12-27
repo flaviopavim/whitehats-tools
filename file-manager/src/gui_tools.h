@@ -16,7 +16,7 @@ static FBar mkFBar() {
     f.lbl[3] = mkLbl(L"Size from:"); f.minS = mkCombo(0); for (auto s : {"any", "1 KB", "100 KB", "1 MB", "10 MB", "100 MB", "500 MB", "1 GB"}) comboAdd(f.minS, s); SendMessage(f.minS, CB_SETCURSEL, 0, 0);
     f.lbl[4] = mkLbl(L"to:"); f.maxS = mkCombo(0); for (auto s : {"no limit", "100 KB", "1 MB", "10 MB", "100 MB", "1 GB"}) comboAdd(f.maxS, s); SendMessage(f.maxS, CB_SETCURSEL, 0, 0);
     f.lbl[5] = mkLbl(L"Date:"); f.date = mkCombo(0); for (auto s : {"any date", "untouched for 30+ days", "untouched for 6+ months", "untouched for 1+ year", "untouched for 2+ years", "untouched for 5+ years", "modified in the last 7 days", "modified in the last 30 days", "modified in the last year"}) comboAdd(f.date, s); SendMessage(f.date, CB_SETCURSEL, 0, 0);
-    f.lbl[6] = mkLbl(L"Skip folders:"); f.excl = mkEdit(0); SendMessage(f.excl, EM_SETCUEBANNER, TRUE, (LPARAM)L"fragments separated by ; (e.g. backup;node_modules)"); return f;
+    f.lbl[6] = mkLbl(L"Skip folders:"); f.excl = mkEdit(0); SendMessage(f.excl, EM_SETCUEBANNER, TRUE, (LPARAM)tr(L"fragments separated by ; (e.g. backup;node_modules)").c_str()); return f;
 }
 static void layFBar(FBar& f, int x, int y, int w) {   // ocupa 2 linhas (68 px)
     int c1 = std::max(90, (w - 60) / 4); at(f.lbl[0], x, y + 4, 36, 20); atc(f.type, x + 38, y, 130); at(f.lbl[1], x + 180, y + 4, 70, 20); at(f.exts, x + 252, y, 150, 24); atc(f.extMode, x + 410, y, 140); at(f.lbl[2], x + 566, y + 4, 90, 20); at(f.name, x + 658, y, std::max(80, w - 658), 24); (void)c1;
@@ -57,7 +57,7 @@ static void buildDups() {
     mkLbl(L"Folders:"); uFolders = mkEdit(U_FOLDERS); mkBtn(L"Add…", U_ADD); uF = mkFBar(); uModeLbl = mkLbl(L"Extension mode");
     mkLbl(L"Compare by:"); uMode = mkCombo(U_MODE); for (auto s : {"identical content (SHA-256, safest)", "same name and size (fast)", "same name (different sizes)", "similar images (visual, any resolution)", "similar videos (duration + appearance, any resolution)"}) comboAdd(uMode, s); SendMessage(uMode, CB_SETCURSEL, 0, 0);
     mkLbl(L"Keep:"); uKeep = mkCombo(U_KEEP); for (auto s : {"the oldest", "the newest", "shortest path", "longest path", "the one in the indicated folder (deletes those outside it)", "the highest quality (resolution/size)", "the one outside the indicated folder (deletes those inside it)"}) comboAdd(uKeep, s); SendMessage(uKeep, CB_SETCURSEL, 0, 0);
-    mkLbl(L"Indicated folder:"); uPrefer = mkEdit(U_PREFER); SendMessage(uPrefer, EM_SETCUEBANNER, TRUE, (LPARAM)L"folder or path fragment; several separated by ; (e.g. D:\\Backup)");
+    mkLbl(L"Indicated folder:"); uPrefer = mkEdit(U_PREFER); SendMessage(uPrefer, EM_SETCUEBANNER, TRUE, (LPARAM)tr(L"folder or path fragment; several separated by ; (e.g. D:\\Backup)").c_str());
     uScan = mkBtn(L"Find duplicates", U_SCAN, 1); uStop = mkBtn(L"Stop", U_STOP); EnableWindow(uStop, FALSE); mkLbl(L"Similarity:"); uSim = mkCombo(U_SIM); for (auto s : {"very high (nearly identical)", "high", "medium", "low (more results)"}) comboAdd(uSim, s); SendMessage(uSim, CB_SETCURSEL, 1, 0); uProg = mk(PROGRESS_CLASSW, L"", 0, U_PROG);
     uPrev = mk(L"RcPrev", L"", 0, U_PREV); uList = mkList(U_LIST); lvInit(uList, {{L"Group", 44}, {L"File", 150}, {L"Folder", 150}, {L"Size", 70}, {L"Modified", 92}, {L"Resolution / quality", 150}, {L"Action", 64}}, {0, 3}); lvChecks(uList); uInfo = mkLbl(L"", cMUTED);
     mkBtn(L"Apply “Keep” rule", U_APPLY); mkBtn(L"Uncheck all", U_UNMARK); mkBtn(L"Review and move to Recycle Bin…", U_TRASH, 2); mkBtn(L"Show in folder", U_OPEN); mkBtn(L"Export CSV…", U_CSV); uSum = mkLbl(L"", cMUTED);
@@ -113,7 +113,7 @@ static void tModeChanged() { int m = tModeSel(); EnableWindow(tPattern, m == 8);
 static void buildTools() {
     int p = PG_TOOLS; building = p; pg[p].title = L"File tools"; pg[p].sub = L"Find what takes up space and forgotten files; organize by type or date and batch rename. Everything is previewed first.";
     mkLbl(L"Tool:"); tMode = mkCombo(T_MODE); for (size_t i = 0; i < 9; i++) if (i != 4) comboAdd(tMode, TMODES[i]); SendMessage(tMode, CB_SETCURSEL, 0, 0); mkLbl(L"Folder:"); tFolder = mkEdit(T_FOLDER); mkBtn(L"Browse…", T_PICK); tF = mkFBar(); tModeLbl = mkLbl(L"Extension mode");
-    tPatL = mkLbl(L"Pattern:"); tPattern = mkEdit(T_PATTERN); SendMessage(tPattern, EM_SETCUEBANNER, TRUE, (LPARAM)L"Holiday_{n}  or  old text=>new"); tRec = mkCheck(L"include subfolders", T_REC, true);
+    tPatL = mkLbl(L"Pattern:"); tPattern = mkEdit(T_PATTERN); SendMessage(tPattern, EM_SETCUEBANNER, TRUE, (LPARAM)tr(L"Holiday_{n}  or  old text=>new").c_str()); tRec = mkCheck(L"include subfolders", T_REC, true);
     tRun = mkBtn(L"Analyze", T_RUN, 1); tProg = mk(PROGRESS_CLASSW, L"", 0, T_PROG); tList = mkList(T_LIST); lvInit(tList, {{L"Item", 360}, {L"Detail / destination", 230}, {L"Size", 80}, {L"Modified", 100}}, {2}); lvChecks(tList);
     tAct = mkBtn(L"Move checked to Recycle Bin", T_ACT, 2); mkBtn(L"Show in folder", T_OPEN); mkBtn(L"Check all", T_ALL); mkBtn(L"Uncheck", T_NONE); mkBtn(L"Export CSV…", T_CSV); tSum = mkLbl(L"", cMUTED);
     wchar_t home[MAX_PATH]; if (SUCCEEDED(SHGetFolderPathW(0, CSIDL_PROFILE, 0, 0, home))) SetWindowTextW(tFolder, (std::wstring(home) + L"\\Downloads").c_str());

@@ -118,8 +118,40 @@ template <class T> struct Ref { T* p = nullptr; Ref() {} Ref(const Ref&) = delet
 static void mf(HRESULT hr, const char* what) { if (FAILED(hr)) { char b[32]; snprintf(b, sizeof b, " (0x%08lX)", (unsigned long)hr); throw Error(std::string(what) + b); } }
 struct Com { Com() { CoInitializeEx(0, COINIT_MULTITHREADED); MFStartup(MF_VERSION); } ~Com() { MFShutdown(); CoUninitialize(); } };
 
-static bool audio_only(const std::wstring& f) { return f == L"mp3" || f == L"m4a" || f == L"wav" || f == L"wma" || f == L"flac" || f == L"ogg" || f == L"opus"; }
+static bool audio_only(const std::wstring& f) { return f == L"mp3" || f == L"m4a" || f == L"wav" || f == L"wma" || f == L"flac" || f == L"ogg" || f == L"opus" || f == L"aac" || f == L"aiff" || f == L"ac3" || f == L"m4b" || f == L"mp2"; }
 static bool needs_ffmpeg(const std::wstring& f) { return !(f == L"mp4" || f == L"wmv" || f == L"mp3" || f == L"m4a" || f == L"wav" || f == L"wma" || f == L"flac"); }
+
+// ---- audio tracks of a video (a film may carry one per language)
+struct AudioTrack { std::string lang, title; };   // lang is the three letter code of the file, empty when it has none
+static std::string lang_key(std::string l) {   // one spelling per language: "fre" and "fra" are both French
+    for (auto& c : l) c = (char)tolower((unsigned char)c);
+    static const char* SAME[][2] = {{"fra", "fre"}, {"deu", "ger"}, {"zho", "chi"}, {"pt", "por"}, {"en", "eng"}, {"es", "spa"}, {"ja", "jpn"}};
+    for (auto& s : SAME) if (l == s[0]) return s[1];
+    return l == "und" ? "" : l;
+}
+// key used to choose a track: its language, or its position ("#2") when the file does not say the language
+static std::string track_key(const AudioTrack& t, size_t i) { std::string l = lang_key(t.lang); return l.empty() ? "#" + std::to_string(i + 1) : l; }
+// reads the "Stream #0:1[0x2](eng): Audio: ..." lines that FFmpeg prints about a file
+static std::vector<AudioTrack> parse_tracks(const std::string& text) {
+    std::vector<AudioTrack> v; bool inAudio = false; size_t a = 0;
+    while (a < text.size()) {
+        size_t e = text.find('\n', a); if (e == std::string::npos) e = text.size(); std::string line = text.substr(a, e - a); a = e + 1;
+        while (!line.empty() && (line.back() == '\r' || line.back() == ' ')) line.pop_back();
+        size_t s = line.find_first_not_of(' '); if (s == std::string::npos) continue;
+        if (!line.compare(s, 10, "Stream #0:")) {
+            size_t k = line.find(": Audio:"); inAudio = k != std::string::npos; if (!inAudio) continue;
+            AudioTrack t; if (k && line[k - 1] == ')') { size_t o = line.rfind('(', k - 1); if (o != std::string::npos) t.lang = line.substr(o + 1, k - o - 2); }
+            v.push_back(t);
+        } else if (inAudio && !line.compare(s, 5, "title")) { size_t c = line.find(": ", s); if (c != std::string::npos && v.back().title.empty()) v.back().title = line.substr(c + 2); }
+        else if (!line.compare(s, 7, "Chapter") || !line.compare(s, 7, "Program")) inAudio = false;
+    }
+    return v;
+}
+static std::vector<AudioTrack> audio_tracks(const fsn::path& src, Control& ctl) {
+    std::wstring ff = ffmpeg(); check(!ff.empty(), "That option needs FFmpeg (put ffmpeg.exe next to the program).");
+    std::string out; run(ff, {L"-nostdin", L"-hide_banner", L"-i", src.wstring()}, ctl, &out);   // ends with an error: there is no output file
+    return parse_tracks(out);
+}
 
 // Optional settings; zero/false means "keep what the source has" (or the automatic choice).
 struct MediaOpts {
@@ -127,17 +159,26 @@ struct MediaOpts {
     int quality = 0;      // video: 0 automatic, 1 high, 2 medium, 3 small file
     u32 maxFps = 0, audioKbps = 0, sampleRate = 0, channels = 0;
     bool noAudio = false, h265 = false, normalize = false;   // h265 and normalize need FFmpeg
+    bool allTracks = false; std::vector<std::string> tracks;   // video: keep every audio track, or those with these track_key() values
+    bool* noTrack = nullptr;   // set when a file has none of the chosen tracks and its main audio was kept instead
 };
-static bool lossless(const std::wstring& f) { return f == L"wav" || f == L"flac"; }
+static bool lossless(const std::wstring& f) { return f == L"wav" || f == L"flac" || f == L"aiff"; }
 
 // FFmpeg arguments for the settings, placed between the input and the output
 static std::vector<std::wstring> media_args(const std::wstring& format, const MediaOpts& o) {
     std::vector<std::wstring> a;
     auto add = [&](const std::wstring& k, const std::wstring& v) { a.push_back(k); a.push_back(v); };
-    bool audio = audio_only(format), h264 = format == L"mp4" || format == L"mkv" || format == L"mov", h265 = h264 && o.h265;
+    if (format == L"gif") {   // animation: no sound, few frames and a palette made from the video itself
+        std::wstring side = o.maxSide ? std::to_wstring(o.maxSide) : L"100000", fps = std::to_wstring(o.maxFps && o.maxFps < 12 ? o.maxFps : 12);
+        add(L"-vf", L"fps=" + fps + L",scale=w='if(gt(iw,ih),-2,trunc(min(" + side + L",iw)/2)*2)':h='if(gt(iw,ih),trunc(min(" + side + L",ih)/2)*2,-2)',split[a][b];[a]palettegen[p];[b][p]paletteuse");
+        a.push_back(L"-an"); add(L"-loop", L"0"); return a;
+    }
+    bool audio = audio_only(format), h264 = format == L"mp4" || format == L"mkv" || format == L"mov" || format == L"m4v" || format == L"ts" || format == L"flv" || format == L"3gp", h265 = h264 && o.h265;
     if (audio) a.push_back(L"-vn");
     else {
-        if (h264) { add(L"-c:v", h265 ? L"libx265" : L"libx264"); add(L"-pix_fmt", L"yuv420p"); if (h265 && format != L"mkv") add(L"-tag:v", L"hvc1"); }
+        if (h264) { add(L"-c:v", h265 ? L"libx265" : L"libx264"); add(L"-pix_fmt", L"yuv420p"); if (h265 && format != L"mkv" && format != L"ts") add(L"-tag:v", L"hvc1"); }
+        if (format == L"3gp" || format == L"flv") add(L"-c:a", L"aac");   // their own defaults are old codecs that refuse most inputs
+        if (format == L"mpg") { add(L"-c:v", L"mpeg2video"); add(L"-pix_fmt", L"yuv420p"); add(L"-c:a", L"mp2"); if (!o.quality) add(L"-q:v", L"3"); }
         std::wstring side = o.maxSide ? std::to_wstring(o.maxSide) : L"100000";
         add(L"-vf", L"scale=w='if(gt(iw,ih),-2,trunc(min(" + side + L",iw)/2)*2)':h='if(gt(iw,ih),trunc(min(" + side + L",ih)/2)*2,-2)'");
         if (o.maxFps) add(L"-fpsmax", std::to_wstring(o.maxFps));
@@ -145,7 +186,7 @@ static std::vector<std::wstring> media_args(const std::wstring& format, const Me
             int i = o.quality - 1;
             if (h264) add(L"-crf", std::to_wstring((h265 ? std::vector<int>{23, 28, 32} : std::vector<int>{19, 24, 29})[i]));
             else if (format == L"webm") { add(L"-crf", std::to_wstring(std::vector<int>{24, 33, 40}[i])); add(L"-b:v", L"0"); }
-            else add(L"-q:v", std::to_wstring(std::vector<int>{3, 6, 10}[i]));
+            else add(L"-q:v", std::to_wstring((format == L"mpg" ? std::vector<int>{2, 5, 9} : std::vector<int>{3, 6, 10})[i]));
         }
         if (o.noAudio) a.push_back(L"-an");
     }
@@ -153,6 +194,7 @@ static std::vector<std::wstring> media_args(const std::wstring& format, const Me
         if (o.audioKbps && !lossless(format)) add(L"-b:a", std::to_wstring(o.audioKbps) + L"k");
         if (format == L"opus") add(L"-ar", L"48000"); else if (o.sampleRate) add(L"-ar", std::to_wstring(o.sampleRate));
         if (o.channels) add(L"-ac", std::to_wstring(o.channels));
+        if (format == L"flv" && !o.sampleRate && !o.normalize) add(L"-ar", L"44100");
         if (o.normalize) { add(L"-af", L"loudnorm"); if (!o.sampleRate && format != L"opus") add(L"-ar", L"48000"); }   // loudnorm raises the rate to 192 kHz
     }
     return a;
@@ -220,14 +262,34 @@ static void media_native(const fsn::path& src, const fsn::path& out, const std::
     }
     mf(wr->Finalize(), "The conversion failed (damaged file or disk full?).");
 }
+// -map arguments for the chosen audio tracks; empty keeps FFmpeg's own choice (one video, one audio)
+static std::vector<std::wstring> map_args(const std::wstring& format, const MediaOpts& o, const std::vector<AudioTrack>& found) {
+    std::vector<std::wstring> a, audio;
+    if (o.allTracks) audio = {L"0:a?"};
+    else for (size_t i = 0; i < found.size(); i++) for (auto& k : o.tracks) if (track_key(found[i], i) == k) { audio.push_back(L"0:a:" + std::to_wstring(i)); break; }
+    if (audio.empty()) return a;
+    auto add = [&](const std::wstring& k, const std::wstring& v) { a.push_back(k); a.push_back(v); };
+    add(L"-map", L"0:V:0");
+    for (auto& x : audio) add(L"-map", x);
+    if (format == L"mkv") add(L"-map", L"0:s:0?");   // the subtitle FFmpeg would have kept by itself
+    if (!o.allTracks) { add(L"-disposition:a", L"0"); add(L"-disposition:a:0", L"default"); }
+    return a;
+}
 static fsn::path convert_media(const fsn::path& src, const std::wstring& format, const fsn::path& outDir, Control& ctl, const MediaOpts& o = {}, const std::wstring& stem = L"") {
     std::error_code ec; check(fsn::is_regular_file(src, ec), "File not found.");
     std::wstring ff = ffmpeg(); check(!needs_ffmpeg(format) || !ff.empty(), "That format needs FFmpeg (put ffmpeg.exe next to the program).");
-    check(!ff.empty() || (!o.h265 && !o.normalize), "That option needs FFmpeg (put ffmpeg.exe next to the program).");
+    bool pick = !audio_only(format) && format != L"gif" && !o.noAudio && (o.allTracks || !o.tracks.empty());
+    check(!ff.empty() || (!o.h265 && !o.normalize && !pick), "That option needs FFmpeg (put ffmpeg.exe next to the program).");
     fsn::path out = free_name(outDir, stem.empty() ? src.stem().wstring() : stem, format);
     try {
         if (!ff.empty()) {
-            std::vector<std::wstring> a = {L"-nostdin", L"-n", L"-loglevel", L"error", L"-i", src.wstring()}; for (auto& x : media_args(format, o)) a.push_back(x); a.push_back(out.wstring());
+            std::vector<std::wstring> a = {L"-nostdin", L"-n", L"-loglevel", L"error", L"-i", src.wstring()};
+            if (pick) {
+                auto m = map_args(format, o, o.allTracks ? std::vector<AudioTrack>{} : audio_tracks(src, ctl));
+                if (m.empty() && o.noTrack) *o.noTrack = true;
+                a.insert(a.end(), m.begin(), m.end());
+            }
+            for (auto& x : media_args(format, o)) a.push_back(x); a.push_back(out.wstring());
             ctl.progress(0, 0, "Converting…"); check(run(ff, a, ctl) == 0, "The conversion failed (damaged file or unsupported format).");
         } else { Com com; media_native(src, out, format, ctl, o); }
     } catch (...) { fsn::remove(out, ec); throw; }
@@ -235,15 +297,56 @@ static fsn::path convert_media(const fsn::path& src, const std::wstring& format,
 }
 
 // ---------------------------------------------------------------- images
+// Windows icon with the usual sizes, each stored as a PNG; the proportion of the picture is kept
+static void write_ico(IWICImagingFactory* f, IWICBitmapSource* src, const fsn::path& out) {
+    UINT w = 0, h = 0; src->GetSize(&w, &h); check(w && h, "Windows cannot read this image.");
+    Ref<IWICFormatConverter> bgra; mf(f->CreateFormatConverter(&bgra), "Windows imaging is not available.");
+    mf(bgra->Initialize(src, GUID_WICPixelFormat32bppBGRA, WICBitmapDitherTypeNone, 0, 0, WICBitmapPaletteTypeCustom), "Windows cannot read this image.");
+    struct Entry { UINT w, h; std::string png; }; std::vector<Entry> all; std::error_code ec;
+    fsn::path tmp = out; tmp += L".tmp";
+    for (UINT size : {16u, 32u, 48u, 256u}) {
+        UINT big = std::max(w, h), ew = std::max(1u, (UINT)((u64)w * size / big)), eh = std::max(1u, (UINT)((u64)h * size / big));
+        Ref<IWICBitmapScaler> sc; mf(f->CreateBitmapScaler(&sc), "Windows imaging is not available."); mf(sc->Initialize(bgra, ew, eh, WICBitmapInterpolationModeFant), "The conversion failed (damaged file or disk full?).");
+        {
+            Ref<IWICStream> st; f->CreateStream(&st); mf(st->InitializeFromFilename(tmp.c_str(), GENERIC_WRITE), "Could not create the output file.");
+            Ref<IWICBitmapEncoder> enc; mf(f->CreateEncoder(GUID_ContainerFormatPng, 0, &enc), "This Windows cannot write that format."); mf(enc->Initialize(st, WICBitmapEncoderNoCache), "Could not create the output file.");
+            Ref<IWICBitmapFrameEncode> fe; mf(enc->CreateNewFrame(&fe, 0), "Could not create the output file."); mf(fe->Initialize(0), "Could not create the output file."); fe->SetSize(ew, eh);
+            mf(fe->WriteSource(sc, 0), "The conversion failed (damaged file or disk full?)."); mf(fe->Commit(), "The conversion failed (damaged file or disk full?)."); mf(enc->Commit(), "The conversion failed (damaged file or disk full?).");
+        }
+        std::ifstream in(tmp, std::ios::binary); all.push_back({ew, eh, std::string(std::istreambuf_iterator<char>(in), {})}); in.close(); fsn::remove(tmp, ec);
+    }
+    std::string ico; auto put = [&](u32 v, int bytes) { for (int i = 0; i < bytes; i++) ico += (char)(v >> (8 * i)); };
+    put(0, 2); put(1, 2); put((u32)all.size(), 2); u32 at = 6 + 16 * (u32)all.size();
+    for (auto& e : all) { put(e.w % 256, 1); put(e.h % 256, 1); put(0, 2); put(1, 2); put(32, 2); put((u32)e.png.size(), 4); put(at, 4); at += (u32)e.png.size(); }
+    for (auto& e : all) ico += e.png;
+    std::ofstream o(out, std::ios::binary); check((bool)o.write(ico.data(), (std::streamsize)ico.size()), "The conversion failed (damaged file or disk full?).");
+}
+// one picture through FFmpeg: formats Windows cannot write (or read) by itself
+static void ffmpeg_image(const fsn::path& src, const fsn::path& out) {
+    std::wstring ff = ffmpeg(); check(!ff.empty(), "That format needs FFmpeg (put ffmpeg.exe next to the program)."); Control c;
+    check(run(ff, {L"-nostdin", L"-n", L"-loglevel", L"error", L"-i", src.wstring(), L"-frames:v", L"1", L"-update", L"1", out.wstring()}, c) == 0, "Windows cannot read this image.");
+}
 static fsn::path convert_image(const fsn::path& src, const std::wstring& format, const fsn::path& outDir) {
     std::error_code ec; check(fsn::is_regular_file(src, ec), "File not found.");
     const GUID* kind = format == L"png" ? &GUID_ContainerFormatPng : format == L"jpg" ? &GUID_ContainerFormatJpeg : format == L"bmp" ? &GUID_ContainerFormatBmp : format == L"tif" ? &GUID_ContainerFormatTiff : format == L"gif" ? &GUID_ContainerFormatGif : nullptr;
-    check(kind, "Unknown format.");
+    check(kind || format == L"ico" || format == L"webp" || format == L"tga", "Unknown format.");
+    if (format == L"webp" || format == L"tga") {
+        fsn::path made = free_name(outDir, src.stem().wstring(), format);
+        try { ffmpeg_image(src, made); } catch (...) { fsn::remove(made, ec); throw; }
+        return made;
+    }
     Com com; fsn::path out = free_name(outDir, src.stem().wstring(), format);
     try {
         Ref<IWICImagingFactory> f; mf(CoCreateInstance(CLSID_WICImagingFactory, 0, CLSCTX_INPROC_SERVER, IID_IWICImagingFactory, (void**)&f), "Windows imaging is not available.");
-        Ref<IWICBitmapDecoder> dec; mf(f->CreateDecoderFromFilename(src.c_str(), 0, GENERIC_READ, WICDecodeMetadataCacheOnDemand, &dec), "Windows cannot read this image.");
+        Ref<IWICBitmapDecoder> dec;
+        if (FAILED(f->CreateDecoderFromFilename(src.c_str(), 0, GENERIC_READ, WICDecodeMetadataCacheOnDemand, &dec))) {
+            check(!ffmpeg().empty(), "Windows cannot read this image.");
+            if (format != L"ico") { ffmpeg_image(src, out); return out; }
+            fsn::path png = out; png += L".png";
+            try { ffmpeg_image(src, png); fsn::path made = convert_image(png, format, outDir); fsn::remove(png, ec); return made; } catch (...) { fsn::remove(png, ec); throw; }
+        }
         Ref<IWICBitmapFrameDecode> fr; mf(dec->GetFrame(0, &fr), "Windows cannot read this image.");
+        if (format == L"ico") { write_ico(f, fr, out); return out; }
         Ref<IWICStream> st; f->CreateStream(&st); mf(st->InitializeFromFilename(out.c_str(), GENERIC_WRITE), "Could not create the output file.");
         Ref<IWICBitmapEncoder> enc; mf(f->CreateEncoder(*kind, 0, &enc), "This Windows cannot write that format."); mf(enc->Initialize(st, WICBitmapEncoderNoCache), "Could not create the output file.");
         Ref<IWICBitmapFrameEncode> fe; mf(enc->CreateNewFrame(&fe, 0), "Could not create the output file."); mf(fe->Initialize(0), "Could not create the output file.");

@@ -2454,3 +2454,130 @@ Could not start the Windows tool.	Não foi possível iniciar a ferramenta do Win
 Finished. Restart the computer to complete the repair.	Concluído. Reinicie o computador para completar o reparo.
 Finished. Read the result below.	Concluído. Leia o resultado abaixo.
 Finished with a warning or error. Read the result below.	Concluído com aviso ou erro. Leia o resultado abaixo.
+Original (keeps the size)	Original (mantém o tamanho)
+360p = 640×360 (small)	360p = 640×360 (pequeno)
+High (looks best, bigger file)	Alta (melhor imagem, arquivo maior)
+Medium (balanced)	Média (equilibrada)
+Small file (loses detail)	Arquivo pequeno (perde detalhes)
+60 (very smooth)	60 (bem fluido)
+30 (standard)	30 (padrão)
+24 (cinema)	24 (cinema)
+96 kbps (voice)	96 kbps (voz)
+128 kbps (good)	128 kbps (boa)
+192 kbps (very good)	192 kbps (muito boa)
+256 kbps (excellent)	256 kbps (excelente)
+320 kbps (best, bigger file)	320 kbps (máxima, arquivo maior)
+44100 Hz (CD, music)	44100 Hz (CD, música)
+48000 Hz (video)	48000 Hz (vídeo)
+Mono (same sound on both sides)	Mono (mesmo som dos dois lados)
+Stereo (left and right)	Estéreo (esquerda e direita)
+ZIP: opens on any computer and phone, with no extra program.	ZIP: abre em qualquer computador e celular, sem programa extra.
+7z: smaller than ZIP; needs 7-Zip or Windows 11 to open.	7z: menor que o ZIP; precisa do 7-Zip ou do Windows 11 para abrir.
+TAR.GZ: usual on Linux and servers.	TAR.GZ: comum no Linux e em servidores.
+TAR.XZ: very small but slow to create; usual on Linux.	TAR.XZ: fica bem pequeno, mas demora para criar; comum no Linux.
+TAR.BZ2: an older Linux format.	TAR.BZ2: formato mais antigo do Linux.
+TAR: puts files together without compressing them.	TAR: junta os arquivos sem compactar.
+GZ: compresses a single file.	GZ: compacta um arquivo só.
+Extracts the content into a folder.	Extrai o conteúdo para uma pasta.
+RAR: the WinRAR format.	RAR: formato do WinRAR.
+MP4: plays on almost everything (TV, phone, computer, internet).	MP4: toca em quase tudo (TV, celular, computador, internet).
+WMV: an old Windows format.	WMV: formato antigo do Windows.
+MKV: keeps several audio tracks and subtitles; not every TV plays it.	MKV: guarda vários áudios e legendas; nem toda TV toca.
+WebM: made for web pages.	WebM: feito para páginas da web.
+AVI: an old format for old players; bigger files.	AVI: formato antigo, para aparelhos antigos; arquivos maiores.
+MOV: the Apple format (iPhone, Mac).	MOV: formato da Apple (iPhone, Mac).
+MP3: plays everywhere. Small file, loses a little quality.	MP3: toca em qualquer lugar. Arquivo pequeno, perde um pouco de qualidade.
+M4A (AAC): sounds better than MP3 at the same size.	M4A (AAC): som melhor que o MP3 no mesmo tamanho.
+WAV: no quality loss, very big file. The bitrate choice does not apply.	WAV: sem perda de qualidade, arquivo muito grande. A escolha de bitrate não se aplica.
+FLAC: no quality loss, about half the size of WAV. The bitrate choice does not apply.	FLAC: sem perda de qualidade, cerca de metade do WAV. A escolha de bitrate não se aplica.
+WMA: the Windows audio format.	WMA: formato de áudio do Windows.
+OGG: a free format, common in games.	OGG: formato livre, comum em jogos.
+Opus: excellent for voice in small files.	Opus: ótimo para voz em arquivos pequenos.
+PNG: no quality loss, keeps transparency. Good for screenshots and logos.	PNG: sem perda de qualidade, mantém transparência. Bom para capturas de tela e logos.
+JPG: small files for photos; loses a little quality and has no transparency.	JPG: arquivo pequeno para fotos; perde um pouco de qualidade e não tem transparência.
+BMP: not compressed, very big.	BMP: sem compactação, muito grande.
+TIF: for printing and scanning; big files.	TIF: para impressão e digitalização; arquivos grandes.
+GIF: only 256 colors.	GIF: apenas 256 cores.
+PDF: looks the same on any device; good for sending and printing.	PDF: fica igual em qualquer aparelho; bom para enviar e imprimir.
+IMG: an exact copy of a disk, sector by sector.	IMG: cópia exata de um disco, setor por setor.
+VHD: a virtual disk that Windows opens (up to 2 TB).	VHD: disco virtual que o Windows abre (até 2 TB).
+VHDX: the newer virtual disk of Windows and Hyper-V.	VHDX: disco virtual mais novo do Windows e do Hyper-V.
+VMDK: the virtual disk of VMware and VirtualBox.	VMDK: disco virtual do VMware e do VirtualBox.
+IMG.GZ: a compressed disk copy, to keep or send.	IMG.GZ: cópia de disco compactada, para guardar ou enviar.
+DOCX: a Word document.	DOCX: documento do Word.
+TXT: plain text, with no formatting.	TXT: texto puro, sem formatação.
+HTML: a web page.	HTML: página da web.
+CSV: a table saved as text; opens in Excel.	CSV: tabela em texto; abre no Excel.
+XLSX: an Excel spreadsheet.	XLSX: planilha do Excel.
+JSON: data for programs.	JSON: dados para programas.
+DOC: the old Word format.	DOC: formato antigo do Word.
+ODT: a LibreOffice document.	ODT: documento do LibreOffice.
+RTF: formatted text that almost any editor opens.	RTF: texto formatado que quase todo editor abre.
+SRT: video subtitles.	SRT: legendas de vídeo.
+VTT: subtitles for web videos.	VTT: legendas para vídeos na web.
+Resolution and frames per second only go down: a small video is never enlarged. 1080p is the height; a vertical video stays vertical.	Resolução e quadros por segundo só diminuem: um vídeo pequeno nunca é ampliado. 1080p é a altura; um vídeo em pé continua em pé.
+The bitrate is how much data each second uses: higher sounds better and makes a bigger file. A better setting cannot restore what the original lost.	O bitrate é quantos dados cada segundo usa: quanto maior, melhor o som e maior o arquivo. Um valor alto não devolve o que o original já perdeu.
+H.265 (smaller, slower, newer devices)	H.265 (menor, mais lento, aparelhos novos)
+Same loudness in all files	Mesmo volume em todos os arquivos
+Frames per second:	Quadros por segundo:
+Audio quality:	Qualidade do áudio:
+Quality (bitrate):	Qualidade (bitrate):
+folder or path fragment; several separated by ; (e.g. D:\Backup)	pasta ou parte do caminho; várias separadas por ; (ex.: D:\Backup)
+Text	Texto
+password	senha
+A hash is the fingerprint of a text or file: if a single byte changes, the result changes. Use it to check a download.	Hash é a impressão digital de um texto ou arquivo: se um único byte mudar, o resultado muda. Serve para conferir um download.
+HMAC key (advanced):	Chave HMAC (avançado):
+Proves who signed a file and that it did not change. Keep the private key to yourself and give the public key to others. Not PGP.	Prova quem assinou um arquivo e que ele não mudou. A chave privada fica só com você; a pública você entrega aos outros. Não é PGP.
+File used as cover:	Arquivo de disfarce:
+1 pass (fast, enough in most cases)	1 passada (rápido, basta na maioria dos casos)
+Regular expression (advanced)	Expressão regular (avançado)
+Audio tracks:	Faixas de áudio:
+Main one only	Só a principal
+All of them	Todas
+Choose by language	Escolher por idioma
+Choosing audio tracks needs FFmpeg.	Escolher as faixas de áudio exige o FFmpeg.
+Choose the audio tracks	Escolha as faixas de áudio
+Choose the audio tracks.	Escolha as faixas de áudio.
+Check what stays in the new videos. A file that has none of the checked ones keeps its main audio.	Marque o que fica nos vídeos novos. Um arquivo sem nenhuma das marcadas fica com o áudio principal.
+Only the main audio of each video stays.	Fica só o áudio principal de cada vídeo.
+Every audio track stays.	Todas as faixas de áudio ficam.
+Nothing chosen yet: add the videos and press Choose.	Nada escolhido ainda: adicione os vídeos e clique em Escolher.
+Stays:	Ficam:
+videos:	vídeos:
+No audio was found in these videos.	Nenhum áudio foi encontrado nesses vídeos.
+None of the chosen audio tracks, kept the main one: 	Sem as faixas escolhidas, ficou o áudio principal: 
+Track without language, number	Faixa sem idioma, número
+Portuguese	Português
+English	Inglês
+Spanish	Espanhol
+French	Francês
+German	Alemão
+Italian	Italiano
+Japanese	Japonês
+Chinese	Chinês
+Korean	Coreano
+Russian	Russo
+Hindi	Híndi
+Arabic	Árabe
+M4V: the MP4 used by Apple devices.	M4V: o MP4 usado em aparelhos Apple.
+MPG (MPEG-2): for DVD players and old equipment.	MPG (MPEG-2): para aparelhos de DVD e equipamentos antigos.
+TS: broadcast TV and streaming format.	TS: formato de TV e transmissão.
+FLV: the old Flash video, still used in some streaming.	FLV: vídeo do antigo Flash, ainda usado em algumas transmissões.
+3GP: for old mobile phones.	3GP: para celulares antigos.
+AAC: like M4A, without the file wrapper.	AAC: como o M4A, sem o invólucro do arquivo.
+M4B: audiobook; players remember where you stopped.	M4B: audiolivro; os tocadores lembram onde você parou.
+AIFF: no quality loss, very big; Apple's WAV. The bitrate choice does not apply.	AIFF: sem perda, muito grande; o WAV da Apple. A escolha de bitrate não se aplica.
+AC3 (Dolby Digital): for home theaters and DVD.	AC3 (Dolby Digital): para home theater e DVD.
+MP2: used in radio, TV and DVD.	MP2: usado em rádio, TV e DVD.
+ICO: a Windows icon (16, 32, 48 and 256 pixels).	ICO: ícone do Windows (16, 32, 48 e 256 pixels).
+WebP: small pictures for web sites.	WebP: imagem pequena para sites.
+TGA: used in games and 3D programs.	TGA: usado em jogos e programas 3D.
+MD (Markdown): simple formatted text, used in documentation.	MD (Markdown): texto com formatação simples, usado em documentação.
+TSV: a table in text, columns separated by tabs.	TSV: tabela em texto, colunas separadas por tabulação.
+XML: data for programs and integrations.	XML: dados para programas e integrações.
+YAML: data that is easy to read, used in settings files.	YAML: dados fáceis de ler, usados em arquivos de configuração.
+SQL: commands that load the table into a database.	SQL: comandos para carregar a tabela em um banco de dados.
+ASS: subtitles with style and position.	ASS: legendas com estilo e posição.
+GIF: only 256 colors. A video becomes a short silent animation.	GIF: apenas 256 cores. Um vídeo vira uma animação curta sem som.
+HMAC key:	Chave HMAC:
+advanced, optional	avançado, opcional

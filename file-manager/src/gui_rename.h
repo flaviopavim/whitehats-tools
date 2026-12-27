@@ -67,9 +67,9 @@ static void build() {
     static std::vector<std::pair<HWND, int>> labels; // label, position in the grid
     auto label = [&](const wchar_t* t) { return mkLbl(t); };
     HWND lDir = label(L"Folder:"); mkEdit(R_DIR); mkBtn(L"Choose…", R_PICK); mkCheck(L"Include subfolders", R_SUB, true);
-    HWND lExt = label(L"Extensions:"); mkEdit(R_EXT); HWND lHas = label(L"Name contains:"); mkEdit(R_HAS); mkCheck(L"Regular expression", R_HASRE);
+    HWND lExt = label(L"Extensions:"); mkEdit(R_EXT); HWND lHas = label(L"Name contains:"); mkEdit(R_HAS); mkCheck(L"Regular expression (advanced)", R_HASRE);
     HWND lSize = label(L"Size (KB):"); mkEdit(R_MIN, ES_NUMBER); mkEdit(R_MAX, ES_NUMBER); HWND lDate = label(L"Modified:"); mkEdit(R_FROM); mkEdit(R_TO);
-    HWND lFind = label(L"Find:"); mkEdit(R_FIND); HWND lRepl = label(L"Replace with:"); mkEdit(R_REPL); mkCheck(L"Regular expression", R_RE);
+    HWND lFind = label(L"Find:"); mkEdit(R_FIND); HWND lRepl = label(L"Replace with:"); mkEdit(R_REPL); mkCheck(L"Regular expression (advanced)", R_RE);
     HWND lPre = label(L"Prefix:"); mkEdit(R_PRE); HWND lSuf = label(L"Suffix:"); mkEdit(R_SUF);
     auto combo = [](int id, std::initializer_list<const char*> v) { HWND h = mkCombo(id); for (auto x : v) comboAdd(h, x); SendMessage(h, CB_SETCURSEL, 0, 0); };
     HWND lCase = label(L"Letters:"); combo(R_CASE, {"Keep", "lowercase", "UPPERCASE", "Title Case"});

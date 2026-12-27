@@ -31,15 +31,15 @@ static void runHash() {
     });
 }
 static void buildHashes() {
-    int p = PG_HASH; building = p; pg[p].title = L"Hashes"; pg[p].sub = L"MD5, SHA-1, SHA-2, SHA-3, CRC32 and HMAC of a text or a file.";
+    int p = PG_HASH; building = p; pg[p].title = L"Hashes"; pg[p].sub = L"A hash is the fingerprint of a text or file: if a single byte changes, the result changes. Use it to check a download.";
     HWND l1 = mkLbl(L"Text:"); hText = mkArea(C_IN); HWND l2 = mkLbl(L"or a file:"); hFile = mkEdit(C_FILE, ES_AUTOHSCROLL); mkBtn(L"Choose…", C_PICK);
-    HWND l3 = mkLbl(L"HMAC key (optional):"); hKey = mkEdit(C_KEY); HWND l4 = mkLbl(L"Compare with:"); hCompare = mkEdit(C_NAME);
+    HWND l3 = mkLbl(L"HMAC key:"); hKey = mkEdit(C_KEY); SendMessageW(hKey, EM_SETCUEBANNER, TRUE, (LPARAM)tr(L"advanced, optional").c_str()); HWND l4 = mkLbl(L"Compare with:"); hCompare = mkEdit(C_NAME);
     mkBtn(L"Calculate", C_RUN, 1); hOut = mkInfo(C_OUT); hStatus = mkLbl(L"", cMUTED);
     HWND note = mkLbl(L"MD5 and SHA-1 are only good to detect accidental damage: both can be forged.", cWARN);
     pg[p].layout = [=](int w, int h) {
         const int P = PG_HASH; pg[P].cards.clear(); card(P, 24, 82, w - 48, h - 94, L"Input", L"1");
         at(l1, 38, 123, 120, 20); at(hText, 170, 120, w - 208, 70); at(l2, 38, 201, 120, 20); at(hFile, 170, 198, w - 334, 24); at(ctl_(P, C_PICK), w - 154, 196, 116, 28);
-        at(l3, 38, 233, 130, 20); at(hKey, 170, 230, 320, 24); at(l4, 38, 265, 130, 20); at(hCompare, 170, 262, w - 208, 24);
+        at(l3, 38, 233, 132, 20); at(hKey, 170, 230, 320, 24); at(l4, 38, 265, 130, 20); at(hCompare, 170, 262, w - 208, 24);
         at(ctl_(P, C_RUN), 38, 296, 160, 32); at(hStatus, 210, 304, w - 248, 20); at(hOut, 38, 338, w - 76, std::max(80, h - 392)); at(note, 38, h - 44, w - 76, 20);
     };
     pg[p].cmd = [](int id, int) { if (id == C_PICK) pickFileInto(hFile, L"All files\0*.*\0"); else if (id == C_RUN) runHash(); };
@@ -108,7 +108,7 @@ static void checkFile() {
     });
 }
 static void buildSign() {
-    int p = PG_SIGN; building = p; pg[p].title = L"Signatures"; pg[p].sub = L"Proves who signed a file and that it did not change. ECDSA P-384 with SHA-384; not compatible with PGP.";
+    int p = PG_SIGN; building = p; pg[p].title = L"Signatures"; pg[p].sub = L"Proves who signed a file and that it did not change. Keep the private key to yourself and give the public key to others. Not PGP.";
     HWND a1 = mkLbl(L"Key name:"); gName = mkEdit(C_NAME); HWND a2 = mkLbl(L"Password:"); gPass = mkEdit(C_PASS, ES_PASSWORD); mkBtn(L"Create keys…", C_NEW);
     HWND b1 = mkLbl(L"File:"); gFile = mkEdit(C_FILE, ES_AUTOHSCROLL); mkBtn(L"Choose…", C_PICK); HWND b2 = mkLbl(L"Private key:"); gKeyFile = mkEdit(C_KEYFILE, ES_AUTOHSCROLL); mkBtn(L"Choose…", C_PICKKEY);
     HWND b3 = mkLbl(L"Password:"); gSignPass = mkEdit(C_KEY, ES_PASSWORD); mkBtn(L"Sign", C_SIGN, 1);

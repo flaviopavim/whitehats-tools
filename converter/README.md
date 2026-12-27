@@ -7,12 +7,12 @@ Converts files. The original is never changed and nothing is overwritten.
 | Page | Does |
 |---|---|
 | Compressed files | ZIP, 7z, RAR, TAR, GZ, BZ2, XZ, CAB and ISO into ZIP, 7z, TAR, TAR.GZ, TAR.XZ, TAR.BZ2, GZ or a folder; compresses files and folders |
-| Video | MP4 and WMV |
-| Audio | MP3, M4A, WAV, FLAC and WMA, also extracting the audio of a video |
-| Images | PNG, JPG, BMP, TIFF, GIF and PDF |
+| Video | MP4 and WMV; with FFmpeg also MKV, WebM, AVI, MOV, M4V, MPG, TS, FLV, 3GP and animated GIF |
+| Audio | MP3, M4A, WAV, FLAC and WMA, also extracting the audio of a video; with FFmpeg also OGG, Opus, AAC, M4B, AIFF, AC3 and MP2 |
+| Images | PNG, JPG, BMP, TIFF, GIF, ICO and PDF; with FFmpeg also WebP and TGA, and reading TGA, PSD, PPM, DDS or AVIF |
 | Disk images | IMG/RAW, VHD, VHDX, flat VMDK and IMG.GZ, converted among themselves (ISO only as input) |
 
-| Documents and data (no extra software) | CSV ↔ JSON ↔ XLSX, and to HTML; TXT/Markdown/HTML to DOCX, TXT or HTML; DOCX to TXT or HTML (text only); SRT ↔ VTT |
+| Documents and data (no extra software) | CSV, TSV, JSON and XLSX among themselves and to HTML, Markdown, XML, YAML or SQL; TXT/Markdown/HTML to DOCX, TXT or HTML; DOCX to TXT or HTML (text only); SRT ↔ VTT (and ASS with FFmpeg) |
 | Documents with layout | PDF, DOC, DOCX, ODT, RTF among themselves — needs LibreOffice or Microsoft Word |
 
 ### Whole folders (Video and Audio)
@@ -21,7 +21,7 @@ Converts files. The original is never changed and nothing is overwritten.
 
 | Page | Optional settings |
 |---|---|
-| Video | maximum resolution (2160p to 360p, never enlarges, portrait videos included), quality, maximum FPS, audio bitrate, remove audio, H.265\*, include subfolders |
+| Video | maximum resolution (2160p = 3840×2160 down to 360p = 640×360, never enlarges, portrait videos included), quality, maximum frames per second, audio quality, **which audio tracks stay** (main one, all, or chosen by language)\*, remove audio, H.265\*, include subfolders |
 | Audio | bitrate, sample rate, mono or stereo, normalize volume\*, include subfolders |
 
 \* needs FFmpeg. The Windows codecs pick the closest bitrate they support.
@@ -29,5 +29,5 @@ Converts files. The original is never changed and nothing is overwritten.
 It uses what Windows already has (`tar.exe`, Media Foundation, WIC), so nothing else has to be installed.
 
 - **RAR**: reading works out of the box; *creating* RAR needs WinRAR installed (proprietary format).
-- **More media formats** (MKV, WebM, AVI, MOV, OGG, Opus): put `ffmpeg.exe` next to the program or on the PATH.
+- **More formats and audio track choice**: put `ffmpeg.exe` next to the program or on the PATH.
 - Password-protected archives are not supported.

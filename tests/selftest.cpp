@@ -493,7 +493,7 @@ int selftest() {
             for (u32 i = 0; i < N / 2; i++) le((u32)((i / 50 % 2) ? 3000 : -3000), 2); spit(d / L"tone.wav", wav);
             for (const wchar_t* f : {L"mp3", L"m4a", L"wma", L"flac"}) { auto o = cv::convert_media(d / L"tone.wav", f, d, c); auto w = cv::convert_media(o, L"wav", d, c); u64 n = fsn::file_size(w); CHECK(n > N * 9 / 10 && n < N * 12 / 10); }
             Bytes bmp = "BM"; auto lb = [&](u32 v, int n) { for (int i = 0; i < n; i++) bmp += (char)(v >> (8 * i)); }; lb(54 + 16, 4); lb(0, 4); lb(54, 4); lb(40, 4); lb(2, 4); lb(2, 4); lb(1, 2); lb(24, 2); lb(0, 4); lb(16, 4); lb(0, 4); lb(0, 4); lb(0, 4); lb(0, 4); bmp += Bytes(16, (char)200); spit(d / L"p.bmp", bmp);
-            auto png = cv::convert_image(d / L"p.bmp", L"png", d); CHECK(slurp(png).substr(1, 3) == "PNG"); auto jpg = cv::convert_image(png, L"jpg", d); CHECK((u8)slurp(jpg)[0] == 0xFF);
+            auto png = cv::convert_image(d / L"p.bmp", L"png", d); CHECK(slurp(png).substr(1, 3) == "PNG"); auto jpg = cv::convert_image(png, L"jpg", d); CHECK((u8)slurp(jpg)[0] == 0xFF); auto ico = slurp(cv::convert_image(png, L"ico", d)); CHECK(ico.size() > 100 && ico[2] == 1 && ico[4] == 4);
         } catch (std::exception& e) { printf("converter: %s\n", e.what()); CHECK(false); }
         // bulk rename: rules, filters, conflicts, shifted numbering and undo
         try {
@@ -519,6 +519,16 @@ int selftest() {
         try {
             auto src = d / L"lote", out = d / L"saida"; fsn::create_directories(src / L"a" / L"b"); fsn::copy_file(d / L"tone.wav", src / L"um.wav"); fsn::copy_file(d / L"tone.wav", src / L"a" / L"b" / L"dois.wav"); fsn::copy_file(d / L"tone.wav", src / L"a" / L"b" / L"dois.flac");
             spit(d / L"lote\\a\\notes.txt", "x");
+            {   // audio tracks: what FFmpeg prints, the choice by language and by position, and the fallback
+                auto t = cv::parse_tracks("  Stream #0:0[0x1](und): Video: h264\n  Stream #0:1[0x2](por): Audio: aac, stereo (default)\n    Metadata:\n      title           : Dublado\n  Stream #0:2(eng): Audio: ac3\n  Stream #0:3: Audio: mp3\n  Stream #0:4(eng): Subtitle: subrip\n");
+                CHECK(t.size() == 3 && t[0].lang == "por" && t[0].title == "Dublado" && t[1].lang == "eng" && t[2].lang.empty());
+                CHECK(cv::track_key(t[2], 2) == "#3" && cv::lang_key("fra") == "fre");
+                cv::MediaOpts m; m.tracks = {"eng", "#3"};
+                auto a = cv::map_args(L"mp4", m, t);
+                CHECK(std::find(a.begin(), a.end(), L"0:a:1") != a.end() && std::find(a.begin(), a.end(), L"0:a:2") != a.end() && std::find(a.begin(), a.end(), L"0:a:0") == a.end());
+                m.tracks = {"jpn"}; CHECK(cv::map_args(L"mp4", m, t).empty());
+                m.allTracks = true; CHECK(!cv::map_args(L"mkv", m, t).empty());
+            }
             cv::MediaOpts o; o.audioKbps = 128; o.channels = 1;
             auto jobs = cv::plan_media({src.wstring()}, out, L"mp3", false, true, c); CHECK(jobs.size() == 3);
             for (auto& j : jobs) CHECK(!cv::run_job(j, L"mp3", o, c).empty());
@@ -531,6 +541,16 @@ int selftest() {
                 std::wstring ff = cv::ffmpeg(); CHECK(cv::run(ff, {L"-nostdin", L"-loglevel", L"error", L"-f", L"lavfi", L"-i", L"testsrc=size=1280x720:rate=60:duration=1", L"-pix_fmt", L"yuv420p", (d / L"clip.mp4").wstring()}, c) == 0);
                 auto size = [&](const fsn::path& f) { std::string s; cv::run(ff, {L"-nostdin", L"-hide_banner", L"-i", f.wstring()}, c, &s); return s; };
                 cv::MediaOpts v; v.maxSide = 360; v.maxFps = 30; v.quality = 3;
+                // two audio languages: only the chosen one stays, and a language that is not there keeps the main audio
+                CHECK(cv::run(ff, {L"-nostdin", L"-loglevel", L"error", L"-f", L"lavfi", L"-i", L"testsrc=size=320x240:rate=30:duration=1", L"-f", L"lavfi", L"-i", L"sine=duration=1", L"-f", L"lavfi", L"-i", L"sine=frequency=880:duration=1", L"-map", L"0", L"-map", L"1", L"-map", L"2", L"-metadata:s:a:0", L"language=por", L"-metadata:s:a:1", L"language=eng", L"-pix_fmt", L"yuv420p", (d / L"two.mkv").wstring()}, c) == 0);
+                CHECK(cv::audio_tracks(d / L"two.mkv", c).size() == 2);
+                bool missed = false; cv::MediaOpts k; k.tracks = {"eng"}; k.noTrack = &missed;
+                auto kept = cv::audio_tracks(cv::convert_media(d / L"two.mkv", L"mp4", d, c, k), c); CHECK(kept.size() == 1 && cv::lang_key(kept[0].lang) == "eng" && !missed);
+                k.tracks = {"jpn"}; CHECK(cv::audio_tracks(cv::convert_media(d / L"two.mkv", L"mov", d, c, k), c).size() == 1 && missed);
+                cv::MediaOpts both; both.allTracks = true; CHECK(cv::audio_tracks(cv::convert_media(d / L"two.mkv", L"mkv", d, c, both, L"both"), c).size() == 2);
+                for (const wchar_t* f : {L"m4v", L"mpg", L"ts", L"flv", L"3gp", L"gif"}) CHECK(fsn::file_size(cv::convert_media(d / L"two.mkv", f, d, c)) > 500);
+                for (const wchar_t* f : {L"aac", L"m4b", L"aiff", L"ac3", L"mp2"}) CHECK(fsn::file_size(cv::convert_media(d / L"two.mkv", f, d, c)) > 500);
+                for (const wchar_t* f : {L"webp", L"tga"}) CHECK(fsn::file_size(cv::convert_image(d / L"p.bmp", f, d)) > 10);
                 auto a = size(cv::convert_media(d / L"clip.mp4", L"mp4", d, c, v)); CHECK(a.find("640x360") != std::string::npos && a.find("30 fps") != std::string::npos);
                 { cv::Com com; cv::media_native(d / L"clip.mp4", d / L"native.mp4", L"mp4", c, v); } auto b = size(d / L"native.mp4"); CHECK(b.find("640x360") != std::string::npos && b.find("30 fps") != std::string::npos);
             }
@@ -563,6 +583,8 @@ int selftest() {
             auto js = cv::convert_file(csv, L"json", d, c); CHECK(cv::json_to_table(slurp(js)) == orig);
             auto xl = cv::convert_file(js, L"xlsx", d, c); CHECK(cv::xlsx_to_table(xl, d, c) == orig);
             CHECK(slurp(cv::convert_file(xl, L"html", d, c)).find("x&lt;y") != std::string::npos);
+            CHECK(slurp(cv::convert_file(xl, L"xml", d, c)).find("x&lt;y") != std::string::npos);
+            for (const wchar_t* f : {L"tsv", L"md", L"yaml", L"sql"}) CHECK(slurp(cv::convert_file(xl, f, d, c)).find("x<y") != std::string::npos);
             auto txt = spit(L"n.txt", "first & <second>\r\nthird\r\n"), docx = cv::convert_file(txt, L"docx", d, c); auto work = d / L"w"; fsn::create_directories(work); CHECK(cv::read_text(cv::docx_to_text(docx, work, c)).find("first & <second>\r\nthird") == 0);
             CHECK(slurp(cv::convert_file(spit(L"m.md", "# Title\n\n- one\n"), L"html", d, c)).find("<h1>Title</h1>\n<ul>\n<li>one</li>") != std::string::npos);
             CHECK(cv::html_to_text("<style>a{}</style><p>a &amp; b</p><p>c</p>") == "a & b\r\nc\r\n");

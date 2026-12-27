@@ -105,6 +105,35 @@ static Table json_to_table(const std::string& text) {
     check(!t.empty(), "The file is empty."); return t;
 }
 
+// ---- other ways to write a table
+static std::string table_to_md(const Table& t) {
+    check(!t.empty(), "The file is empty."); size_t cols = 0; for (auto& r : t) cols = std::max(cols, r.size()); std::string o;
+    for (size_t r = 0; r < t.size(); r++) {
+        o += "|"; for (size_t i = 0; i < cols; i++) { std::string c = i < t[r].size() ? t[r][i] : ""; replace_all(c, "|", "\\|"); replace_all(c, "\r", ""); replace_all(c, "\n", " "); o += " " + c + " |"; } o += "\n";
+        if (!r) { o += "|"; for (size_t i = 0; i < cols; i++) o += " --- |"; o += "\n"; }
+    }
+    return o;
+}
+static std::string table_to_yaml(const Table& t) {   // JSON strings are valid YAML
+    check(!t.empty(), "The file is empty."); std::string o;
+    for (size_t r = 1; r < t.size(); r++) for (size_t i = 0; i < t[0].size(); i++) o += (i ? "  " : "- ") + json_string(t[0][i]) + ": " + json_string(i < t[r].size() ? t[r][i] : "") + "\n";
+    return o.empty() ? "[]\n" : o;
+}
+static std::string table_to_xml(const Table& t) {   // column names go in an attribute: any text is a valid name there
+    check(!t.empty(), "The file is empty."); std::string o = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<rows>\n";
+    for (size_t r = 1; r < t.size(); r++) { o += "  <row>\n"; for (size_t i = 0; i < t[0].size(); i++) o += "    <field name=\"" + xml_escape(t[0][i]) + "\">" + xml_escape(i < t[r].size() ? t[r][i] : "") + "</field>\n"; o += "  </row>\n"; }
+    return o + "</rows>\n";
+}
+static std::string table_to_sql(const Table& t, std::string name) {
+    check(!t.empty() && !t[0].empty(), "The file is empty.");
+    auto quoted = [](std::string s, const char* q) { std::string two = std::string(q) + q; replace_all(s, q, two); return q + s + q; };
+    name = quoted(name, "\""); std::string o = "CREATE TABLE " + name + " (";
+    for (size_t i = 0; i < t[0].size(); i++) o += (i ? ", " : "") + quoted(t[0][i], "\"") + " TEXT";
+    o += ");\n";
+    for (size_t r = 1; r < t.size(); r++) { o += "INSERT INTO " + name + " VALUES ("; for (size_t i = 0; i < t[0].size(); i++) o += (i ? ", " : "") + quoted(i < t[r].size() ? t[r][i] : "", "'"); o += ");\n"; }
+    return o;
+}
+
 // ---- Office packages (DOCX, XLSX) are ZIP files of XML
 static fsn::path temp_dir(const fsn::path& outDir) {
     std::error_code ec; fsn::path d = free_name(outDir, L"~wh-" + std::to_wstring(GetCurrentProcessId()) + L"-" + std::to_wstring(GetTickCount()), L""); check(fsn::create_directory(d, ec), "Could not create the temporary folder."); return d;
@@ -224,16 +253,25 @@ static fsn::path convert_file(const fsn::path& src, const std::wstring& format, 
     std::wstring e = ext_of(src); if (e == L"htm") e = L"html"; if (e == L"markdown") e = L"md";
     std::error_code ec; check(fsn::is_regular_file(src, ec), "File not found."); check(e != format, "The file is already in that format.");
     auto is = [&](std::initializer_list<const wchar_t*> l, const std::wstring& x) { for (auto k : l) if (x == k) return true; return false; };
-    bool table = is({L"csv", L"tsv", L"json", L"xlsx"}, e) && is({L"csv", L"json", L"xlsx", L"html"}, format);
+    bool table = is({L"csv", L"tsv", L"json", L"xlsx"}, e) && is({L"csv", L"tsv", L"json", L"xlsx", L"html", L"md", L"xml", L"yaml", L"sql"}, format);
     bool textual = (is({L"txt", L"md", L"html", L"docx"}, e) && is({L"txt", L"html", L"docx"}, format)) && !((e == L"docx" || format == L"docx") && e != L"txt" && e != L"md" && (!soffice().empty() || has_word()));
     bool subs = (e == L"srt" && format == L"vtt") || (e == L"vtt" && format == L"srt");
+    bool ass = (e == L"ass" && (format == L"srt" || format == L"vtt")) || ((e == L"srt" || e == L"vtt") && format == L"ass");
+    if (ass) {
+        std::wstring ff = ffmpeg(); check(!ff.empty(), "That format needs FFmpeg (put ffmpeg.exe next to the program).");
+        fsn::path made = free_name(outDir, src.stem().wstring(), format);
+        if (run(ff, {L"-nostdin", L"-n", L"-loglevel", L"error", L"-i", src.wstring(), made.wstring()}, ctl) != 0) { fsn::remove(made, ec); throw Error("No subtitles found in this file."); }
+        return made;
+    }
     if (!table && !textual && !subs) return convert_document(src, format, outDir, ctl);
     fsn::path out = free_name(outDir, src.stem().wstring(), format);
     try {
         if (subs) write_text(out, format == L"vtt" ? srt_to_vtt(read_text(src)) : vtt_to_srt(read_text(src)));
         else if (table) {
             Table t = e == L"xlsx" ? xlsx_to_table(src, outDir, ctl) : e == L"json" ? json_to_table(read_text(src)) : parse_csv(read_text(src));
-            if (format == L"csv") write_text(out, to_csv(t, list_separator())); else if (format == L"json") write_text(out, table_to_json(t)); else if (format == L"xlsx") table_to_xlsx(t, out, ctl); else write_text(out, html_page(src.stem().u8string(), table_to_html(t)));
+            if (format == L"csv") write_text(out, to_csv(t, list_separator())); else if (format == L"json") write_text(out, table_to_json(t)); else if (format == L"xlsx") table_to_xlsx(t, out, ctl); else if (format == L"tsv") write_text(out, to_csv(t, '\t')); else if (format == L"md") write_text(out, table_to_md(t));
+            else if (format == L"yaml") write_text(out, table_to_yaml(t)); else if (format == L"xml") write_text(out, table_to_xml(t)); else if (format == L"sql") write_text(out, table_to_sql(t, src.stem().u8string()));
+            else write_text(out, html_page(src.stem().u8string(), table_to_html(t)));
         } else {
             std::string text;
             if (e == L"docx") { fsn::path work = temp_dir(outDir); try { text = read_text(docx_to_text(src, work, ctl)); } catch (...) { fsn::remove_all(work, ec); throw; } fsn::remove_all(work, ec); }

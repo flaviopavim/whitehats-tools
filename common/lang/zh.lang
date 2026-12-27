@@ -1890,3 +1890,130 @@ Could not start the Windows tool.	无法启动 Windows 工具。
 Finished. Restart the computer to complete the repair.	已完成。请重启电脑以完成修复。
 Finished. Read the result below.	已完成。请查看下面的结果。
 Finished with a warning or error. Read the result below.	已完成，但有警告或错误。请查看下面的结果。
+Original (keeps the size)	原始（保持尺寸）
+360p = 640×360 (small)	360p = 640×360（小）
+High (looks best, bigger file)	高（画质最好，文件较大）
+Medium (balanced)	中（均衡）
+Small file (loses detail)	小文件（损失细节）
+60 (very smooth)	60（非常流畅）
+30 (standard)	30（标准）
+24 (cinema)	24（电影）
+96 kbps (voice)	96 kbps（语音）
+128 kbps (good)	128 kbps（良好）
+192 kbps (very good)	192 kbps（很好）
+256 kbps (excellent)	256 kbps（优秀）
+320 kbps (best, bigger file)	320 kbps（最佳，文件较大）
+44100 Hz (CD, music)	44100 Hz（CD、音乐）
+48000 Hz (video)	48000 Hz（视频）
+Mono (same sound on both sides)	单声道（两侧声音相同）
+Stereo (left and right)	立体声（左和右）
+ZIP: opens on any computer and phone, with no extra program.	ZIP：任何电脑和手机都能打开，无需额外软件。
+7z: smaller than ZIP; needs 7-Zip or Windows 11 to open.	7z：比 ZIP 小；需要 7-Zip 或 Windows 11 打开。
+TAR.GZ: usual on Linux and servers.	TAR.GZ：常用于 Linux 和服务器。
+TAR.XZ: very small but slow to create; usual on Linux.	TAR.XZ：体积很小但压缩慢；常用于 Linux。
+TAR.BZ2: an older Linux format.	TAR.BZ2：较旧的 Linux 格式。
+TAR: puts files together without compressing them.	TAR：只打包，不压缩。
+GZ: compresses a single file.	GZ：压缩单个文件。
+Extracts the content into a folder.	将内容解压到文件夹。
+RAR: the WinRAR format.	RAR：WinRAR 的格式。
+MP4: plays on almost everything (TV, phone, computer, internet).	MP4：几乎都能播放（电视、手机、电脑、网络）。
+WMV: an old Windows format.	WMV：旧的 Windows 格式。
+MKV: keeps several audio tracks and subtitles; not every TV plays it.	MKV：可保存多条音轨和字幕；部分电视不支持。
+WebM: made for web pages.	WebM：为网页设计。
+AVI: an old format for old players; bigger files.	AVI：适合旧播放器的旧格式；文件较大。
+MOV: the Apple format (iPhone, Mac).	MOV：苹果格式（iPhone、Mac）。
+MP3: plays everywhere. Small file, loses a little quality.	MP3：到处都能播放。文件小，略有音质损失。
+M4A (AAC): sounds better than MP3 at the same size.	M4A（AAC）：同样大小下音质优于 MP3。
+WAV: no quality loss, very big file. The bitrate choice does not apply.	WAV：无损，文件很大。比特率设置不适用。
+FLAC: no quality loss, about half the size of WAV. The bitrate choice does not apply.	FLAC：无损，约为 WAV 的一半。比特率设置不适用。
+WMA: the Windows audio format.	WMA：Windows 音频格式。
+OGG: a free format, common in games.	OGG：自由格式，游戏中常见。
+Opus: excellent for voice in small files.	Opus：小文件语音效果极佳。
+PNG: no quality loss, keeps transparency. Good for screenshots and logos.	PNG：无损并保留透明度。适合截图和徽标。
+JPG: small files for photos; loses a little quality and has no transparency.	JPG：照片文件小；略有损失且不支持透明。
+BMP: not compressed, very big.	BMP：未压缩，文件很大。
+TIF: for printing and scanning; big files.	TIF：用于打印和扫描；文件较大。
+GIF: only 256 colors.	GIF：仅 256 色。
+PDF: looks the same on any device; good for sending and printing.	PDF：在任何设备上显示一致；适合发送和打印。
+IMG: an exact copy of a disk, sector by sector.	IMG：磁盘的逐扇区精确副本。
+VHD: a virtual disk that Windows opens (up to 2 TB).	VHD：Windows 可打开的虚拟磁盘（最大 2 TB）。
+VHDX: the newer virtual disk of Windows and Hyper-V.	VHDX：Windows 和 Hyper-V 的新虚拟磁盘。
+VMDK: the virtual disk of VMware and VirtualBox.	VMDK：VMware 和 VirtualBox 的虚拟磁盘。
+IMG.GZ: a compressed disk copy, to keep or send.	IMG.GZ：压缩的磁盘副本，便于保存或发送。
+DOCX: a Word document.	DOCX：Word 文档。
+TXT: plain text, with no formatting.	TXT：纯文本，无格式。
+HTML: a web page.	HTML：网页。
+CSV: a table saved as text; opens in Excel.	CSV：文本表格，可用 Excel 打开。
+XLSX: an Excel spreadsheet.	XLSX：Excel 电子表格。
+JSON: data for programs.	JSON：供程序使用的数据。
+DOC: the old Word format.	DOC：旧版 Word 格式。
+ODT: a LibreOffice document.	ODT：LibreOffice 文档。
+RTF: formatted text that almost any editor opens.	RTF：几乎所有编辑器都能打开的格式文本。
+SRT: video subtitles.	SRT：视频字幕。
+VTT: subtitles for web videos.	VTT：网页视频字幕。
+Resolution and frames per second only go down: a small video is never enlarged. 1080p is the height; a vertical video stays vertical.	分辨率和帧率只会降低：小视频不会被放大。1080p 指高度；竖屏视频保持竖屏。
+The bitrate is how much data each second uses: higher sounds better and makes a bigger file. A better setting cannot restore what the original lost.	比特率是每秒使用的数据量：越高音质越好，文件越大。调高并不能恢复原文件已损失的内容。
+H.265 (smaller, slower, newer devices)	H.265（更小、更慢，适合新设备）
+Same loudness in all files	让所有文件音量一致
+Frames per second:	每秒帧数:
+Audio quality:	音频质量:
+Quality (bitrate):	质量（比特率）:
+folder or path fragment; several separated by ; (e.g. D:\Backup)	文件夹或路径片段；多个用 ; 分隔（如 D:\Backup）
+Text	文本
+password	密码
+A hash is the fingerprint of a text or file: if a single byte changes, the result changes. Use it to check a download.	哈希是文本或文件的指纹：哪怕只改一个字节，结果也会改变。可用来核对下载的文件。
+HMAC key (advanced):	HMAC 密钥（高级）:
+Proves who signed a file and that it did not change. Keep the private key to yourself and give the public key to others. Not PGP.	证明谁签署了文件且未被改动。私钥自己保管，公钥交给他人。不兼容 PGP。
+File used as cover:	掩护文件:
+1 pass (fast, enough in most cases)	1 遍（快速，通常足够）
+Regular expression (advanced)	正则表达式（高级）
+Audio tracks:	音轨:
+Main one only	仅主音轨
+All of them	全部
+Choose by language	按语言选择
+Choosing audio tracks needs FFmpeg.	选择音轨需要 FFmpeg。
+Choose the audio tracks	选择音轨
+Choose the audio tracks.	请选择音轨。
+Check what stays in the new videos. A file that has none of the checked ones keeps its main audio.	勾选要保留到新视频的音轨。没有任何勾选项的文件会保留主音轨。
+Only the main audio of each video stays.	每个视频只保留主音轨。
+Every audio track stays.	保留所有音轨。
+Nothing chosen yet: add the videos and press Choose.	尚未选择：添加视频后点击“选择”。
+Stays:	保留：
+videos:	视频：
+No audio was found in these videos.	这些视频中没有找到音频。
+None of the chosen audio tracks, kept the main one: 	没有所选音轨，保留主音轨：
+Track without language, number	无语言标记的音轨，编号
+Portuguese	葡萄牙语
+English	英语
+Spanish	西班牙语
+French	法语
+German	德语
+Italian	意大利语
+Japanese	日语
+Chinese	中文
+Korean	韩语
+Russian	俄语
+Hindi	印地语
+Arabic	阿拉伯语
+M4V: the MP4 used by Apple devices.	M4V：苹果设备使用的 MP4。
+MPG (MPEG-2): for DVD players and old equipment.	MPG（MPEG-2）：适用于 DVD 播放机和旧设备。
+TS: broadcast TV and streaming format.	TS：电视广播和流媒体格式。
+FLV: the old Flash video, still used in some streaming.	FLV：旧的 Flash 视频，部分直播仍在用。
+3GP: for old mobile phones.	3GP：适用于旧手机。
+AAC: like M4A, without the file wrapper.	AAC：类似 M4A，但没有容器。
+M4B: audiobook; players remember where you stopped.	M4B：有声书；播放器会记住进度。
+AIFF: no quality loss, very big; Apple's WAV. The bitrate choice does not apply.	AIFF：无损、很大；苹果版 WAV。比特率设置不适用。
+AC3 (Dolby Digital): for home theaters and DVD.	AC3（杜比数字）：用于家庭影院和 DVD。
+MP2: used in radio, TV and DVD.	MP2：用于广播、电视和 DVD。
+ICO: a Windows icon (16, 32, 48 and 256 pixels).	ICO：Windows 图标（16、32、48 和 256 像素）。
+WebP: small pictures for web sites.	WebP：适合网站的小体积图片。
+TGA: used in games and 3D programs.	TGA：用于游戏和 3D 软件。
+MD (Markdown): simple formatted text, used in documentation.	MD（Markdown）：常用于文档的简易格式文本。
+TSV: a table in text, columns separated by tabs.	TSV：以制表符分隔的文本表格。
+XML: data for programs and integrations.	XML：用于程序和系统对接的数据。
+YAML: data that is easy to read, used in settings files.	YAML：易读的数据格式，常用于配置文件。
+SQL: commands that load the table into a database.	SQL：将表格导入数据库的语句。
+ASS: subtitles with style and position.	ASS：带样式和位置的字幕。
+GIF: only 256 colors. A video becomes a short silent animation.	GIF：仅 256 色。视频会变成无声短动画。
+HMAC key:	HMAC 密钥:
+advanced, optional	高级，可选

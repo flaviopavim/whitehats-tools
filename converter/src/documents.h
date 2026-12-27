@@ -76,7 +76,7 @@ static void word_save(const fsn::path& src, const fsn::path& out, int wdFormat, 
 static fsn::path convert_document(const fsn::path& src, const std::wstring& format, const fsn::path& outDir, Control& ctl) {
     std::error_code ec; check(fsn::is_regular_file(src, ec), "File not found."); std::wstring e = ext_of(src);
     check(e != format, "The file is already in that format.");
-    for (const wchar_t* k : {L"jpg", L"jpeg", L"png", L"bmp", L"gif", L"tif", L"tiff", L"webp", L"heic"}) if (e == k) { check(format == L"pdf", "Pictures can only become PDF here."); return image_to_pdf(src, outDir); }
+    for (const wchar_t* k : {L"jpg", L"jpeg", L"png", L"bmp", L"gif", L"tif", L"tiff", L"webp", L"heic", L"ico"}) if (e == k) { check(format == L"pdf", "Pictures can only become PDF here."); return image_to_pdf(src, outDir); }
     std::wstring lo = soffice(); bool word = has_word();
     if (e == L"docx" && format == L"txt" && lo.empty() && !word) return docx_to_text(src, outDir, ctl);
     check(!lo.empty() || word, "This conversion needs LibreOffice (free) or Microsoft Word installed.");

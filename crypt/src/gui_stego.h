@@ -52,7 +52,7 @@ static void pickInto(HWND edit) { auto f = pickFiles(L"All files\0*.*\0"); if (!
 static void buildHide() {
     int p = PG_HIDE; building = p; pg[p].title = L"Hide inside a file";
     pg[p].sub = L"Steganography: encrypts files or a message and hides them inside an image, video, audio or any other file.";
-    HWND l1 = mkLbl(L"Carrier file:"); hp.carrier = mkEdit(S_CARRIER, ES_AUTOHSCROLL); mkBtn(L"Choose…", S_PICK);
+    HWND l1 = mkLbl(L"File used as cover:"); hp.carrier = mkEdit(S_CARRIER, ES_AUTOHSCROLL); mkBtn(L"Choose…", S_PICK);
     HWND l2 = mkLbl(L"Method:"); hp.mode = mkCombo(S_MODE); comboAdd(hp.mode, "Inside the image pixels (saves a PNG)"); comboAdd(hp.mode, "At the end of the file (any type)"); SendMessage(hp.mode, CB_SETCURSEL, 1, 0);
     hp.files.list = mkList(S_LIST); lvInit(hp.files.list, {{L"Path", 620}, {L"Type", 100}}); mkBtn(L"Add files…", S_ADD); mkBtn(L"Add folder…", S_DIR); mkBtn(L"Remove", S_DEL);
     HWND l3 = mkLbl(L"Secret message (optional):"); hp.msg = mk(L"EDIT", L"", WS_BORDER | WS_VSCROLL | WS_TABSTOP | ES_MULTILINE | ES_WANTRETURN, S_MSG);

@@ -1890,3 +1890,130 @@ Could not start the Windows tool.	Windows ツールを開始できませんで�
 Finished. Restart the computer to complete the repair.	完了しました。修復を終えるには再起動してください。
 Finished. Read the result below.	完了しました。下の結果を確認してください。
 Finished with a warning or error. Read the result below.	警告またはエラーで終了しました。下の結果を確認してください。
+Original (keeps the size)	元のまま（サイズ維持）
+360p = 640×360 (small)	360p = 640×360（小）
+High (looks best, bigger file)	高（高画質・大きいファイル）
+Medium (balanced)	中（バランス）
+Small file (loses detail)	小さいファイル（画質低下）
+60 (very smooth)	60（とても滑らか）
+30 (standard)	30（標準）
+24 (cinema)	24（映画）
+96 kbps (voice)	96 kbps（音声）
+128 kbps (good)	128 kbps（良い）
+192 kbps (very good)	192 kbps（とても良い）
+256 kbps (excellent)	256 kbps（優秀）
+320 kbps (best, bigger file)	320 kbps（最高・大きいファイル）
+44100 Hz (CD, music)	44100 Hz（CD・音楽）
+48000 Hz (video)	48000 Hz（動画）
+Mono (same sound on both sides)	モノラル（左右同じ音）
+Stereo (left and right)	ステレオ（左右）
+ZIP: opens on any computer and phone, with no extra program.	ZIP: 追加ソフトなしでどのPCやスマホでも開けます。
+7z: smaller than ZIP; needs 7-Zip or Windows 11 to open.	7z: ZIPより小さい。開くには7-ZipかWindows 11が必要。
+TAR.GZ: usual on Linux and servers.	TAR.GZ: Linuxやサーバーで一般的。
+TAR.XZ: very small but slow to create; usual on Linux.	TAR.XZ: とても小さいが作成は遅い。Linuxで一般的。
+TAR.BZ2: an older Linux format.	TAR.BZ2: 古いLinux形式。
+TAR: puts files together without compressing them.	TAR: 圧縮せずにファイルをまとめます。
+GZ: compresses a single file.	GZ: 1つのファイルを圧縮します。
+Extracts the content into a folder.	中身をフォルダーに展開します。
+RAR: the WinRAR format.	RAR: WinRARの形式。
+MP4: plays on almost everything (TV, phone, computer, internet).	MP4: テレビ、スマホ、PC、ネットなど、ほぼ何でも再生できます。
+WMV: an old Windows format.	WMV: 古いWindows形式。
+MKV: keeps several audio tracks and subtitles; not every TV plays it.	MKV: 複数の音声と字幕を保持。再生できないテレビもあります。
+WebM: made for web pages.	WebM: ウェブページ向け。
+AVI: an old format for old players; bigger files.	AVI: 古い機器向けの古い形式。ファイルは大きめ。
+MOV: the Apple format (iPhone, Mac).	MOV: Appleの形式（iPhone、Mac）。
+MP3: plays everywhere. Small file, loses a little quality.	MP3: どこでも再生可能。小さいが少し音質が落ちます。
+M4A (AAC): sounds better than MP3 at the same size.	M4A (AAC): 同じサイズならMP3より高音質。
+WAV: no quality loss, very big file. The bitrate choice does not apply.	WAV: 劣化なし、非常に大きい。ビットレート指定は無効。
+FLAC: no quality loss, about half the size of WAV. The bitrate choice does not apply.	FLAC: 劣化なし、WAVの約半分。ビットレート指定は無効。
+WMA: the Windows audio format.	WMA: Windowsの音声形式。
+OGG: a free format, common in games.	OGG: ゲームでよく使われる自由な形式。
+Opus: excellent for voice in small files.	Opus: 小さいファイルで音声に最適。
+PNG: no quality loss, keeps transparency. Good for screenshots and logos.	PNG: 劣化なし、透過を保持。画面コピーやロゴ向け。
+JPG: small files for photos; loses a little quality and has no transparency.	JPG: 写真向けで小さい。少し劣化し、透過はありません。
+BMP: not compressed, very big.	BMP: 非圧縮で非常に大きい。
+TIF: for printing and scanning; big files.	TIF: 印刷やスキャン向け。大きいファイル。
+GIF: only 256 colors.	GIF: 256色のみ。
+PDF: looks the same on any device; good for sending and printing.	PDF: どの機器でも同じ見た目。送付や印刷に最適。
+IMG: an exact copy of a disk, sector by sector.	IMG: ディスクのセクター単位の完全コピー。
+VHD: a virtual disk that Windows opens (up to 2 TB).	VHD: Windowsで開ける仮想ディスク（最大2TB）。
+VHDX: the newer virtual disk of Windows and Hyper-V.	VHDX: WindowsとHyper-Vの新しい仮想ディスク。
+VMDK: the virtual disk of VMware and VirtualBox.	VMDK: VMwareとVirtualBoxの仮想ディスク。
+IMG.GZ: a compressed disk copy, to keep or send.	IMG.GZ: 保管や送付用の圧縮ディスクコピー。
+DOCX: a Word document.	DOCX: Word文書。
+TXT: plain text, with no formatting.	TXT: 書式のないテキスト。
+HTML: a web page.	HTML: ウェブページ。
+CSV: a table saved as text; opens in Excel.	CSV: テキスト形式の表。Excelで開けます。
+XLSX: an Excel spreadsheet.	XLSX: Excelのスプレッドシート。
+JSON: data for programs.	JSON: プログラム向けのデータ。
+DOC: the old Word format.	DOC: 古いWord形式。
+ODT: a LibreOffice document.	ODT: LibreOfficeの文書。
+RTF: formatted text that almost any editor opens.	RTF: ほとんどのエディターで開ける書式付きテキスト。
+SRT: video subtitles.	SRT: 動画の字幕。
+VTT: subtitles for web videos.	VTT: ウェブ動画の字幕。
+Resolution and frames per second only go down: a small video is never enlarged. 1080p is the height; a vertical video stays vertical.	解像度とフレームレートは下げるだけで、小さい動画は拡大しません。1080pは高さで、縦向きの動画は縦のままです。
+The bitrate is how much data each second uses: higher sounds better and makes a bigger file. A better setting cannot restore what the original lost.	ビットレートは1秒あたりのデータ量です。高いほど高音質で大きくなります。元で失われた音は戻りません。
+H.265 (smaller, slower, newer devices)	H.265（小さく低速、新しい機器向け）
+Same loudness in all files	全ファイルの音量をそろえる
+Frames per second:	フレームレート:
+Audio quality:	音質:
+Quality (bitrate):	品質（ビットレート）:
+folder or path fragment; several separated by ; (e.g. D:\Backup)	フォルダーまたはパスの一部。; で区切る（例: D:\Backup）
+Text	テキスト
+password	パスワード
+A hash is the fingerprint of a text or file: if a single byte changes, the result changes. Use it to check a download.	ハッシュはテキストやファイルの指紋です。1バイトでも変われば結果が変わります。ダウンロードの確認に使えます。
+HMAC key (advanced):	HMACキー（上級）:
+Proves who signed a file and that it did not change. Keep the private key to yourself and give the public key to others. Not PGP.	誰が署名したか、改変がないかを証明します。秘密鍵は自分だけで保管し、公開鍵を相手に渡します。PGPではありません。
+File used as cover:	隠し先ファイル:
+1 pass (fast, enough in most cases)	1回（高速・通常は十分）
+Regular expression (advanced)	正規表現（上級）
+Audio tracks:	音声トラック:
+Main one only	メインのみ
+All of them	すべて
+Choose by language	言語で選ぶ
+Choosing audio tracks needs FFmpeg.	音声トラックの選択にはFFmpegが必要です。
+Choose the audio tracks	音声トラックを選択
+Choose the audio tracks.	音声トラックを選んでください。
+Check what stays in the new videos. A file that has none of the checked ones keeps its main audio.	新しい動画に残すものにチェックします。該当がないファイルはメイン音声を残します。
+Only the main audio of each video stays.	各動画のメイン音声だけが残ります。
+Every audio track stays.	すべての音声トラックが残ります。
+Nothing chosen yet: add the videos and press Choose.	未選択です。動画を追加して「選択」を押してください。
+Stays:	残る音声:
+videos:	動画:
+No audio was found in these videos.	これらの動画に音声がありません。
+None of the chosen audio tracks, kept the main one: 	選択した音声がないためメインを保持: 
+Track without language, number	言語情報なしのトラック番号
+Portuguese	ポルトガル語
+English	英語
+Spanish	スペイン語
+French	フランス語
+German	ドイツ語
+Italian	イタリア語
+Japanese	日本語
+Chinese	中国語
+Korean	韓国語
+Russian	ロシア語
+Hindi	ヒンディー語
+Arabic	アラビア語
+M4V: the MP4 used by Apple devices.	M4V: Apple機器で使われるMP4。
+MPG (MPEG-2): for DVD players and old equipment.	MPG (MPEG-2): DVDプレーヤーや古い機器向け。
+TS: broadcast TV and streaming format.	TS: テレビ放送や配信の形式。
+FLV: the old Flash video, still used in some streaming.	FLV: 旧Flashの動画。一部の配信で使用。
+3GP: for old mobile phones.	3GP: 古い携帯電話向け。
+AAC: like M4A, without the file wrapper.	AAC: M4Aの中身のみ（コンテナなし）。
+M4B: audiobook; players remember where you stopped.	M4B: オーディオブック。再生位置を記憶します。
+AIFF: no quality loss, very big; Apple's WAV. The bitrate choice does not apply.	AIFF: 劣化なし、大きい。Apple版WAV。ビットレート指定は無効。
+AC3 (Dolby Digital): for home theaters and DVD.	AC3（ドルビーデジタル）: ホームシアターやDVD向け。
+MP2: used in radio, TV and DVD.	MP2: ラジオ、テレビ、DVDで使用。
+ICO: a Windows icon (16, 32, 48 and 256 pixels).	ICO: Windowsのアイコン（16、32、48、256ピクセル）。
+WebP: small pictures for web sites.	WebP: ウェブ向けの小さい画像。
+TGA: used in games and 3D programs.	TGA: ゲームや3Dソフトで使用。
+MD (Markdown): simple formatted text, used in documentation.	MD（Markdown）: 文書でよく使う簡易書式テキスト。
+TSV: a table in text, columns separated by tabs.	TSV: タブ区切りの表。
+XML: data for programs and integrations.	XML: プログラムや連携向けのデータ。
+YAML: data that is easy to read, used in settings files.	YAML: 読みやすいデータ形式。設定ファイルで使用。
+SQL: commands that load the table into a database.	SQL: 表をデータベースに取り込む命令。
+ASS: subtitles with style and position.	ASS: 装飾と位置を指定できる字幕。
+GIF: only 256 colors. A video becomes a short silent animation.	GIF: 256色のみ。動画は音声なしの短いアニメになります。
+HMAC key:	HMACキー:
+advanced, optional	上級・任意
