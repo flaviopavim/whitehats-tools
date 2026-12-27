@@ -1851,3 +1851,24 @@ Renaming inside Windows or Program Files is not allowed.	No se permite renombrar
 Write dates as YYYY-MM-DD.	Escriba las fechas como AAAA-MM-DD.
 Could not write the undo journal, so nothing was renamed.	No se pudo guardar el registro para deshacer, así que no se renombró nada.
 There is nothing to undo.	No hay nada que deshacer.
+Windows repair	Reparar Windows
+For a Windows that crashes, shows errors or fails to update: the official repair tools, without typing commands.	Para un Windows que se cuelga, muestra errores o no se actualiza: las herramientas oficiales de reparación, sin escribir comandos.
+Start here: compares the protected Windows files with the originals and replaces the damaged ones.	Empiece aquí: compara los archivos protegidos de Windows con los originales y sustituye los dañados.
+Check and repair system files	Verificar y reparar archivos del sistema
+If the step above could not repair everything: check the Windows image and repair it (may download from Windows Update).	Si el paso anterior no pudo reparar todo: compruebe la imagen de Windows y repárela (puede descargar de Windows Update).
+Quick check	Comprobación rápida
+Full scan	Análisis completo
+Repair image	Reparar imagen
+File system of the Windows disk, read only: nothing is changed.	Sistema de archivos del disco de Windows, solo lectura: no se cambia nada.
+Check the Windows disk	Comprobar el disco de Windows
+System files (SFC)	Archivos del sistema (SFC)
+Windows image (DISM)	Imagen de Windows (DISM)
+Windows disk (chkdsk)	Disco de Windows (chkdsk)
+Run as administrator to repair Windows.	Ejecute como administrador para reparar Windows.
+This may replace damaged Windows files and takes from 5 to 40 minutes. It cannot be stopped halfway: keep the computer on until it finishes. Continue?	Esto puede sustituir archivos dañados de Windows y tarda de 5 a 40 minutos. No se puede detener a la mitad: deje el equipo encendido hasta que termine. ¿Continuar?
+Running… the progress appears below.	Ejecutando… el progreso aparece abajo.
+Stopped.	Detenido.
+Could not start the Windows tool.	No se pudo iniciar la herramienta de Windows.
+Finished. Restart the computer to complete the repair.	Terminado. Reinicie el equipo para completar la reparación.
+Finished. Read the result below.	Terminado. Lea el resultado abajo.
+Finished with a warning or error. Read the result below.	Terminado con aviso o error. Lea el resultado abajo.

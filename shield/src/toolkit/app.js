@@ -81,13 +81,14 @@
         startup: '<path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>',
         clean: '<path d="M4 20l8-8M13 5l6 6-7 7-6-6z"/><path d="M16 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>',
         perf: '<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/>',
+        tweaks: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><path d="M16 4v6M10 14v6"/>',
         files: '<path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>',
         more: '<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/>',
         repair: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3M19 6v4"/><path d="M5 12v6c0 1.7 3.1 3 7 3"/><circle cx="17" cy="17" r="3"/><path d="M19.2 19.2L22 22"/>',
         pw: '<rect x="5" y="11" width="14" height="9" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     };
     const sections = {};
-    const order = ['dash', 'av', 'audit', 'net', 'ports', 'lan', 'block', 'startup', '-', 'clean', 'perf', 'files', 'more', 'pw', '-', 'repair'];
+    const order = ['dash', 'av', 'audit', 'net', 'ports', 'lan', 'block', 'startup', '-', 'clean', 'perf', 'tweaks', 'files', 'more', 'pw', '-', 'repair'];
     let current = null;
     const timers = new Set();
     function show(id) {
@@ -530,8 +531,8 @@
     function buildPorts() {
         const el = h('div');
         const box = h('div', { class: 'list' });
-        const filter = h('input', { type: 'text', class: 'grow', placeholder: T('ports.filter') });
-        const number = h('input', { type: 'text', style: 'width:110px', placeholder: T('ports.number'), maxlength: '5' });
+        const filter = h('input', { type: 'search', class: 'tx', placeholder: T('ports.filter'), style: 'margin:0 0 10px' });
+        const number = h('input', { type: 'text', inputmode: 'numeric', placeholder: '3389', maxlength: '5' });
         const proto = h('select', {}, h('option', { value: 'TCP', text: 'TCP' }), h('option', { value: 'UDP', text: 'UDP' }));
         const blockBtn = h('button', { class: 'btn primary', text: T('block.add') });
         const refresh = h('button', { class: 'btn', text: T('common.refresh') });
@@ -561,8 +562,13 @@
         refresh.addEventListener('click', () => busy(refresh, load));
         blockBtn.addEventListener('click', () => change(proto.value, Number(number.value), true));
         el.append(head(T('ports.title'), T('ports.sub'), refresh),
-            h('div', { class: 'card row', style: 'gap:10px' }, proto, number, blockBtn, filter),
-            h('p', { class: 'dim small', text: T('ports.note') }), box);
+            h('div', { class: 'card' }, h('b', { text: T('ports.block_title') }),
+                h('div', { class: 'form', style: 'margin-top:10px' },
+                    h('label', { class: 'field', style: 'width:110px' }, h('span', { text: T('ports.proto') }), proto),
+                    h('label', { class: 'field', style: 'width:160px' }, h('span', { text: T('ports.number') }), number),
+                    blockBtn),
+                h('div', { class: 'dim small', style: 'margin-top:10px', text: T('ports.note') })),
+            h('h2', { text: T('ports.list') }), filter, box);
         return { el, onShow() { load(); } };
     }
 
@@ -847,15 +853,112 @@
                     } }))))))));
         }
         procBtn.addEventListener('click', () => busy(procBtn, loadProcs));
-        el.append(head(T('perf.title'), T('perf.sub')), cards, h('h2', { text: T('perf.drives') }), drives, h('div', { style: 'margin-top:12px' }, plans),
+        const boost = buildBoost();
+        const hardware = buildHardware();
+        el.append(head(T('perf.title'), T('perf.sub')), cards, h('h2', { text: T('boost.title') }), boost.el, h('h2', { text: T('hw.title') }), hardware.el, h('h2', { text: T('perf.drives') }), drives, h('div', { style: 'margin-top:12px' }, plans),
             h('div', { class: 'notice', style: 'margin-top:12px', text: T('perf.tip') }),
             h('div', { class: 'row', style: 'margin:26px 0 10px' }, h('h2', { class: 'grow', style: 'margin:0', text: T('perf.procs') }), procBtn), procBox);
         let loaded = false;
         return {
             el,
-            onShow() { stats(); this.t = every(3000, stats); if (!loaded) { loaded = true; loadPlans(); loadProcs(); } },
-            onHide() { clearInterval(this.t); timers.delete(this.t); },
+            onShow() {
+                stats(); this.t = every(3000, stats);
+                hardware.sample(); this.h = every(4000, hardware.sample);
+                if (!loaded) { loaded = true; loadPlans(); loadProcs(); boost.load(); hardware.identify(); }
+            },
+            onHide() { for (const t of [this.t, this.h]) { clearInterval(t); timers.delete(t); } },
         };
+    }
+
+    // ── WINDOWS TWEAKS ──────────────────────────────────────────────────────────────────────────
+    function buildTweaks() {
+        const el = h('div');
+        const body = h('div');
+        async function load() {
+            const list = await guard(() => S.tweaks.list(), null);
+            if (!list) { body.replaceChildren(); return; }
+            const act = async (btn, fn) => busy(btn, async () => {
+                const r = await guard(fn, null);
+                if (r) toast(T(r.ok ? 'tw.done' : 'tw.failed'));
+                await load();
+            });
+            body.replaceChildren(...['ui', 'privacy', 'background', 'explorer', 'games'].map((g) => h('div', {}, h('h2', { text: T(`tw.g.${g}`) }), h('div', { class: 'list' }, list.filter((t) => t.group === g).map((t) => {
+                const apply = h('button', { class: 'btn sm primary', text: T('tw.apply'), onclick: () => act(apply, () => S.tweaks.apply(t.id)) });
+                const undo = h('button', { class: 'btn sm', text: T('tw.undo'), onclick: () => act(undo, () => S.tweaks.restore(t.id)) });
+                return h('div', { class: 'item', style: 'align-items:center' },
+                    h('div', { class: 'grow', style: 'min-width:0' }, h('div', { class: 't', text: T(`tw.${t.id}`) }), h('div', { class: 'd', text: T(`tw.${t.id}_d`) })),
+                    t.state === 'applied' ? h('span', { class: 'chip ok', text: T('tw.applied') }) : t.state === 'partial' ? h('span', { class: 'chip warn', text: T('tw.partial') }) : null,
+                    h('div', { class: 'row gap', style: 'flex:none' }, t.state !== 'applied' ? apply : null, t.restorable ? undo : null));
+            })))));
+        }
+        el.append(head(T('tw.title'), T('tw.sub')), h('div', { class: 'notice', text: T('tw.note') }), body);
+        return { el, onShow() { load(); } };
+    }
+
+    // ── GAME MODE AND HARDWARE (parts of the performance page) ──────────────────────────────────
+    function buildBoost() {
+        const box = h('div', { class: 'card' });
+        let procs = [];
+        const check = (key, on) => h('input', { type: 'checkbox', class: 'ck', checked: on, 'data-k': key });
+        const opts = { power: check('power', true), gameMode: check('gameMode', true), lower: check('lower', false), trim: check('trim', false) };
+        const game = h('select', { class: 'tx' });
+        const list = h('div', { style: 'max-height:180px;overflow:auto;margin:8px 0;display:none' });
+        const result = h('div', { class: 'dim small', style: 'margin-top:8px' });
+        const needList = () => opts.lower.checked || opts.trim.checked;
+        async function loadProcs() {
+            procs = await guard(() => S.boost.candidates(), []);
+            game.replaceChildren(h('option', { value: '0', text: T('boost.nogame') }), ...procs.map((p) => h('option', { value: String(p.id), text: `${p.game ? '★ ' : ''}${p.name} (${fmtBytes(p.ws)})` })));
+            const found = procs.find((p) => p.game);
+            if (found) game.value = String(found.id);
+            list.replaceChildren(...procs.map((p) => h('label', { class: 'row gap', style: 'cursor:pointer;padding:2px 0' }, h('input', { type: 'checkbox', class: 'ck', value: String(p.id), checked: !p.game && p.ws > 200 * 1048576 }), h('span', { class: 'grow ell', text: p.name }), h('span', { class: 'mono dim', text: fmtBytes(p.ws) }))));
+        }
+        for (const k of ['lower', 'trim']) opts[k].addEventListener('change', () => { list.style.display = needList() ? '' : 'none'; });
+        async function refresh() {
+            const st = await S.boost.status().catch(() => ({ active: false }));
+            const head2 = [h('b', { text: T('boost.title') }), h('div', { class: 'dim small', style: 'margin:3px 0 10px', text: T('boost.d') })];
+            if (st.active) {
+                const off = h('button', { class: 'btn primary', text: T('boost.off'), onclick: () => busy(off, async () => { const r = await guard(() => S.boost.off(), null); if (r) toast(T(r.ok ? 'boost.restored' : 'boost.partial')); result.replaceChildren(); await refresh(); }) });
+                box.replaceChildren(...head2, h('div', { class: 'row' }, h('span', { class: 'chip ok', text: T('boost.active', { d: fmtDate(st.since) }) }), h('span', { class: 'grow' }), off), result);
+                return;
+            }
+            const on = h('button', { class: 'btn primary', text: T('boost.on'), onclick: () => busy(on, async () => {
+                const r = await guard(() => S.boost.on({ power: opts.power.checked, gameMode: opts.gameMode.checked, lower: opts.lower.checked, trim: opts.trim.checked, gamePid: Number(game.value), background: needList() ? [...list.querySelectorAll('input:checked')].map((c) => Number(c.value)) : [] }), null);
+                if (r?.done) result.replaceChildren(...r.done.map((x) => h('div', { text: `${T(`boost.${x.id}`)}: ${T(`boost.r.${x.result}`)}${x.count === undefined ? '' : ` (${x.count})`}` })));
+                await refresh();
+            }) });
+            const label = (cb, key) => h('label', { class: 'row gap', style: 'cursor:pointer' }, cb, h('span', { text: T(key) }));
+            box.replaceChildren(...head2, h('div', { class: 'grid g2' }, label(opts.power, 'boost.power'), label(opts.gameMode, 'boost.gamemode'), label(opts.lower, 'boost.lower'), label(opts.trim, 'boost.trim')),
+                h('div', { class: 'row gap', style: 'margin-top:10px' }, h('span', { class: 'dim', text: T('boost.game') }), h('div', { class: 'grow' }, game), on), list, result);
+        }
+        return { el: box, async load() { await refresh(); await loadProcs(); } };
+    }
+
+    function buildHardware() {
+        const info = h('div', { class: 'card' });
+        const live = h('div', { class: 'card', style: 'margin-top:8px' });
+        let busySample = false;
+        const rows = (pairs) => pairs.filter(([, v]) => v).map(([k, v]) => h('div', { class: 'row' }, h('span', { class: 'dim', style: 'width:130px;flex:none', text: k }), h('span', { class: 'grow ell', text: v })));
+        async function identify() {
+            const i = await S.hw.identify().catch(() => null);
+            if (!i) return;
+            const arr = (x) => [x ?? []].flat();
+            info.replaceChildren(...rows([[T('hw.cpu'), `${i.cpu} · ${i.cores}/${i.threads}`], [T('hw.gpu'), arr(i.gpus).map((g) => `${g.name} (${g.driver})`).join(', ')],
+                [T('hw.ram'), `${fmtBytes(i.ram)} · ${arr(i.modules).map((m) => `${fmtBytes(m.size)} ${m.mhz} MHz`).join(' + ')}`], [T('hw.machine'), i.machine], [T('hw.board'), `${i.board} · BIOS ${i.bios}`], [T('hw.os'), i.os]]));
+        }
+        async function sample() {
+            if (busySample) return;
+            busySample = true;
+            const s = await S.hw.sample().catch(() => null);
+            busySample = false;
+            if (!s) return;
+            const bar = (pct) => h('div', { class: `bar ${pct > 90 ? 'bad' : pct > 75 ? 'warn' : ''}` }, h('i', { style: `width:${pct}%` }));
+            live.replaceChildren(h('b', { text: T('hw.cores') }),
+                h('div', { class: 'grid g4', style: 'margin:8px 0 12px' }, s.cores.map((c, n) => h('div', {}, h('div', { class: 'dim small mono', text: `#${n} ${c}%` }), bar(c)))),
+                s.disks.map((d) => h('div', { class: 'row gap' }, h('span', { class: 'mono', style: 'width:130px;flex:none', text: d.name }), h('div', { class: 'grow' }, bar(Math.max(0, Math.min(100, d.busy)))), h('span', { class: 'mono dim small', style: 'width:190px;text-align:right', text: `↓ ${fmtBytes(d.read)}/s ↑ ${fmtBytes(d.write)}/s` }))),
+                s.gpu.map((g) => h('div', { class: 'row gap', style: 'margin-top:8px' }, h('span', { class: 'ell', style: 'width:130px;flex:none', text: g.name }), h('div', { class: 'grow' }, bar(g.util ?? 0)), h('span', { class: 'mono dim small', style: 'width:190px;text-align:right', text: [g.util === null ? null : `${g.util}%`, g.used === null ? null : `${fmtBytes(g.used)}`, g.temp === null ? null : `${g.temp} °C`].filter(Boolean).join(' · ') }))),
+                h('div', { class: 'dim small', style: 'margin-top:8px', text: T('hw.note') }));
+        }
+        return { el: h('div', {}, info, live), identify, sample };
     }
 
     // ── FILES ───────────────────────────────────────────────────────────────────────────────────
@@ -1174,6 +1277,7 @@
     sections.startup = buildStartup();
     sections.clean = buildClean();
     sections.perf = buildPerf();
+    sections.tweaks = buildTweaks();
     sections.files = buildFiles();
     sections.more = buildMore();
     sections.pw = buildPw();

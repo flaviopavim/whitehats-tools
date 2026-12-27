@@ -1869,3 +1869,24 @@ Renaming inside Windows or Program Files is not allowed.	Windows や Program Fil
 Write dates as YYYY-MM-DD.	日付は YYYY-MM-DD の形式で入力してください。
 Could not write the undo journal, so nothing was renamed.	取り消し用の記録を書き込めないため、何も変更していません。
 There is nothing to undo.	元に戻すものはありません。
+Windows repair	Windows の修復
+For a Windows that crashes, shows errors or fails to update: the official repair tools, without typing commands.	フリーズ、エラー、更新の失敗が起きる Windows 向け：公式の修復ツールをコマンド入力なしで実行します。
+Start here: compares the protected Windows files with the originals and replaces the damaged ones.	まずはここから：保護された Windows ファイルを元のファイルと比較し、破損したものを置き換えます。
+Check and repair system files	システムファイルの検査と修復
+If the step above could not repair everything: check the Windows image and repair it (may download from Windows Update).	上の手順で直しきれない場合：Windows イメージを確認して修復します（Windows Update からダウンロードすることがあります）。
+Quick check	簡易チェック
+Full scan	完全スキャン
+Repair image	イメージを修復
+File system of the Windows disk, read only: nothing is changed.	Windows ディスクのファイルシステム（読み取り専用）：何も変更しません。
+Check the Windows disk	Windows ディスクを確認
+System files (SFC)	システムファイル (SFC)
+Windows image (DISM)	Windows イメージ (DISM)
+Windows disk (chkdsk)	Windows ディスク (chkdsk)
+Run as administrator to repair Windows.	Windows を修復するには管理者として実行してください。
+This may replace damaged Windows files and takes from 5 to 40 minutes. It cannot be stopped halfway: keep the computer on until it finishes. Continue?	破損した Windows ファイルを置き換えることがあり、5〜40 分かかります。途中で止められないため、完了まで電源を切らないでください。続行しますか？
+Running… the progress appears below.	実行中…進行状況は下に表示されます。
+Stopped.	停止しました。
+Could not start the Windows tool.	Windows ツールを開始できませんでした。
+Finished. Restart the computer to complete the repair.	完了しました。修復を終えるには再起動してください。
+Finished. Read the result below.	完了しました。下の結果を確認してください。
+Finished with a warning or error. Read the result below.	警告またはエラーで終了しました。下の結果を確認してください。

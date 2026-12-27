@@ -1869,3 +1869,24 @@ Renaming inside Windows or Program Files is not allowed.	不允许在 Windows �
 Write dates as YYYY-MM-DD.	请按 YYYY-MM-DD 填写日期。
 Could not write the undo journal, so nothing was renamed.	无法写入撤销记录，因此未重命名任何文件。
 There is nothing to undo.	没有可撤销的操作。
+Windows repair	Windows 修复
+For a Windows that crashes, shows errors or fails to update: the official repair tools, without typing commands.	适用于崩溃、报错或无法更新的 Windows：无需输入命令即可使用官方修复工具。
+Start here: compares the protected Windows files with the originals and replaces the damaged ones.	从这里开始：将受保护的 Windows 文件与原始文件比较，并替换损坏的文件。
+Check and repair system files	检查并修复系统文件
+If the step above could not repair everything: check the Windows image and repair it (may download from Windows Update).	如果上一步未能全部修复：检查并修复 Windows 映像（可能从 Windows 更新下载）。
+Quick check	快速检查
+Full scan	完整扫描
+Repair image	修复映像
+File system of the Windows disk, read only: nothing is changed.	Windows 磁盘的文件系统，只读：不做任何更改。
+Check the Windows disk	检查 Windows 磁盘
+System files (SFC)	系统文件 (SFC)
+Windows image (DISM)	Windows 映像 (DISM)
+Windows disk (chkdsk)	Windows 磁盘 (chkdsk)
+Run as administrator to repair Windows.	请以管理员身份运行以修复 Windows。
+This may replace damaged Windows files and takes from 5 to 40 minutes. It cannot be stopped halfway: keep the computer on until it finishes. Continue?	这可能会替换损坏的 Windows 文件，需要 5 到 40 分钟。中途无法停止：请保持开机直到完成。是否继续？
+Running… the progress appears below.	正在运行…进度显示在下方。
+Stopped.	已停止。
+Could not start the Windows tool.	无法启动 Windows 工具。
+Finished. Restart the computer to complete the repair.	已完成。请重启电脑以完成修复。
+Finished. Read the result below.	已完成。请查看下面的结果。
+Finished with a warning or error. Read the result below.	已完成，但有警告或错误。请查看下面的结果。

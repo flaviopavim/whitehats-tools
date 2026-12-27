@@ -41,6 +41,12 @@ Only USB, SD and removable drives are listed, never the disk Windows runs from, 
 
 **Optical and removable media** — sector by sector rescue of CD/DVD/Blu-ray and floppies, audio CD to WAV. Copy protection is not circumvented.
 
+## Windows repair
+
+For a Windows that crashes or fails to update: `sfc /scannow`, DISM (CheckHealth, ScanHealth, RestoreHealth) and a
+read-only `chkdsk` of the Windows disk, with their real output in the window. The commands are a fixed list and run
+from System32. Operations that can replace system files ask first and cannot be stopped halfway.
+
 ## Command line
 
 `recover drives | disks | layout | findparts | scan | recover | shadows | selftest`

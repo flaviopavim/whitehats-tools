@@ -10,6 +10,9 @@ const { createNetTools } = require('./nettools.cjs');
 const { createAv, createGuard } = require('./av.cjs');
 const { createDisk } = require('./disk.cjs');
 const { createStartup } = require('./startup.cjs');
+const { createTweaks } = require('./tweaks.cjs');
+const { createGameBoost } = require('./gameboost.cjs');
+const { createHardware } = require('./hardware.cjs');
 const syscheck = require('./syscheck.cjs');
 const audit = require('./audit.cjs');
 const network = require('./network.cjs');
@@ -51,6 +54,9 @@ function createToolkit({ app, settings, system, globalShortcut }) {
     const disk = createDisk();
     const backup = createBackup({ settings });
     const startup = createStartup();
+    const tweaks = createTweaks({ dir });
+    const boost = createGameBoost({ dir });
+    const hardware = createHardware();
     const processes = perf.createProcesses();
     const cleaner = createCleaner({ isAdmin });
     const ports = createPorts({ isAdmin });
@@ -177,6 +183,18 @@ function createToolkit({ app, settings, system, globalShortcut }) {
     handle('tk:perf:plans', () => perf.powerPlans());
     handle('tk:perf:setplan', (guid) => perf.setPowerPlan(String(guid)));
     handle('tk:startup:list', () => startup.list());
+    handle('tk:tweaks:list', () => tweaks.list());
+    handle('tk:tweaks:apply', (id) => tweaks.apply(String(id)));
+    handle('tk:tweaks:restore', (id) => tweaks.restore(String(id)));
+    handle('tk:boost:status', () => boost.status());
+    handle('tk:boost:candidates', () => boost.candidates());
+    handle('tk:boost:on', (opts) => boost.activate({
+        power: Boolean(opts?.power), gameMode: Boolean(opts?.gameMode), lower: Boolean(opts?.lower), trim: Boolean(opts?.trim),
+        gamePid: Number(opts?.gamePid) || 0, background: Array.isArray(opts?.background) ? opts.background.map(Number) : [],
+    }));
+    handle('tk:boost:off', () => boost.restore());
+    handle('tk:hw:identify', () => hardware.identify());
+    handle('tk:hw:sample', () => hardware.sample());
     handle('tk:startup:toggle', (id, enabled) => startup.setEnabled(String(id), Boolean(enabled)));
 
     // ── Files ───────────────────────────────────────────────────────────────────────────────────

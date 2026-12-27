@@ -29,6 +29,7 @@
 #include "usbwriter.h"
 #include "batch.h"
 #include "rename.h"
+#include "winfix.h"
 #include "diskimage.h"
 #include "moveby.h"
 #include "documents.h"
@@ -673,6 +674,16 @@ int selftest() {
             Control c; c.quiet = true; usbw::copy_tree(from, to, k, c); CHECK(usbw::inspect(to).total == 7);
             std::filesystem::remove_all(root, ec); std::filesystem::remove(a, ec); std::filesystem::remove(b, ec);
         } catch (std::exception& e) { printf("usb writer: %s\n", e.what()); CHECK(false); }
+    }
+    {   // Windows repair: output decoding (SFC writes UTF-16, DISM the console code page) and the fixed command list
+        std::vector<std::pair<std::wstring, bool>> got;
+        auto out = [&](const std::wstring& s, bool transient) { got.push_back({s, transient}); };
+        winfix::Decoder a; const char u16[] = "\xFF\xFEO\0K\0 \0\xE9\0\r\0\n\0";
+        a.feed(u16, 3, out); a.feed(u16 + 3, sizeof u16 - 4, out); a.flush(out);
+        CHECK(got.size() == 1 && got[0].first == L"OK \x00E9" && !got[0].second);
+        got.clear(); winfix::Decoder b; b.feed("10%\r20%\r\ndone", 14, out); b.flush(out);
+        CHECK(got.size() == 3 && got[0].second && got[0].first == L"10%" && !got[1].second && got[2].first == L"done");
+        for (const auto& op : winfix::OPS) CHECK(op.modifies == (std::string(op.id) == "sfc" || std::string(op.id) == "restore"));
     }
     printf(g_fail ? "%d of %d checks FAILED\n" : "OK: %d checks\n", g_fail ? g_fail : g_n, g_n); return g_fail ? 1 : 0;
 }
