@@ -10,7 +10,7 @@ In the order the installer lists them:
 
 | Tool | Folder | What it does | Needs admin |
 |---|---|---|---|
-| [WhiteHats Shield](shield/README.md) | `shield/` | Antivirus helper (Microsoft Defender + heuristics), Windows audit, cleanup, performance, game mode, hardware monitor, Windows tweaks, passwords, ports, site blocking and network tools | Only for some actions |
+| [WhiteHats Shield](shield/README.md) | `shield/` | Antivirus helper (Microsoft Defender + heuristics), Windows audit, cleanup, performance, game mode, hardware monitor, background process agent, Windows tweaks, passwords, ports, site blocking and network tools | Only for some actions |
 | [WhiteHats File Manager](file-manager/README.md) | `file-manager/`, `crypt/`, `converter/`, `shredder/` | Duplicates, empty folders, batch tools, bulk renaming, [scheduled backups](file-manager/README.md#scheduled-backups), [encryption and signatures](crypt/README.md), [converting](converter/README.md) and [shredding](shredder/README.md) | No (run as administrator for system folders) |
 | [WhiteHats Recovery](disk-repair/README.md) | `disk-repair/`, `data-repair/` | Recovers deleted files, repairs disks, partitions, discs, USB drives and Windows itself (SFC, DISM), writes [bootable pen drives](disk-repair/README.md#bootable-usb-drive), and [repairs corrupted files and videos](data-repair/README.md) | Yes, to access disks |
 | [WhiteHats Devices](devices/README.md) | `devices/` | Controls ESP32/ESP8266 boards and other devices over the internet, with a WhiteHats account | No |

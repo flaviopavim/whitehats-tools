@@ -46,14 +46,17 @@ if (!app.requestSingleInstanceLock()) {
         const system = createSystem({ app, settings, i18n, onOpen: () => toolkit?.open() });
         toolkit = createToolkit({ app, settings, system, globalShortcut });
         toolkit.startGuardIfEnabled();
-        handle(parse(process.argv.slice(1)));
+        void toolkit.startAgent();
+        // "--background" is how Shield starts with Windows: only the tray, and nothing at all if nothing is enabled
+        if (process.argv.includes('--background')) {
+            if (toolkit.background()) showTray();
+            else app.quit();
+        } else handle(parse(process.argv.slice(1)));
         pending.splice(0).forEach(handle);
         await system.init(globalShortcut);
     });
 
-    // With Downloads protection on, Shield stays in the tray; without it, closing the window quits.
-    app.on('window-all-closed', () => {
-        if (!toolkit || !createSettings().get().guard) { app.quit(); return; }
+    function showTray() {
         if (tray) return;
         tray = new Tray(ICON);
         tray.setToolTip('WhiteHats Shield');
@@ -62,6 +65,12 @@ if (!app.requestSingleInstanceLock()) {
             { label: i18n.t('tray.quit'), click: () => app.quit() },
         ]));
         tray.on('click', () => toolkit.open());
+    }
+
+    // With Downloads protection or the agent on, Shield stays in the tray; without them, closing the window quits.
+    app.on('window-all-closed', () => {
+        if (toolkit?.background()) showTray();
+        else app.quit();
     });
 
     app.on('will-quit', () => { toolkit?.stop(); globalShortcut.unregisterAll(); });

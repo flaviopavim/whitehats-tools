@@ -12,7 +12,7 @@
 namespace fs = std::filesystem;
 
 #define APP L"WhiteHats Tools"
-#define VER L"2.3.0"
+#define VER L"2.4.0"
 #define UNI L"uninstall.exe"
 #define REGKEY L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\WhiteHatsTools"
 #define APPKEY L"Software\\WhiteHatsTools"
@@ -193,6 +193,7 @@ static void removeComp(const Comp& c, const fs::path& dir) {
         HKEY k; if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, KEY_WRITE, &k) == ERROR_SUCCESS) { RegDeleteValueW(k, L"WhiteHatsBackup"); RegCloseKey(k); }
     }
     if (!wcscmp(c.id, L"shield"))
+        { HKEY k; if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, KEY_WRITE, &k) == ERROR_SUCCESS) { RegDeleteValueW(k, L"WhiteHatsShield"); RegCloseKey(k); } }
         for (auto key : {L"Software\\Classes\\*\\shell\\WhiteHatsShield", L"Software\\Classes\\Directory\\shell\\WhiteHatsShield", L"Software\\Classes\\whitehats-shield"}) RegDeleteTreeW(HKEY_CURRENT_USER, key);
 }
 

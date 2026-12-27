@@ -16,6 +16,7 @@ contextBridge.exposeInMainWorld('shield', {
     startup: { list: call('tk:startup:list'), toggle: call('tk:startup:toggle') },
     tweaks: { list: call('tk:tweaks:list'), apply: call('tk:tweaks:apply'), restore: call('tk:tweaks:restore') },
     boost: { status: call('tk:boost:status'), candidates: call('tk:boost:candidates'), on: call('tk:boost:on'), off: call('tk:boost:off') },
+    agent: { state: call('tk:agent:state'), programs: call('tk:agent:programs'), config: call('tk:agent:config'), rule: call('tk:agent:rule'), unrule: call('tk:agent:unrule') },
     hw: { identify: call('tk:hw:identify'), sample: call('tk:hw:sample') },
     disk: { images: call('tk:disk:images'), big: call('tk:disk:big'), dups: call('tk:disk:dups'), cancel: call('tk:disk:cancel'), trash: call('tk:disk:trash'), reveal: call('tk:disk:reveal') },
     hash: { pick: call('tk:hash:pick'), compare: call('tk:hash:compare') },

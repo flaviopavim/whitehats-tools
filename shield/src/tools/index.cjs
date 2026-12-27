@@ -13,6 +13,7 @@ const { createStartup } = require('./startup.cjs');
 const { createTweaks } = require('./tweaks.cjs');
 const { createGameBoost } = require('./gameboost.cjs');
 const { createHardware } = require('./hardware.cjs');
+const { createAgent } = require('./agent.cjs');
 const syscheck = require('./syscheck.cjs');
 const audit = require('./audit.cjs');
 const network = require('./network.cjs');
@@ -57,6 +58,8 @@ function createToolkit({ app, settings, system, globalShortcut }) {
     const tweaks = createTweaks({ dir });
     const boost = createGameBoost({ dir });
     const hardware = createHardware();
+    const agent = createAgent({ dir, onChange: () => send('tk:agent:changed') });
+    const agentState = () => ({ ...agent.state(), packaged: app.isPackaged, autostart: Boolean(settings.get().agentAutostart) });
     const processes = perf.createProcesses();
     const cleaner = createCleaner({ isAdmin });
     const ports = createPorts({ isAdmin });
@@ -194,6 +197,18 @@ function createToolkit({ app, settings, system, globalShortcut }) {
     }));
     handle('tk:boost:off', () => boost.restore());
     handle('tk:hw:identify', () => hardware.identify());
+    handle('tk:agent:state', () => agentState());
+    handle('tk:agent:programs', () => agent.programs());
+    handle('tk:agent:config', async (c) => {
+        await agent.configure({ enabled: c?.enabled, mode: c?.mode, memory: c?.memory });
+        if (typeof c?.autostart === 'boolean' && app.isPackaged) {
+            app.setLoginItemSettings({ openAtLogin: c.autostart, name: 'WhiteHatsShield', args: ['--background'] });
+            settings.set({ agentAutostart: c.autostart });
+        }
+        return agentState();
+    });
+    handle('tk:agent:rule', (r) => agent.setRule({ id: Number(r?.id), priority: String(r?.priority ?? ''), cores: Number(r?.cores) || null, limit: Number(r?.limit) || null }));
+    handle('tk:agent:unrule', (name) => agent.removeRule(name));
     handle('tk:hw:sample', () => hardware.sample());
     handle('tk:startup:toggle', (id, enabled) => startup.setEnabled(String(id), Boolean(enabled)));
 
@@ -374,7 +389,10 @@ function createToolkit({ app, settings, system, globalShortcut }) {
         isWindow: () => Boolean(win && !win.isDestroyed()),
         av,
         startGuardIfEnabled() { if (settings.get().guard) guard.start(); },
-        stop() { guard.stop(); },
+        startAgent: () => agent.start(),
+        /** True when something keeps working after the window closes. */
+        background: () => Boolean(settings.get().guard) || agent.state().enabled,
+        stop() { guard.stop(); agent.stop(); },
     };
 }
 

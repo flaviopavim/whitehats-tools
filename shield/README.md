@@ -29,6 +29,18 @@ npm run pack
   using only what Windows has. Live GPU readings need an NVIDIA card (`nvidia-smi`). Processor temperature is not
   shown: it needs a sensor driver, which Shield does not install.
 
+## Background agent
+
+Off by default. When on, Shield stays in the tray (and can start with Windows) and:
+
+- applies **rules per program**: priority, number of cores and a CPU limit;
+- **balances the processor**: only while it is overloaded, background programs that hog it get a lower priority, and
+  get it back when things calm down (conservative, balanced or aggressive);
+- optionally **frees memory** of large background programs, only when memory is almost full and rarely.
+
+Original priority and cores are saved before they change and restored, and limits are lifted, when the agent is turned
+off or Shield quits. Windows processes are never touched, realtime priority is never used and no program is closed.
+
 ## Windows tweaks
 
 A fixed list of preferences of the current user (appearance, privacy, background apps, Explorer and games), applied

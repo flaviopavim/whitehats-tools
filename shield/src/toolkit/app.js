@@ -81,6 +81,7 @@
         startup: '<path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>',
         clean: '<path d="M4 20l8-8M13 5l6 6-7 7-6-6z"/><path d="M16 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>',
         perf: '<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/>',
+        agent: '<path d="M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8z"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
         tweaks: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><path d="M16 4v6M10 14v6"/>',
         files: '<path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>',
         more: '<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/>',
@@ -88,7 +89,7 @@
         pw: '<rect x="5" y="11" width="14" height="9" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     };
     const sections = {};
-    const order = ['dash', 'av', 'audit', 'net', 'ports', 'lan', 'block', 'startup', '-', 'clean', 'perf', 'tweaks', 'files', 'more', 'pw', '-', 'repair'];
+    const order = ['dash', 'av', 'audit', 'net', 'ports', 'lan', 'block', 'startup', '-', 'clean', 'perf', 'agent', 'tweaks', 'files', 'more', 'pw', '-', 'repair'];
     let current = null;
     const timers = new Set();
     function show(id) {
@@ -895,6 +896,67 @@
         return { el, onShow() { load(); } };
     }
 
+    // ── BACKGROUND AGENT ────────────────────────────────────────────────────────────────────────
+    function buildAgent() {
+        const el = h('div');
+        const enabled = h('input', { type: 'checkbox', class: 'ck' });
+        const autostart = h('input', { type: 'checkbox', class: 'ck' });
+        const memory = h('input', { type: 'checkbox', class: 'ck' });
+        const mode = h('select', {}, ['off', 'conservative', 'balanced', 'aggressive'].map((m) => h('option', { value: m, text: T(`agent.m_${m}`) })));
+        const program = h('select', {});
+        const priority = h('select', {}, ['', 'Idle', 'BelowNormal', 'Normal', 'AboveNormal', 'High'].map((p) => h('option', { value: p, text: T(`agent.p_${p || 'keep'}`) })));
+        const cores = h('select', {});
+        const limit = h('select', {}, [0, 5, 10, 20, 30, 50, 70].map((n) => h('option', { value: String(n), text: n ? `${n}%` : T('agent.no_limit') })));
+        const rules = h('div', { class: 'list' });
+        const log = h('div', { class: 'list' });
+        const add = h('button', { class: 'btn primary', text: T('agent.add') });
+        const label = (box, key) => h('label', { class: 'row gap', style: 'cursor:pointer;margin:6px 0' }, box, h('span', { text: T(key) }));
+        const field = (key, control, width) => h('label', { class: 'field', style: `width:${width}px` }, h('span', { text: T(key) }), control);
+        const summary = (r) => [r.priority ? T(`agent.p_${r.priority}`) : null, r.cores ? T('agent.r_cores', { n: r.cores }) : null, r.limit ? T('agent.r_limit', { n: r.limit }) : null].filter(Boolean).join(' · ');
+
+        function paint(s) {
+            if (!s) return;
+            enabled.checked = s.enabled;
+            memory.checked = s.memory;
+            autostart.checked = s.autostart;
+            autostart.disabled = !s.packaged;
+            mode.value = s.mode;
+            if (!cores.options.length) cores.replaceChildren(h('option', { value: '0', text: T('agent.all_cores') }), ...[1, 2, 4, 6, 8, 12, 16].filter((n) => n < s.ncpu).map((n) => h('option', { value: String(n), text: String(n) })));
+            rules.replaceChildren(...(s.rules.length ? s.rules.map((r) => h('div', { class: 'item', style: 'align-items:center' },
+                h('div', { class: 'grow' }, h('div', { class: 't', text: r.name }), h('div', { class: 'd', text: summary(r) })),
+                h('button', { class: 'btn sm', text: T('agent.remove'), onclick: async () => { await guard(() => S.agent.unrule(r.name), null); await refresh(); } }))) : [h('div', { class: 'empty', text: T('agent.no_rules') })]));
+            log.replaceChildren(...(s.log.length ? s.log.slice(0, 20).map((e) => h('div', { class: 'item' }, h('span', { class: 'mono dim', text: new Date(e.at).toLocaleTimeString(window.TL) }), h('div', { class: 'grow', text: T(`agent.l_${e.kind}`, { name: e.name }) }))) : [h('div', { class: 'empty', text: T('agent.no_log') })]));
+        }
+        const refresh = async () => paint(await S.agent.state().catch(() => null));
+        const config = async (patch) => paint(await guard(() => S.agent.config(patch), null));
+        async function programs() {
+            const list = await guard(() => S.agent.programs(), []);
+            program.replaceChildren(...list.map((p) => h('option', { value: String(p.id), text: `${p.name} (${fmtBytes(p.ws)})` })));
+        }
+        enabled.addEventListener('change', () => config({ enabled: enabled.checked }));
+        memory.addEventListener('change', () => config({ memory: memory.checked }));
+        autostart.addEventListener('change', () => config({ autostart: autostart.checked }));
+        mode.addEventListener('change', () => config({ mode: mode.value }));
+        add.addEventListener('click', () => busy(add, async () => {
+            const r = await guard(() => S.agent.rule({ id: Number(program.value), priority: priority.value, cores: Number(cores.value), limit: Number(limit.value) }), null);
+            if (r?.error) toast(T(`agent.err_${r.error}`));
+            await refresh();
+        }));
+
+        el.append(head(T('agent.title'), T('agent.sub')),
+            h('div', { class: 'card' }, label(enabled, 'agent.enable'), label(autostart, 'agent.autostart'), label(memory, 'agent.memory'),
+                h('div', { class: 'form', style: 'margin-top:10px' }, field('agent.balance', mode, 260)),
+                h('div', { class: 'dim small', style: 'margin-top:10px', text: T('agent.note') })),
+            h('h2', { text: T('agent.rules') }),
+            h('div', { class: 'card' }, h('div', { class: 'form' }, field('agent.program', program, 260), field('agent.priority', priority, 170), field('agent.cores', cores, 110), field('agent.limit', limit, 130), add)),
+            rules, h('h2', { text: T('agent.history') }), log);
+        return {
+            el,
+            onShow() { refresh(); programs(); this.t = every(4000, refresh); },
+            onHide() { clearInterval(this.t); timers.delete(this.t); },
+        };
+    }
+
     // ── GAME MODE AND HARDWARE (parts of the performance page) ──────────────────────────────────
     function buildBoost() {
         const box = h('div', { class: 'card' });
@@ -1278,6 +1340,7 @@
     sections.clean = buildClean();
     sections.perf = buildPerf();
     sections.tweaks = buildTweaks();
+    sections.agent = buildAgent();
     sections.files = buildFiles();
     sections.more = buildMore();
     sections.pw = buildPw();
