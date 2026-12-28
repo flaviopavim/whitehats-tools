@@ -1,5 +1,5 @@
 #pragma once
-// WhiteHats Crypt pages (.wh files, steganography, signatures, hashes and codes), part of WhiteHats File Manager.
+// WhiteHats Crypt pages (.whz files, steganography, signatures, hashes and codes), part of WhiteHats File Manager.
 // Include after ui.h and files_ui.h; the program's page enum has PG_ENC, PG_DEC, PG_HIDE, PG_REVEAL, PG_SIGN,
 // PG_HASH and PG_CODES.
 #include "whcrypt.h"
@@ -67,7 +67,7 @@ static void runEncrypt() {
 }
 static void runDecrypt() {
     CryptPage& c = cp[PG_DEC]; if (cBusy) return;
-    if (c.files.items.empty()) { warn("Add the .wh files."); return; }
+    if (c.files.items.empty()) { warn("Add the .whz files."); return; }
     std::wstring a = take(c.p1); if (a.empty()) { warn("Type the password."); return; }
     auto paths = c.files.items; std::wstring outDir;
     for (auto& p : paths) if (!destinationFor(p, outDir)) { wipe(a); return; }
@@ -94,8 +94,8 @@ static void runDecrypt() {
 static void buildPage(int p) {
     bool enc = p == PG_ENC; CryptPage& c = cp[p]; building = p;
     pg[p].title = enc ? L"Encrypt" : L"Decrypt";
-    pg[p].sub = enc ? L"Puts files and folders into a single password-protected .wh file (AES-256). Names and folders are encrypted too."
-                    : L"Opens .wh files into a new folder next to each one. Nothing is overwritten.";
+    pg[p].sub = enc ? L"Puts files and folders into a single password-protected .whz file (AES-256). Names and folders are encrypted too."
+                    : L"Opens .whz files into a new folder next to each one. Nothing is overwritten.";
     c.files.list = mkList(X_LIST); lvInit(c.files.list, {{L"Path", 620}, {L"Type", 100}});
     mkBtn(L"Add files…", X_ADD); if (enc) mkBtn(L"Add folder…", X_DIR); mkBtn(L"Remove", X_DEL); mkBtn(L"Clear list", X_CLR);
     HWND l1 = mkLbl(L"Password:"); c.p1 = mkEdit(X_P1, ES_PASSWORD);
@@ -107,7 +107,7 @@ static void buildPage(int p) {
     c.prog = mk(PROGRESS_CLASSW, L"", 0, X_PROG); c.status = mkLbl(L"", cMUTED, SS_PATHELLIPSIS | SS_NOPREFIX);
     pg[p].layout = [p, enc, l1, l2, warnLbl](int w, int h) {
         CryptPage& c = cp[p]; pg[p].cards.clear(); int bottom = enc ? 290 : 210, top = h - bottom - 12;
-        card(p, 24, 82, w - 48, top - 90, enc ? L"What to encrypt" : L".wh files", L"1"); card(p, 24, top, w - 48, bottom, L"Password", L"2");
+        card(p, 24, 82, w - 48, top - 90, enc ? L"What to encrypt" : L".whz files", L"1"); card(p, 24, top, w - 48, bottom, L"Password", L"2");
         at(c.files.list, 38, 120, w - 76, std::max(80, top - 176)); int by = top - 46, x = 38;
         at(ctl_(p, X_ADD), x, by, 160, 28); x += 168; if (enc) { at(ctl_(p, X_DIR), x, by, 150, 28); x += 158; } at(ctl_(p, X_DEL), x, by, 100, 28); at(ctl_(p, X_CLR), x + 108, by, 90, 28);
         int y = top + 44; at(l1, 38, y + 3, 110, 20); at(c.p1, 156, y, 300, 24); at(c.show, 470, y + 1, 180, 22); y += 34;
@@ -116,7 +116,7 @@ static void buildPage(int p) {
     };
     pg[p].cmd = [p, enc](int id, int) {
         CryptPage& c = cp[p];
-        if (id == X_ADD) for (auto& f : pickFiles(enc ? L"All files\0*.*\0" : L"WhiteHats (*.wh)\0*.wh\0")) c.files.add(f);
+        if (id == X_ADD) for (auto& f : pickFiles(enc ? L"All files\0*.*\0" : L"WhiteHats (*.whz, *.wh)\0*.whz;*.wh\0")) c.files.add(f);
         else if (id == X_DIR) { std::string d = pickFolder(L"Folder"); if (!d.empty()) c.files.add(W(d)); }
         else if (id == X_DEL) c.files.removeSelected(); else if (id == X_CLR) c.files.clear();
         else if (id == X_SHOW) { for (HWND e : {c.p1, enc ? c.p2 : nullptr}) if (e) { SendMessage(e, EM_SETPASSWORDCHAR, checked(c.show) ? 0 : 0x25CF, 0); InvalidateRect(e, 0, TRUE); } }
@@ -127,13 +127,13 @@ static void buildPage(int p) {
 #include "gui_stego.h"
 #include "gui_codes.h"
 
-// --encrypt <item> | --decrypt <item> | <file.wh>
+// --encrypt <item> | --decrypt <item> | <file.whz>
 static void takeArgs(const std::vector<std::wstring>& a) {
     int page = -1;
     for (size_t i = 0; i < a.size(); i++) {
         int p = -1; std::wstring item;
         if ((a[i] == L"--encrypt" || a[i] == L"--decrypt") && i + 1 < a.size()) { p = a[i] == L"--encrypt" ? PG_ENC : PG_DEC; item = a[++i]; }
-        else if (a[i].size() > 3 && !_wcsicmp(a[i].c_str() + a[i].size() - 3, L".wh")) { p = PG_DEC; item = a[i]; }
+        else if (whc::ext_len(a[i])) { p = PG_DEC; item = a[i]; }
         if (p >= 0 && !cBusy) { cp[p].files.add(item); page = p; }
     }
     if (page >= 0) { showPage(page); SetFocus(cp[page].p1); }

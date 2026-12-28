@@ -10,7 +10,7 @@ Duplicates, empty folders, file tools, scheduled backups, encryption, conversion
 - **Convert**: [compressed files, video, audio, images, disk images and documents](../converter/README.md).
 - **Shred**: [erase files, the Recycle Bin and free space for good](../shredder/README.md).
 
-- **Encrypt and sign**: [password protected `.wh` files, steganography, signatures, hashes and codes](../crypt/README.md).
+- **Encrypt and sign**: [password protected `.whz` files, steganography, signatures, hashes and codes](../crypt/README.md).
 - **Rename in bulk**: filters (extensions, text or regular expression in the name, size, modification date, subfolders) choose the files; rules build the new name (find and replace, prefix and suffix, letter case, accents, spaces, file date, numbering per folder). Every new name is shown before applying, nothing is overwritten and the last renaming can be undone. Extensions are kept; hidden and system files, Windows and Program Files are left alone.
 - **Move by type**: moves only the chosen extensions from one folder to another, keeping folders and subfolders or putting everything in the root (repeated names get a number in front). Shows the list before moving and never overwrites.
 

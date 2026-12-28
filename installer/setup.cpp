@@ -12,7 +12,7 @@
 namespace fs = std::filesystem;
 
 #define APP L"WhiteHats Tools"
-#define VER L"2.6.0"
+#define VER L"2.7.0"
 #define UNI L"uninstall.exe"
 #define REGKEY L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\WhiteHatsTools"
 #define APPKEY L"Software\\WhiteHatsTools"
@@ -57,7 +57,7 @@ static const wchar_t* TT[][5] = {
  {L"Convert", L"Converter", L"Convertir", L"変換", L"转换"},
  {L"Shred", L"Triturar", L"Triturar", L"完全消去", L"粉碎"},
  {L"Convert with WhiteHats", L"Converter com WhiteHats", L"Convertir con WhiteHats", L"WhiteHats で変換", L"用 WhiteHats 转换"},
- {L"Encrypt with WhiteHats (.wh)", L"Criptografar com WhiteHats (.wh)", L"Cifrar con WhiteHats (.wh)", L"WhiteHats で暗号化 (.wh)", L"用 WhiteHats 加密 (.wh)"},
+ {L"Encrypt with WhiteHats (.whz)", L"Criptografar com WhiteHats (.whz)", L"Cifrar con WhiteHats (.whz)", L"WhiteHats で暗号化 (.whz)", L"用 WhiteHats 加密 (.whz)"},
  {L"Decrypt with WhiteHats", L"Descriptografar com WhiteHats", L"Descifrar con WhiteHats", L"WhiteHats で復号", L"用 WhiteHats 解密"},
  {L"WhiteHats encrypted file", L"Arquivo criptografado do WhiteHats", L"Archivo cifrado de WhiteHats", L"WhiteHats 暗号化ファイル", L"WhiteHats 加密文件"},
  {L"Shred with WhiteHats", L"Triturar com WhiteHats", L"Triturar con WhiteHats", L"WhiteHats で完全消去", L"用 WhiteHats 粉碎"},
@@ -139,7 +139,7 @@ static void classicMenu(const std::set<std::wstring>& done, const fs::path& dir)
             std::wstring exe = L"\"" + (dir / c->exe).wstring() + L"\"", key = top + L"\\shell\\" + m.key;
             regKey(top, L"MUIVerb", L"WhiteHats"); regKey(top, L"SubCommands", L""); regKey(top, L"Icon", exe);
             regKey(key, L"MUIVerb", T(m.label)); regKey(key, L"Icon", exe); regKey(key, L"MultiSelectModel", L"Player");
-            if (!wcscmp(m.key, L"2encrypt") && root == L"*") regKey(key, L"AppliesTo", L"NOT System.FileExtension:=\".wh\"");
+            if (!wcscmp(m.key, L"2encrypt") && root == L"*") regKey(key, L"AppliesTo", L"NOT System.FileExtension:=\".whz\"");
             regKey(key + L"\\command", nullptr, exe + L" " + m.flag);
         }
     }
@@ -150,18 +150,26 @@ static void updateMenu(const std::set<std::wstring>& done, const fs::path& dir) 
     classicMenu(done, dir);
 }
 
+// Up to 2.6.0 the encrypted files were .wh: drop that association (only if it is still ours).
+static void removeOldType() {
+    RegDeleteTreeW(HKEY_LOCAL_MACHINE, L"Software\\Classes\\WhiteHats.wh");
+    if (regGet(HKEY_LOCAL_MACHINE, L"Software\\Classes\\.wh", nullptr) == L"WhiteHats.wh") RegDeleteTreeW(HKEY_LOCAL_MACHINE, L"Software\\Classes\\.wh");
+}
+
 static void registerMenus(const Comp& c, const fs::path& dir) {
     if (wcscmp(c.id, L"files")) return;
     fs::path exe = dir / c.exe;
-    regKey(L".wh", nullptr, L"WhiteHats.wh"); regKey(L"WhiteHats.wh", nullptr, T(L"WhiteHats encrypted file"));
-    regKey(L"WhiteHats.wh\\DefaultIcon", nullptr, L"\"" + exe.wstring() + L"\",0");
-    regKey(L"WhiteHats.wh\\shell\\open", L"MUIVerb", T(L"Decrypt with WhiteHats"));
-    regKey(L"WhiteHats.wh\\shell\\open\\command", nullptr, L"\"" + exe.wstring() + L"\" --decrypt \"%1\"");
+    removeOldType();
+    regKey(L".whz", nullptr, L"WhiteHats.whz"); regKey(L"WhiteHats.whz", nullptr, T(L"WhiteHats encrypted file"));
+    regKey(L"WhiteHats.whz\\DefaultIcon", nullptr, L"\"" + exe.wstring() + L"\",0");
+    regKey(L"WhiteHats.whz\\shell\\open", L"MUIVerb", T(L"Decrypt with WhiteHats"));
+    regKey(L"WhiteHats.whz\\shell\\open\\command", nullptr, L"\"" + exe.wstring() + L"\" --decrypt \"%1\"");
 }
 static void removeMenus(const Comp& c) {
     if (wcscmp(c.id, L"files")) return;
-    RegDeleteTreeW(HKEY_LOCAL_MACHINE, L"Software\\Classes\\WhiteHats.wh");
-    if (regGet(HKEY_LOCAL_MACHINE, L"Software\\Classes\\.wh", nullptr) == L"WhiteHats.wh") RegDeleteTreeW(HKEY_LOCAL_MACHINE, L"Software\\Classes\\.wh");
+    removeOldType();
+    RegDeleteTreeW(HKEY_LOCAL_MACHINE, L"Software\\Classes\\WhiteHats.whz");
+    if (regGet(HKEY_LOCAL_MACHINE, L"Software\\Classes\\.whz", nullptr) == L"WhiteHats.whz") RegDeleteTreeW(HKEY_LOCAL_MACHINE, L"Software\\Classes\\.whz");
 }
 
 // ---- Windows 11: bring back the classic right-click menu, where the WhiteHats submenu is on the first level.

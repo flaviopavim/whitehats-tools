@@ -22,7 +22,7 @@ In the order the installer lists them:
 2. Run it and check the tools you want.
 3. To add or remove a tool later, run the installer again: checking adds, unchecking removes. Uninstalling never deletes your files, recoveries or backups.
 
-WhiteHats Backup and WhiteHats Crypt are now part of File Manager: updating an older installation replaces them and keeps the backup tasks, the `.wh` files and the right-click menu. If you have backup tasks, quit File Manager from the tray icon before updating.
+WhiteHats Backup and WhiteHats Crypt are now part of File Manager: updating an older installation replaces them and keeps the backup tasks, the encrypted files and the right-click menu. If you have backup tasks, quit File Manager from the tray icon before updating.
 
 On Windows 11 the **WhiteHats** right-click menu is under "Show more options". The installer has an optional checkbox (off by default) that brings back the classic right-click menu for your user, which shows it on the first level. It takes effect after signing out; uninstalling undoes it.
 

@@ -374,8 +374,11 @@ int selftest() {
             auto e = whc::encrypt({root}, L"strong-password-1", gz != 0, c, 12); CHECK(e.files == 2 && e.errors.empty() && e.output.size() > 3 && whc::exists(e.output));
             auto d = whc::decrypt(e.output, L"strong-password-1", c); CHECK(d.files == 2); CHECK(rd(d.output + L"\\Fotos\\a.txt") == "ola mundo"); CHECK(rd(d.output + L"\\Fotos\\sub\\grande.bin") == big); CHECK(whc::exists(d.output + L"\\Fotos\\sub\\vazia"));
             THROWS(whc::decrypt(e.output, L"wrong-password", c));
-            std::string data = rd(e.output); std::string bad = data; bad[bad.size() - 30] ^= 1; spit(dir + "\\ruim.wh", bad); THROWS(whc::decrypt(wide(dir + "\\ruim.wh"), L"strong-password-1", c));
-            spit(dir + "\\cortado.wh", data.substr(0, data.size() - 100)); THROWS(whc::decrypt(wide(dir + "\\cortado.wh"), L"strong-password-1", c));
+            CHECK(whc::ext_len(e.output) == 4);
+            std::string data = rd(e.output); spit(dir + "\\antigo.wh", data); // made by 2.6.0 or older
+            { auto o = whc::decrypt(wide(dir + "\\antigo.wh"), L"strong-password-1", c); CHECK(o.files == 2 && whc::name_of(o.output).find(L".wh") == std::wstring::npos); fsys::remove_all(fsys::path(o.output)); fsys::remove(fsys::u8path(dir + "\\antigo.wh")); }
+            std::string bad = data; bad[bad.size() - 30] ^= 1; spit(dir + "\\ruim.whz", bad); THROWS(whc::decrypt(wide(dir + "\\ruim.whz"), L"strong-password-1", c));
+            spit(dir + "\\cortado.whz", data.substr(0, data.size() - 100)); THROWS(whc::decrypt(wide(dir + "\\cortado.whz"), L"strong-password-1", c));
             CHECK(!whc::exists(wide(dir + "\\cortado (descriptografado)")) && !whc::exists(wide(dir + "\\ruim (descriptografado)")));
             fsys::remove_all(fsys::path(d.output)); fsys::remove(fsys::path(e.output));
         }

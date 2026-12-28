@@ -1,4 +1,4 @@
-// Steganography: hides a password-encrypted .wh package inside another file.
+// Steganography: hides a password-encrypted .whz package inside another file.
 //  * Inside the pixels (images): the bits go into the least significant bit of R, G and B; the result is a PNG.
 //  * At the end of any file (video, audio, PDF, ...): the file keeps opening normally. MP4/MOV get a regular "free" box.
 // Both hide the content from a casual look, not from a forensic analysis; the password is what protects it.
@@ -108,7 +108,7 @@ static std::wstring hide(const std::wstring& carrier, std::vector<std::wstring> 
 static std::wstring reveal(const std::wstring& file, const std::wstring& password, const std::wstring& outDir, Control& ctl) {
     Bytes payload;
     if (!from_end(file, payload) && !(is_image(file) && from_pixels(file, payload))) throw whc::Error("Nothing hidden by WhiteHats was found in this file.");
-    TempDir tmp; fsys::path pack = tmp.dir / (fsys::path(file).stem().wstring() + L".wh"); write_new(pack, payload);
+    TempDir tmp; fsys::path pack = tmp.dir / (fsys::path(file).stem().wstring() + L".whz"); write_new(pack, payload);
     return whc::decrypt(pack.wstring(), password, ctl, outDir.empty() ? whc::parent_of(whc::full_path(file)) : outDir).output;
 }
 }

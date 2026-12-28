@@ -1466,14 +1466,14 @@ Preparing…	Preparando…
  link(s) skipped.\r\n	 enlace(s) ignorado(s).\r\n
  Originals sent to the Recycle Bin.	 Originales enviados a la Papelera.
 The originals were kept because not everything went into the file.\r\n	Se conservaron los originales porque no entró todo en el archivo.\r\n
-Add the .wh files.	Añada los archivos .wh.
+Add the .whz files.	Añada los archivos .whz.
 Type the password.	Escriba la contraseña.
 Nothing was opened.	No se abrió nada.
 Opened in: 	Abierto en: 
 Encrypt	Cifrar
 Decrypt	Descifrar
-Puts files and folders into a single password-protected .wh file (AES-256). Names and folders are encrypted too.	Reúne archivos y carpetas en un único .wh protegido con contraseña (AES-256). Los nombres también van cifrados.
-Opens .wh files into a new folder next to each one. Nothing is overwritten.	Abre archivos .wh en una carpeta nueva junto a cada uno. No se sobrescribe nada.
+Puts files and folders into a single password-protected .whz file (AES-256). Names and folders are encrypted too.	Reúne archivos y carpetas en un único .whz protegido con contraseña (AES-256). Los nombres también van cifrados.
+Opens .whz files into a new folder next to each one. Nothing is overwritten.	Abre archivos .whz en una carpeta nueva junto a cada uno. No se sobrescribe nada.
 Path	Ruta
 Add files…	Añadir archivos…
 Add folder…	Añadir carpeta…
@@ -1485,9 +1485,9 @@ compress	comprimir
 then send the originals to the Recycle Bin	después, enviar los originales a la Papelera
 Keep the password safe: without it the files cannot be recovered. Use at least 8 characters.	Guarde la contraseña: sin ella no se pueden recuperar los archivos. Use al menos 8 caracteres.
 What to encrypt	Qué cifrar
-.wh files	Archivos .wh
+.whz files	Archivos .whz
 Password	Contraseña
-.WH FILES	ARCHIVOS .WH
+.WHZ FILES	ARCHIVOS .WHZ
 Could not pick a free name.	No se pudo elegir un nombre libre.
 Could not write (check free space and permissions).	No se pudo escribir (compruebe el espacio y los permisos).
 Could not generate random numbers.	Error al generar números aleatorios.
@@ -1501,7 +1501,7 @@ Path too long.	Ruta demasiado larga.
 : the file changed or failed while being read	: el archivo cambió o falló durante la lectura
 Nothing to encrypt.	Nada que cifrar.
 Not found: 	No se encontró: 
-Could not create the .wh file in this folder.	No se pudo crear el .wh en esta carpeta.
+Could not create the .whz file in this folder.	No se pudo crear el .whz en esta carpeta.
 The file is incomplete or corrupted.	El archivo está incompleto o dañado.
 The file is corrupted.	El archivo está dañado.
 Wrong password (or the file was changed).	Contraseña incorrecta (o el archivo fue modificado).
@@ -1510,7 +1510,7 @@ There is data after the end of the file.	Hay datos después del final del archiv
 Could not start decompression.	No se pudo iniciar la descompresión.
 The file contains an unsafe path and was not opened.	El archivo contiene una ruta insegura y no se abrió.
 Could not create the folders at the destination.	No se pudieron crear las carpetas en el destino.
-This is not a WhiteHats .wh file.	Este no es un archivo .wh de WhiteHats.
+This is not a WhiteHats .whz file.	Este no es un archivo .whz de WhiteHats.
  (decrypted)	 (descifrado)
 Shredded is gone.	Lo triturado no vuelve.
 Files (and everything inside folders) are overwritten and erased, bypassing the Recycle Bin. This cannot be undone.	Los archivos (y todo lo de las carpetas) se sobrescriben y borran sin pasar por la Papelera. No se puede deshacer.

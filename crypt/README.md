@@ -1,8 +1,8 @@
 # Encryption and signatures
 
-Pages of [WhiteHats File Manager](../file-manager/README.md). They put files and folders into a single password protected `.wh` file, hide data inside other files, sign files and compute hashes.
+Pages of [WhiteHats File Manager](../file-manager/README.md). They put files and folders into a single password protected `.whz` file, hide data inside other files, sign files and compute hashes.
 
-- Right-click a file or folder › **Encrypt with WhiteHats (.wh)**. Double-click a `.wh` file to open it. On Windows 11 the menu entry is under "Show more options".
+- Right-click a file or folder › **Encrypt with WhiteHats (.whz)**. Double-click a `.whz` file to open it. On Windows 11 the menu entry is under "Show more options". Files made up to version 2.6.0 end in `.wh`: open them from the Decrypt page.
 - Opening always extracts into a new folder; nothing is overwritten.
 - **There is no password recovery.** If you lose the password, the content is lost.
 - Symbolic links and junctions are not included.

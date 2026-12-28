@@ -7,7 +7,7 @@ One job per tool: if a feature fits two, it goes where the user would look for i
 | Shield | Protecting and tuning the system: antivirus, temp/cache cleanup, startup, performance, ports, site blocking, network tools and password checks | Recovering lost data |
 | File Manager | Working with healthy files: duplicates, similar images, empty folders, renaming, converting, shredding | Cleaning the system, repairing damaged files |
 | Backup | Scheduled copies of folders and drives | One-off disk imaging (Recovery) |
-| Crypt | Encrypting files (`.wh`), steganography, signatures, hashes | |
+| Crypt | Encrypting files (`.whz`), steganography, signatures, hashes | |
 | Recovery | Physical *media* (HDD, SSD, USB, cards, optical, floppy, phones), partitions, lost files, and damaged files and videos | |
 | Memory | Reading and editing process memory (advanced users) | |
 

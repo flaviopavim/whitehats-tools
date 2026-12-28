@@ -24,7 +24,7 @@ static LRESULT CALLBACK prevProc(HWND h, UINT m, WPARAM w, LPARAM l);
 struct NavItem { const wchar_t* text; int page; };
 static const NavItem NAV[] = {{L"FILE MANAGEMENT", -1}, {L"Duplicate files", PG_DUPS}, {L"Empty folders", PG_EMPTY}, {L"Move by type", PG_MOVE}, {L"Rename in bulk", PG_RENAME}, {L"Tools", PG_TOOLS}, {L"Scheduled backups", PG_BACKUP}, {L"ENCRYPT AND SIGN", -1}, {L"Encrypt", PG_ENC}, {L"Decrypt", PG_DEC}, {L"Hide in a file", PG_HIDE}, {L"Reveal", PG_REVEAL}, {L"Signatures", PG_SIGN}, {L"Hashes", PG_HASH}, {L"Codes and ciphers", PG_CODES}, {L"CONVERT", -1}, {L"Compressed files", PG_ARC}, {L"Video", PG_VIDEO}, {L"Audio", PG_AUDIO}, {L"Images", PG_IMAGE}, {L"Disk images", PG_DISKIMG}, {L"Documents and data", PG_DOCS}, {L"ERASE FOR GOOD", -1}, {L"Shred files", PG_SHRED}};
 static const wchar_t* PAGE_NAMES[] = {L"dups", L"empty", L"tools", L"move", L"rename", L"backup", L"encrypt", L"decrypt", L"hide", L"reveal", L"sign", L"hash", L"codes", L"archives", L"video", L"audio", L"images", L"diskimages", L"documents", L"shred"};
-// --encrypt / --decrypt / --convert / --shred <item> and <file.wh>: from the right-click menu and the .wh association;
+// --encrypt / --decrypt / --convert / --shred <item> and <file.whz>: from the right-click menu and the .whz association;
 // only adds to the list, nothing runs without a click
 static void takeArgs(const std::vector<std::wstring>& a) { conv_ui::takeArgs(a); shred_ui::takeArgs(a); for (size_t i = 0; i + 1 < a.size(); i++) if (a[i] == L"--shred") showPage(PG_SHRED); crypt_ui::takeArgs(a); }
 static void appInit(HINSTANCE hi) { WNDCLASSEXW wc{sizeof wc}; wc.hInstance = hi; wc.hCursor = LoadCursor(0, IDC_ARROW); wc.lpfnWndProc = prevProc; wc.lpszClassName = L"RcPrev"; RegisterClassExW(&wc);

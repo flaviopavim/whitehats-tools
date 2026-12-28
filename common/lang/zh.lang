@@ -1484,14 +1484,14 @@ Preparing…	正在准备…
  link(s) skipped.\r\n	 个链接已忽略。\r\n
  Originals sent to the Recycle Bin.	 原文件已移入回收站。
 The originals were kept because not everything went into the file.\r\n	由于未全部写入，原文件已保留。\r\n
-Add the .wh files.	请添加 .wh 文件。
+Add the .whz files.	请添加 .whz 文件。
 Type the password.	请输入密码。
 Nothing was opened.	未打开任何内容。
 Opened in: 	已解开到： 
 Encrypt	加密
 Decrypt	解密
-Puts files and folders into a single password-protected .wh file (AES-256). Names and folders are encrypted too.	将文件和文件夹打包成一个受密码保护的 .wh（AES-256），名称也会加密。
-Opens .wh files into a new folder next to each one. Nothing is overwritten.	将 .wh 文件解到旁边的新文件夹，不覆盖任何内容。
+Puts files and folders into a single password-protected .whz file (AES-256). Names and folders are encrypted too.	将文件和文件夹打包成一个受密码保护的 .whz（AES-256），名称也会加密。
+Opens .whz files into a new folder next to each one. Nothing is overwritten.	将 .whz 文件解到旁边的新文件夹，不覆盖任何内容。
 Path	路径
 Add files…	添加文件…
 Add folder…	添加文件夹…
@@ -1503,9 +1503,9 @@ compress	压缩
 then send the originals to the Recycle Bin	完成后将原文件移入回收站
 Keep the password safe: without it the files cannot be recovered. Use at least 8 characters.	请妥善保管密码：没有密码无法恢复文件。至少 8 个字符。
 What to encrypt	要加密的内容
-.wh files	.wh 文件
+.whz files	.whz 文件
 Password	密码
-.WH FILES	.WH 文件
+.WHZ FILES	.WHZ 文件
 Could not pick a free name.	找不到可用的名称。
 Could not write (check free space and permissions).	无法写入（请检查空间和权限）。
 Could not generate random numbers.	无法生成随机数。
@@ -1519,7 +1519,7 @@ Path too long.	路径过长。
 : the file changed or failed while being read	：读取时文件发生变化或出错
 Nothing to encrypt.	没有要加密的内容。
 Not found: 	找不到： 
-Could not create the .wh file in this folder.	无法在此文件夹创建 .wh。
+Could not create the .whz file in this folder.	无法在此文件夹创建 .whz。
 The file is incomplete or corrupted.	文件不完整或已损坏。
 The file is corrupted.	文件已损坏。
 Wrong password (or the file was changed).	密码错误（或文件已被改动）。
@@ -1528,7 +1528,7 @@ There is data after the end of the file.	文件结尾后还有数据。
 Could not start decompression.	无法开始解压。
 The file contains an unsafe path and was not opened.	文件包含不安全的路径，未打开。
 Could not create the folders at the destination.	无法在目标位置创建文件夹。
-This is not a WhiteHats .wh file.	这不是 WhiteHats 的 .wh 文件。
+This is not a WhiteHats .whz file.	这不是 WhiteHats 的 .whz 文件。
  (decrypted)	 （已解密）
 Shredded is gone.	粉碎后无法恢复
 Files (and everything inside folders) are overwritten and erased, bypassing the Recycle Bin. This cannot be undone.	文件（及文件夹内所有内容）将被覆盖并删除，不经回收站，无法撤销。

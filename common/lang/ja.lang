@@ -1484,14 +1484,14 @@ Preparing…	準備中…
  link(s) skipped.\r\n	 件のリンクを除外しました。\r\n
  Originals sent to the Recycle Bin.	 元のファイルをごみ箱へ移動しました。
 The originals were kept because not everything went into the file.\r\n	すべてを格納できなかったため元のファイルは残しました。\r\n
-Add the .wh files.	.wh ファイルを追加してください。
+Add the .whz files.	.whz ファイルを追加してください。
 Type the password.	パスワードを入力してください。
 Nothing was opened.	何も開けませんでした。
 Opened in: 	展開先: 
 Encrypt	暗号化
 Decrypt	復号
-Puts files and folders into a single password-protected .wh file (AES-256). Names and folders are encrypted too.	ファイルとフォルダーをパスワード保護された 1 つの .wh にまとめます (AES-256)。名前も暗号化されます。
-Opens .wh files into a new folder next to each one. Nothing is overwritten.	.wh ファイルをそれぞれの隣の新しいフォルダーに展開します。上書きはしません。
+Puts files and folders into a single password-protected .whz file (AES-256). Names and folders are encrypted too.	ファイルとフォルダーをパスワード保護された 1 つの .whz にまとめます (AES-256)。名前も暗号化されます。
+Opens .whz files into a new folder next to each one. Nothing is overwritten.	.whz ファイルをそれぞれの隣の新しいフォルダーに展開します。上書きはしません。
 Path	パス
 Add files…	ファイルを追加…
 Add folder…	フォルダーを追加…
@@ -1503,9 +1503,9 @@ compress	圧縮
 then send the originals to the Recycle Bin	完了後、元をごみ箱へ
 Keep the password safe: without it the files cannot be recovered. Use at least 8 characters.	パスワードは大切に保管してください。ないと復元できません。8 文字以上にしてください。
 What to encrypt	暗号化する対象
-.wh files	.wh ファイル
+.whz files	.whz ファイル
 Password	パスワード
-.WH FILES	.WH ファイル
+.WHZ FILES	.WHZ ファイル
 Could not pick a free name.	空いている名前が見つかりません。
 Could not write (check free space and permissions).	書き込めません (空き容量と権限を確認してください)。
 Could not generate random numbers.	乱数を生成できませんでした。
@@ -1519,7 +1519,7 @@ Path too long.	パスが長すぎます。
 : the file changed or failed while being read	: 読み取り中に変化または失敗しました
 Nothing to encrypt.	暗号化するものがありません。
 Not found: 	見つかりません: 
-Could not create the .wh file in this folder.	このフォルダーに .wh を作成できません。
+Could not create the .whz file in this folder.	このフォルダーに .whz を作成できません。
 The file is incomplete or corrupted.	ファイルが不完全か破損しています。
 The file is corrupted.	ファイルが破損しています。
 Wrong password (or the file was changed).	パスワードが違います (またはファイルが改変されています)。
@@ -1528,7 +1528,7 @@ There is data after the end of the file.	ファイルの終端の後にデータ
 Could not start decompression.	展開を開始できません。
 The file contains an unsafe path and was not opened.	安全でないパスが含まれるため開きませんでした。
 Could not create the folders at the destination.	保存先にフォルダーを作成できません。
-This is not a WhiteHats .wh file.	WhiteHats の .wh ファイルではありません。
+This is not a WhiteHats .whz file.	WhiteHats の .whz ファイルではありません。
  (decrypted)	 (復号済み)
 Shredded is gone.	消去すると戻せません
 Files (and everything inside folders) are overwritten and erased, bypassing the Recycle Bin. This cannot be undone.	ファイル (フォルダー内のすべて) は上書きして削除され、ごみ箱を経由しません。元に戻せません。

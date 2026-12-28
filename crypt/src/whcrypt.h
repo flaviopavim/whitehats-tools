@@ -1,5 +1,5 @@
 #pragma once
-// WhiteHats Crypt: files and folders in a single password-protected .wh. Same format as the WhiteHats app encryption:
+// WhiteHats Crypt: files and folders in a single password-protected .whz. Same format as the WhiteHats app encryption:
 //   header (40 bytes): "WHCRYPT1" | flags(bit0 = gzip) | logN | r | p | salt(16) | nonce prefix(8) | chunk size(4)
 //   chunks: u32 (bit 31 = last; rest = length) | ciphertext | GCM tag(16)
 // Key: scrypt(password as NFKC UTF-8). AES-256-GCM over 1 MiB chunks; the header and the "last chunk" mark are authenticated.
@@ -15,7 +15,13 @@
 namespace whc {
 
 static const u32 CHUNK = 1u << 20; static const int HEADER = 40, TAG = 16; static const u32 FINAL_BIT = 0x80000000u;
-static const wchar_t* EXT = L".wh";
+static const wchar_t* EXT = L".whz";
+static const wchar_t* OLD_EXT = L".wh"; // used up to 2.6.0: still opens, never written
+// length of the encrypted-file extension at the end of a name (0 if it has none)
+static size_t ext_len(const std::wstring& name) {
+    for (const wchar_t* e : {EXT, OLD_EXT}) { size_t n = wcslen(e); if (name.size() > n && !_wcsicmp(name.c_str() + name.size() - n, e)) return n; }
+    return 0;
+}
 
 struct Error : std::runtime_error { using std::runtime_error::runtime_error; };
 struct Result { std::wstring output; u64 files = 0, dirs = 0, bytes = 0, skipped = 0; std::vector<std::string> errors; };
@@ -35,7 +41,7 @@ static bool exists(const std::wstring& p) { return GetFileAttributesW(lp(p).c_st
 static std::wstring parent_of(const std::wstring& p) { auto s = p.find_last_of(L'\\'); return s == std::wstring::npos ? L"." : p.substr(0, s); }
 static std::wstring name_of(const std::wstring& p) { auto s = p.find_last_of(L'\\'); return s == std::wstring::npos ? p : p.substr(s + 1); }
 static std::string u8s(const std::wstring& w) { return utf8((const char16_t*)w.data(), w.size()); }
-// primeiro nome livre: "x.wh", "x (1).wh"...
+// primeiro nome livre: "x.whz", "x (1).whz"...
 static std::wstring unique_path(const std::wstring& base, const std::wstring& ext) {
     for (int i = 0; i < 1000; i++) { std::wstring c = base + (i ? L" (" + std::to_wstring(i) + L")" : L"") + ext; if (!exists(c)) return c; }
     throw Error("Could not pick a free name.");
@@ -217,7 +223,7 @@ static Result encrypt(const std::vector<std::wstring>& paths, const std::wstring
     Gcm gcm(key);
 
     Handle out(CreateFileW(lp(tmp).c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr));
-    if (!out) throw Error("Could not create the .wh file in this folder.");
+    if (!out) throw Error("Could not create the .whz file in this folder.");
     try {
         write_all(out.h, header, HEADER);
         Sealer sl(out.h, gcm, header); Packer pk(sl, compress); Walk w{pk, ctl, r, tmp, total};
@@ -228,7 +234,7 @@ static Result encrypt(const std::vector<std::wstring>& paths, const std::wstring
             w.go(p, u8s(n));
         }
         u8 end = 0; pk.put(&end, 1); pk.finish(); out.close();
-        if (!MoveFileW(lp(tmp).c_str(), lp(r.output).c_str())) throw Error("Could not create the .wh file in this folder.");
+        if (!MoveFileW(lp(tmp).c_str(), lp(r.output).c_str())) throw Error("Could not create the .whz file in this folder.");
     } catch (...) { out.close(); DeleteFileW(lp(tmp).c_str()); throw; }
     return r;
 }
@@ -301,7 +307,7 @@ static Result decrypt(const std::wstring& file, const std::wstring& password, Co
     Handle f(CreateFileW(lp(src).c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr));
     if (!f) throw Error("Could not open the file.");
     u8 header[HEADER]; DWORD got = 0;
-    if (!ReadFile(f.h, header, HEADER, &got, nullptr) || got != HEADER || memcmp(header, "WHCRYPT1", 8)) throw Error("This is not a WhiteHats .wh file.");
+    if (!ReadFile(f.h, header, HEADER, &got, nullptr) || got != HEADER || memcmp(header, "WHCRYPT1", 8)) throw Error("This is not a WhiteHats .whz file.");
     int logN = header[9]; u32 r_ = header[10], p = header[11];
     // out-of-range parameters are rejected: a malicious file must not be able to demand unlimited memory
     if (logN < 10 || logN > 18 || r_ < 1 || r_ > 16 || p < 1 || p > 4 || B32(header + 36) != CHUNK || (1ull << logN) * 128 * r_ > (512ull << 20)) throw Error("The file is corrupted.");
@@ -309,7 +315,7 @@ static Result decrypt(const std::wstring& file, const std::wstring& password, Co
     std::string pw = password_bytes(password); auto key = scrypt(pw, header + 12, 16, logN, r_, p, 32); SecureZeroMemory(pw.data(), pw.size());
     Gcm gcm(key); Opener op(f.h, gcm, header); Source s(op, header[8] & 1);
 
-    std::wstring base = name_of(src); if (base.size() > 3 && !_wcsicmp(base.c_str() + base.size() - 3, EXT)) base.resize(base.size() - 3);
+    std::wstring base = name_of(src); base.resize(base.size() - ext_len(base));
     Result res; std::vector<u8> buf(1u << 18);
     bool created = false;
     try {

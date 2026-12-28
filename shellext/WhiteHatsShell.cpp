@@ -84,7 +84,7 @@ static bool EveryItemIsEncrypted(IShellItemArray* items) {
     auto paths = PathsOf(items);
     if (paths.empty()) return false;
     for (auto& p : paths)
-        if (_wcsicmp(PathFindExtensionW(p.c_str()), L".wh") != 0) return false;
+        if (_wcsicmp(PathFindExtensionW(p.c_str()), L".whz") != 0) return false;
     return true;
 }
 
