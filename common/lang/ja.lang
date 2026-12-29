@@ -2026,3 +2026,41 @@ Installing FFmpeg…	FFmpegをインストール中…
 FFmpeg was not installed. You can try again, or download it and put ffmpeg.exe next to this program.	FFmpegはインストールされませんでした。再試行するか、ダウンロードしてffmpeg.exeをこのプログラムと同じ場所に置いてください。
 FFmpeg is installed. The new formats and options are already available.	FFmpegをインストールしました。新しい形式と機能をすぐに使えます。
 Created by Flávio Pavim and Hasan	作成: Flávio Pavim、Hasan
+Could not check for updates.	新しいバージョンを確認できませんでした。
+You have the latest version.	最新バージョンです。
+Download version	ダウンロード: バージョン
+Check now	今すぐ確認
+Check once a day	1日1回確認
+Do you want to be told when a new version comes out?\n\nOnce a day the program reads the current version number from whitehats.com.br. Nothing about you or your files is sent. You can change this later in "Updates", in the side menu.	新しいバージョンが出たら通知しますか？\n\n1日に1回、whitehats.com.br から現在のバージョン番号を読み取ります。お客様やファイルの情報は送信されません。後でサイドメニューの「更新」で変更できます。
+Updates	更新
+New version	新バージョン
+When the drive is plugged in	ドライブ接続時
+On plugging the drive	接続したとき
+OK	OK
+the destination drive is not connected	保存先のドライブが接続されていません
+the password is missing: edit the task and type it again	パスワードがありません。タスクを編集して入力し直してください
+Check the copy against the original (takes longer)	コピーを元と照合する（時間がかかります）
+Encrypt the backup (.whz file with a password)	バックアップを暗号化（パスワード付き .whz）
+repeat	再入力
+(unchanged)	（変更なし）
+If you forget the password, the backup cannot be opened by anyone.	パスワードを忘れると、誰もバックアップを開けません。
+Restore…	復元…
+Restore	復元
+(top of the backup)	（バックアップの最上位）
+Reading the backup…	バックアップを読み込み中…
+item(s)	項目
+Select files or folders in the list first.	先に一覧でファイルやフォルダーを選んでください。
+Restoring…	復元中…
+file(s) restored	個のファイルを復元しました
+Password of this backup	このバックアップのパスワード
+No backup of this task was found in the destination. Is the drive connected?	保存先にこのタスクのバックアップがありません。ドライブは接続されていますか？
+Backup made on:	バックアップ日時:
+Up one level	1つ上へ
+Restored files go into a new folder: nothing is overwritten.	復元したファイルは新しいフォルダーに入ります。上書きはしません。
+Restore selected…	選択項目を復元…
+Restore everything…	すべて復元…
+Restore into which folder? A new folder is created inside it.	どのフォルダーに復元しますか？中に新しいフォルダーを作ります。
+Close	閉じる
+The two passwords are different.	2つのパスワードが一致しません。
+Use a password of at least 8 characters.	8文字以上のパスワードを使ってください。
+Type the password of the encrypted backup.	暗号化バックアップのパスワードを入力してください。

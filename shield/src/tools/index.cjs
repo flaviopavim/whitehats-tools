@@ -22,6 +22,7 @@ const passwords = require('./passwords.cjs');
 const hashes = require('./hashes.cjs');
 const extra = require('./extra.cjs');
 const { createBackup } = require('./backup.cjs');
+const { createUpdates, PAGE: UPDATE_PAGE } = require('./update.cjs');
 const { ps } = require('./ps.cjs');
 const i18n = require('../i18n.cjs');
 
@@ -163,6 +164,17 @@ function createToolkit({ app, settings, system, globalShortcut }) {
 
     // ── Painel / administrador ──────────────────────────────────────────────────────────────────
     handle('tk:overview', async () => ({ stats: await perf.stats(), defender: await av.defenderStatus(), admin: await isAdmin(), quarantine: av.quarantineList().length, guard: guard.isOn(), version: app.getVersion() }));
+    const updates = createUpdates(app.getVersion());
+    handle('tk:upd:start', async () => {
+        if ((await updates.mode()) === -1) {
+            const c = await dialog.showMessageBox(win, { type: 'question', buttons: [i18n.t('tk.yes'), i18n.t('tk.no')], defaultId: 0, cancelId: 1, message: i18n.t('tk.upd_ask'), detail: i18n.t('tk.upd_detail') });
+            return updates.setAuto(c.response === 0);
+        }
+        return (await updates.due()) ? updates.check() : updates.state();
+    });
+    handle('tk:upd:check', () => updates.check());
+    handle('tk:upd:auto', (on) => updates.setAuto(Boolean(on)));
+    handle('tk:upd:download', () => { void shell.openExternal(UPDATE_PAGE); });
     handle('tk:admin:elevate', async () => {
         if (await isAdmin()) return { already: true };
         const exe = process.execPath;

@@ -11,6 +11,7 @@ const on = (channel) => (callback) => {
 contextBridge.exposeInMainWorld('shield', {
     lang: ipcRenderer.sendSync('tk:lang'),
     overview: call('tk:overview'), elevate: call('tk:admin:elevate'),
+    update: { start: call('tk:upd:start'), check: call('tk:upd:check'), auto: call('tk:upd:auto'), download: call('tk:upd:download') },
     clean: { scan: call('tk:clean:scan'), run: call('tk:clean:run') },
     perf: { stats: call('tk:perf:stats'), procs: call('tk:perf:procs'), kill: call('tk:perf:kill'), plans: call('tk:perf:plans'), setPlan: call('tk:perf:setplan') },
     startup: { list: call('tk:startup:list'), toggle: call('tk:startup:toggle') },

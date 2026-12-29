@@ -1346,7 +1346,27 @@
     sections.pw = buildPw();
     sections.repair = buildRepair();
 
-    $('.side-foot').append(h('small', { class: 'credit', text: T('side.credit') }));
+    // new version notice (off until the user agrees, see tools/update.cjs)
+    const updBtn = h('button', { class: 'upd' });
+    const updBox = h('input', { type: 'checkbox' });
+    let newVersion = '';
+    const paintUpdate = (st) => {
+        if (!st) return;
+        newVersion = st.newVersion;
+        updBox.checked = st.auto;
+        updBtn.textContent = newVersion ? `▲ ${T('upd.new')} ${newVersion}` : T('upd.check');
+        updBtn.classList.toggle('new', Boolean(newVersion));
+    };
+    updBtn.addEventListener('click', async () => {
+        if (newVersion) { guard(() => S.update.download()); return; }
+        const st = await guard(() => S.update.check(), null);
+        paintUpdate(st);
+        if (st && !st.newVersion) toast(T(st.failed ? 'upd.failed' : 'upd.latest'));
+    });
+    updBox.addEventListener('change', async () => paintUpdate(await guard(() => S.update.auto(updBox.checked), null)));
+    paintUpdate({ newVersion: '', auto: false });
+    $('.side-foot').append(updBtn, h('label', { class: 'upd-auto' }, updBox, h('span', { text: T('upd.daily') })), h('small', { class: 'credit', text: T('side.credit') }));
+    void guard(() => S.update.start(), null).then(paintUpdate);
     const nav = $('#nav');
     for (const id of order) {
         if (id === '-') { nav.append(h('div', { class: 'sep' })); continue; }

@@ -2026,3 +2026,41 @@ Installing FFmpeg…	正在安装 FFmpeg…
 FFmpeg was not installed. You can try again, or download it and put ffmpeg.exe next to this program.	FFmpeg 未安装。可以重试，或下载后将 ffmpeg.exe 放到本程序旁边。
 FFmpeg is installed. The new formats and options are already available.	FFmpeg 已安装。新的格式和选项现在即可使用。
 Created by Flávio Pavim and Hasan	作者：Flávio Pavim 和 Hasan
+Could not check for updates.	无法检查新版本。
+You have the latest version.	您使用的是最新版本。
+Download version	下载版本
+Check now	立即检查
+Check once a day	每天检查一次
+Do you want to be told when a new version comes out?\n\nOnce a day the program reads the current version number from whitehats.com.br. Nothing about you or your files is sent. You can change this later in "Updates", in the side menu.	有新版本时要通知您吗？\n\n程序每天一次从 whitehats.com.br 读取当前版本号，不会发送任何关于您或您文件的信息。以后可在侧边菜单的“更新”中更改。
+Updates	更新
+New version	新版本
+When the drive is plugged in	插入驱动器时
+On plugging the drive	插入时
+OK	确定
+the destination drive is not connected	目标驱动器未连接
+the password is missing: edit the task and type it again	缺少密码：请编辑任务并重新输入
+Check the copy against the original (takes longer)	将副本与原文件核对（耗时更长）
+Encrypt the backup (.whz file with a password)	加密备份（带密码的 .whz 文件）
+repeat	再次输入
+(unchanged)	（不变）
+If you forget the password, the backup cannot be opened by anyone.	如果忘记密码，任何人都无法打开备份。
+Restore…	还原…
+Restore	还原
+(top of the backup)	（备份根目录）
+Reading the backup…	正在读取备份…
+item(s)	项
+Select files or folders in the list first.	请先在列表中选择文件或文件夹。
+Restoring…	正在还原…
+file(s) restored	个文件已还原
+Password of this backup	此备份的密码
+No backup of this task was found in the destination. Is the drive connected?	目标位置中没有此任务的备份。驱动器是否已连接？
+Backup made on:	备份时间：
+Up one level	上一级
+Restored files go into a new folder: nothing is overwritten.	还原的文件放入新文件夹，不覆盖任何内容。
+Restore selected…	还原所选…
+Restore everything…	全部还原…
+Restore into which folder? A new folder is created inside it.	还原到哪个文件夹？将在其中新建文件夹。
+Close	关闭
+The two passwords are different.	两次输入的密码不同。
+Use a password of at least 8 characters.	请使用至少8个字符的密码。
+Type the password of the encrypted backup.	请输入加密备份的密码。

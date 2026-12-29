@@ -2,6 +2,8 @@
 // Main window (side menu + pages) and entry point. Before including it, the program defines:
 //   APP_SHORT, APP_FOOTER, NavItem NAV[], PAGE_NAMES[NPG] e appInit, appStart, appPageShown, appTimer, appCancel.
 
+#include "update.h"
+
 static const size_t NNAV = sizeof NAV / sizeof *NAV;
 static int hoverNav = -1; static const int SIDEW = 250;
 // A long menu (more than 22 lines) uses shorter rows so that it still fits above the language box.
@@ -45,6 +47,30 @@ static void savePrintWindow(const std::wstring& path) {
     BITMAPFILEHEADER fh{0x4D42, (DWORD)(sizeof fh + sizeof bi + px.size()), 0, 0, sizeof fh + sizeof bi}; FILE* f = _wfopen(path.c_str(), L"wb"); if (f) { fwrite(&fh, sizeof fh, 1, f); fwrite(&bi, sizeof bi, 1, f); fwrite(px.data(), 1, px.size(), f); fclose(f); } DeleteObject(bmp); DeleteDC(mdc); ReleaseDC(0, sdc);
 }
 static RECT langRect(const RECT& r) { return RECT{S(20), r.bottom - S(92), S(SIDEW) - S(10), r.bottom - S(68)}; }
+// ---------- new version notice (see update.h)
+static std::string gNewVersion;
+static RECT updRect(const RECT& r) { return RECT{S(20), r.bottom - S(114), S(SIDEW) - S(10), r.bottom - S(94)}; }
+static void readLatest() { std::string l = upd::latest(); gNewVersion = upd::newer(l, upd::mine()) ? l : ""; if (hMain) InvalidateRect(hMain, 0, FALSE); }
+static void checkUpdate(bool asked) {
+    thread([asked] { std::string v = upd::fetch(); postFn([v, asked] {
+        if (!v.empty()) upd::remember(v); readLatest();
+        if (asked && v.empty()) warn("Could not check for updates.");
+        else if (asked && gNewVersion.empty()) info("You have the latest version.");
+    }); });
+}
+static void updateMenu(HWND h, POINT at_) {
+    HMENU mn = CreatePopupMenu();
+    if (!gNewVersion.empty()) { AppendMenuW(mn, MF_STRING, 1, (tr(L"Download version") + L" " + W(gNewVersion)).c_str()); AppendMenuW(mn, MF_SEPARATOR, 0, 0); }
+    AppendMenuW(mn, MF_STRING, 2, tr(L"Check now").c_str()); AppendMenuW(mn, MF_STRING | (upd::mode() == 1 ? MF_CHECKED : 0), 3, tr(L"Check once a day").c_str());
+    ClientToScreen(h, &at_); int c = TrackPopupMenu(mn, TPM_RETURNCMD | TPM_BOTTOMALIGN, at_.x, at_.y, 0, h, 0); DestroyMenu(mn);
+    if (c == 1) ShellExecuteW(0, L"open", upd::PAGE, 0, 0, SW_SHOWNORMAL); else if (c == 2) checkUpdate(true); else if (c == 3) { bool on = upd::mode() != 1; upd::setMode(on); if (on) checkUpdate(false); }
+}
+// asked once, the first time any program of the suite opens; nothing goes to the network without a yes
+static void startUpdates() {
+    readLatest(); SetTimer(hMain, 3, 3600 * 1000, 0);
+    if (upd::mode() < 0 && !gStartHidden) upd::setMode(ask("Do you want to be told when a new version comes out?\n\nOnce a day the program reads the current version number from whitehats.com.br. Nothing about you or your files is sent. You can change this later in \"Updates\", in the side menu.", "Updates"));
+    if (upd::due()) checkUpdate(false);
+}
 static LRESULT CALLBACK mainProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     switch (m) {
     case WM_SIZE: if (pg[0].hw) layoutAll(); return 0;
@@ -60,15 +86,17 @@ static LRESULT CALLBACK mainProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         { std::wstring lg = tr(L"Language:") + L" "; for (auto& g : i18n::LANGS) if (i18n::st().code == g.code) lg += g.native; lg += L"  \u25BE"; SelectObject(dc, fB); SetTextColor(dc, RGB(147, 197, 253)); RECT lr = langRect(r); DrawTextW(dc, lg.c_str(), -1, &lr, DT_NOPREFIX | DT_SINGLELINE | DT_VCENTER); }
         SelectObject(dc, fS); SetTextColor(dc, cSIDEMUT); RECT a2{S(20), r.bottom - S(38), S(SIDEW), r.bottom - S(16)}; DrawTextW(dc, tr(APP_FOOTER).c_str(), -1, &a2, DT_NOPREFIX | DT_SINGLELINE);
         { static HFONT tiny = mkfont(7, false); SelectObject(dc, tiny); SetTextColor(dc, RGB(71, 85, 105)); RECT a3{S(20), r.bottom - S(16), S(SIDEW), r.bottom - S(2)}; DrawTextW(dc, tr(L"Created by Flávio Pavim and Hasan").c_str(), -1, &a3, DT_NOPREFIX | DT_SINGLELINE); }
+        { std::wstring u = gNewVersion.empty() ? tr(L"Updates") + L"  \u25BE" : L"\u25B2 " + tr(L"New version") + L" " + W(gNewVersion) + L"  \u25BE"; SelectObject(dc, fB); SetTextColor(dc, gNewVersion.empty() ? cSIDEMUT : RGB(253, 224, 71)); RECT ur = updRect(r); DrawTextW(dc, u.c_str(), -1, &ur, DT_NOPREFIX | DT_SINGLELINE | DT_VCENTER); }
         DeleteObject(b); EndPaint(h, &ps); return 0; }
     case WM_MOUSEMOVE: { TRACKMOUSEEVENT te{sizeof te, TME_LEAVE, h, 0}; TrackMouseEvent(&te); POINT pt{(short)LOWORD(l), (short)HIWORD(l)}; int hv = -1; for (size_t i = 0; i < NNAV; i++) { RECT q = navRect(i); if (NAV[i].page >= 0 && PtInRect(&q, pt)) hv = (int)i; } if (hv != hoverNav) { hoverNav = hv; RECT sb{0, 0, S(SIDEW), 5000}; InvalidateRect(h, &sb, FALSE); } SetCursor(LoadCursor(0, hv >= 0 ? IDC_HAND : IDC_ARROW)); return 0; }
     case WM_MOUSELEAVE: hoverNav = -1; { RECT sb{0, 0, S(SIDEW), 5000}; InvalidateRect(h, &sb, FALSE); } return 0;
-    case WM_LBUTTONDOWN: { POINT pt{(short)LOWORD(l), (short)HIWORD(l)}; RECT cr; GetClientRect(h, &cr); RECT lr = langRect(cr);
+    case WM_LBUTTONDOWN: { POINT pt{(short)LOWORD(l), (short)HIWORD(l)}; RECT cr; GetClientRect(h, &cr); RECT lr = langRect(cr); RECT ur = updRect(cr);
+        if (PtInRect(&ur, pt)) { updateMenu(h, {ur.left, ur.top}); return 0; }
         if (PtInRect(&lr, pt)) { HMENU mn = CreatePopupMenu(); int k = 1; for (auto& g : i18n::LANGS) AppendMenuW(mn, MF_STRING | (i18n::st().code == g.code ? MF_CHECKED : 0), k++, g.native); POINT sp{lr.left, lr.top}; ClientToScreen(h, &sp);
             int c = TrackPopupMenu(mn, TPM_RETURNCMD | TPM_BOTTOMALIGN, sp.x, sp.y, 0, h, 0); DestroyMenu(mn);
             if (c > 0 && i18n::LANGS[c - 1].code != i18n::st().code) { i18n::store(i18n::LANGS[c - 1].code); wchar_t ex[MAX_PATH]; GetModuleFileNameW(0, ex, MAX_PATH); appCancel(); ShellExecuteW(0, L"open", ex, 0, 0, SW_SHOWNORMAL); DestroyWindow(h); } return 0; } for (size_t i = 0; i < NNAV; i++) { RECT q = navRect(i); if (NAV[i].page >= 0 && PtInRect(&q, pt)) { showPage(NAV[i].page); break; } } return 0; }
     case WM_TIMER: if (w == 2) { if (shotStep > 0 && shotStep <= NPG) savePrintWindow(shotDir + L"\\" + PAGE_NAMES[shotStep - 1] + L".bmp");
-        if (shotStep >= NPG) { KillTimer(h, 2); DestroyWindow(h); return 0; } showPage(shotStep++); } else appTimer(w); return 0;
+        if (shotStep >= NPG) { KillTimer(h, 2); DestroyWindow(h); return 0; } showPage(shotStep++); } else if (w == 3) { if (upd::due()) checkUpdate(false); } else appTimer(w); return 0;
     case WM_FN: { std::unique_ptr<std::function<void()>> f((std::function<void()>*)l); (*f)(); return 0; }
     case WM_CLOSE: appCancel(); DestroyWindow(h); return 0;
     case WM_DESTROY: PostQuitMessage(0); return 0;
@@ -87,6 +115,6 @@ int WINAPI wWinMain(HINSTANCE hi, HINSTANCE, LPWSTR cmdline, int show) {
     gStartHidden = !shotMode && cl.find(L"/tray") != std::wstring::npos;
     appInit(hi); layoutAll(); showPage(0); appStart();
     { size_t q = cl.find(L"--page "); if (q != std::wstring::npos) { std::wstring n = cl.substr(q + 7); n = n.substr(0, n.find(L' ')); for (int i = 0; i < NPG; i++) if (n == PAGE_NAMES[i]) showPage(i); } }
-    ShowWindow(hMain, shotMode ? SW_SHOWNORMAL : gStartHidden ? SW_HIDE : show); UpdateWindow(hMain); if (shotMode) SetTimer(hMain, 2, 1500, 0);
+    ShowWindow(hMain, shotMode ? SW_SHOWNORMAL : gStartHidden ? SW_HIDE : show); UpdateWindow(hMain); if (shotMode) SetTimer(hMain, 2, 1500, 0); else postFn([] { startUpdates(); });
     MSG msg; while (GetMessage(&msg, 0, 0, 0)) { if (!IsDialogMessage(hMain, &msg)) { TranslateMessage(&msg); DispatchMessage(&msg); } } return 0;
 }

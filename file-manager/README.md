@@ -18,7 +18,12 @@ Duplicates, empty folders, file tools, scheduled backups, encryption, conversion
 
 Run **several backup tasks**, each with a source, a destination and a frequency (every N minutes/hours/days, or daily at a given time).
 
-Each run creates a new folder `source name - YYYY-MM-DD-HH-MM-SS` in the destination, copied as `.partial` and renamed only when complete. Per task you can keep only the N most recent backups and skip runs when nothing changed. Missed runs happen as soon as the program opens. Settings and log are in `%APPDATA%\WhiteHatsBackup`.
+Each run creates a new folder `source name - YYYY-MM-DD-HH-MM-SS` in the destination, copied as `.partial` and renamed only when complete. Per task you can keep only the N most recent backups and skip runs when nothing changed. Missed runs happen as soon as the program opens. Settings and log are in `%APPDATA%\WhiteHatsBackup`. A task can also:
+
+- **check the copy** against the original after copying (on by default; takes longer);
+- **encrypt** each backup into a password protected `.whz` file (the password is stored protected by Windows for your user, so the task runs by itself; to open a backup on another computer you type it);
+- run **when the destination drive is plugged in** (the drive is recognized by its serial number, even under another letter);
+- **restore** files or folders from any version into a new folder, without overwriting anything.
 
 While there is at least one task, closing the window keeps File Manager in the system tray (quit from the tray icon) and, unless you turn it off, Windows starts it there at logon.
 

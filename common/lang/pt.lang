@@ -2590,3 +2590,40 @@ Installing FFmpeg…	Instalando o FFmpeg…
 FFmpeg was not installed. You can try again, or download it and put ffmpeg.exe next to this program.	O FFmpeg não foi instalado. Você pode tentar de novo, ou baixá-lo e colocar o ffmpeg.exe junto deste programa.
 FFmpeg is installed. The new formats and options are already available.	FFmpeg instalado. Os novos formatos e opções já estão disponíveis.
 Created by Flávio Pavim and Hasan	Criado por Flávio Pavim e Hasan
+Could not check for updates.	Não foi possível verificar se há versão nova.
+You have the latest version.	Você está na versão mais recente.
+Download version	Baixar a versão
+Check now	Verificar agora
+Check once a day	Verificar uma vez por dia
+Do you want to be told when a new version comes out?\n\nOnce a day the program reads the current version number from whitehats.com.br. Nothing about you or your files is sent. You can change this later in "Updates", in the side menu.	Quer ser avisado quando sair uma versão nova?\n\nUma vez por dia o programa lê o número da versão atual em whitehats.com.br. Nada sobre você ou seus arquivos é enviado. Dá para mudar depois em "Atualizações", no menu lateral.
+Updates	Atualizações
+New version	Nova versão
+When the drive is plugged in	Ao conectar a unidade
+On plugging the drive	Ao conectar o HD
+OK	OK
+the destination drive is not connected	a unidade de destino não está conectada
+the password is missing: edit the task and type it again	falta a senha: edite a tarefa e digite novamente
+Check the copy against the original (takes longer)	Conferir a cópia com o original (demora mais)
+Encrypt the backup (.whz file with a password)	Criptografar o backup (arquivo .whz com senha)
+repeat	repita
+(unchanged)	(sem mudar)
+If you forget the password, the backup cannot be opened by anyone.	Se esquecer a senha, ninguém consegue abrir o backup.
+Restore…	Restaurar…
+(top of the backup)	(início do backup)
+Reading the backup…	Lendo o backup…
+item(s)	item(ns)
+Select files or folders in the list first.	Selecione antes arquivos ou pastas na lista.
+Restoring…	Restaurando…
+file(s) restored	arquivo(s) restaurado(s)
+Password of this backup	Senha deste backup
+No backup of this task was found in the destination. Is the drive connected?	Nenhum backup desta tarefa foi encontrado no destino. A unidade está conectada?
+Backup made on:	Backup feito em:
+Up one level	Subir um nível
+Restored files go into a new folder: nothing is overwritten.	Os arquivos voltam numa pasta nova: nada é sobrescrito.
+Restore selected…	Restaurar selecionados…
+Restore everything…	Restaurar tudo…
+Restore into which folder? A new folder is created inside it.	Restaurar em qual pasta? Uma pasta nova é criada dentro dela.
+Close	Fechar
+The two passwords are different.	As duas senhas são diferentes.
+Use a password of at least 8 characters.	Use uma senha com pelo menos 8 caracteres.
+Type the password of the encrypted backup.	Digite a senha do backup criptografado.

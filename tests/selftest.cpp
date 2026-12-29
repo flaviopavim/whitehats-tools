@@ -22,6 +22,7 @@
 #include "floppy.h"
 #include "memscan.h"
 #include "whcrypt.h"
+#include "update.h"
 #include "shred.h"
 #include "stego.h"
 #include "sign.h"
@@ -127,6 +128,28 @@ int selftest() {
       B::Job bad = j; bad.dst = (root / "Fotos" / "dentro").wstring(); CHECK(B::validate(bad) == L"inside"); bad.src = (root / "naoexiste").wstring(); CHECK(B::validate(bad) == L"src");
       B::Job sc; sc.mode = 0; sc.every = 2; sc.unit = 1; sc.last = 1000; CHECK(B::next_run(sc) == 1000 + 7200); sc.mode = 1; sc.hh = 3; sc.mm = 0; sc.last = B::now_s(); CHECK(B::next_run(sc) > sc.last && B::next_run(sc) - sc.last <= 86400 + 3600);
       std::vector<B::Job> jv{j}; jv[0].lastRes = L"ok ção"; B::Settings st; st.notify = false; fsys::path cfg = root / "cfg" / "c.ini"; B::save(cfg, st, jv); std::vector<B::Job> jl; B::Settings s2; CHECK(B::load(cfg, s2, jl) && jl.size() == 1 && jl[0].src == j.src && jl[0].keep == 2 && jl[0].lastRes == L"ok ção" && !s2.notify);
+      // verification, restore of chosen items and encrypted versions
+      { fsys::remove_all(root / "dest", ec); B::Job v = j; v.keep = 0; v.sig = 0; auto a = B::run(v, true, cx, np); CHECK(a.ok && a.failed == 0);
+        CHECK(B::same_content(root / "Fotos" / "a.txt", fsys::path(a.folder) / "a.txt", cx));
+        { std::ofstream(root / "outro.txt") << "aab"; } CHECK(!B::same_content(root / "Fotos" / "a.txt", root / "outro.txt", cx));
+        auto list = B::entries(a.folder, L"", cx); CHECK(list.size() == 4);   // a.txt, c.txt, sub, sub\b.txt
+        auto x = B::restore(a.folder, L"", {L"sub"}, root / "volta", cx, np); CHECK(x.ok && x.files == 1 && fsys::exists(fsys::path(x.folder) / "sub" / "b.txt") && !fsys::exists(fsys::path(x.folder) / "a.txt"));
+        auto y = B::restore(a.folder, L"", {}, root / "volta", cx, np); CHECK(y.ok && y.files == 3 && y.folder != x.folder);   // never into the same folder
+        v.encrypt = true; v.secret = B::protect(L"backup-password-1"); CHECK(!v.secret.empty() && B::unprotect(v.secret) == L"backup-password-1");
+        Sleep(1100); auto e = B::run(v, true, cx, np, 12); CHECK(e.ok && e.files == 3 && e.failed == 0 && B::is_encrypted(e.folder));
+        CHECK(B::list_backups(fsys::path(v.dst), L"Fotos").size() == 2);
+        auto el = B::entries(e.folder, L"backup-password-1", cx); CHECK(el.size() == 4); THROWS(B::entries(e.folder, L"wrong-password", cx));
+        auto z = B::restore(e.folder, L"backup-password-1", {L"sub\\b.txt"}, root / "volta2", cx, np); CHECK(z.ok && z.files == 1);
+        { std::ifstream f(fsys::path(z.folder) / "sub" / "b.txt"); std::string s; f >> s; CHECK(s == "bbbbb"); }
+        CHECK(!fsys::exists(fsys::path(z.folder) / "a.txt"));
+        v.keep = 1; Sleep(1100); auto k = B::run(v, true, cx, np, 12); CHECK(k.ok && B::list_backups(fsys::path(v.dst), L"Fotos").size() == 1); }
+      // drive remembered by serial number, and the new settings survive saving
+      { B::Job d = j; d.dst = (root / "dest").wstring(); d.volume = B::volume_of(d.dst); CHECK(B::resolve_dst(d) == d.dst);
+        d.volume = 0x1234567812345678ull; CHECK(B::resolve_dst(d).empty() && !B::drive_ready(d)); auto n = B::run(d, true, cx, np); CHECK(!n.ok && n.error == L"nodrive");
+        d.mode = 2; d.encrypt = true; d.verify = false; d.secret = L"ab12"; CHECK(!B::is_due(d, B::now_s() + 999999));
+        fsys::path ini = root / "c2.ini"; B::save(ini, B::Settings(), {d}); std::vector<B::Job> back; B::Settings s3; CHECK(B::load(ini, s3, back) && back.size() == 1 && back[0].mode == 2 && back[0].encrypt && !back[0].verify && back[0].secret == L"ab12" && back[0].volume == d.volume); }
+      // version numbers
+      CHECK(upd::newer("2.10.0", "2.9.0") && upd::newer("3.0", "2.9.9") && !upd::newer("2.8.0", "2.8.0") && !upd::newer("<html>", "2.8.0") && !upd::valid("2.8.0-beta"));
       fsys::remove_all(root, ec); }
     { // duplicates by chosen folder
       fm::DupGroup g; g.files = {{"D:\\Backup\\a.jpg", 100, 10, "", 5}, {"D:\\Bagunca\\a (1).jpg", 50, 10, "", 9}, {"D:\\Bagunca\\sub\\a.jpg", 70, 10, "", 7}};

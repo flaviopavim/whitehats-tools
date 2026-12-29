@@ -209,11 +209,12 @@ struct Walk {
     }
 };
 
-static Result encrypt(const std::vector<std::wstring>& paths, const std::wstring& password, bool compress, Control& ctl, int logN = 16, const std::wstring& outDir = L"") {
+static Result encrypt(const std::vector<std::wstring>& paths, const std::wstring& password, bool compress, Control& ctl, int logN = 16, const std::wstring& outDir = L"", const std::wstring& outFile = L"") {
     if (paths.empty()) throw Error("Nothing to encrypt.");
     std::vector<std::wstring> roots; for (auto& p : paths) { roots.push_back(full_path(p)); if (!exists(roots.back())) throw Error("Not found: " + u8s(roots.back())); }
     Result r; r.output = default_output(roots);
     if (!outDir.empty()) { std::wstring n = name_of(r.output); r.output = unique_path(full_path(outDir) + L"\\" + n.substr(0, n.size() - wcslen(EXT)), EXT); }
+    if (!outFile.empty()) { r.output = full_path(outFile); if (exists(r.output)) throw Error("Could not pick a free name."); }
     std::wstring tmp = r.output + L".part";
     u64 total = 0; for (auto& p : roots) total += total_size(p, ctl);
 
@@ -302,7 +303,11 @@ static void remove_tree(const std::wstring& p) {
     RemoveDirectoryW(lp(p).c_str());
 }
 
-static Result decrypt(const std::wstring& file, const std::wstring& password, Control& ctl, const std::wstring& outDir = L"") {
+// Optional choice of what to extract. map() receives each entry and returns where it goes inside the new folder
+// ("" = leave it out). With dry = true nothing is written: the whole file is only read and authenticated.
+struct Pick { std::function<std::wstring(const std::wstring& rel, bool dir, u64 size)> map; std::wstring folder; bool dry = false; };
+
+static Result decrypt(const std::wstring& file, const std::wstring& password, Control& ctl, const std::wstring& outDir = L"", const Pick* pick = nullptr) {
     std::wstring src = full_path(file);
     Handle f(CreateFileW(lp(src).c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr));
     if (!f) throw Error("Could not open the file.");
@@ -320,17 +325,26 @@ static Result decrypt(const std::wstring& file, const std::wstring& password, Co
     bool created = false;
     try {
         u8 type; s.exact(&type, 1);   // the first chunk checks the password before anything is created
-        res.output = unique_path((outDir.empty() ? parent_of(src) : full_path(outDir)) + L"\\" + base + L" (decrypted)", L"");
-        if (!CreateDirectoryW(lp(res.output).c_str(), nullptr)) throw Error("Could not create the folders at the destination.");
-        created = true;
+        bool dry = pick && pick->dry;
+        if (!dry) {
+            res.output = unique_path((outDir.empty() ? parent_of(src) : full_path(outDir)) + L"\\" + (pick && !pick->folder.empty() ? pick->folder : base + L" (decrypted)"), L"");
+            if (!CreateDirectoryW(lp(res.output).c_str(), nullptr)) throw Error("Could not create the folders at the destination.");
+            created = true;
+        }
         while (type) {
             check_cancel(ctl); if (type != 1 && type != 2) throw Error("The file is corrupted.");
             std::string name((size_t)s.be(2), 0); s.exact(name.data(), name.size());
             u64 bits = s.be(8); double ms; memcpy(&ms, &bits, 8);
             std::wstring rel = safe_rel(name);
-            if (type == 2) { make_dirs(res.output, rel); res.dirs++; }
+            u64 left = type == 1 ? s.be(8) : 0;
+            if (pick && pick->map) { std::wstring to = pick->map(rel, type == 2, left); if (!dry) rel = to; }
+            if (dry || rel.empty()) {
+                while (left) { check_cancel(ctl); size_t n = s.some(buf.data(), (size_t)std::min<u64>(left, buf.size())); if (!n) throw Error("The file is incomplete or corrupted."); left -= n; ctl.progress(std::min<u64>(op.read_bytes, sz.QuadPart), sz.QuadPart, name); }
+                if (dry) { if (type == 1) res.files++; else res.dirs++; }   // left-out entries are not counted
+            }
+            else if (type == 2) { make_dirs(res.output, rel); res.dirs++; }
             else {
-                u64 left = s.be(8); if (rel.find(L'\\') != std::wstring::npos) make_dirs(res.output, parent_of(rel));
+                if (rel.find(L'\\') != std::wstring::npos) make_dirs(res.output, parent_of(rel));
                 std::wstring target = res.output + L"\\" + rel;
                 Handle out(CreateFileW(lp(target).c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr));   // nunca sobrescreve
                 if (!out) throw Error("Could not write (check free space and permissions).");
