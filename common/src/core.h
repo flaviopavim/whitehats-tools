@@ -1,7 +1,9 @@
 #pragma once
 // Deleted file recovery (Windows) - NTFS, FAT32, exFAT, signature carving, Recycle Bin.
 // The source disk is only read. To build, see build.bat
+#ifndef NOMINMAX
 #define NOMINMAX
+#endif
 #include <windows.h>
 #include <shlobj.h>
 #include <winioctl.h>

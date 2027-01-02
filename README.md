@@ -13,6 +13,7 @@ In the order the installer lists them:
 | [WhiteHats Shield](shield/README.md) | `shield/` | Antivirus helper (Microsoft Defender + heuristics), Windows audit, cleanup, performance, game mode, hardware monitor, background process agent, Windows tweaks, passwords, ports, site blocking and network tools | Only for some actions |
 | [WhiteHats File Manager](file-manager/README.md) | `file-manager/`, `crypt/`, `converter/`, `shredder/` | Duplicates, empty folders, batch tools, bulk renaming, [scheduled backups](file-manager/README.md#scheduled-backups), [encryption and signatures](crypt/README.md), [converting](converter/README.md) and [shredding](shredder/README.md) | No (run as administrator for system folders) |
 | [WhiteHats Recovery](disk-repair/README.md) | `disk-repair/`, `data-repair/` | Recovers deleted files, repairs disks, partitions, discs, USB drives and Windows itself (SFC, DISM), writes [bootable pen drives](disk-repair/README.md#bootable-usb-drive), and [repairs corrupted files and videos](data-repair/README.md) | Yes, to access disks |
+| [WhiteHats Remote](remote/README.md) | `remote/` | Remote assistance: see and control another computer, send files, keep folders in step (off until you allow it) | No |
 | [WhiteHats Devices](devices/README.md) | `devices/` | Controls ESP32/ESP8266 boards and other devices over the internet, with a WhiteHats account | No |
 | [WhiteHats Memory](memory/README.md) | `memory/` | Finds and changes values in the memory of a program (advanced; not checked by default) | Yes |
 
@@ -28,7 +29,7 @@ On Windows 11 the **WhiteHats** right-click menu is under "Show more options". T
 
 The programs are not code signed, so Windows SmartScreen may warn about them.
 
-Silent install options: `/S`, `/COMPONENTS=shield,files,disk,devices,memory`, `/CLASSICMENU`, `/LANG=en|pt|es|ja|zh`, `/nodesktop`, `/uninstall`, `/D=folder` (must be last).
+Silent install options: `/S`, `/COMPONENTS=shield,files,disk,remote,devices,memory`, `/CLASSICMENU`, `/LANG=en|pt|es|ja|zh`, `/nodesktop`, `/uninstall`, `/D=folder` (must be last).
 
 ## Languages
 
@@ -64,7 +65,7 @@ gh attestation verify WhiteHatsTools-Setup.exe --repo flaviopavim/whitehats-tool
 
 | Folder | Content |
 |---|---|
-| `shield/`, `file-manager/`, `disk-repair/`, `devices/`, `memory/` | One program each |
+| `shield/`, `file-manager/`, `disk-repair/`, `remote/`, `devices/`, `memory/` | One program each |
 | `crypt/`, `converter/`, `shredder/`, `data-repair/` | Engines and pages that are part of File Manager and Recovery |
 | `common/` | Shared code of the C++ tools: UI, translations, resources |
 | `installer/` | The single installer |

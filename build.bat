@@ -15,11 +15,13 @@ windres -I. disk-repair\res\cli.rc -O coff -o build\obj\cli.res.o || exit /b 1
 g++ -std=c++17 -O2 -static -s %W% %INC% -o build\recover.exe disk-repair\src\cli.cpp tests\selftest.cpp build\obj\cli.res.o %LIBS% || exit /b 1
 build\recover.exe selftest || exit /b 1
 
-for %%T in (disk-repair file-manager memory devices) do windres -I. %%T\res\app.rc -O coff -o build\obj\%%T.res.o || exit /b 1
+for %%T in (disk-repair file-manager memory devices remote) do windres -I. %%T\res\app.rc -O coff -o build\obj\%%T.res.o || exit /b 1
 g++ %GUI% -o build\WhiteHatsDiskRepair.exe disk-repair\src\gui.cpp build\obj\disk-repair.res.o %LIBS% || exit /b 1
 g++ %GUI% -o build\WhiteHatsFileManager.exe file-manager\src\gui.cpp build\obj\file-manager.res.o %LIBS% || exit /b 1
 g++ %GUI% -o build\WhiteHatsMemory.exe memory\src\gui.cpp build\obj\memory.res.o %LIBS% || exit /b 1
 g++ %GUI% -o build\WhiteHatsDevices.exe devices\src\gui.cpp build\obj\devices.res.o %LIBS% || exit /b 1
+rem Remote needs Direct3D, Media Foundation and GDI+ on top of the common libraries
+g++ %GUI% -Wno-unknown-pragmas -Iremote\src -o build\WhiteHatsRemote.exe remote\src\gui.cpp build\obj\remote.res.o %LIBS% -ld3d11 -ldxgi -lwmcodecdspuuid -lstrmiids -lgdiplus -lwinmm || exit /b 1
 rem ---- WhiteHats Shield (Electron): packaged and zipped into build\shield.zip. Needs Node.js.
 pushd shield
 if not exist node_modules call npm install || exit /b 1

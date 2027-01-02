@@ -7,9 +7,10 @@
 106 RCDATA "build/WhiteHatsMemory.exe"
 107 RCDATA "build/shield.zip"
 112 RCDATA "build/WhiteHatsDevices.exe"
+113 RCDATA "build/WhiteHatsRemote.exe"
 1 VERSIONINFO
-FILEVERSION 2,8,0,0
-PRODUCTVERSION 2,8,0,0
+FILEVERSION 2,9,0,0
+PRODUCTVERSION 2,9,0,0
 BEGIN
   BLOCK "StringFileInfo"
   BEGIN
@@ -18,8 +19,8 @@ BEGIN
       VALUE "CompanyName", "WhiteHats"
       VALUE "FileDescription", "WhiteHats Tools Setup"
       VALUE "ProductName", "WhiteHats Tools"
-      VALUE "FileVersion", "2.8.0"
-      VALUE "ProductVersion", "2.8.0"
+      VALUE "FileVersion", "2.9.0"
+      VALUE "ProductVersion", "2.9.0"
     END
   END
   BLOCK "VarFileInfo"

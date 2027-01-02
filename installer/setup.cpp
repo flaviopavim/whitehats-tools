@@ -1,6 +1,6 @@
 // Single installer of WhiteHats Tools (C++ / Win32). Each tool is a component: you choose which ones to install,
 // and running it again, checking adds and unchecking removes.
-// Options: /S (silent)  /COMPONENTS=shield,files,disk,devices,memory  /CLASSICMENU  /D=folder (last)
+// Options: /S (silent)  /COMPONENTS=shield,files,disk,remote,devices,memory  /CLASSICMENU  /D=folder (last)
 //          /LANG=en|pt|es|ja|zh  /uninstall  /nodesktop
 #include <windows.h>
 #include <shlobj.h>
@@ -12,7 +12,7 @@
 namespace fs = std::filesystem;
 
 #define APP L"WhiteHats Tools"
-#define VER L"2.8.0"
+#define VER L"2.9.0"
 #define UNI L"uninstall.exe"
 #define REGKEY L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\WhiteHatsTools"
 #define APPKEY L"Software\\WhiteHatsTools"
@@ -24,12 +24,13 @@ static const Comp COMPS[] = {
     {L"shield", L"WhiteHats Shield", L"Computer security, cleanup, performance and network tools", L"Shield\\WhiteHats Shield.exe", {{107, L"shield.zip"}}, true},
     {L"files", L"WhiteHats File Manager", L"Organize, back up, encrypt, convert and shred files", L"WhiteHatsFileManager.exe", {{104, L"WhiteHatsFileManager.exe"}}, false},
     {L"disk", L"WhiteHats Recovery", L"Recovers lost data and repairs disks, discs, USB drives, files and videos", L"WhiteHatsDiskRepair.exe", {{101, L"WhiteHatsDiskRepair.exe"}, {102, L"recover.exe"}}, false},
+    {L"remote", L"WhiteHats Remote", L"Remote assistance: see and control another computer, with permission", L"WhiteHatsRemote.exe", {{113, L"WhiteHatsRemote.exe"}}, false},
     {L"devices", L"WhiteHats Devices", L"Control ESP32 boards and other devices over the internet", L"WhiteHatsDevices.exe", {{112, L"WhiteHatsDevices.exe"}}, false},
     {L"memory", L"WhiteHats Memory", L"Find and change values in program memory (advanced)", L"WhiteHatsMemory.exe", {{106, L"WhiteHatsMemory.exe"}}, false},
 };
 static const int NC = (int)(sizeof COMPS / sizeof *COMPS);
-// Memory changes other programs' memory: only for those who ask for it
-static bool onByDefault(const wchar_t* id) { return wcscmp(id, L"memory") != 0; }
+// Memory changes other programs' memory and Remote lets others into the computer: only for those who ask for them
+static bool onByDefault(const wchar_t* id) { return wcscmp(id, L"memory") != 0 && wcscmp(id, L"remote") != 0; }
 
 static HINSTANCE hInst; static HWND hWnd, eDir, cDesk, cMenu, cClassic, bInst, bBrowse, pProg, sStat, lInst, cLang, cComp[NC], lComp[NC], lHead; static HFONT fN, fB, fT;
 static std::set<std::wstring> installed; static std::wstring installedDir;
@@ -61,6 +62,7 @@ static const wchar_t* TT[][5] = {
  {L"Decrypt with WhiteHats", L"Descriptografar com WhiteHats", L"Descifrar con WhiteHats", L"WhiteHats で復号", L"用 WhiteHats 解密"},
  {L"WhiteHats encrypted file", L"Arquivo criptografado do WhiteHats", L"Archivo cifrado de WhiteHats", L"WhiteHats 暗号化ファイル", L"WhiteHats 加密文件"},
  {L"Shred with WhiteHats", L"Triturar com WhiteHats", L"Triturar con WhiteHats", L"WhiteHats で完全消去", L"用 WhiteHats 粉碎"},
+ {L"Remote assistance: see and control another computer, with permission", L"Assistência remota: ver e controlar outro computador, com permissão", L"Asistencia remota: ver y controlar otro equipo, con permiso", L"リモートサポート: 許可を得て別の PC を閲覧・操作", L"远程协助：经许可查看和控制另一台电脑"},
  {L"Find and change values in program memory (advanced)", L"Busca e altera valores na memória de programas (avançado)", L"Busca y cambia valores en la memoria de programas (avanzado)", L"プログラムのメモリ値を検索・変更 (上級者向け)", L"查找并修改程序内存中的数值（高级）"},
  {L"Computer security, cleanup, performance and network tools", L"Segurança, limpeza, desempenho e ferramentas de rede", L"Seguridad, limpieza, rendimiento y herramientas de red", L"セキュリティ、掃除、性能、ネットワークツール", L"安全、清理、性能与网络工具"},
  {L"Select at least one tool (to remove everything, use Uninstall).", L"Marque pelo menos uma ferramenta (para tirar tudo, use Desinstalar).", L"Marque al menos una herramienta (para quitar todo, use Desinstalar).", L"ツールを 1 つ以上選んでください (すべて削除する場合はアンインストール)。", L"请至少选择一个工具（全部移除请使用卸载）。"},
@@ -199,6 +201,9 @@ static void removeComp(const Comp& c, const fs::path& dir) {
     removeMenus(c);
     if (!wcscmp(c.id, L"files")) {     // the scheduled backups that start with Windows
         HKEY k; if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, KEY_WRITE, &k) == ERROR_SUCCESS) { RegDeleteValueW(k, L"WhiteHatsBackup"); RegCloseKey(k); }
+    }
+    if (!wcscmp(c.id, L"remote")) {     // Remote starting with Windows
+        HKEY k; if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, KEY_WRITE, &k) == ERROR_SUCCESS) { RegDeleteValueW(k, L"WhiteHatsRemote"); RegCloseKey(k); }
     }
     if (!wcscmp(c.id, L"shield")) {     // what Shield itself creates for the current user
         HKEY k; if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Run", 0, KEY_WRITE, &k) == ERROR_SUCCESS) { RegDeleteValueW(k, L"WhiteHatsShield"); RegCloseKey(k); }

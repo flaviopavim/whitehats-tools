@@ -2627,3 +2627,100 @@ Close	Fechar
 The two passwords are different.	As duas senhas são diferentes.
 Use a password of at least 8 characters.	Use uma senha com pelo menos 8 caracteres.
 Type the password of the encrypted backup.	Digite a senha do backup criptografado.
+Only access with permission.	Acesse só com permissão.
+REMOTE ASSISTANCE	ASSISTÊNCIA REMOTA
+Access another computer	Acessar outro computador
+Lets someone you trust see and control this computer. It is off until you turn it on.	Deixa alguém de confiança ver e controlar este computador. Fica desligado até você ligar.
+Allow access to this computer	Permitir acesso a este computador
+Nobody can access this computer.	Ninguém consegue acessar este computador.
+Your ID	Seu ID
+Copy	Copiar
+New password	Nova senha
+Ask me before letting someone in	Perguntar antes de deixar alguém entrar
+No password for computers of my local network	Sem senha para computadores da minha rede local
+Local network only: never use the internet	Só na rede local: nunca usar a internet
+Start with Windows, hidden near the clock	Iniciar com o Windows, oculto perto do relógio
+Only give your ID and password to someone you trust and called yourself. Nobody from a bank or from support asks for them out of nowhere.	Só passe o ID e a senha a alguém de confiança e que você mesmo procurou. Ninguém de banco ou de suporte pede isso do nada.
+To send a file to whoever is connected, drop it on this window. Closing the window keeps access on, near the clock.	Para enviar um arquivo a quem está conectado, arraste para esta janela. Fechar a janela mantém o acesso ligado, perto do relógio.
+Disconnect	Desconectar
+The other computer needs WhiteHats Remote open with access turned on.	O outro computador precisa estar com o WhiteHats Remote aberto e o acesso ligado.
+ID of the other computer	ID do outro computador
+Remember the password	Lembrar a senha
+Connect	Conectar
+Where	Onde
+Forget	Esquecer
+Create desktop shortcut	Criar atalho na área de trabalho
+On your network and saved	Na sua rede e salvos
+on your network	na sua rede
+saved	salvo
+In the access window: send files, browse the remote files, keep two folders in step, change monitor and full screen (Ctrl+Alt+Enter).	Na janela de acesso: enviar arquivos, navegar nos arquivos remotos, manter duas pastas iguais, trocar de monitor e tela cheia (Ctrl+Alt+Enter).
+Could not open the network.	Não foi possível abrir a rede.
+Password: 	Senha: 
+Without asking, anyone who has the ID and the password gets in, even with nobody at this computer.\n\nTurn the question off?	Sem perguntar, quem tiver o ID e a senha entra, mesmo sem ninguém neste computador.\n\nDesligar a pergunta?
+Any computer or phone on the same network will be able to ask for access without the password.\n\nUse this only on a network where you trust everyone. Turn it on?	Qualquer computador ou celular da mesma rede poderá pedir acesso sem a senha.\n\nUse só em uma rede em que você confia em todos. Ligar?
+Someone is accessing this computer	Alguém está acessando este computador
+Someone with the ID and password of this computer asks to get in, from the address 	Alguém com o ID e a senha deste computador pede para entrar, do endereço 
+.\n\nWhoever gets in sees your screen, controls mouse and keyboard and reads and writes your files.\n\nAllow it?	.\n\nQuem entrar vê sua tela, controla mouse e teclado e lê e grava seus arquivos.\n\nPermitir?
+Searching the local network…	Procurando na rede local…
+No computer found on this network. Over the internet, type the ID and the password.	Nenhum computador encontrado nesta rede. Pela internet, digite o ID e a senha.
+Double-click a computer to connect.	Dê duplo clique em um computador para conectar.
+Type the ID of the other computer (9 digits).	Digite o ID do outro computador (9 dígitos).
+That is the ID of this computer.	Esse é o ID deste computador.
+Shortcut created on the desktop.	Atalho criado na área de trabalho.
+Could not create the shortcut.	Não foi possível criar o atalho.
+Choose a saved computer in the list.	Escolha um computador salvo na lista.
+Choose a computer in the list.	Escolha um computador na lista.
+Access is still on. To end it, right-click this icon and choose Exit.	O acesso continua ligado. Para encerrar, clique neste ícone com o botão direito e escolha Sair.
+Open WhiteHats Remote	Abrir o WhiteHats Remote
+Exit (nobody gets in anymore)	Sair (ninguém mais entra)
+Nobody is connected to receive the file.	Ninguém conectado para receber o arquivo.
+Ready to be accessed	Pronto para receber acesso
+No internet connection, trying again...	Sem conexão pela internet, tentando de novo...
+Ready on the local network	Pronto na rede local
+Connected: 	Conectado: 
+The other side disconnected	O outro lado desconectou
+. Waiting for a connection...	. Aguardando conexão...
+Access ended. Waiting for a connection...	Acesso encerrado. Aguardando conexão...
+Connection lost	Conexão perdida
+Could not start the video encoder	Não foi possível iniciar o codificador de vídeo
+Synchronization stopped: folder missing, not accessible or with more than 	Sincronização parada: pasta ausente, sem acesso ou com mais de 
+Folders synchronized	Pastas sincronizadas
+No answer to the synchronization: update the program on the other computer	Sem resposta à sincronização: atualize o programa no outro computador
+Sending 	Enviando 
+Receiving 	Recebendo 
+Received: 	Recebido: 
+Sent: 	Enviado: 
+could not write 	não foi possível gravar 
+disk full while writing 	disco cheio ao gravar 
+incomplete file: 	arquivo incompleto: 
+Error on the other side: 	Erro no outro lado: 
+Connecting...	Conectando...
+Computer not found on the local network. Trying again...	Computador não encontrado na rede local. Tentando de novo...
+Not found on the local network. Over the internet the password is needed.	Não encontrado na rede local. Pela internet é preciso a senha.
+No internet connection. Trying again...	Sem conexão pela internet. Tentando de novo...
+The remote computer is offline. Trying again...	O computador remoto está offline. Tentando de novo...
+The server refused the request. Trying again...	O servidor recusou o pedido. Tentando de novo...
+That computer asks for a password. Close this window, type it and connect again.	Esse computador pede senha. Feche esta janela, digite a senha e conecte de novo.
+Wrong password, access refused, or blocked for 1 minute. Close this window and try again.	Senha incorreta, acesso recusado ou bloqueado por 1 minuto. Feche esta janela e tente de novo.
+Could not open a direct path to the computer. Trying again...	Não consegui abrir um caminho direto até o computador. Tentando de novo...
+Connected	Conectado
+The other side ended the access, or another computer took over.	O outro lado encerrou o acesso, ou outro computador assumiu.
+The remote computer stopped allowing access. Waiting for it to come back...	O computador remoto parou de permitir o acesso. Aguardando ele voltar...
+Connection lost. Reconnecting...	Conexão perdida. Reconectando...
+Could not start Direct3D	Não foi possível iniciar o Direct3D
+Send file	Enviar arquivo
+Remote files	Arquivos remotos
+Synchronize	Sincronizar
+Next monitor	Trocar monitor
+Full screen	Tela cheia
+Open the folder of the remote computer and click \"Synchronize this folder\".	Abra a pasta do computador remoto e clique em \"Sincronizar esta pasta\".
+Synchronizing:\n\nHere: 	Sincronizando:\n\nAqui: 
+\nRemote: 	\nNo remoto: 
+\n\nStop synchronizing?	\n\nParar de sincronizar?
+Synchronize this folder	Sincronizar esta pasta
+Send to this folder	Enviar para esta pasta
+Back	Voltar
+Download	Baixar
+Remote computer	Computador remoto
+Choose the folder of THIS computer. Files with the same name keep the newer version.	Escolha a pasta DESTE computador. Arquivos com o mesmo nome ficam com a versão mais nova.
+Safety	Segurança

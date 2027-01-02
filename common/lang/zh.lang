@@ -2064,3 +2064,102 @@ Close	关闭
 The two passwords are different.	两次输入的密码不同。
 Use a password of at least 8 characters.	请使用至少8个字符的密码。
 Type the password of the encrypted backup.	请输入加密备份的密码。
+Only access with permission.	仅在获得许可后访问。
+REMOTE ASSISTANCE	远程协助
+This computer	本机
+Access another computer	访问另一台电脑
+Lets someone you trust see and control this computer. It is off until you turn it on.	让您信任的人查看和控制本机。开启之前一直处于关闭状态。
+Allow access to this computer	允许访问本机
+Nobody can access this computer.	任何人都无法访问本机。
+Your ID	您的 ID
+Copy	复制
+New password	新密码
+Ask me before letting someone in	有人进入前先询问我
+No password for computers of my local network	本地网络中的电脑无需密码
+Local network only: never use the internet	仅限本地网络：绝不使用互联网
+Start with Windows, hidden near the clock	随 Windows 启动（隐藏在时钟旁）
+Only give your ID and password to someone you trust and called yourself. Nobody from a bank or from support asks for them out of nowhere.	只把 ID 和密码告诉您主动联系且信任的人。银行或客服不会无故索要。
+To send a file to whoever is connected, drop it on this window. Closing the window keeps access on, near the clock.	要向已连接的人发送文件，请拖到此窗口。关闭窗口后访问仍保持开启（位于时钟旁）。
+Disconnect	断开连接
+The other computer needs WhiteHats Remote open with access turned on.	另一台电脑需要打开 WhiteHats Remote 并开启访问。
+ID of the other computer	对方电脑的 ID
+Remember the password	记住密码
+Connect	连接
+Where	位置
+Forget	忘记
+Create desktop shortcut	创建桌面快捷方式
+On your network and saved	本地网络与已保存
+on your network	在本地网络
+saved	已保存
+In the access window: send files, browse the remote files, keep two folders in step, change monitor and full screen (Ctrl+Alt+Enter).	在访问窗口中：发送文件、浏览远程文件、同步两个文件夹、切换显示器和全屏（Ctrl+Alt+Enter）。
+Could not open the network.	无法打开网络。
+Password: 	密码：
+Without asking, anyone who has the ID and the password gets in, even with nobody at this computer.\n\nTurn the question off?	关闭询问后，任何知道 ID 和密码的人都能进入，即使本机前无人。\n\n关闭询问吗？
+Any computer or phone on the same network will be able to ask for access without the password.\n\nUse this only on a network where you trust everyone. Turn it on?	同一网络中的任何电脑或手机都可以免密码请求访问。\n\n仅在您信任所有人的网络中使用。开启吗？
+Someone is accessing this computer	有人正在访问本机
+Someone with the ID and password of this computer asks to get in, from the address 	有人持本机的 ID 和密码请求进入，来自地址
+.\n\nWhoever gets in sees your screen, controls mouse and keyboard and reads and writes your files.\n\nAllow it?	。\n\n进入者可以看到您的屏幕、控制鼠标和键盘，并读写您的文件。\n\n允许吗？
+Searching the local network…	正在搜索本地网络…
+No computer found on this network. Over the internet, type the ID and the password.	本网络中未找到电脑。通过互联网时请输入 ID 和密码。
+Double-click a computer to connect.	双击电脑即可连接。
+Type the ID of the other computer (9 digits).	请输入对方电脑的 ID（9 位数字）。
+That is the ID of this computer.	这是本机的 ID。
+Shortcut created on the desktop.	已在桌面创建快捷方式。
+Could not create the shortcut.	无法创建快捷方式。
+Choose a saved computer in the list.	请在列表中选择已保存的电脑。
+Choose a computer in the list.	请在列表中选择电脑。
+Access is still on. To end it, right-click this icon and choose Exit.	访问仍处于开启状态。要结束，请右键单击此图标并选择退出。
+Open WhiteHats Remote	打开 WhiteHats Remote
+Exit (nobody gets in anymore)	退出（任何人都无法再进入）
+Nobody is connected to receive the file.	没有已连接的人可接收文件。
+Ready to be accessed	已准备好接受访问
+No internet connection, trying again...	无互联网连接，正在重试...
+Ready on the local network	本地网络已就绪
+Connected: 	已连接：
+The other side disconnected	对方已断开
+. Waiting for a connection...	。正在等待连接...
+Access ended. Waiting for a connection...	访问已结束。正在等待连接...
+Connection lost	连接丢失
+Could not start the video encoder	无法启动视频编码器
+Synchronization stopped: folder missing, not accessible or with more than 	同步已停止：文件夹缺失、无法访问或文件超过
+Folders synchronized	文件夹已同步
+No answer to the synchronization: update the program on the other computer	同步无响应：请更新另一台电脑上的程序
+Sending 	正在发送
+Receiving 	正在接收
+Received: 	已接收：
+Sent: 	已发送：
+could not open 	无法打开
+could not write 	无法写入
+disk full while writing 	写入时磁盘已满
+incomplete file: 	文件不完整：
+Error on the other side: 	对方出错：
+Connecting...	正在连接...
+Computer not found on the local network. Trying again...	本地网络中未找到电脑。正在重试...
+Not found on the local network. Over the internet the password is needed.	本地网络中未找到。通过互联网需要密码。
+No internet connection. Trying again...	无互联网连接。正在重试...
+The remote computer is offline. Trying again...	远程电脑离线。正在重试...
+The server refused the request. Trying again...	服务器拒绝了请求。正在重试...
+That computer asks for a password. Close this window, type it and connect again.	该电脑需要密码。请关闭此窗口，输入密码后重新连接。
+Wrong password, access refused, or blocked for 1 minute. Close this window and try again.	密码错误、访问被拒绝或已锁定 1 分钟。请关闭此窗口后重试。
+Could not open a direct path to the computer. Trying again...	无法建立到该电脑的直接连接。正在重试...
+Connected	已连接
+The other side ended the access, or another computer took over.	对方结束了访问，或另一台电脑接管了。
+The remote computer stopped allowing access. Waiting for it to come back...	远程电脑停止了访问许可。正在等待恢复...
+Connection lost. Reconnecting...	连接丢失。正在重新连接...
+Could not start Direct3D	无法启动 Direct3D
+Send file	发送文件
+Remote files	远程文件
+Synchronize	同步
+Next monitor	切换显示器
+Full screen	全屏
+Open the folder of the remote computer and click \"Synchronize this folder\".	打开远程电脑的文件夹，然后单击“同步此文件夹”。
+Synchronizing:\n\nHere: 	正在同步：\n\n本机：
+\nRemote: 	\n远程：
+\n\nStop synchronizing?	\n\n停止同步吗？
+Synchronize this folder	同步此文件夹
+Send to this folder	发送到此文件夹
+Back	返回
+Download	下载
+Remote computer	远程电脑
+Choose the folder of THIS computer. Files with the same name keep the newer version.	请选择本机的文件夹。同名文件保留较新的版本。
+Safety	安全

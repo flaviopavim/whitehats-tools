@@ -2064,3 +2064,102 @@ Close	閉じる
 The two passwords are different.	2つのパスワードが一致しません。
 Use a password of at least 8 characters.	8文字以上のパスワードを使ってください。
 Type the password of the encrypted backup.	暗号化バックアップのパスワードを入力してください。
+Only access with permission.	許可を得て接続してください。
+REMOTE ASSISTANCE	リモートサポート
+This computer	このコンピューター
+Access another computer	別のコンピューターに接続
+Lets someone you trust see and control this computer. It is off until you turn it on.	信頼する相手がこのコンピューターを閲覧・操作できるようにします。オンにするまでは無効です。
+Allow access to this computer	このコンピューターへの接続を許可する
+Nobody can access this computer.	このコンピューターには誰も接続できません。
+Your ID	あなたの ID
+Copy	コピー
+New password	新しいパスワード
+Ask me before letting someone in	接続を許可する前に確認する
+No password for computers of my local network	ローカルネットワークの端末はパスワード不要
+Local network only: never use the internet	ローカルネットワークのみ（インターネットを使わない）
+Start with Windows, hidden near the clock	Windows と同時に起動（時計の横に常駐）
+Only give your ID and password to someone you trust and called yourself. Nobody from a bank or from support asks for them out of nowhere.	ID とパスワードは、自分から連絡した信頼できる相手にだけ伝えてください。銀行やサポートが突然たずねることはありません。
+To send a file to whoever is connected, drop it on this window. Closing the window keeps access on, near the clock.	接続中の相手にファイルを送るには、このウィンドウにドロップします。閉じても接続は有効のまま常駐します。
+Disconnect	切断
+The other computer needs WhiteHats Remote open with access turned on.	相手のコンピューターで WhiteHats Remote を開き、接続を許可している必要があります。
+ID of the other computer	相手の ID
+Remember the password	パスワードを保存
+Connect	接続
+Where	場所
+Forget	削除
+Create desktop shortcut	デスクトップにショートカットを作成
+On your network and saved	ネットワーク上と保存済み
+on your network	ネットワーク上
+saved	保存済み
+In the access window: send files, browse the remote files, keep two folders in step, change monitor and full screen (Ctrl+Alt+Enter).	接続ウィンドウでは、ファイル送信、リモートファイルの参照、2 つのフォルダーの同期、モニター切替、全画面（Ctrl+Alt+Enter）が使えます。
+Could not open the network.	ネットワークを開けませんでした。
+Password: 	パスワード: 
+Without asking, anyone who has the ID and the password gets in, even with nobody at this computer.\n\nTurn the question off?	確認をオフにすると、ID とパスワードを知る人は、このコンピューターの前に誰もいなくても接続できます。\n\n確認をオフにしますか？
+Any computer or phone on the same network will be able to ask for access without the password.\n\nUse this only on a network where you trust everyone. Turn it on?	同じネットワーク上のどの端末も、パスワードなしで接続を要求できるようになります。\n\n全員を信頼できるネットワークでのみ使ってください。オンにしますか？
+Someone is accessing this computer	誰かがこのコンピューターに接続しています
+Someone with the ID and password of this computer asks to get in, from the address 	このコンピューターの ID とパスワードを持つ相手が接続を求めています。アドレス: 
+.\n\nWhoever gets in sees your screen, controls mouse and keyboard and reads and writes your files.\n\nAllow it?	。\n\n接続した相手は画面を見て、マウスとキーボードを操作し、ファイルを読み書きできます。\n\n許可しますか？
+Searching the local network…	ローカルネットワークを検索中…
+No computer found on this network. Over the internet, type the ID and the password.	このネットワークには見つかりません。インターネット経由の場合は ID とパスワードを入力してください。
+Double-click a computer to connect.	ダブルクリックで接続します。
+Type the ID of the other computer (9 digits).	相手の ID（9 桁）を入力してください。
+That is the ID of this computer.	それはこのコンピューターの ID です。
+Shortcut created on the desktop.	デスクトップにショートカットを作成しました。
+Could not create the shortcut.	ショートカットを作成できませんでした。
+Choose a saved computer in the list.	一覧から保存済みのコンピューターを選んでください。
+Choose a computer in the list.	一覧からコンピューターを選んでください。
+Access is still on. To end it, right-click this icon and choose Exit.	接続は有効のままです。終了するにはこのアイコンを右クリックして「終了」を選びます。
+Open WhiteHats Remote	WhiteHats Remote を開く
+Exit (nobody gets in anymore)	終了（以後は接続できません）
+Nobody is connected to receive the file.	ファイルを受け取る相手が接続していません。
+Ready to be accessed	接続を受け付けています
+No internet connection, trying again...	インターネットに接続できません。再試行中...
+Ready on the local network	ローカルネットワークで受付中
+Connected: 	接続中: 
+The other side disconnected	相手が切断しました
+. Waiting for a connection...	。接続を待っています...
+Access ended. Waiting for a connection...	接続を終了しました。次の接続を待っています...
+Connection lost	接続が切れました
+Could not start the video encoder	ビデオエンコーダーを開始できません
+Synchronization stopped: folder missing, not accessible or with more than 	同期を停止しました: フォルダーがない、アクセスできない、またはファイル数が超過: 
+Folders synchronized	フォルダーは同期済みです
+No answer to the synchronization: update the program on the other computer	同期の応答がありません。相手のプログラムを更新してください
+Sending 	送信中 
+Receiving 	受信中 
+Received: 	受信しました: 
+Sent: 	送信しました: 
+could not open 	開けません: 
+could not write 	書き込めません: 
+disk full while writing 	ディスクがいっぱいです: 
+incomplete file: 	不完全なファイル: 
+Error on the other side: 	相手側のエラー: 
+Connecting...	接続中...
+Computer not found on the local network. Trying again...	ローカルネットワークに見つかりません。再試行中...
+Not found on the local network. Over the internet the password is needed.	ローカルネットワークにありません。インターネット経由ではパスワードが必要です。
+No internet connection. Trying again...	インターネットに接続できません。再試行中...
+The remote computer is offline. Trying again...	相手のコンピューターはオフラインです。再試行中...
+The server refused the request. Trying again...	サーバーが要求を拒否しました。再試行中...
+That computer asks for a password. Close this window, type it and connect again.	相手はパスワードが必要です。このウィンドウを閉じ、入力して再接続してください。
+Wrong password, access refused, or blocked for 1 minute. Close this window and try again.	パスワードが違う、拒否された、または 1 分間ブロックされています。閉じてやり直してください。
+Could not open a direct path to the computer. Trying again...	相手への直接の経路を開けません。再試行中...
+Connected	接続しました
+The other side ended the access, or another computer took over.	相手が接続を終了したか、別の端末が引き継ぎました。
+The remote computer stopped allowing access. Waiting for it to come back...	相手が接続の許可を停止しました。再開を待っています...
+Connection lost. Reconnecting...	接続が切れました。再接続中...
+Could not start Direct3D	Direct3D を開始できません
+Send file	ファイル送信
+Remote files	リモートファイル
+Synchronize	同期
+Next monitor	モニター切替
+Full screen	全画面
+Open the folder of the remote computer and click \"Synchronize this folder\".	相手のフォルダーを開き、「このフォルダーを同期」をクリックします。
+Synchronizing:\n\nHere: 	同期中:\n\nこの端末: 
+\nRemote: 	\n相手: 
+\n\nStop synchronizing?	\n\n同期を停止しますか？
+Synchronize this folder	このフォルダーを同期
+Send to this folder	このフォルダーに送る
+Back	戻る
+Download	ダウンロード
+Remote computer	リモートコンピューター
+Choose the folder of THIS computer. Files with the same name keep the newer version.	この端末のフォルダーを選んでください。同名ファイルは新しい方が残ります。
+Safety	安全対策
